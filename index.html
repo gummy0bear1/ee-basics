@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0e13">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Electrical Engineering Basics</title>
-<meta name="claude:search" content="An interactive bilingual (English and Arabic) study site for first-year electrical engineering, with one page per topic and a menu to move between them. Each page has animated circuit diagrams, calculators and a small learning game, plus flashcards and a quiz. Dark graphite with soft electric-blue glow and circuit-trace patterns, like a lab bench at night.">
+<meta name="claude:search" content="An interactive bilingual (English and Arabic) study site for first-year electrical engineering, with one page per topic and a menu to move between them. Each page has animated circuit diagrams, calculators and a small learning game, plus flashcards, a quiz, lesson checks with shareable scores, XP levels and streaks, a daily challenge, a timed mock exam, a mistake notebook, a read-aloud mode and a circuit sandbox for building circuits. Dark graphite with soft electric-blue glow and circuit-trace patterns, like a lab bench at night.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -33,9 +33,14 @@ input,select,button{font:inherit;font-size:16px}button{cursor:pointer}:focus-vis
 .seg button{background:none;border:0;padding:6px 14px;min-height:44px;color:#b9c6d4;font-weight:600}
 .seg button[aria-pressed=true]{background:#58beff;color:#0a0e13}
 @media(max-width:900px){.top{position:static}}
+.hx{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.xpc{display:grid;font-size:12px;color:#b9c6d4;min-width:150px}.xpc .xpLv{color:#ffd966;font-weight:800;font-size:13px}.xpc i{display:block;height:5px;background:#1e2a37;border-radius:4px;overflow:hidden;margin-top:3px}.xpc b{display:block;height:100%;width:0;background:#ffd966;box-shadow:0 0 8px #ffd966;transition:width .5s}
+.lsn{background:#132233;color:#e6edf5;border:1px solid #2b3b4d;border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:#0a0e13;color:#ffd966;border:1px solid #ffd966;border-radius:999px;padding:10px 20px;font-weight:800;z-index:50;transition:.3s;box-shadow:0 0 22px #ffd96655;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <header class="top"><div class="bar">
  <a class="brand" href="#home"><svg width="22" height="26" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#58beff"/></svg><span>EE Basics <span style="color:#8fa0b2;font-weight:600">· أسس الهندسة الكهربائية</span></span></a>
+ <div class="hx"><div class="xpc"><span class="xpLv"></span><span><span class="xpN"></span> · <span class="xpSt"></span></span><i><b class="xpBar"></b></i></div><button id="lsn" class="lsn">🔊 Listen · استمع</button></div>
  <div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="false">English</button><button data-l="both" aria-pressed="true">Both</button><button data-l="ar" aria-pressed="false">عربي</button></div>
 </div></header>
 
@@ -123,6 +128,21 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
    </svg>
   </div>
  </div>
+ <style>.hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px}.hs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.hs b{display:block;font-size:26px;font-weight:800;font-stretch:115%;color:var(--e)}.hs span{font-size:13px;color:var(--mute)}
+ .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}.feat a{display:block;background:#0a0e13;color:#e6edf5;border:1px solid #1e2a37;border-radius:14px;padding:16px;text-decoration:none;box-shadow:inset 0 0 40px #0f2236}.feat a b{display:block;font-size:18px;color:#58beff}.feat a span{font-size:14px;color:#8fa0b2}
+ .lts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.lt{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}.lt b{color:var(--spark);white-space:nowrap}</style>
+ <div class="hs" id="hs"></div>
+ <div class="feat">
+  <a href="#daily"><b>⚡ Daily challenge</b><span>One problem a day, same for everyone · تحدي اليوم</span></a>
+  <a href="#exam"><b>✎ Mock exam</b><span>12 questions, 15 minutes, a real grade · امتحان تجريبي</span></a>
+  <a href="#sandbox"><b>⚒ Circuit sandbox</b><span>Build circuits, light bulbs, complete missions · مختبر الدوائر</span></a>
+  <a href="#mistakes"><b>✗ Mistake notebook</b><span>Retry everything you got wrong · دفتر الأخطاء</span></a>
+ </div>
+ <h3 style="margin-top:30px">Your lesson scores · نتائج الدروس</h3>
+ <p class="en" style="margin:0 0 8px;font-size:15px;color:var(--mute)">Every lesson ends with a 5-question check worth 100 points. Share your scoreboard in the class group and see who tops it.</p>
+ <p class="ar" style="margin:0 0 8px;font-size:15px">كل درس ينتهي باختبار من 5 أسئلة بـ100 نقطة. شارك نتائجك في مجموعة الصف ونافس زملاءك.</p>
+ <div class="lts" id="hsT"></div>
+ <button class="btn" id="shareAll" style="margin-top:12px">Share my scoreboard · شارك نتائجي</button>
  <h3 style="margin-top:34px">Your courses · موادك</h3>
  <div class="courses">
   <a class="course open" href="#basics"><b>Electrical Engineering</b><small>أسس الهندسة الكهربائية · open ⚡</small></a>
@@ -470,6 +490,57 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  <div id="qs"></div>
 </section>
 
+
+<!-- DAILY -->
+<section class="page" id="p-daily">
+ <div class="ph"><div class="n">⚡</div><div><h2>Daily challenge</h2><p class="ar"><b>تحدي اليوم</b></p></div></div>
+ <p class="en">One new problem every day, and every student gets the same one. You get one try, so solve it carefully, then share your result in the class group.</p>
+ <p class="ar">مسألة جديدة كل يوم، ونفس المسألة لكل الطلاب. لديك محاولة واحدة فقط، حلّها بتأنٍ ثم شارك نتيجتك في مجموعة الصف.</p>
+ <div class="card" id="dly"></div>
+</section>
+
+<!-- EXAM -->
+<section class="page" id="p-exam">
+ <div class="ph"><div class="n">✎</div><div><h2>Mock exam</h2><p class="ar"><b>امتحان تجريبي</b></p></div></div>
+ <p class="en">12 random questions from every lesson in 15 minutes, with one answer per question and no hints. At the end you get your grade and the topics to review.</p>
+ <p class="ar">12 سؤالاً عشوائياً من كل الدروس خلال 15 دقيقة، إجابة واحدة لكل سؤال وبدون تلميحات. في النهاية تحصل على درجتك والمواضيع التي تحتاج مراجعة.</p>
+ <div class="card" id="exm"></div>
+</section>
+
+<!-- SANDBOX -->
+<style>
+.sb svg .slot{cursor:pointer}.sb svg .slot rect{fill:transparent;stroke:#58beff;stroke-opacity:0;stroke-dasharray:4 4;stroke-width:2}
+.sb.placing svg .slot rect{stroke-opacity:.7}.sb svg .slot:hover rect{stroke-opacity:1}
+.goals{list-style:none;padding:0;margin:0}.goals li{padding:8px 0;border-bottom:1px solid var(--line)}.goals li.ok{color:var(--ok)}
+</style>
+<section class="page" id="p-sandbox">
+ <div class="ph"><div class="n">⚒</div><div><h2>Circuit sandbox</h2><p class="ar"><b>مختبر الدوائر</b></p></div></div>
+ <p class="en">Build your own circuit. Pick a part, then tap a dashed slot to place it. The current, voltages and bulb brightness are calculated live.</p>
+ <p class="ar">ابنِ دائرتك بنفسك. اختر قطعة ثم اضغط على خانة منقطة لوضعها. يتم حساب التيار والجهد وإضاءة المصابيح مباشرةً.</p>
+ <div class="stage sb" id="sbBox">
+  <svg viewBox="0 0 440 270" id="sbS" aria-label="Circuit sandbox"></svg>
+  <div class="chips" id="sbPal" style="justify-content:center"></div>
+  <label style="color:#b9c6d4;display:block;max-width:420px;margin:6px auto 0">Battery · البطارية <b id="sbVL" style="color:#ffd966">12 V</b><input type="range" id="sbV" min="1" max="24" value="12" style="width:100%;accent-color:#58beff;min-height:36px"></label>
+  <div id="sbO" style="text-align:center;margin-top:6px;color:#e6edf5"></div>
+ </div>
+ <div class="two"><div class="card">
+  <h3 style="margin-top:0">Missions · المهمات (+20 XP)</h3>
+  <ul class="goals" id="sbG"></ul>
+ </div><div>
+  <p class="en"><b>How it works:</b> the slot on the top wire is in <b>series</b> with everything. The three vertical branches are in <b>parallel</b>. An empty slot is a break (open circuit). A bulb is a 6 Ω resistor that glows with its power.</p>
+  <p class="ar"><b>طريقة العمل:</b> الخانة على السلك العلوي على <b>التوالي</b> مع كل شيء. الفروع الثلاثة العمودية على <b>التوازي</b>. الخانة الفارغة = قطع (دائرة مفتوحة). المصباح مقاومة 6 أوم يضيء حسب قدرته.</p>
+  <button class="btn g" id="sbReset">Reset circuit · إعادة</button>
+ </div></div>
+</section>
+
+<!-- MISTAKES -->
+<section class="page" id="p-mistakes">
+ <div class="ph"><div class="n">✗</div><div><h2>Mistake notebook</h2><p class="ar"><b>دفتر الأخطاء</b></p></div></div>
+ <p class="en">Every question you miss lands here. Answer it right to clear it (+5 XP).</p>
+ <p class="ar">كل سؤال تخطئ فيه يُحفظ هنا. أجب عليه بشكل صحيح لحذفه (+5 XP).</p>
+ <div id="mis"></div>
+</section>
+
 <footer style="margin-top:40px;font-size:14px;color:var(--mute)">
  <p class="en" style="margin:0">A first-year study guide in plain words with original examples. Check your course notes for what your exam covers.</p>
  <p class="ar" style="margin:0">دليل دراسي للمرحلة الأولى بكلمات بسيطة وأمثلة جديدة. راجع ملازم مادتك لمعرفة ما يشمله الامتحان.</p>
@@ -477,6 +548,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 </main>
 </div>
 
+<div id="toast" role="status"></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -489,7 +561,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let S={};try{S=JSON.parse(localStorage.getItem('eeg2')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('eeg2',JSON.stringify(S))}catch(e){}};
 S.done=S.done||{};S.sc=S.sc||{};
-const score=(k,ok)=>{const s=S.sc[k]||(S.sc[k]={r:0,t:0});s.t++;if(ok)s.r++;save();showSc(k)};
+let score=(k,ok)=>{const s=S.sc[k]||(S.sc[k]={r:0,t:0});s.t++;if(ok)s.r++;save();showSc(k)};
 const showSc=k=>{const s=S.sc[k],el=$(k+'S');if(el&&s)el.textContent=`${s.r}/${s.t}`};
 const msg=(id,ok,t)=>{const m=$(id);m.className='msg '+(ok?'ok':'no');m.innerHTML=t};
 const press=(btns,on)=>btns.forEach(b=>b.setAttribute('aria-pressed',b===on));
@@ -509,14 +581,14 @@ const setL=l=>{document.documentElement.dataset.lang=l;document.querySelectorAll
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));if(S.lang)setL(S.lang);
 
 /* pages & routing */
-const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC'],['cheat','Flashcards','البطاقات'],['quiz','Quiz','الاختبار']];
+const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC'],['cheat','Flashcards','البطاقات'],['quiz','Quiz','الاختبار'],['daily','Daily challenge','تحدي اليوم','⚡'],['exam','Mock exam','امتحان تجريبي','✎'],['sandbox','Circuit sandbox','مختبر الدوائر','⚒'],['mistakes','Mistake notebook','دفتر الأخطاء','✗']];
 const ids=P.map(p=>p[0]);
-$('sideL').innerHTML=P.map((p,i)=>`<a href="#${p[0]}" data-p="${p[0]}"><span class="d">${i||'⌂'}</span><span><span class="en">${p[1]}</span><span class="ar" style="display:block;font-size:13px">${p[2]}</span></span></a>`).join('');
-$('jump').innerHTML=P.map((p,i)=>`<option value="${p[0]}">${i?i+'. ':''}${p[1]} · ${p[2]}</option>`).join('');
+$('sideL').innerHTML=P.map((p,i)=>`<a href="#${p[0]}" data-p="${p[0]}"><span class="d">${p[3]||i||'⌂'}</span><span><span class="en">${p[1]}</span><span class="ar" style="display:block;font-size:13px">${p[2]}</span></span></a>`).join('');
+$('jump').innerHTML=P.map((p,i)=>`<option value="${p[0]}">${p[3]?p[3]+' ':i?i+'. ':''}${p[1]} · ${p[2]}</option>`).join('');
 $('jump').onchange=e=>location.hash=e.target.value;
 /* bottom bars */
 P.slice(1).forEach((p,k)=>{const i=k+1,pg=$('p-'+p[0]),pr=P[i-1],nx=P[i+1];
- pg.insertAdjacentHTML('beforeend',`<div class="got"><label><input type="checkbox" data-s="${p[0]}"> <span class="en">I understand this page</span><span class="ar">فهمت هذه الصفحة</span></label><div class="pn"><a class="btn g" href="#${pr[0]}">← <span class="en">Back</span><span class="ar">السابق</span></a>${nx?`<a class="btn" href="#${nx[0]}"><span class="en">Next</span><span class="ar">التالي</span> →</a>`:''}</div></div>`)});
+ pg.insertAdjacentHTML('beforeend',`<div class="got">${i<=12?`<label><input type="checkbox" data-s="${p[0]}"> <span class="en">I understand this page</span><span class="ar">فهمت هذه الصفحة</span></label>`:'<span></span>'}<div class="pn"><a class="btn g" href="#${pr[0]}">← <span class="en">Back</span><span class="ar">السابق</span></a>${nx?`<a class="btn" href="#${nx[0]}"><span class="en">Next</span><span class="ar">التالي</span> →</a>`:''}</div></div>`)});
 const boxes=[...document.querySelectorAll('[data-s]')];
 const prog=()=>{const c=boxes.filter(b=>b.checked).length;$('pc').textContent=c;$('pm').style.width=c/12*100+'%';document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('done',!!S.done[a.dataset.p]))};
 boxes.forEach(b=>{b.checked=!!S.done[b.dataset.s];b.onchange=()=>{S.done[b.dataset.s]=b.checked;save();prog()}});prog();
@@ -524,7 +596,7 @@ let cur='';const hooks={};
 const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';if(h===cur)return;cur=h;
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
  document.querySelectorAll('.side a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('jump').value=h;window.scrollTo(0,0);if(hooks[h])hooks[h]()};
+ $('jump').value=h;window.scrollTo(0,0);if(hooks._any)hooks._any();if(hooks[h])hooks[h]()};
 addEventListener('hashchange',go);
 addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const i=ids.indexOf(cur);if(e.key==='ArrowRight'&&i<ids.length-1)location.hash=ids[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=ids[i-1]});
 
@@ -727,6 +799,232 @@ $('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.d
  if(s.tried.includes(Q[i][2])||s.tried.includes(j))return;if(!s.tried.length&&j===Q[i][2])s.first=true;s.tried.push(j);save();qDraw()};
 $('qr').onclick=()=>{S.q={};save();qDraw()};qDraw();
 
+
+/* ===== XP, levels, streak ===== */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const LV=[['Spark','شرارة',0],['Current','تيار',100],['Volt','فولت',250],['Circuit','دائرة',500],['Engineer','مهندس',900],['Master','خبير',1500]];
+S.xp=S.xp||0;S.best=S.best||{};S.mis=S.mis||[];S.goals=S.goals||{};S.daily=S.daily||{};S.streak=S.streak||0;
+const lvl=()=>{let i=0;while(i<LV.length-1&&S.xp>=LV[i+1][2])i++;return i};
+const streakNow=()=>{if(!S.last)return 0;const y=new Date();y.setDate(y.getDate()-1);const yk=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');return S.last===today()||S.last===yk?S.streak:0};
+const xpUI=()=>{const i=lvl(),a=LV[i][2],b=LV[i+1]?LV[i+1][2]:a+1000;
+ document.querySelectorAll('.xpLv').forEach(e=>e.textContent=`Lv ${i+1} · ${LV[i][0]} · ${LV[i][1]}`);
+ document.querySelectorAll('.xpN').forEach(e=>e.textContent=S.xp+' XP');
+ document.querySelectorAll('.xpBar').forEach(e=>e.style.width=Math.min(100,(S.xp-a)/(b-a)*100)+'%');
+ document.querySelectorAll('.xpSt').forEach(e=>e.textContent='🔥 '+streakNow())};
+let toastT;const toast=t=>{const e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800)};
+const addXP=(n,why)=>{if(n<=0)return;const before=lvl(),t=today();
+ if(S.last!==t){S.streak=streakNow()>0?S.streak+1:1;S.last=t}
+ S.xp+=n;save();xpUI();const after=lvl();toast(after>before?`⚡ Level up! ${LV[after][0]} · ${LV[after][1]}`:`+${n} XP${why?' · '+why:''}`)};
+xpUI();
+
+/* ===== question banks ===== */
+const rp=(r,a)=>a[Math.floor(r()*a.length)];
+const rsh=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=(r,q,c,w,why)=>{const o=rsh(r,[c,...[...new Set(w.filter(x=>x!==c))].slice(0,3)]);return{q,o,a:o.indexOf(c),why}};
+const u=(x,un,d=3)=>fx(x,d)+' '+un;
+const LN={basics:'Basics · الأساسيات',ohm:"Ohm's law · قانون أوم",series:'Series & parallel · التوالي والتوازي',divider:'Dividers · المقسّمات',kirchhoff:'Kirchhoff · كيرشوف',transform:'Source & Δ–Y · التحويلات',super:'Superposition · التراكب',thevenin:'Thevenin & Norton · ثفنن ونورتن',ac:'AC · المتناوب',rlc:'RLC · دوائر RLC'};
+const B={
+basics:[
+ r=>mk(r,'Unit of capacitance? · وحدة السعة؟','farad (F)',['henry (H)','ohm (Ω)','coulomb (C)'],'Capacitors are measured in farads.'),
+ r=>mk(r,'Conventional current flows… · الاتجاه الاصطلاحي للتيار','from + to −',['from − to +','both ways at once','only in AC'],'Conventional current: + → −. Electrons move the other way.'),
+ r=>{const v=rp(r,[1.5,2.2,4.7,6.8,3.3]);return mk(r,`${v} kΩ = ? Ω`,u(v*1000,'Ω'),[u(v*100,'Ω'),u(v*1e6,'Ω'),u(v/1000,'Ω')],'k = ×10³')},
+ r=>{const v=rp(r,[2,4.7,10,22,47]);return mk(r,`${v} mA = ? A`,u(v/1000,'A',4),[u(v*1000,'A'),u(v/100,'A'),u(v/1e6,'A',7)],'m = ×10⁻³')},
+ r=>mk(r,'An inductor stores energy in… · الملف يخزن الطاقة في','a magnetic field',['an electric field','heat','chemical bonds'],'Inductor → magnetic field. Capacitor → electric field.'),
+ r=>mk(r,'Voltage is always measured… · الجهد يقاس','between two points',['at one point','only at ground','inside the battery'],'Voltage is a difference between two points.')],
+ohm:[
+ r=>{const V=rp(r,[6,9,12,24,36]),R=rp(r,[2,3,4,6]);return mk(r,`${V} V across ${R} Ω. Current?`,u(V/R,'A'),[u(V*R,'A'),u(R/V,'A'),u(V+R,'A')],`I = V/R = ${V}/${R}`)},
+ r=>{const V=rp(r,[12,24,230]),I=rp(r,[2,3,5]);return mk(r,`${V} V and ${I} A. Power?`,u(V*I,'W'),[u(V/I,'W'),u(V+I,'W'),u(V*I*I,'W')],'P = V × I')},
+ r=>{const I=rp(r,[2,4,5]),R=rp(r,[3,5,10]);return mk(r,`${I} A through ${R} Ω. Voltage?`,u(I*R,'V'),[u(I/R,'V'),u(R/I,'V'),u(I+R,'V')],'V = I × R')},
+ r=>{const I=rp(r,[2,3,4]),R=rp(r,[5,10,20]);return mk(r,`${I} A through ${R} Ω. Power?`,u(I*I*R,'W'),[u(I*R,'W'),u(I*R*R,'W'),u(2*I*R,'W')],'P = I²R')},
+ r=>mk(r,'Same voltage, resistance doubled. The current… · المقاومة تضاعفت','halves',['doubles','stays the same','becomes zero'],'I = V/R, so double R → half I.')],
+series:[
+ r=>{const a=rp(r,[10,22,47]),b=rp(r,[5,15,33]),c=rp(r,[100,68,12]);return mk(r,`${a} Ω, ${b} Ω and ${c} Ω in series. Total?`,u(a+b+c,'Ω'),[u(1/(1/a+1/b+1/c),'Ω'),u(a*b*c/(a+b+c),'Ω',1),u(a+b,'Ω')],'Series: just add')},
+ r=>{const p=rp(r,[[6,3],[12,6],[10,10],[20,5],[4,12]]);return mk(r,`${p[0]} Ω ∥ ${p[1]} Ω = ?`,u(p[0]*p[1]/(p[0]+p[1]),'Ω'),[u(p[0]+p[1],'Ω'),u((p[0]+p[1])/2,'Ω'),u(Math.abs(p[0]-p[1])||1,'Ω')],'R₁R₂/(R₁+R₂)')},
+ r=>mk(r,'Parallel total compared with the smallest resistor? · مجموع التوازي','smaller',['bigger','equal','depends on voltage'],'Parallel total is always below the smallest one.'),
+ r=>mk(r,'In series, what is the same for every resistor? · في التوالي','current',['voltage','power','resistance'],'One path → same current.'),
+ r=>mk(r,'A short circuit has a resistance of… · القصر','0 Ω',['∞','1 Ω','depends on the wire colour'],'Short = 0 Ω, open = ∞.')],
+divider:[
+ r=>{const E=rp(r,[9,12,24]),p=rp(r,[[1,2],[2,4],[1,3],[3,6],[2,6]]);return mk(r,`${E} V across ${p[0]} kΩ + ${p[1]} kΩ in series. V on ${p[1]} kΩ?`,u(E*p[1]/(p[0]+p[1]),'V'),[u(E*p[0]/(p[0]+p[1]),'V'),u(E/2,'V'),u(E,'V')],'Vₓ = E·Rₓ/R_T')},
+ r=>{const I=rp(r,[3,6,9]),p=rp(r,[[6,3],[4,2],[12,6],[2,4]]);return mk(r,`${I} A splits into R₁ = ${p[0]} Ω and R₂ = ${p[1]} Ω. I₁?`,u(I*p[1]/(p[0]+p[1]),'A'),[u(I*p[0]/(p[0]+p[1]),'A'),u(I/2,'A'),u(I,'A')],'I₁ = I·R₂/(R₁+R₂): the other resistor on top')},
+ r=>mk(r,'In parallel, which resistor carries more current?','the smaller one',['the bigger one','both equal always','the one nearest the battery'],'Current takes the easy road.'),
+ r=>mk(r,'In series, which resistor gets more voltage?','the bigger one',['the smaller one','both equal always','the first one'],'Voltage share ∝ resistance.')],
+kirchhoff:[
+ r=>{const a=rp(r,[4,6,8]),b=rp(r,[1,2,3]),c=rp(r,[2,3]);return mk(r,`${a} A and ${b} A enter a node, ${c} A leaves. Other current out?`,u(a+b-c,'A'),[u(a+b+c,'A'),u(a-b-c,'A'),u(a+b,'A')],'Σ in = Σ out')},
+ r=>{const E=rp(r,[12,20,24]),v=rp(r,[3,5,8]);return mk(r,`Loop: ${E} V source, one resistor drops ${v} V, the other drops?`,u(E-v,'V'),[u(E+v,'V'),u(v,'V'),u(E/2,'V')],'Σ V around a loop = 0')},
+ r=>mk(r,'A loop that contains no other loop is a… · الحلقة التي لا تحوي حلقة','mesh',['node','branch','junction'],'Mesh = smallest loop.'),
+ r=>mk(r,'KCL is based on conservation of… · قانون التيار يعتمد على حفظ','charge',['energy','power','resistance'],'Charge does not pile up at a node. (KVL is energy.)'),
+ r=>{const i=rp(r,[10,12]),o1=rp(r,[2,3]),o2=rp(r,[4,5]);return mk(r,`${i} A in. Out: ${o1} A, ${o2} A and I. I?`,u(i-o1-o2,'A'),[u(i+o1+o2,'A'),u(i-o1,'A'),u(o1+o2,'A')],'Σ in = Σ out')}],
+transform:[
+ r=>{const E=rp(r,[10,12,20,30]),R=rp(r,[2,4,5]);return mk(r,`${E} V source with ${R} Ω in series → equivalent current source?`,u(E/R,'A'),[u(E*R,'A'),u(R/E,'A'),u(E,'A')],'I = E/R, same R in parallel')},
+ r=>{const I=rp(r,[2,3,5]),R=rp(r,[4,6,10]);return mk(r,`${I} A source with ${R} Ω in parallel → equivalent voltage source?`,u(I*R,'V'),[u(I/R,'V'),u(I+R,'V'),u(R,'V')],'E = I·R, same R in series')},
+ r=>{const R=rp(r,[9,15,30,60]);return mk(r,`Delta with three equal ${R} Ω → star arm?`,u(R/3,'Ω'),[u(R*3,'Ω'),u(R/2,'Ω'),u(R,'Ω')],'R_Y = R_Δ/3')},
+ r=>{const R=rp(r,[2,5,10]);return mk(r,`Star with three equal ${R} Ω → delta side?`,u(3*R,'Ω'),[u(R/3,'Ω'),u(2*R,'Ω'),u(R,'Ω')],'R_Δ = 3R_Y')},
+ r=>mk(r,'Δ: Rab = 10, Rbc = 20, Rca = 30 Ω. Star arm Ra?','5 Ω',['10 Ω','20 Ω','3.33 Ω'],'Ra = Rab·Rca/ΣR = 300/60 = 5 Ω')],
+super:[
+ r=>mk(r,'To turn off a voltage source, replace it with… · مصدر الجهد','a short circuit',['an open circuit','a 1 Ω resistor','a current source'],'V source → short'),
+ r=>mk(r,'To turn off a current source, replace it with… · مصدر التيار','an open circuit',['a short circuit','a 1 Ω resistor','a voltage source'],'I source → open'),
+ r=>{const a=rp(r,[3,5,9]),b=rp(r,[-2,2,4,-3]);return mk(r,`Source 1 alone gives ${a} V, source 2 alone gives ${b} V. Total?`,u(a+b,'V'),[u(a-b,'V'),u(Math.abs(a)+Math.abs(b)+1,'V'),u(a*b,'V')],'Add with signs')},
+ r=>mk(r,'Superposition works only for… · التراكب يصلح فقط لـ','linear circuits',['AC circuits','circuits with one source','short circuits'],'It relies on linearity.'),
+ r=>{const E=rp(r,[4,8,12]),I=rp(r,[1,2,3]);return mk(r,`${E} V with 2 Ω feeds node A; 2 Ω from A to ground; ${I} A pushed into A. V_A?`,u(E/2+I,'V'),[u(E/2,'V'),u(E+I,'V'),u(E/2+2*I,'V')],`${E}·2/4 + ${I}·(2∥2) = ${E/2} + ${I}`)}],
+thevenin:[
+ r=>{const V=rp(r,[10,12,20]),R=rp(r,[2,4,5]),L=rp(r,[1,6,10]);return mk(r,`V_th = ${V} V, R_th = ${R} Ω, R_L = ${L} Ω. I_L?`,u(V/(R+L),'A'),[u(V/L,'A'),u(V/R,'A'),u(V*(R+L),'A',1)],'I_L = V_th/(R_th+R_L)')},
+ r=>{const V=rp(r,[10,12,20]),R=rp(r,[2,4,5]);return mk(r,`V_th = ${V} V, R_th = ${R} Ω. Max power to the load?`,u(V*V/(4*R),'W'),[u(V*V/R,'W'),u(V*V/(2*R),'W'),u(V/(4*R),'W')],'P_max = V_th²/4R_th')},
+ r=>{const V=rp(r,[6,12,18]),R=rp(r,[2,3,6]);return mk(r,`V_th = ${V} V, R_th = ${R} Ω. Norton current?`,u(V/R,'A'),[u(V*R,'A'),u(R/V,'A'),u(V,'A')],'I_N = V_th/R_th')},
+ r=>mk(r,'For maximum power, R_L should equal… · لأقصى قدرة','R_th',['0','∞','2R_th'],'Matched load: R_L = R_th'),
+ r=>{const E=rp(r,[12,24,30]),p=rp(r,[[6,3],[10,15],[4,4]]);return mk(r,`${E} V, R₁ = ${p[0]} Ω series, R₂ = ${p[1]} Ω across the terminals. V_th?`,u(E*p[1]/(p[0]+p[1]),'V'),[u(E*p[0]/(p[0]+p[1]),'V'),u(E,'V'),u(E/2+1,'V')],'Open-circuit voltage = divider')}],
+ac:[
+ r=>{const f=rp(r,[50,60,100,25]);return mk(r,`f = ${f} Hz. Period?`,u(1000/f,'ms'),[u(f,'ms'),u(f/1000,'ms'),u(2000/f,'ms')],'T = 1/f')},
+ r=>{const V=rp(r,[100,170,311,50]);return mk(r,`V_m = ${V} V. rms?`,u(V/Math.SQRT2,'V',1),[u(V*Math.SQRT2,'V',1),u(V/2,'V',1),u(V,'V')],'V_rms = V_m/√2')},
+ r=>{const f=rp(r,[50,60]);return mk(r,`f = ${f} Hz. Angular frequency ω?`,u(2*Math.PI*f,'rad/s',1),[u(f/(2*Math.PI),'rad/s',2),u(Math.PI*f,'rad/s',1),u(f,'rad/s')],'ω = 2πf')},
+ r=>{const V=rp(r,[10,50,120]);return mk(r,`Peak V_m = ${V} V. Peak-to-peak?`,u(2*V,'V'),[u(V,'V'),u(V/2,'V'),u(V*Math.SQRT2,'V',1)],'V_pp = 2V_m')},
+ r=>{const T=rp(r,[20,10,5,2]);return mk(r,`One cycle takes ${T} ms. Frequency?`,u(1000/T,'Hz'),[u(T,'Hz'),u(T*1000,'Hz'),u(100/T,'Hz')],'f = 1/T')}],
+rlc:[
+ r=>{const p=rp(r,[[3,4],[6,8],[5,12],[8,6]]),xc=rp(r,[2,4,5]);return mk(r,`Series: R = ${p[0]} Ω, X_L = ${p[1]+xc} Ω, X_C = ${xc} Ω. Z?`,u(Math.hypot(p[0],p[1]),'Ω'),[u(p[0]+p[1]+2*xc,'Ω'),u(p[0]+p[1],'Ω'),u(Math.hypot(p[0],p[1]+2*xc),'Ω',2)],'Z = √(R² + (X_L−X_C)²)')},
+ r=>{const a=rp(r,[3,5,9]),b=rp(r,[4,7,10]);return mk(r,`Series: X_L = ${a} Ω, X_C = ${b} Ω. The circuit is…`,a>b?'inductive':a<b?'capacitive':'resonant',['inductive','capacitive','resonant'],'Bigger reactance wins')},
+ r=>mk(r,'In a pure inductor, the current… · في الملف النقي التيار','lags the voltage by 90°',['leads by 90°','is in phase','is zero'],'ELI: E before I'),
+ r=>mk(r,'If frequency rises, X_L… · إذا زاد التردد','increases',['decreases','stays the same','becomes zero'],'X_L = 2πfL'),
+ r=>{const p=rp(r,[[3,5],[6,10],[8,10],[12,13]]);return mk(r,`R = ${p[0]} Ω, Z = ${p[1]} Ω. Power factor?`,fx(p[0]/p[1]),[fx(p[1]/p[0]),fx(1-p[0]/p[1]),fx(p[0]/p[1]/2)],'cos φ = R/Z')}]};
+const LIDS=Object.keys(B);
+
+/* ===== mistakes ===== */
+const addMis=(l,q)=>{if(S.mis.some(m=>m.q===q.q))return;S.mis.unshift({l,q:q.q,o:q.o,a:q.a,why:q.why});S.mis=S.mis.slice(0,60);save()};
+const misDraw=()=>{const box=$('mis');if(!S.mis.length){box.innerHTML='<div class="card"><p class="en" style="margin:0">No mistakes saved. Nice work! ⚡</p><p class="ar" style="margin:0">لا توجد أخطاء محفوظة. أحسنت ⚡</p></div>';return}
+ box.innerHTML=S.mis.map((m,i)=>`<div class="q"><p><span style="color:var(--mute);font-weight:400;font-size:14px">${LN[m.l]||''}</span><br>${m.q}</p><div class="opts">${m.o.map((o,j)=>`<button data-m="${i}" data-o="${j}">${o}</button>`).join('')}</div></div>`).join('')};
+$('mis').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.m,m=S.mis[i],ok=+b.dataset.o===m.a;
+ if(ok){b.classList.add('ok');b.parentElement.insertAdjacentHTML('afterend',`<div class="why">⚡ ${m.why}</div>`);S.mis.splice(i,1);save();addXP(5,'fixed');setTimeout(misDraw,1200)}else{b.classList.add('no')}};
+hooks.mistakes=misDraw;
+
+/* ===== copy ===== */
+const URL0=location.href.split('#')[0];
+const copy=(t,btn)=>{const done=()=>{btn.textContent='Copied ✓ · تم النسخ'};
+ const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='width:100%;min-height:90px;margin-top:8px';btn.after(ta);ta.select();btn.textContent='Copy the text below · انسخ النص'};
+ try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}};
+const stars=p=>p>=100?'⭐⭐⭐':p>=80?'⭐⭐':p>=60?'⭐':'';
+
+/* ===== lesson checks ===== */
+const LC={};
+const lcDraw=l=>{const st=LC[l],box=$('lc-'+l),best=S.best[l];
+ if(!st){box.innerHTML=`<h3>Lesson check · اختبار الدرس</h3><p style="margin:0">5 questions, 20 points each for a first-try answer. ${best!=null?`Your best: <b style="color:var(--spark)">${best}/100 ${stars(best)}</b>`:'No score yet · لا توجد نتيجة بعد'}</p><button class="btn" style="margin-top:10px" data-go>Start · ابدأ</button>`;return}
+ if(st.i>=st.qs.length){const p=st.pts,nb=st.newBest;
+  box.innerHTML=`<h3>Lesson check · اختبار الدرس</h3><div style="text-align:center;padding:10px 0"><div class="big" style="font-size:64px">${p}<span style="font-size:24px;color:var(--mute)">/100</span></div><div style="font-size:28px">${stars(p)||'—'}</div>${nb?'<p style="color:var(--spark);font-weight:800;margin:4px 0">New personal best! · رقم قياسي جديد</p>':''}<p style="margin:4px 0;color:var(--mute)">Best · الأفضل: ${S.best[l]}/100 · +${Math.round(p/2)} XP</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك النتيجة</button><button class="btn g" data-go>Try again · أعد</button></div>`;return}
+ const q=st.qs[st.i];
+ box.innerHTML=`<h3>Lesson check · اختبار الدرس <span class="score">${st.pts} pts</span></h3><div style="display:flex;gap:6px;margin-bottom:10px">${st.qs.map((_,k)=>`<i style="flex:1;height:6px;border-radius:4px;background:${k<st.i?'var(--e)':k===st.i?'var(--spark)':'var(--line)'}"></i>`).join('')}</div><p style="font-weight:600;font-size:17px">${st.i+1}. ${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" class="${st.tried.includes(j)?(j===q.a?'ok':'no'):''}">${o}</button>`).join('')}</div>${st.tried.includes(q.a)?`<div class="why">⚡ ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${st.i<st.qs.length-1?'Next · التالي →':'See score · النتيجة'}</button>`:''}`};
+LIDS.forEach(l=>{const pg=$('p-'+l),box=document.createElement('div');box.className='game lc';box.id='lc-'+l;pg.querySelector('.got').before(box);
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-go')){LC[l]={qs:rsh(Math.random,B[l]).slice(0,5).map(g=>g(Math.random)),i:0,pts:0,tried:[]};lcDraw(l);return}
+  const st=LC[l];
+  if(b.hasAttribute('data-share')){copy(`⚡ EE Basics · ${LN[l]}\nScore: ${st.pts}/100 ${stars(st.pts)}\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#${l}`,b);return}
+  if(b.hasAttribute('data-next')){st.i++;st.tried=[];if(st.i>=st.qs.length){st.newBest=S.best[l]==null||st.pts>S.best[l];if(st.newBest)S.best[l]=st.pts;save();addXP(Math.round(st.pts/2),'lesson check');homeStats()}lcDraw(l);return}
+  if(b.dataset.o!=null){const j=+b.dataset.o,q=st.qs[st.i];if(st.tried.includes(q.a)||st.tried.includes(j))return;
+   if(j===q.a){if(!st.tried.length)st.pts+=20}else if(!st.tried.length)addMis(l,q);st.tried.push(j);lcDraw(l)}};
+ lcDraw(l)});
+
+/* ===== worked problems ===== */
+const WP={
+basics:['Convert 0.0047 A to mA and 2200 Ω to kΩ. · حوّل الوحدات',['m = 10⁻³, so 1 A = 1000 mA.','0.0047 × 1000 = <b>4.7 mA</b>','k = 10³, so divide ohms by 1000.','2200 / 1000 = <b>2.2 kΩ</b>']],
+ohm:['A 24 V supply feeds a 6 Ω heater. Find the current and the power. · أوجد التيار والقدرة',['Write what you know: V = 24 V, R = 6 Ω.','Ohm: I = V/R = 24/6 = <b>4 A</b>','Power: P = V × I = 24 × 4 = <b>96 W</b>','Check with P = V²/R = 576/6 = 96 W ✓']],
+series:['R₁ = 4 Ω ∥ R₂ = 6 Ω, then in series with R₃ = 2.6 Ω, on 10 V. Find I. · أوجد التيار الكلي',['Start farthest from the source: the parallel pair.','4 ∥ 6 = (4×6)/(4+6) = 24/10 = 2.4 Ω','Add the series part: 2.4 + 2.6 = 5 Ω','I = 10/5 = <b>2 A</b>']],
+divider:['E = 24 V across R₁ = 2 kΩ and R₂ = 6 kΩ in series. Find V₁ and V₂. · أوجد الجهود',['Total: R_T = 2 + 6 = 8 kΩ','V₁ = 24 × 2/8 = <b>6 V</b>','V₂ = 24 × 6/8 = <b>18 V</b>','Check: 6 + 18 = 24 V ✓ (KVL)']],
+kirchhoff:['A loop has E = 20 V, R₁ = 3 Ω and R₂ = 7 Ω. Find I and each drop. · أوجد التيار والهبوط',['KVL around the loop: 20 − 3I − 7I = 0','10I = 20 → I = <b>2 A</b>','V₁ = 3 × 2 = <b>6 V</b>, V₂ = 7 × 2 = <b>14 V</b>','Check: 20 − 6 − 14 = 0 ✓']],
+transform:['Convert the delta Rab = 10, Rbc = 20, Rca = 30 Ω to a star. · حوّل إلى ستار',['Sum of all three: 10 + 20 + 30 = 60 Ω','Ra = Rab·Rca/60 = 300/60 = <b>5 Ω</b>','Rb = Rab·Rbc/60 = 200/60 = <b>3.33 Ω</b>','Rc = Rbc·Rca/60 = 600/60 = <b>10 Ω</b>']],
+super:['12 V with 4 Ω feeds node A; 4 Ω from A to ground; 3 A pushed into A. Find V_A. · أوجد جهد A',['12 V alone (3 A → open): divider 12 × 4/8 = 6 V','3 A alone (12 V → short): 4 ∥ 4 = 2 Ω → 3 × 2 = 6 V','Add: V_A = 6 + 6 = <b>12 V</b>','Check by KCL: (12−12)/4 + 12/4 = 3 A ✓']],
+thevenin:['E = 30 V, R₁ = 10 Ω series, R₂ = 15 Ω across A-B, load R_L = 6 Ω. Find I_L. · أوجد تيار الحمل',['Remove R_L. V_th = 30 × 15/25 = <b>18 V</b>','Sources off (30 V → short): R_th = 10 ∥ 15 = <b>6 Ω</b>','I_L = 18/(6 + 6) = <b>1.5 A</b>','Bonus: R_L = R_th, so this is max power: 18²/24 = 13.5 W']],
+ac:['v(t) = 170 sin(377t). Find V_m, V_rms, f and T. · أوجد القيم',['Compare with V_m sin(ωt): <b>V_m = 170 V</b>, ω = 377 rad/s','f = ω/2π = 377/6.283 ≈ <b>60 Hz</b>','T = 1/f ≈ <b>16.7 ms</b>','V_rms = 170/√2 ≈ <b>120 V</b>']],
+rlc:['Series R = 30 Ω, X_L = 60 Ω, X_C = 20 Ω, U = 100 V. Find Z, I, cos φ. · أوجد الممانعة والتيار',['X = X_L − X_C = 60 − 20 = 40 Ω','Z = √(30² + 40²) = √2500 = <b>50 Ω</b>','I = 100/50 = <b>2 A</b>, cos φ = 30/50 = <b>0.6</b>','X_L > X_C → inductive, current lags. U_R = 60 V, U_L = 120 V, U_C = 40 V']]};
+Object.entries(WP).forEach(([l,w])=>{const box=document.createElement('div');box.className='card wp';box.style.marginTop='22px';let k=0;
+ const draw=()=>{box.innerHTML=`<h3 style="margin-top:0">✎ Worked problem · مسألة محلولة</h3><p style="font-weight:600">${w[0]}</p><ol>${w[1].slice(0,k).map(s=>`<li style="margin:6px 0">${s}</li>`).join('')}</ol><div style="display:flex;gap:10px;flex-wrap:wrap">${k<w[1].length?`<button class="btn" data-n>${k?'Next step · الخطوة التالية':'Show step 1 · أظهر الخطوة 1'}</button>`:''}${k?'<button class="btn g" data-r>Hide · إخفاء</button>':''}</div>${k<w[1].length&&k===0?'<p style="font-size:14px;color:var(--mute);margin:8px 0 0">Try it on paper first, then check each step · حاول على الورق أولاً</p>':''}`};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-n'))k++;if(b.hasAttribute('data-r'))k=0;draw()};draw();
+ $('lc-'+l).before(box)});
+
+/* ===== daily challenge ===== */
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const dlyDraw=()=>{const dn=dayNum(),k=today(),r=mul(dn*7919),l=LIDS[dn%LIDS.length],q=rp(r,B[l])(r),num=dn-20798,st=S.daily[k];
+ $('dly').innerHTML=`<p style="margin:0;color:var(--mute)">Challenge #${num} · ${k} · ${LN[l]}</p><p style="font-weight:700;font-size:20px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${st?'disabled':''} class="${st?(j===q.a?'ok':st.pick===j?'no':''):''}">${o}</button>`).join('')}</div>${st?`<div class="why">⚡ ${q.why}</div><p style="font-size:22px;font-weight:800;margin:12px 0 6px">${st.ok?'✅ Solved! +30 XP':'❌ Not today. Come back tomorrow!'}</p><button class="btn" data-share>Share result · شارك</button><p style="color:var(--mute);font-size:14px">Next challenge at midnight · التحدي القادم منتصف الليل</p>`:''}`;
+ $('dly').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-share')){const s=S.daily[k];copy(`⚡ EE Basics Daily #${num} ${s.ok?'✅':'❌'}\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\n${URL0}#daily`,b);return}
+  if(b.dataset.o==null||S.daily[k])return;const j=+b.dataset.o,ok=j===q.a;S.daily[k]={ok,pick:j};save();if(ok)addXP(30,'daily');else{addMis(l,q);if(S.last!==today()){S.streak=streakNow()+1;S.last=today();save();xpUI()}}dlyDraw()}};
+hooks.daily=dlyDraw;
+
+/* ===== mock exam ===== */
+let EX=null,exT=0;
+const exDraw=()=>{const box=$('exm');
+ if(!EX){const b=S.best.exam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(EX.done){const c=EX.res.filter(x=>x).length,pct=Math.round(c/EX.qs.length*100),weak=[...new Set(EX.qs.map((q,i)=>EX.res[i]?null:q.l).filter(Boolean))];
+  const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
+  box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${EX.qs.length} · ${g}</p><p style="color:var(--mute)">${EX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${EX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
+ const q=EX.qs[EX.i],ans=EX.res[EX.i]!==undefined,left=Math.max(0,EX.end-Date.now()),mm=Math.floor(left/60000),ss=Math.floor(left/1000)%60;
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${EX.i+1}/${EX.qs.length}</b><b id="exClock" style="font-size:22px;color:${left<120000?'var(--bad)':'var(--spark)'}">${mm}:${String(ss).padStart(2,'0')}</b></div><p style="color:var(--mute);font-size:14px;margin:8px 0 0">${LN[q.l]}</p><p style="font-weight:600;font-size:17px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${ans?'disabled':''} class="${ans?(j===q.a?'ok':EX.pick[EX.i]===j?'no':''):''}">${o}</button>`).join('')}</div>${ans?`<div class="why">${EX.res[EX.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${EX.i<EX.qs.length-1?'Next · التالي →':'Finish · إنهاء'}</button>`:''}`};
+const exFinish=up=>{if(EX.done)return;EX.done=true;EX.timeUp=up;clearInterval(exT);EX.qs.forEach((q,i)=>{if(EX.res[i]===undefined)EX.res[i]=false});const c=EX.res.filter(x=>x).length,pct=Math.round(c/EX.qs.length*100);EX.pct=pct;EX.newBest=S.best.exam==null||pct>S.best.exam;if(EX.newBest)S.best.exam=pct;save();addXP(c*5,'exam');homeStats();exDraw()};
+$('exm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...LIDS,...LIDS]).slice(0,12);EX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(exT);exT=setInterval(()=>{if(!EX||EX.done)return clearInterval(exT);if(Date.now()>=EX.end)return exFinish(true);const c=$('exClock');if(c){const left=EX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);exDraw();return}
+ if(b.hasAttribute('data-share')){copy(`⚡ EE Basics Mock Exam: ${EX.pct}% (${EX.res.filter(x=>x).length}/12)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nThink you can beat it? 👉 ${URL0}#exam`,b);return}
+ if(b.hasAttribute('data-next')){if(EX.i<EX.qs.length-1){EX.i++;exDraw()}else exFinish(false);return}
+ if(b.dataset.o!=null&&EX.res[EX.i]===undefined){const j=+b.dataset.o,q=EX.qs[EX.i];EX.pick[EX.i]=j;EX.res[EX.i]=j===q.a;if(j!==q.a)addMis(q.l,q);exDraw()}};
+exDraw();
+
+/* ===== sandbox ===== */
+const PV={w:0,r2:2,r5:5,r10:10,bulb:6,e:Infinity},PN={w:'Wire · سلك',r2:'2 Ω',r5:'5 Ω',r10:'10 Ω',bulb:'💡 Bulb 6 Ω',e:'✕ Remove · إزالة'};
+const sbInit=()=>({m:'w',b:[['bulb','w'],['e','e'],['e','e']],sel:null});let sb=sbInit();
+$('sbPal').innerHTML=Object.keys(PN).map(k=>`<button data-p="${k}" aria-pressed="false">${PN[k]}</button>`).join('');
+const GO=[['bulb','Light a bulb · أضئ مصباحاً'],['two','Light 2 bulbs in parallel · أضئ مصباحين على التوازي'],['amp','Total current exactly 1.2 A at 12 V · تيار 1.2 أمبير على 12 فولت'],['r25','Total resistance exactly 2.5 Ω · مقاومة كلية 2.5 أوم'],['dim','Light 2 bulbs in series in one branch · مصباحان على التوالي'],['short','Make a short circuit (see what happens) · اعمل قصراً']];
+const comp=(t,x1,y1,x2,y2,P,key)=>{const v=x1===x2,mx=(x1+x2)/2,my=(y1+y2)/2;let g='';
+ if(t==='w')g=L(x1,y1,x2,y2);
+ else if(t==='e')g=`<line x1="${x1}" y1="${y1}" x2="${v?x1:mx-10}" y2="${v?my-10:y1}" class="si" stroke-width="2.5"/><line x1="${v?x1:mx+10}" y1="${v?my+10:y1}" x2="${x2}" y2="${y2}" class="si" stroke-width="2.5"/><circle cx="${mx}" cy="${my}" r="9" fill="none" stroke="#58beff" stroke-dasharray="3 3"/><text x="${mx}" y="${my+4}" fill="#58beff" font-size="13" text-anchor="middle">+</text>`;
+ else if(t==='bulb'){const br=Math.min(1,P/24);g=L(x1,y1,v?x1:mx-15,v?my-15:y1)+L(v?x1:mx+15,v?my+15:y1,x2,y2)+`<circle cx="${mx}" cy="${my}" r="${16+br*14}" fill="#ffd966" opacity="${(br*.55).toFixed(2)}" style="filter:blur(6px)"/><circle cx="${mx}" cy="${my}" r="15" fill="${br>.02?'#ffd966':'#111821'}" fill-opacity="${(.15+br*.85).toFixed(2)}" stroke="#e6edf5" stroke-width="2"/><path d="M${mx-6} ${my+5}q6 -16 12 0" fill="none" stroke="${br>.4?'#0a0e13':'#8fa0b2'}" stroke-width="2"/>`}
+ else g=R(x1,y1,x2,y2)+`<text x="${v?x1+12:mx}" y="${v?my+4:my-12}" fill="#ffd966" font-size="12" font-weight="700" text-anchor="${v?'start':'middle'}">${PV[t]}Ω</text>`;
+ return g+`<g class="slot" data-k="${key}"><rect x="${v?x1-22:x1}" y="${v?y1:y1-20}" width="${v?44:x2-x1}" height="${v?y2-y1:40}" rx="8"/></g>`};
+const sbCalc=()=>{const V=+$('sbV').value,Rm=PV[sb.m],Rb=sb.b.map(br=>br.reduce((s,t)=>s+PV[t],0));
+ const fin=Rb.map((r,i)=>[r,i]).filter(x=>isFinite(x[0]));let Rp=!fin.length?Infinity:fin.some(x=>x[0]===0)?0:1/fin.reduce((s,x)=>s+1/x[0],0);
+ const Rt=Rm+Rp,short=Rt===0,open=!isFinite(Rt),I=short||open?0:V/Rt,Vp=I*Rp,zeros=fin.filter(x=>x[0]===0).length;
+ const Ib=Rb.map(r=>!isFinite(r)||open?0:r===0?(zeros?(I-fin.filter(x=>x[0]>0).reduce((s,x)=>s+Vp/x[0],0))/zeros:0):Vp/r);
+ return{V,Rt,I,Ib,short,open,Rb}};
+const sbDraw=()=>{const c=sbCalc(),X=[230,310,390];let g='';const Pb=(i)=>c.Ib[i]**2*6;
+ g+=L(40,118,40,40)+L(170,40,390,40)+L(40,152,40,240)+L(40,240,390,240)+L(40,40,90,40)+VS(40,135,'');
+ g+=comp(sb.m,90,40,170,40,c.short?0:c.I**2*6,'m');
+ X.forEach((x,i)=>{g+=L(x,40,x,70)+L(x,130,x,150)+L(x,210,x,240)+comp(sb.b[i][0],x,70,x,130,Pb(i),i+'-0')+comp(sb.b[i][1],x,150,x,210,Pb(i),i+'-1')});
+ g+=dot(230,40)+dot(310,40)+dot(230,240)+dot(310,240)+`<text x="64" y="140" fill="#ffd966" font-size="14" font-weight="800">${c.V}V</text>`;
+ const col=c.short?'#ff6b7d':'#58beff',sp=I=>(1.4/Math.min(8,Math.max(.12,I))).toFixed(2)+'s';
+ if(c.I>0||c.short){let li=0;c.Ib.forEach((v,i)=>{if(v>1e-9||(c.short&&c.Rb[i]===0))li=i});const last=X[li];
+  g+=`<path d="M40 118V40H${last}" fill="none" stroke="${col}" stroke-width="3" class="flow glow" style="--sp:${c.short?'.15s':sp(c.I)}" pointer-events="none"/><path d="M${last} 240H40V152" fill="none" stroke="${col}" stroke-width="3" class="flow" style="--sp:${c.short?'.15s':sp(c.I)}" pointer-events="none"/>`;
+  X.forEach((x,i)=>{if(c.Ib[i]>1e-9||(c.short&&c.Rb[i]===0))g+=`<path d="M${x} 40V240" fill="none" stroke="${col}" stroke-width="3" class="flow" style="--sp:${c.short?'.15s':sp(c.Ib[i])}" pointer-events="none"/>`})}
+ $('sbS').innerHTML=g;$('sbVL').textContent=c.V+' V';
+ $('sbO').innerHTML=c.short?'<b style="color:#ff6b7d;font-size:18px">⚠️ SHORT CIRCUIT! R = 0 → huge current. A real battery would overheat. · قصر! تيار هائل</b>':c.open?'<b style="color:#ffd966">Open circuit: no complete path, so I = 0 · دائرة مفتوحة</b>':`R<sub>total</sub> = <b style="color:#ffd966">${fx(c.Rt)} Ω</b> · I = <b style="color:#ffd966">${fx(c.I)} A</b> · `+c.Ib.map((v,i)=>`I<sub>${i+1}</sub> = ${fx(v)} A`).join(' · ');
+ const lit=c.Ib.map((v,i)=>sb.b[i].includes('bulb')&&v**2*6>.3);
+ const done={bulb:lit.some(x=>x)||(sb.m==='bulb'&&c.I**2*6>.3),two:lit.filter(x=>x).length>=2,amp:c.V===12&&!c.short&&Math.abs(c.I-1.2)<1e-6,r25:!c.short&&!c.open&&Math.abs(c.Rt-2.5)<1e-9,dim:sb.b.some((br,i)=>br[0]==='bulb'&&br[1]==='bulb'&&c.Ib[i]>0),short:c.short};
+ GO.forEach(([k])=>{if(done[k]&&!S.goals[k]){S.goals[k]=1;save();addXP(20,'mission')}});
+ $('sbG').innerHTML=GO.map(([k,t])=>`<li class="${S.goals[k]?'ok':''}">${S.goals[k]?'✅':'⬜'} ${t}</li>`).join('');
+ $('sbBox').classList.toggle('placing',!!sb.sel)};
+$('sbPal').onclick=e=>{const b=e.target.closest('button');if(!b)return;sb.sel=sb.sel===b.dataset.p?null:b.dataset.p;$('sbPal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===sb.sel));sbDraw()};
+$('sbS').onclick=e=>{const s=e.target.closest('.slot');if(!s)return;if(!sb.sel){toast('Pick a part first · اختر قطعة أولاً');return}const k=s.dataset.k;if(k==='m')sb.m=sb.sel;else{const[i,j]=k.split('-').map(Number);sb.b[i][j]=sb.sel}sbDraw()};
+$('sbV').oninput=sbDraw;$('sbReset').onclick=()=>{sb=sbInit();$('sbPal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));sbDraw()};sbDraw();
+
+/* ===== listen mode ===== */
+const SY=window.speechSynthesis;let speaking=false;
+const stopSpeak=()=>{if(SY)SY.cancel();speaking=false;$('lsn').textContent='🔊 Listen · استمع'};
+if(!SY)$('lsn').style.display='none';
+$('lsn').onclick=()=>{if(!SY)return;if(speaking){stopSpeak();return}
+ const ar=document.documentElement.dataset.lang==='ar',pg=$('p-'+cur);
+ const els=[...pg.querySelectorAll('h2,h3,p,li,td')].filter(e=>!e.closest('.game,.calc,.stage,.wp,.got,.ph .n,table thead')&&(ar?e.closest('.ar')||e.classList.contains('ar'):!(e.closest('.ar')||e.classList.contains('ar')))&&e.offsetParent!==null);
+ const txt=els.map(e=>e.textContent.replace(/[·→←⇄∥]/g,' ').replace(/Ω/g,' ohms ').replace(/\s+/g,' ').trim()).filter(t=>t.length>1);
+ if(!txt.length){toast('Nothing to read on this page');return}
+ SY.cancel();speaking=true;$('lsn').textContent='⏹ Stop · إيقاف';
+ const vs=SY.getVoices(),voice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(ar?'ar':'en'));
+ txt.forEach((t,i)=>{const ut=new SpeechSynthesisUtterance(t);ut.lang=ar?'ar-SA':'en-US';if(voice)ut.voice=voice;ut.rate=.98;if(i===txt.length-1)ut.onend=()=>{speaking=false;$('lsn').textContent='🔊 Listen · استمع'};SY.speak(ut)})};
+
+/* ===== quiz XP & mistakes, game XP ===== */
+const _score=score;score=(k,ok)=>{_score(k,ok);if(ok)addXP(5)};
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,s=S.q[i];if(!s)return;
+ if(s.tried.length===1&&!s.x){s.x=1;save();if(s.first)addXP(10,'quiz');else addMis('quiz',{q:Q[i][0],o:Q[i][1],a:Q[i][2],why:Q[i][3]})}});
+
+/* ===== home stats ===== */
+const homeStats=()=>{const done=LIDS.filter(l=>S.best[l]!=null),tot=done.reduce((s,l)=>s+S.best[l],0);
+ $('hs').innerHTML=[[`Lv ${lvl()+1}`,`${LV[lvl()][0]} · ${LV[lvl()][1]}`],[S.xp,'XP'],['🔥 '+streakNow(),'day streak · أيام متتالية'],[`${tot}`,`lesson points · نقاط الدروس (/1000)`],[S.best.exam!=null?S.best.exam+'%':'—','best exam · أفضل امتحان']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('hsT').innerHTML=LIDS.map(l=>`<a href="#${l}" class="lt"><span>${LN[l]}</span><b>${S.best[l]!=null?S.best[l]+' '+stars(S.best[l]):'—'}</b></a>`).join('')};
+$('shareAll').onclick=e=>{const tot=LIDS.reduce((s,l)=>s+(S.best[l]||0),0);copy(`⚡ My EE Basics scoreboard\n${LIDS.map(l=>`${LN[l].split(' · ')[0]}: ${S.best[l]!=null?S.best[l]+'/100 '+stars(S.best[l]):'—'}`).join('\n')}\nTotal: ${tot}/1000 · Exam best: ${S.best.exam!=null?S.best.exam+'%':'—'}\nLv ${lvl()+1} ${LV[lvl()][0]} · ${S.xp} XP · 🔥 ${streakNow()}\nCan you beat me? 👉 ${URL0}`,e.target)};
+hooks.home=homeStats;homeStats();
+
+hooks._any=stopSpeak;
 go();
 }
 </script>
