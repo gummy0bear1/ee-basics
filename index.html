@@ -1419,6 +1419,8 @@ p{margin:.6em 0}
 .score{color:var(--spark);font-weight:600}
 </style>
 <div id="toast" role="status"></div>
+<script>window.__gcN=0</script>
+<script data-goatcounter="https://gummybear.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1508,7 +1510,7 @@ const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';closeMen
  const sid=subjOf(h);if(sid&&!GL.includes(h)){curS=sid;S.lastS=sid}
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
  hdr(h);if(TOP.includes(h)||PRA.includes(h)||CTOP.includes(h)||CPRA.includes(h)||MTOP.includes(h)||MPRA.includes(h)||DTOP.includes(h)||DPRA.includes(h)){S.lastT=h;save()}
- window.scrollTo(0,0);if(hooks._any)hooks._any();if(hooks[h])hooks[h]();if(window.EEB&&EEB.onPage)EEB.onPage(h)};
+ window.scrollTo(0,0);if(window.__gcN++&&window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+'#'+h,title:PN(h)[1]});if(hooks._any)hooks._any();if(hooks[h])hooks[h]();if(window.EEB&&EEB.onPage)EEB.onPage(h)};
 addEventListener('hashchange',go);
 addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const sid=subjOf(cur);if(!sid)return;const sq=SJ[sid].seq,i=sq.indexOf(cur);if(i<0)return;if(e.key==='ArrowRight'&&i<sq.length-1)location.hash=sq[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=sq[i-1]});
 
