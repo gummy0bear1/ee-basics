@@ -8,7 +8,7 @@
 <title>Study Guide</title>
 <meta name="claude:search" content="A minimalist study guide site for first-year university subjects, starting with Electrical Engineering, in English or Arabic. Students pick a subject, then a topic, and learn with interactive circuit diagrams, calculators, worked problems, lesson checks, a mock exam and a circuit sandbox. Includes accounts with profile photos, friends, streaks and leaderboards. Calm dark design with a faint circuit pattern.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f1115;--ink:#e7e9ee;--mute:#9aa3ae;--card:#161a20;--line:#262c35;--e:#7cb4ff;--soft:#1a212c;--spark:#e8c872;--ok:#6fcf97;--bad:#f08a8a}
 *{box-sizing:border-box;min-width:0}
@@ -549,6 +549,408 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  <div id="mis"></div>
 </section>
 
+
+<!-- ======================= C++ SUBJECT ======================= -->
+<style>
+body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' font-family='monospace' font-size='14' fill='%237ee787' fill-opacity='.05'%3E%3Ctext x='10' y='30'%3E01101%3C/text%3E%3Ctext x='120' y='70'%3E%7B %7D%3C/text%3E%3Ctext x='40' y='120'%3E%26lt;/%26gt;%3C/text%3E%3Ctext x='140' y='160'%3E1001%3C/text%3E%3Ctext x='20' y='200'%3E;%3C/text%3E%3Ctext x='90' y='205'%3E++%3C/text%3E%3C/svg%3E")}
+.th-cpp h1,.th-cpp .ph h2,.th-cpp h3,.th-cpp .brand span{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:-.02em}
+.th-cpp .ph .n{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--e)}.th-cpp .ph .n::before{content:"~/cpp $ ";color:var(--mute)}
+.th-cpp .stage{background:#0d1117;border-color:#30363d;--e:#7ee787;--spark:#ffa657;--line:#30363d;--card:#0d1117}
+.th-cpp .btn:not(.g){background:var(--e);color:#0d1117}.th-cpp .pbar i{background:var(--e)}
+.mono,.code,.con,.bitb{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.code{background:#0d1117;border:1px solid #30363d;border-radius:12px;font-size:14px;line-height:1.65;overflow-x:auto;padding:10px 0;margin:12px 0;color:#e6edf3}
+.code .ln{display:flex;padding:0 14px 0 0;white-space:pre;min-height:1.65em;transition:background .2s}.code .no{width:34px;flex:none;text-align:right;padding-right:12px;color:#6e7681;user-select:none}
+.code .ln.cur{background:#1f3a2a;box-shadow:inset 3px 0 0 #7ee787}.code .ln.tap{cursor:pointer}.code .ln.tap:hover{background:#161b22}.code .ln.sel{background:#1c2a3f;box-shadow:inset 3px 0 0 #79c0ff}
+.code i{font-style:normal}.code .hk{color:#ff7b72}.code .hs{color:#a5d6ff}.code .hc{color:#8b949e;font-style:italic}.code .hp{color:#d2a8ff}.code .hf{color:#ffa657}.code .hn{color:#79c0ff}a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.con{background:#010409;border:1px solid #30363d;border-radius:10px;padding:10px 12px;min-height:70px;margin:0;white-space:pre-wrap;color:#e6edf3;font-size:14px;line-height:1.5;overflow-x:auto}
+.con .cur::after{content:"▋";color:#7ee787;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.trc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}@media(max-width:640px){.trc{grid-template-columns:minmax(0,1fr)}}
+.trc .code{margin:0}.tr-h{font-size:12px;color:#8b949e;margin:0 0 6px;font-weight:600}
+.mem{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;min-height:56px}
+.box{border:1px solid #30363d;border-radius:10px;padding:6px 10px;min-width:64px;background:#161b22;transition:.3s}.box b{display:block;font-size:12px;color:#8b949e;font-weight:500}.box span{font:700 20px "JetBrains Mono",monospace;color:#e6edf3}.box small{display:block;font-size:11px;color:#6e7681}
+.box.chg{border-color:#7ee787;background:#13201a;transform:scale(1.06)}
+.tr-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tr-ctl button{min-height:44px;min-width:48px;border-radius:10px;border:1px solid #30363d;background:#161b22;color:#e6edf3;font-weight:600;padding:0 14px}.tr-ctl .btn{background:#7ee787;color:#0d1117;border:0}
+.tr-note{font-size:14px;color:#c9d1d9;margin:8px 0 0;min-height:1.5em}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;margin:3px}
+.tf{font:700 13px "JetBrains Mono",monospace;padding:2px 8px;border-radius:6px}.tf.t{background:#13201a;color:#7ee787}.tf.f{background:#2a1515;color:#ff7b72}
+.bitb{display:inline-grid;place-items:center;width:38px;height:46px;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#8b949e;font-size:20px;font-weight:700;cursor:pointer;transition:.15s}
+.bitb.on{background:#13201a;border-color:#7ee787;color:#7ee787;box-shadow:0 0 0 1px #7ee78755}
+.bitrow{display:flex;gap:5px;justify-content:center;flex-wrap:nowrap}.pv{display:flex;gap:5px;justify-content:center}.pv span{width:38px;text-align:center;font:11px "JetBrains Mono",monospace;color:#6e7681}
+@media(max-width:400px){.bitb,.pv span{width:32px}.bitb{height:40px;font-size:17px}}
+.flowc .nd{transition:.25s}.flowc .nd.on rect,.flowc .nd.on path,.flowc .nd.on ellipse,.flowc .nd.on polygon{stroke:#7ee787;stroke-width:3;fill:#13201a}
+.steps{display:flex;gap:6px;flex-wrap:wrap}.steps span{flex:1;min-width:90px;border:1px solid #30363d;border-radius:10px;padding:8px;text-align:center;font-size:13px;color:#8b949e;transition:.25s}.steps span b{display:block;color:#e6edf3;font-size:14px}.steps span.on{border-color:#7ee787;background:#13201a;color:#c9d1d9}
+.cpu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ram div{display:flex;justify-content:space-between;border:1px solid #30363d;border-radius:8px;padding:6px 10px;margin-bottom:5px;font:14px "JetBrains Mono",monospace;color:#c9d1d9;transition:.25s}.ram div small{color:#6e7681}.ram div.on{border-color:#7ee787;background:#13201a}
+.reg{display:grid;gap:6px}.reg div{border:1px solid #30363d;border-radius:8px;padding:6px 10px;font:14px "JetBrains Mono",monospace;display:flex;justify-content:space-between;transition:.25s}.reg div.on{border-color:#ffa657;background:#2a1d10}
+.hier div{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.hier i{height:22px;border-radius:6px;background:linear-gradient(90deg,#7ee787,#3fb950);display:block}
+.tl{border-inline-start:2px solid var(--line);margin:10px 0 0 6px;padding-inline-start:16px}.tl div{position:relative;margin-bottom:12px}.tl div::before{content:"";position:absolute;inset-inline-start:-23px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--e)}.tl b{font-family:"JetBrains Mono",monospace;color:var(--e)}
+</style>
+
+<!-- SUBJECT PAGE -->
+<section class="page" id="p-cpp">
+ <p class="kick mono">~/subjects/cpp</p>
+ <h1 class="en">Programming (C++)</h1><h1 class="ar">أساسيات البرمجة (C++)</h1>
+ <div class="pbar" style="margin-top:14px"><i id="cpBar" style="width:0"></i></div>
+ <p class="muted" id="cpProg" style="font-size:14px;margin:6px 0 0"></p>
+ <div class="code" style="margin-top:18px"><div class="ln"><span class="no">1</span><span><i class="hc">// Lectures 1–3 and Labs 1–3. Step through code, flip bits,</i></span></div><div class="ln"><span class="no">2</span><span><i class="hc">// run flowcharts and predict outputs.</i></span></div><div class="ln"><span class="no">3</span><span><i class="hf">cout</i> &lt;&lt; <i class="hs">"Let's learn C++!"</i> &lt;&lt; <i class="hf">endl</i>;</span></div></div>
+ <h3>Topics · المواضيع</h3><div class="list" id="cpTop"></div>
+ <h3>Practice · التدريب</h3><div class="list" id="cpTools"></div>
+</section>
+
+<!-- C1 COMPUTERS -->
+<section class="page" id="p-comp">
+ <div class="ph"><div class="n"></div><div><h2>Computers &amp; programs</h2><p class="ar"><b>الحاسوب والبرامج</b></p></div></div>
+ <p class="en">A <b>program</b> is a set of instructions that tells a computer, step by step, how to do a task. Each instruction is tiny (add, compare, move data), but the CPU runs billions of them every second, exactly as written.</p>
+ <p class="ar"><b>البرنامج</b> مجموعة تعليمات تخبر الحاسوب خطوة بخطوة كيف ينفذ مهمة. كل تعليمة بسيطة جداً (جمع، مقارنة، نقل بيانات)، لكن المعالج ينفذ مليارات منها كل ثانية تماماً كما كُتبت.</p>
+ <h3>Watch the CPU work · شاهد المعالج يعمل</h3>
+ <div class="stage">
+  <div class="steps" id="mcPh"><span><b>Fetch</b>جلب</span><span><b>Decode</b>فك الترميز</span><span><b>Execute</b>تنفيذ</span><span><b>Store</b>تخزين</span></div>
+  <div class="cpu" style="margin-top:12px"><div><div class="tr-h">RAM · الذاكرة الرئيسية</div><div class="ram" id="mcRam"></div></div><div><div class="tr-h">CPU · المعالج</div><div class="reg" id="mcReg"></div></div></div>
+  <p class="tr-note" id="mcN"></p>
+  <div class="tr-ctl"><button data-a="r">⏮ Reset</button><button class="btn" data-a="s" id="mcStep">Step ▶</button><button data-a="p">▶▶ Run</button></div>
+ </div>
+ <p class="en">That is the <b>machine cycle</b>: <b>fetch</b> the next instruction from RAM, <b>decode</b> it, <b>execute</b> it in the ALU, and <b>store</b> the result. A program must be loaded into RAM first. The CPU can't run it straight from the disk.</p>
+ <p class="ar">هذه هي <b>دورة الآلة</b>: <b>جلب</b> التعليمة من الذاكرة، <b>فك ترميزها</b>، <b>تنفيذها</b> في وحدة الحساب والمنطق، ثم <b>تخزين</b> النتيجة. يجب تحميل البرنامج إلى الذاكرة RAM أولاً، فالمعالج لا ينفذ مباشرة من القرص.</p>
+ <h3>Input → Process → Store → Output</h3>
+ <div class="steps"><span class="on"><b>Input</b>keyboard, file, sensor</span><span class="on"><b>Process</b>CPU calculates</span><span class="on"><b>Store</b>memory / disk</span><span class="on"><b>Output</b>screen, printer</span></div>
+ <p class="en">Almost every program in this course follows this pattern: read input, compute, print output.</p><p class="ar">تقريباً كل برنامج في هذه المادة يتبع هذا النمط: اقرأ المدخلات، احسب، اطبع النتيجة.</p>
+ <h3>Hardware · المكونات المادية</h3>
+ <table class="stack"><tbody>
+  <tr><td><b>CPU</b> · المعالج</td><td>Runs instructions. The <b>ALU</b> does maths and logic; the <b>control unit</b> directs the work.</td></tr>
+  <tr><td><b>RAM</b> · الذاكرة الرئيسية</td><td>Holds running programs and their data. <b>Volatile</b>: erased when power goes off.</td></tr>
+  <tr><td><b>Storage</b> · التخزين الثانوي</td><td>SSD / hard disk keep files permanently.</td></tr>
+  <tr><td><b>Input / Output</b> · الإدخال والإخراج</td><td>Keyboard, mouse, camera / monitor, printer, speakers.</td></tr>
+  <tr><td><b>Buses</b> · النواقل</td><td>Carry data, addresses and control signals between parts.</td></tr>
+ </tbody></table>
+ <h3>The memory hierarchy · هرمية الذاكرة</h3>
+ <div class="hier" id="hier"></div>
+ <p class="en" style="font-size:15px">Higher = faster but smaller and more expensive per byte. Registers, cache and RAM lose data at power-off; SSDs and ROM keep it.</p>
+ <p class="ar" style="font-size:15px">كلما صعدنا: أسرع لكن أصغر وأغلى. المسجلات والكاش وRAM تفقد البيانات عند انقطاع الكهرباء، أما SSD وROM فتحتفظ بها.</p>
+ <h3>Application vs system software · برامج التطبيقات وبرامج النظام</h3>
+ <table class="stack"><thead><tr><th>Application · تطبيقات</th><th>System · نظام</th></tr></thead><tbody>
+  <tr><td>Solves the user's task: Word, browsers, games, banking apps</td><td>Runs the computer: Windows, Linux, Android, drivers, antivirus, compilers</td></tr>
+  <tr><td>Runs on top of the operating system</td><td>Manages hardware and provides services. Often written in C/C++</td></tr></tbody></table>
+ <h3>A short history · لمحة تاريخية</h3>
+ <div class="tl">
+  <div><b>1944</b> Mark I (IBM + Harvard, Howard Aiken): 52 ft long, 50 tons, fed by punched cards.</div>
+  <div><b>1946</b> ENIAC at the University of Pennsylvania: 18,000 vacuum tubes, about 30 tons.</div>
+  <div><b>1950s</b> Transistors replace vacuum tubes: smaller, faster, more reliable. FORTRAN and COBOL appear.</div>
+  <div><b>1970s</b> The microprocessor puts a whole CPU on one chip. Wozniak and Jobs build the first Apple in a garage.</div>
+  <div><b>1981</b> IBM launches its Personal Computer (PC).</div>
+ </div>
+ <div class="game"><h3>System or application? · نظام أم تطبيق؟ <span class="score" id="cpSortS"></span></h3>
+  <p id="cpSortQ" style="font-size:20px;font-weight:700;margin:6px 0" class="mono"></p>
+  <div class="chips"><button data-v="a">📱 Application · تطبيق</button><button data-v="s">⚙️ System · نظام</button></div><div class="msg" id="cpSortM"></div></div>
+</section>
+
+<!-- C2 BINARY -->
+<section class="page" id="p-binary">
+ <div class="ph"><div class="n"></div><div><h2>Bits, bytes &amp; binary</h2><p class="ar"><b>البت والبايت والنظام الثنائي</b></p></div></div>
+ <p class="en">Everything in a computer (numbers, text, photos, sound) is stored as <b>bits</b>: 0 or 1, off or on. <b>8 bits = 1 byte</b>, which can hold 2⁸ = <b>256</b> different values.</p>
+ <p class="ar">كل شيء في الحاسوب (أرقام، نصوص، صور، أصوات) يُخزن كـ<b>بتات</b>: 0 أو 1. <b>8 بت = 1 بايت</b>، ويمكنه تمثيل 2⁸ = <b>256</b> قيمة مختلفة.</p>
+ <div class="stage" style="text-align:center">
+  <div class="tr-h">Tap the bits · اضغط على البتات</div>
+  <div class="bitrow" id="bfB"></div><div class="pv" id="bfP"></div>
+  <p class="mono" style="font-size:15px;color:#8b949e;margin:12px 0 2px" id="bfSum"></p>
+  <p style="margin:0"><span class="mono" style="font-size:44px;font-weight:700;color:#7ee787" id="bfD">0</span></p>
+  <p class="mono" style="margin:0;color:#c9d1d9" id="bfA"></p>
+ </div>
+ <p class="en">Each place is a <b>power of 2</b>: 1, 2, 4, 8, 16, 32, 64, 128. To read binary, add up the places that hold a 1.</p>
+ <p class="ar">كل خانة تمثل <b>قوة للعدد 2</b>: 1، 2، 4، 8، 16... لقراءة العدد الثنائي اجمع قيم الخانات التي فيها 1.</p>
+ <h3>Decimal → binary · من العشري إلى الثنائي</h3>
+ <p class="en">Divide by 2 again and again, write the remainders, then read them <b>bottom to top</b>.</p><p class="ar">اقسم على 2 بشكل متكرر، اكتب الباقي، ثم اقرأ البواقي <b>من الأسفل إلى الأعلى</b>.</p>
+ <div class="calc card"><label>Decimal number · عدد عشري</label><input id="dbI" inputmode="numeric" value="13"><div id="dbO" style="margin-top:10px"></div></div>
+ <h3>Units · الوحدات</h3>
+ <table class="stack"><tbody><tr><td>Bit</td><td>0 or 1</td></tr><tr><td>Byte</td><td>8 bits</td></tr><tr><td>KB</td><td>1,024 bytes</td></tr><tr><td>MB</td><td>1,024 KB</td></tr><tr><td>GB</td><td>1,024 MB</td></tr><tr><td>TB</td><td>1,024 GB</td></tr></tbody></table>
+ <p class="en" style="font-size:15px">Disk makers often use 1,000 instead of 1,024, which is why a "1 TB" drive shows less in Windows.</p><p class="ar" style="font-size:15px">مصنعو الأقراص يستخدمون غالباً 1000 بدل 1024.</p>
+ <h3>Characters: ASCII · الحروف وترميز ASCII</h3>
+ <p class="en">Each character is stored as a number. ASCII uses 7 bits (128 characters). <b>Unicode</b> (UTF-8) covers every language, including Arabic. In C++ a <code>char</code> is usually 1 byte.</p>
+ <p class="ar">كل حرف يُخزن كرقم. ASCII يستخدم 7 بتات (128 حرفاً)، و<b>Unicode</b> يغطي كل اللغات ومنها العربية.</p>
+ <div class="calc card"><label>Type characters · اكتب حروفاً</label><input id="asI" value="Hi!" maxlength="12"><div id="asO" class="mono" style="margin-top:10px;font-size:14px"></div></div>
+ <div class="game"><h3>Flip to the target · اقلب البتات للوصول للرقم <span class="score" id="cpBitS"></span></h3>
+  <p style="margin:0">Make this number · كوّن هذا الرقم: <span class="mono" style="font-size:32px;font-weight:700;color:var(--spark)" id="btT"></span> <span class="mono muted" id="btTime"></span></p>
+  <div class="bitrow" id="btB" style="margin-top:10px"></div><div class="pv" id="btP"></div>
+  <p class="mono" style="text-align:center;margin:8px 0 0" id="btNow"></p><div class="msg" id="btM" style="text-align:center"></div>
+  <div style="text-align:center"><button class="btn g" id="btNew">New number · رقم جديد</button></div></div>
+</section>
+
+<!-- C3 LANGUAGES -->
+<section class="page" id="p-langs">
+ <div class="ph"><div class="n"></div><div><h2>Languages &amp; translators</h2><p class="ar"><b>لغات البرمجة والمترجمات</b></p></div></div>
+ <h3 style="margin-top:0">One line, three levels · سطر واحد بثلاثة مستويات</h3>
+ <div class="stage">
+  <div class="chips" style="justify-content:center"><button data-lv="0" aria-pressed="true">High-level</button><button data-lv="1" aria-pressed="false">Assembly</button><button data-lv="2" aria-pressed="false">Machine</button></div>
+  <div class="code" id="lvC"></div><p class="tr-note" id="lvN"></p>
+ </div>
+ <table class="stack"><thead><tr><th></th><th>Machine</th><th>Assembly</th><th>High-level</th></tr></thead><tbody>
+  <tr><td>Written as</td><td>0s and 1s</td><td>Mnemonics (MOV, ADD)</td><td>Words &amp; symbols</td></tr>
+  <tr><td>Translator</td><td>None</td><td>Assembler</td><td>Compiler / interpreter</td></tr>
+  <tr><td>Readability</td><td>Very hard</td><td>Hard</td><td>Easy</td></tr>
+  <tr><td>Portability</td><td>One CPU type</td><td>One CPU type</td><td>Many machines</td></tr>
+  <tr><td>Speed</td><td>Fastest</td><td>Very fast</td><td>Fast after compiling</td></tr></tbody></table>
+ <h3>From main.cpp to a running program · من الكود إلى البرنامج</h3>
+ <div class="stage">
+  <div class="steps" id="ppS"><span><b>📄 main.cpp</b>source</span><span><b>Preprocessor</b>#include</span><span><b>Compiler</b>→ main.o</span><span><b>Linker</b>+ libraries</span><span><b>▶ main.exe</b>run</span></div>
+  <p class="tr-note" id="ppN"></p><div class="tr-ctl"><button data-a="r">⏮</button><button class="btn" data-a="s">Next ▶</button></div>
+ </div>
+ <table class="stack"><thead><tr><th>File</th><th>Contains</th><th>Made by</th></tr></thead><tbody>
+  <tr><td>main.cpp (source)</td><td>Your C++ code</td><td>Editor (you)</td></tr><tr><td>iostream (header)</td><td>Library declarations</td><td>Library</td></tr>
+  <tr><td>main.o / main.obj (object)</td><td>Machine code, not runnable yet</td><td>Compiler</td></tr><tr><td>main.exe (executable)</td><td>Complete program, ready to run</td><td>Linker</td></tr></tbody></table>
+ <h3>Compiler vs interpreter · المترجم والمفسر</h3>
+ <table class="stack"><thead><tr><th>Compiler (C, C++, Go, Rust)</th><th>Interpreter (Python, JavaScript, MATLAB)</th></tr></thead><tbody>
+  <tr><td>Translates the <b>whole</b> program before running</td><td>Translates and runs <b>one statement</b> at a time</td></tr>
+  <tr><td>Reports errors after checking all the code</td><td>Stops at the first error it meets</td></tr>
+  <tr><td>Makes a stand-alone executable</td><td>No separate executable file</td></tr>
+  <tr><td>Fast to run; recompile after changes</td><td>Slower; easy to test small changes</td></tr></tbody></table>
+ <p class="en" style="font-size:15px">An <b>assembler</b> translates assembly language into machine code.</p><p class="ar" style="font-size:15px"><b>المجمّع</b> يترجم لغة التجميع إلى لغة الآلة.</p>
+ <div class="game"><h3>Who does this? · من يفعل هذا؟ <span class="score" id="cpTrS"></span></h3>
+  <p id="cpTrQ" style="font-size:18px;font-weight:600;margin:6px 0"></p>
+  <div class="chips"><button data-v="c">Compiler · مترجم</button><button data-v="i">Interpreter · مفسر</button><button data-v="a">Assembler · مجمّع</button></div><div class="msg" id="cpTrM"></div></div>
+</section>
+
+<!-- C4 ERRORS -->
+<section class="page" id="p-errors">
+ <div class="ph"><div class="n"></div><div><h2>Errors &amp; the development cycle</h2><p class="ar"><b>الأخطاء ودورة تطوير البرنامج</b></p></div></div>
+ <h3 style="margin-top:0">Bug hunt: tap each line · ابحث عن الأخطاء: اضغط على كل سطر</h3>
+ <div class="stage"><div class="code" id="bhC"></div><p class="tr-note" id="bhN">This program has 3 bugs. Tap the lines to find them. · في البرنامج 3 أخطاء</p></div>
+ <table class="stack"><thead><tr><th>Error type</th><th>What happens</th><th>Example</th></tr></thead><tbody>
+  <tr><td><b>Syntax</b> (compile-time) · نحوي</td><td>Breaks the language rules. The compiler refuses to build.</td><td>missing <code>;</code>, <code>Cout</code></td></tr>
+  <tr><td><b>Linker</b> · ربط</td><td>Something can't be found when joining the pieces.</td><td><code>mian()</code> instead of <code>main()</code></td></tr>
+  <tr><td><b>Run-time</b> · تشغيل</td><td>Builds fine, then fails while running.</td><td>dividing by zero</td></tr>
+  <tr><td><b>Logic</b> · منطقي</td><td>Runs, but the answer is wrong. The compiler can't catch it.</td><td><code>a + b / 2</code> for an average</td></tr></tbody></table>
+ <p class="en"><b>Logic errors are the hardest</b>: only careful testing finds them.</p><p class="ar"><b>الأخطاء المنطقية هي الأصعب</b>: لا يكتشفها إلا الاختبار الدقيق.</p>
+ <h3>The program development life cycle · دورة حياة تطوير البرنامج</h3>
+ <div class="steps"><span class="on"><b>1 Analyse</b>inputs, outputs, rules</span><span class="on"><b>2 Design</b>flowchart / pseudocode</span><span class="on"><b>3 Code</b>write C++</span><span class="on"><b>4 Test</b>&amp; debug</span><span class="on"><b>5 Document</b>comments, notes</span><span class="on"><b>6 Maintain</b>fix &amp; improve</span></div>
+ <p class="en">Spend most of your time on analysis and design. Errors found early are much cheaper to fix.</p><p class="ar">اقضِ معظم الوقت في التحليل والتصميم، فاكتشاف الأخطاء مبكراً أرخص بكثير.</p>
+ <div class="game"><h3>Put the cycle in order · رتّب المراحل <span class="score" id="cpOrdS"></span></h3>
+  <p style="margin:0;color:var(--mute);font-size:15px">Tap the stages from first to last · اضغط المراحل بالترتيب</p>
+  <div class="chips" id="ordC"></div><p class="mono" id="ordP" style="min-height:1.6em"></p><div class="msg" id="ordM"></div><button class="btn g" id="ordN">Shuffle · خلط</button></div>
+ <div class="game"><h3>Name that error · سمِّ الخطأ <span class="score" id="cpErrS"></span></h3>
+  <div class="code" id="erC"></div>
+  <div class="chips"><button data-v="syntax">Syntax</button><button data-v="linker">Linker</button><button data-v="runtime">Run-time</button><button data-v="logic">Logic</button></div><div class="msg" id="erM"></div></div>
+</section>
+
+<!-- C5 ALGORITHMS -->
+<section class="page" id="p-algo">
+ <div class="ph"><div class="n"></div><div><h2>Algorithms &amp; flowcharts</h2><p class="ar"><b>الخوارزميات والمخططات الانسيابية</b></p></div></div>
+ <p class="en">An <b>algorithm</b> is a finite sequence of clear, unambiguous steps that solves a problem. The word comes from the 9th-century mathematician <b>al-Khwarizmi</b> (الخوارزمي).</p>
+ <p class="ar"><b>الخوارزمية</b> سلسلة محدودة من خطوات واضحة لا لبس فيها لحل مشكلة. سُميت نسبةً إلى العالم <b>الخوارزمي</b>.</p>
+ <div class="chips"><span class="chip">📥 Input: zero or more</span><span class="chip">📤 Output: at least one</span><span class="chip">🎯 Definite: one meaning</span><span class="chip">⏹ Finite: it stops</span><span class="chip">⚙️ Effective: doable</span></div>
+ <h3>Run the flowchart · شغّل المخطط</h3>
+ <div class="stage">
+  <div class="row" style="max-width:360px;margin:0 auto"><label style="color:#b7bec8">N = <b id="fcNL" style="color:#ffa657">4</b><input type="range" id="fcN" min="1" max="8" value="4" style="width:100%;accent-color:#7ee787;min-height:36px"></label></div>
+  <div class="trc"><svg viewBox="0 0 440 400" class="flowc" id="fcS" aria-label="Flowchart for sum of 1 to N"></svg>
+   <div><div class="tr-h">Trace table · جدول التتبع</div><div class="scroll"><table class="mono" style="font-size:13px"><thead><tr><th>i</th><th>i ≤ N?</th><th>Sum</th></tr></thead><tbody id="fcT"></tbody></table></div><div class="tr-h" style="margin-top:10px">Output</div><pre class="con" id="fcO" style="min-height:40px"></pre></div></div>
+  <p class="tr-note" id="fcNote"></p>
+  <div class="tr-ctl"><button data-a="r">⏮ Reset</button><button class="btn" data-a="s">Step ▶</button><button data-a="p">▶▶ Run</button></div>
+ </div>
+ <p class="en">Check with the formula: 1 + 2 + … + N = N(N+1)/2. For N = 4: 4 × 5 / 2 = 10 ✓</p><p class="ar">تحقق بالقانون: N(N+1)/2. عندما N = 4 تكون النتيجة 10 ✓</p>
+ <h3>Flowchart symbols · رموز المخطط</h3>
+ <div class="stage"><svg viewBox="0 0 420 210" id="symS" aria-label="Flowchart symbols"></svg></div>
+ <p class="en" style="font-size:15px">Rules: one Start and one End, flow goes top to bottom, a decision has exactly two exits (Yes/No), and lines shouldn't cross.</p><p class="ar" style="font-size:15px">القواعد: بداية واحدة ونهاية واحدة، الاتجاه من الأعلى للأسفل، القرار له مخرجان فقط (نعم/لا)، ولا تتقاطع الخطوط.</p>
+ <h3>Pseudocode vs flowchart · الشيفرة الزائفة والمخطط</h3>
+ <div class="code" data-hl="START
+READ N
+SET Sum = 0, i = 1
+WHILE i <= N DO
+    Sum = Sum + i
+    i = i + 1
+END WHILE
+PRINT Sum
+END"></div>
+ <p class="en"><b>Pseudocode</b> is structured English: quick to write, close to real code, no strict syntax. A <b>flowchart</b> shows the flow at a glance and is great for decisions and loops, but slower to draw.</p>
+ <p class="ar"><b>الشيفرة الزائفة</b> إنجليزية منظمة سريعة الكتابة وقريبة من الكود. <b>المخطط الانسيابي</b> يوضح التدفق بنظرة واحدة لكنه أبطأ في الرسم.</p>
+ <h3>Three control structures · ثلاث بنى تحكم</h3>
+ <div class="steps"><span class="on"><b>Sequence</b>one step after another</span><span class="on"><b>Selection</b>if / switch: choose a path</span><span class="on"><b>Repetition</b>for / while: loop</span></div>
+ <p class="en">Any algorithm can be built from just these three.</p><p class="ar">أي خوارزمية يمكن بناؤها من هذه الثلاث فقط.</p>
+ <h3>Common mistakes · أخطاء شائعة</h3>
+ <table class="stack"><tbody><tr><td>Decision with one exit</td><td>Label both exits Yes and No</td></tr><tr><td>Input inside a process box</td><td>Use the parallelogram for input/output</td></tr><tr><td>No End symbol</td><td>Every path must reach End</td></tr><tr><td>Loop that never ends</td><td>Update the loop variable inside the loop</td></tr><tr><td>Vague step ("calculate")</td><td>Write the exact formula</td></tr></tbody></table>
+ <div class="game"><h3>Name the symbol · ما هذا الرمز؟ <span class="score" id="cpSymS"></span></h3>
+  <div class="stage" style="margin:8px 0"><svg viewBox="0 0 200 90" id="syQ" style="max-height:120px"></svg></div>
+  <div class="chips" id="syC"></div><div class="msg" id="syM"></div></div>
+</section>
+
+<!-- C6 HELLO -->
+<section class="page" id="p-hello">
+ <div class="ph"><div class="n"></div><div><h2>Your first program</h2><p class="ar"><b>برنامجك الأول</b></p></div></div>
+ <h3 style="margin-top:0">Tap any line to see what it does · اضغط أي سطر</h3>
+ <div class="stage"><div class="code" id="anC"></div><p class="tr-note" id="anN"></p><div class="tr-h">Output</div><pre class="con">Hello, World!</pre></div>
+ <ul class="en"><li>C++ is <b>case-sensitive</b>: <code>cout</code> works, <code>Cout</code> doesn't.</li><li>Every statement ends with a <b>semicolon</b> <code>;</code></li><li>Save the file with the <b>.cpp</b> extension.</li></ul>
+ <ul class="ar"><li>لغة C++ <b>تفرق بين الحروف الكبيرة والصغيرة</b>.</li><li>كل جملة تنتهي بـ<b>فاصلة منقوطة</b> <code>;</code></li><li>احفظ الملف بامتداد <b>.cpp</b></li></ul>
+ <h3>Edit → Compile → Link → Run → Fix</h3>
+ <div class="steps"><span class="on"><b>Edit</b>type &amp; save main.cpp</span><span class="on"><b>Compile</b>check &amp; translate</span><span class="on"><b>Link</b>join library code</span><span class="on"><b>Run</b>see the output</span><span class="on"><b>Fix</b>read errors, repeat</span></div>
+ <p class="en" style="font-size:15px">In most IDEs, <b>Build and run</b> does all of it at once (Code::Blocks: <b>F9</b>). Tools: Code::Blocks (with MinGW), VS Code + g++, Visual Studio, or an online compiler. On the command line: <code>g++ main.cpp -o main</code> then <code>./main</code>.</p>
+ <p class="ar" style="font-size:15px">في معظم البيئات، زر <b>Build and run</b> ينفذ كل الخطوات (في Code::Blocks اضغط <b>F9</b>).</p>
+ <h3>Common header files · ملفات الترويسة الشائعة</h3>
+ <table class="stack"><tbody><tr><td><code>&lt;iostream&gt;</code></td><td>cin, cout, endl: console input/output</td></tr><tr><td><code>&lt;iomanip&gt;</code></td><td>setw, setprecision, fixed: formatting</td></tr><tr><td><code>&lt;cmath&gt;</code></td><td>sqrt, pow, fabs: maths</td></tr><tr><td><code>&lt;string&gt;</code></td><td>the string type</td></tr><tr><td><code>&lt;fstream&gt;</code></td><td>reading and writing files</td></tr></tbody></table>
+ <p class="en" style="font-size:15px">Modern C++ uses <code>&lt;iostream&gt;</code>, not <code>&lt;iostream.h&gt;</code>.</p>
+ <div class="game"><h3>Fix the build · أصلح البرنامج <span class="score" id="cpFixS"></span></h3>
+  <div class="code" id="fxC"></div><pre class="con" id="fxE" style="color:#ff7b72;min-height:0"></pre>
+  <div class="chips" id="fxO" style="flex-direction:column;align-items:stretch"></div><div class="msg" id="fxM"></div></div>
+</section>
+
+<!-- C7 IO -->
+<section class="page" id="p-io">
+ <div class="ph"><div class="n"></div><div><h2>Input, output &amp; comments</h2><p class="ar"><b>الإدخال والإخراج والتعليقات</b></p></div></div>
+ <h3 style="margin-top:0">cout playground · ملعب cout</h3>
+ <div class="stage">
+  <div class="tr-h">Edit the text inside the quotes · عدّل النص داخل علامات التنصيص</div>
+  <div class="mono" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#e6edf3;font-size:15px"><span><i style="font-style:normal;color:#ffa657">cout</i> &lt;&lt; "</span><input id="esI" class="mono" value="Name:\tSara\nAge:\t19" style="flex:1;min-width:160px;padding:8px;border-radius:8px;border:1px solid #30363d;background:#010409;color:#a5d6ff;min-height:40px"><span>" &lt;&lt; <i style="font-style:normal;color:#ffa657">endl</i>;</span></div>
+  <div class="chips"><button data-ins="\n">\n</button><button data-ins="\t">\t</button><button data-ins="\\">\\</button><button data-ins='\"'>\"</button></div>
+  <div class="tr-h">Output · المخرجات</div><pre class="con" id="esO"></pre>
+ </div>
+ <table class="stack"><thead><tr><th>Sequence</th><th>Meaning</th><th>cout &lt;&lt; …</th><th>Shows</th></tr></thead><tbody>
+  <tr><td><code>\n</code></td><td>New line · سطر جديد</td><td><code>"A\nB"</code></td><td>A, then B below</td></tr>
+  <tr><td><code>\t</code></td><td>Tab · مسافة جدولة</td><td><code>"A\tB"</code></td><td>A&nbsp;&nbsp;&nbsp;&nbsp;B</td></tr>
+  <tr><td><code>\\</code></td><td>Backslash</td><td><code>"C:\\Lab1"</code></td><td>C:\Lab1</td></tr>
+  <tr><td><code>\"</code></td><td>Double quote</td><td><code>"\"Hi\""</code></td><td>"Hi"</td></tr>
+  <tr><td><code>\a</code></td><td>Alert (beep)</td><td><code>"\a"</code></td><td>a sound, if supported</td></tr></tbody></table>
+ <p class="en"><code>&lt;&lt;</code> is the <b>insertion operator</b>: it sends data to the screen. You can chain many items, and numbers and expressions print their <b>value</b> (<code>7 + 5</code> prints 12). <code>endl</code> or <code>\n</code> moves to a new line.</p>
+ <p class="ar"><code>&lt;&lt;</code> هو <b>عامل الإدراج</b> ويرسل البيانات للشاشة. يمكن ربط عدة عناصر، والتعابير تطبع <b>قيمتها</b>.</p>
+ <h3>Reading input with cin · القراءة باستخدام cin</h3>
+ <div class="stage"><div class="code" data-hl='int age;
+cout << "Enter your age: ";
+cin >> age;
+cout << "Next year you will be " << age + 1 << endl;'></div>
+  <div class="mono" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#c9d1d9"><span>Type an age · اكتب عمراً:</span><input id="ciI" inputmode="numeric" value="19" style="width:90px;padding:8px;border-radius:8px;border:1px solid #30363d;background:#010409;color:#e6edf3;min-height:40px"><button class="btn" id="ciGo" style="background:#7ee787;color:#0d1117">Run ▶</button></div>
+  <pre class="con" id="ciO" style="margin-top:10px"></pre></div>
+ <p class="en"><code>&gt;&gt;</code> is the <b>extraction operator</b>: it reads from the keyboard into a variable. Declare the variable first, and always print a prompt so the user knows what to type.</p>
+ <p class="ar"><code>&gt;&gt;</code> هو <b>عامل الاستخراج</b> ويقرأ من لوحة المفاتيح إلى متغير. عرّف المتغير أولاً واطبع رسالة توضح للمستخدم ماذا يكتب.</p>
+ <h3>Comments · التعليقات</h3>
+ <div class="code" data-hl="/* Program : Lab 1 - Greeting
+   Author  : Your name
+   Purpose : Print a welcome message */
+#include <iostream>   // input/output
+using namespace std;
+int main() {
+    cout << &quot;Welcome to C++!&quot; << endl;  // print it
+    return 0;   // success
+}"></div>
+ <p class="en"><code>//</code> comments to the end of the line; <code>/* … */</code> can cover many lines. The compiler ignores both. Explain <b>why</b>, not just what.</p><p class="ar"><code>//</code> تعليق حتى نهاية السطر، و<code>/* … */</code> لعدة أسطر. المترجم يتجاهلهما.</p>
+ <h3>Common beginner errors · أخطاء المبتدئين</h3>
+ <table class="stack"><tbody><tr><td>Missing semicolon</td><td><code>expected ';' before …</code></td></tr><tr><td><code>Cout</code> instead of <code>cout</code></td><td><code>'Cout' was not declared</code></td></tr><tr><td>Missing <code>#include &lt;iostream&gt;</code></td><td><code>'cout' was not declared</code></td></tr><tr><td>Unclosed string <code>"Hello</code></td><td><code>missing terminating " character</code></td></tr><tr><td>Missing <code>}</code></td><td><code>expected '}' at end of input</code></td></tr></tbody></table>
+ <p class="en" style="font-size:15px">Read the <b>first</b> error message first. Later messages are often caused by it.</p>
+ <div class="game"><h3>What does it print? · ماذا يطبع؟ <span class="score" id="cpOutS"></span></h3>
+  <div class="code" id="poC"></div><div class="opts" id="poO"></div><div class="msg" id="poM"></div></div>
+</section>
+
+<!-- C8 VARS -->
+<section class="page" id="p-vars">
+ <div class="ph"><div class="n"></div><div><h2>Variables &amp; arithmetic</h2><p class="ar"><b>المتغيرات والعمليات الحسابية</b></p></div></div>
+ <p class="en">A <b>variable</b> is a named box in memory with a <b>type</b>. You must declare it before using it: <code>type name = value;</code></p>
+ <p class="ar"><b>المتغير</b> صندوق في الذاكرة له اسم و<b>نوع</b>. يجب تعريفه قبل استخدامه.</p>
+ <h3>Step through it · نفّذ خطوة بخطوة</h3>
+ <div class="stage" id="trV"></div>
+ <h3>Data types · أنواع البيانات</h3>
+ <table class="stack"><thead><tr><th>Type</th><th>Holds</th><th>Example</th><th>Usual size</th></tr></thead><tbody>
+  <tr><td><code>int</code></td><td>whole numbers</td><td><code>int age = 19;</code></td><td>4 bytes</td></tr>
+  <tr><td><code>double</code></td><td>decimals (precise)</td><td><code>double gpa = 3.75;</code></td><td>8 bytes</td></tr>
+  <tr><td><code>float</code></td><td>decimals (less precise)</td><td><code>float t = 36.6f;</code></td><td>4 bytes</td></tr>
+  <tr><td><code>char</code></td><td>one character</td><td><code>char g = 'A';</code></td><td>1 byte</td></tr>
+  <tr><td><code>bool</code></td><td>true / false</td><td><code>bool ok = true;</code></td><td>1 byte</td></tr>
+  <tr><td><code>short</code> / <code>long</code></td><td>smaller / bigger whole numbers</td><td><code>long big = 900000;</code></td><td>2 / 4–8 bytes</td></tr></tbody></table>
+ <p class="en">Declare several at once: <code>int a, b, result;</code>. Integer types can be <b>signed</b> (negative and positive, the default) or <b>unsigned</b> (zero and positive only). A <code>signed char</code> holds −128 … 127; an <code>unsigned char</code> holds 0 … 255.</p>
+ <p class="ar">يمكن تعريف عدة متغيرات معاً. الأنواع الصحيحة إما <b>signed</b> (موجبة وسالبة، وهو الافتراضي) أو <b>unsigned</b> (صفر وموجبة فقط).</p>
+ <h3>Arithmetic playground · ملعب العمليات</h3>
+ <div class="calc card"><div class="row"><div><label>a</label><input id="arA" inputmode="numeric" value="10"></div><div><label>b</label><input id="arB" inputmode="numeric" value="3"></div><div><label>type</label><select id="arT"><option value="int">int</option><option value="double">double</option></select></div></div><div id="arO" class="mono" style="margin-top:12px"></div></div>
+ <ul class="en"><li><b>int ÷ int drops the decimals</b>: <code>10 / 3</code> is <b>3</b>, not 3.33. Use <code>double</code> to keep them.</li><li><code>%</code> gives the <b>remainder</b> and works on integers only: <code>10 % 3</code> is <b>1</b>.</li><li><code>*</code> <code>/</code> <code>%</code> happen before <code>+</code> <code>-</code>. So <code>a + b / 2</code> ≠ <code>(a + b) / 2</code>.</li></ul>
+ <ul class="ar"><li><b>قسمة صحيح على صحيح تحذف الكسور</b>: <code>10 / 3</code> تساوي <b>3</b>.</li><li><code>%</code> تعطي <b>باقي القسمة</b> وتعمل مع الأعداد الصحيحة فقط.</li><li>الضرب والقسمة قبل الجمع والطرح.</li></ul>
+ <div class="game"><h3>Integer maths quiz · اختبار الحساب الصحيح <span class="score" id="cpArS"></span></h3>
+  <div class="code" id="aqC"></div><div class="opts" id="aqO"></div><div class="msg" id="aqM"></div></div>
+</section>
+
+<!-- C9 INC/DEC -->
+<section class="page" id="p-incdec">
+ <div class="ph"><div class="n"></div><div><h2>Increment &amp; decrement</h2><p class="ar"><b>عوامل الزيادة والنقصان</b></p></div></div>
+ <p class="en"><code>++</code> adds 1 and <code>--</code> subtracts 1. <b>Where</b> you put it matters when the value is used in the same statement:</p>
+ <p class="ar"><code>++</code> يضيف 1 و<code>--</code> يطرح 1. <b>مكان</b> العامل مهم عند استخدام القيمة في نفس الجملة:</p>
+ <table class="stack"><thead><tr><th>Form</th><th>Name</th><th>What happens</th></tr></thead><tbody>
+  <tr><td><code>++x</code> / <code>--x</code></td><td>Pre · قبلي</td><td><b>Change first</b>, then use the new value</td></tr>
+  <tr><td><code>x++</code> / <code>x--</code></td><td>Post · بعدي</td><td><b>Use the old value first</b>, then change</td></tr></tbody></table>
+ <p class="en">Memory trick: read it left to right. In <code>x++</code> you meet <b>x</b> first, so you use x, then ++.</p><p class="ar">طريقة للحفظ: اقرأ من اليسار لليمين، في <code>x++</code> تقابل <b>x</b> أولاً فتستخدمها ثم تزيد.</p>
+ <div class="stage" id="trI"></div>
+ <div class="game"><h3>Before or after? · قبل أم بعد؟ <span class="score" id="cpIdS"></span></h3>
+  <div class="code" id="idC"></div><p style="margin:4px 0">What are <b>y</b> and <b>x</b> now? · ما قيمة y و x الآن؟</p><div class="opts" id="idO"></div><div class="msg" id="idM"></div></div>
+</section>
+
+<!-- C10 LOGIC -->
+<section class="page" id="p-logic">
+ <div class="ph"><div class="n"></div><div><h2>Relational &amp; logical operators</h2><p class="ar"><b>العوامل العلائقية والمنطقية</b></p></div></div>
+ <p class="en"><b>Relational</b> operators compare two values and give <b>true</b> or <b>false</b>. <b>Logical</b> operators combine conditions. You'll use both in if statements and loops.</p>
+ <p class="ar">العوامل <b>العلائقية</b> تقارن قيمتين وتعطي <b>صح</b> أو <b>خطأ</b>. العوامل <b>المنطقية</b> تجمع الشروط.</p>
+ <div class="stage">
+  <label style="color:#b7bec8;display:block;max-width:420px;margin:0 auto">int x = <b id="lgXL" class="mono" style="color:#ffa657;font-size:20px">8</b><input type="range" id="lgX" min="0" max="15" value="8" style="width:100%;accent-color:#7ee787;min-height:36px"></label>
+  <svg viewBox="0 0 420 70" id="lgS" aria-label="Number line"></svg>
+  <div id="lgL" class="mono" style="font-size:15px"></div>
+ </div>
+ <table class="stack"><thead><tr><th>Op</th><th>Meaning</th><th>Example (a = 10, b = 20)</th></tr></thead><tbody>
+  <tr><td><code>==</code></td><td>equal to · يساوي</td><td><code>a == b</code> → false</td></tr><tr><td><code>!=</code></td><td>not equal · لا يساوي</td><td><code>a != b</code> → true</td></tr>
+  <tr><td><code>&gt;</code></td><td>greater than · أكبر</td><td><code>a &gt; b</code> → false</td></tr><tr><td><code>&lt;</code></td><td>less than · أصغر</td><td><code>a &lt; b</code> → true</td></tr>
+  <tr><td><code>&gt;=</code></td><td>greater or equal</td><td><code>a &gt;= b</code> → false</td></tr><tr><td><code>&lt;=</code></td><td>less or equal</td><td><code>a &lt;= b</code> → true</td></tr></tbody></table>
+ <p class="en">⚠️ <code>=</code> assigns, <code>==</code> compares. And <code>cout &lt;&lt; (a == b)</code> prints <b>1</b> for true and <b>0</b> for false.</p><p class="ar">⚠️ <code>=</code> للإسناد و<code>==</code> للمقارنة. والطباعة تُظهر 1 للصح و0 للخطأ.</p>
+ <h3>Logical operators · العوامل المنطقية</h3>
+ <table class="stack"><thead><tr><th>Op</th><th>Name</th><th>True when…</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code></td><td>AND · و</td><td><b>both</b> sides are true</td></tr><tr><td><code>||</code></td><td>OR · أو</td><td><b>at least one</b> side is true</td></tr><tr><td><code>!</code></td><td>NOT · نفي</td><td>the condition is <b>false</b></td></tr></tbody></table>
+ <div class="scroll"><table class="mono" style="text-align:center;margin-top:10px"><thead><tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th><th>!A</th></tr></thead><tbody id="ttB"></tbody></table></div>
+ <div class="game"><h3>True or false? 30-second rush · صح أم خطأ؟ <span class="score" id="cpTfS"></span></h3>
+  <p class="mono" id="tfV" style="color:var(--mute);margin:0"></p><p class="mono" id="tfQ" style="font-size:24px;font-weight:700;margin:6px 0;min-height:1.4em"></p>
+  <div class="chips"><button data-v="1" style="min-width:110px">true</button><button data-v="0" style="min-width:110px">false</button></div>
+  <p class="mono" style="margin:6px 0 0"><span id="tfT"></span> <span id="tfP" style="color:var(--spark)"></span></p><div class="msg" id="tfM"></div><button class="btn" id="tfGo">Start · ابدأ</button></div>
+</section>
+
+<!-- C11 BITWISE -->
+<section class="page" id="p-bits">
+ <div class="ph"><div class="n"></div><div><h2>Bitwise operators</h2><p class="ar"><b>العوامل الثنائية (Bitwise)</b></p></div></div>
+ <p class="en">Bitwise operators work on the <b>individual bits</b> of a number, column by column. They matter a lot in cybersecurity: masks, flags, permissions and encryption all use them.</p>
+ <p class="ar">تعمل على <b>كل بت</b> في العدد عموداً بعمود. وهي مهمة جداً في الأمن السيبراني: الأقنعة والصلاحيات والتشفير.</p>
+ <div class="stage" style="text-align:center">
+  <div class="chips" id="bwOp" style="justify-content:center"></div>
+  <div class="tr-h" style="margin-top:8px">A = <span id="bwAd" class="mono" style="color:#e6edf3"></span></div><div class="bitrow" id="bwA"></div>
+  <div id="bwBw"><div class="tr-h" style="margin-top:8px">B = <span id="bwBd" class="mono" style="color:#e6edf3"></span></div><div class="bitrow" id="bwB"></div></div>
+  <div class="tr-h" style="margin-top:12px;color:#7ee787" id="bwRl"></div><div class="bitrow" id="bwR"></div>
+  <p class="tr-note" id="bwN" style="text-align:center"></p>
+ </div>
+ <table class="stack"><thead><tr><th>Op</th><th>Rule per bit</th><th>Example</th></tr></thead><tbody>
+  <tr><td><code>&amp;</code> AND</td><td>1 only if <b>both</b> are 1</td><td>5 &amp; 3 → 0101 &amp; 0011 = 0001 = <b>1</b></td></tr>
+  <tr><td><code>|</code> OR</td><td>1 if <b>either</b> is 1</td><td>5 | 3 → 0111 = <b>7</b></td></tr>
+  <tr><td><code>^</code> XOR</td><td>1 if they are <b>different</b></td><td>5 ^ 3 → 0110 = <b>6</b></td></tr>
+  <tr><td><code>~</code> NOT</td><td>flips every bit (one number only)</td><td>~5 = <b>−6</b> for an int (two's complement)</td></tr>
+  <tr><td><code>&lt;&lt;</code> left shift</td><td>moves bits left = <b>× 2</b> per step</td><td>5 &lt;&lt; 1 → 1010 = <b>10</b></td></tr>
+  <tr><td><code>&gt;&gt;</code> right shift</td><td>moves bits right = <b>÷ 2</b> per step</td><td>5 &gt;&gt; 1 → 0010 = <b>2</b></td></tr></tbody></table>
+ <p class="en" style="font-size:15px">Careful: <code>&amp;&amp;</code> and <code>||</code> are logical (true/false), while <code>&amp;</code> and <code>|</code> work bit by bit. <code>~</code> takes only one operand, so <code>~x</code> is valid but <code>x ~ y</code> is not.</p>
+ <p class="ar" style="font-size:15px">انتبه: <code>&amp;&amp;</code> و<code>||</code> منطقية، بينما <code>&amp;</code> و<code>|</code> تعمل على البتات. والعامل <code>~</code> يأخذ عدداً واحداً فقط.</p>
+ <h3>🔐 XOR cipher: a taste of cybersecurity · تشفير XOR</h3>
+ <div class="stage"><div class="row"><div><label style="color:#b7bec8">Message · الرسالة</label><input id="xoM" value="Esraa" maxlength="10" class="mono" style="width:100%;padding:8px;border-radius:8px;border:1px solid #30363d;background:#010409;color:#e6edf3;min-height:40px"></div><div><label style="color:#b7bec8">Key (0–255) · المفتاح</label><input id="xoK" inputmode="numeric" value="42" class="mono" style="width:100%;padding:8px;border-radius:8px;border:1px solid #30363d;background:#010409;color:#e6edf3;min-height:40px"></div></div>
+  <div id="xoO" class="mono" style="font-size:13px;margin-top:10px;color:#c9d1d9"></div></div>
+ <p class="en">XOR the message with a key to scramble it; XOR again with the <b>same key</b> and you get the original back, because <code>(m ^ k) ^ k = m</code>. Real ciphers are far stronger, but many use XOR inside.</p>
+ <p class="ar">نطبق XOR بين الرسالة والمفتاح لتشفيرها، ونطبقه مرة أخرى بنفس المفتاح لاسترجاعها لأن <code>(m ^ k) ^ k = m</code>.</p>
+ <div class="game"><h3>Bit maths · حساب البتات <span class="score" id="cpBwS"></span></h3>
+  <p class="mono" id="bqQ" style="font-size:22px;font-weight:700;margin:6px 0"></p><p class="mono muted" id="bqH" style="margin:0;font-size:14px"></p><div class="opts" id="bqO"></div><div class="msg" id="bqM"></div></div>
+</section>
+
+<!-- C PRACTICE: flashcards -->
+<section class="page" id="p-cflash">
+ <div class="ph"><div class="n"></div><div><h2>C++ flashcards</h2><p class="ar"><b>بطاقات C++</b></p></div></div>
+ <p class="en">Say the answer out loud, then tap the card to check.</p><p class="ar">قل الإجابة بصوت عالٍ ثم اضغط البطاقة للتحقق.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px"><button class="btn" id="cfShuf">Shuffle · خلط</button><button class="btn g" id="cfAll">Flip all · اقلب الكل</button></div>
+ <div class="fcs" id="cfs"></div>
+</section>
+
+<!-- C PRACTICE: output arcade -->
+<section class="page" id="p-cpredict">
+ <div class="ph"><div class="n"></div><div><h2>Output arcade</h2><p class="ar"><b>تحدي المخرجات</b></p></div></div>
+ <p class="en">You have 60 seconds. Read each snippet and pick what it prints. Each right answer in a row raises your combo multiplier, and a wrong one resets it.</p>
+ <p class="ar">لديك 60 ثانية. اقرأ الكود واختر ما يطبعه. كل إجابة صحيحة متتالية تزيد المضاعف، والخاطئة تعيده.</p>
+ <div class="stage" id="arc"></div>
+</section>
+
+<!-- C PRACTICE: exam -->
+<section class="page" id="p-cexam">
+ <div class="ph"><div class="n"></div><div><h2>C++ mock exam</h2><p class="ar"><b>امتحان C++ تجريبي</b></p></div></div>
+ <p class="en">12 random questions from every C++ topic, 15 minutes, no hints. You'll get a grade and the topics to review.</p>
+ <p class="ar">12 سؤالاً عشوائياً من كل مواضيع C++ خلال 15 دقيقة. تحصل على درجتك والمواضيع التي تحتاج مراجعة.</p>
+ <div class="card" id="cexm"></div>
+</section>
+
 <footer style="margin-top:40px;font-size:14px;color:var(--mute)">
  <p class="en" style="margin:0">A first-year study guide in plain words with original examples. Check your course notes for what your exam covers.</p>
  <p class="ar" style="margin:0">دليل دراسي للمرحلة الأولى بكلمات بسيطة وأمثلة جديدة. راجع ملازم مادتك لمعرفة ما يشمله الامتحان.</p>
@@ -609,45 +1011,149 @@ const setL=l=>{document.documentElement.dataset.lang=l;document.querySelectorAll
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));setL(S.lang||'en');
 
 /* pages & routing */
-const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['profile','Profile','الملف الشخصي']];
+const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['profile','Profile','الملف الشخصي'],
+ ['cpp','Programming (C++)','أساسيات البرمجة'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي']];
 const ids=P.map(p=>p[0]),PN=id=>P.find(p=>p[0]===id)||['','',''];
-const TOP=['basics','ohm','series','divider','kirchhoff','transform','super','thevenin','ac','rlc'],PRA=['cheat','quiz','exam','daily','sandbox','mistakes'],SEQ=[...TOP,'cheat','quiz'];
-const PRD={cheat:'Flip cards to memorise every formula',quiz:'12 questions across all topics',exam:'12 random questions in 15 minutes',daily:'One new problem every day',sandbox:'Build circuits and complete missions',mistakes:'Retry questions you got wrong'};
-const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['','Math 1','الرياضيات 1'],['','Programming (C++)','أساسيات البرمجة'],['','Information Systems','نظم المعلومات'],['','Engineering Drawing','الرسم الهندسي'],['','Democracy & Human Rights','الديمقراطية وحقوق الإنسان']];
+const TOP=['basics','ohm','series','divider','kirchhoff','transform','super','thevenin','ac','rlc'],PRA=['cheat','quiz','exam','sandbox'],SEQ=[...TOP,'cheat','quiz'];
+const CTOP=['comp','binary','langs','errors','algo','hello','io','vars','incdec','logic','bits'],CPRA=['cflash','cpredict','cexam'],CSEQ=[...CTOP],GL=['daily','mistakes'];
+const PRD={cheat:'Flip cards to memorise every formula',quiz:'12 questions across all topics',exam:'12 random questions in 15 minutes',daily:'One new problem every day',sandbox:'Build circuits and complete missions',mistakes:'Retry questions you got wrong',cflash:'Flip cards for every key term and operator',cpredict:'Read code, predict the output, beat the clock',cexam:'12 random C++ questions in 15 minutes'};
+const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'}};
+const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['','Math 1','الرياضيات 1'],['','Information Systems','نظم المعلومات'],['','Engineering Drawing','الرسم الهندسي'],['','Democracy & Human Rights','الديمقراطية وحقوق الإنسان']];
 const bi=(en,ar)=>`<span class="be">${en}</span><span class="bs"> · </span><span class="ba">${ar}</span>`;
-const inEE=h=>h==='ee'||TOP.includes(h)||PRA.includes(h);
+let curS=S.lastS||'ee';
+const subjOf=h=>h==='ee'||TOP.includes(h)||PRA.includes(h)?'ee':h==='cpp'||CTOP.includes(h)||CPRA.includes(h)?'cpp':GL.includes(h)?curS:'';
+const inEE=h=>!!subjOf(h);
 /* page labels */
 TOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`Topic ${i+1} of ${TOP.length}`,`الموضوع ${i+1} من ${TOP.length}`)});
-PRA.concat(['friends']).forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=t==='friends'?'':bi('Practice','تدريب')});
+CTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=`topic_${String(i+1).padStart(2,'0')}.cpp`});
+PRA.concat(GL,CPRA,['friends']).forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=t==='friends'?'':CPRA.includes(t)?'practice':bi('Practice','تدريب')});
 /* bottom bars */
-SEQ.forEach((p,k)=>{const pg=$('p-'+p),pr=SEQ[k-1],nx=SEQ[k+1];
- pg.insertAdjacentHTML('beforeend',`<div class="got"><label><input type="checkbox" data-s="${p}"> ${bi('I understand this topic','فهمت هذا الموضوع')}</label><div class="pn">${pr?`<a class="btn g" href="#${pr}">← ${bi('Back','السابق')}</a>`:`<a class="btn g" href="#ee">← ${bi('Topics','المواضيع')}</a>`}${nx?`<a class="btn" href="#${nx}">${bi('Next','التالي')} →</a>`:`<a class="btn" href="#ee">${bi('Done','انتهى')} ✓</a>`}</div></div>`)});
-['exam','daily','sandbox','mistakes'].forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#ee">← ${bi('Back to Electrical Engineering','العودة للمادة')}</a></div>`));
+Object.entries(SJ).forEach(([sid,sj])=>sj.seq.forEach((p,k)=>{const pg=$('p-'+p),pr=sj.seq[k-1],nx=sj.seq[k+1];
+ pg.insertAdjacentHTML('beforeend',`<div class="got"><label><input type="checkbox" data-s="${p}"> ${bi('I understand this topic','فهمت هذا الموضوع')}</label><div class="pn">${pr?`<a class="btn g" href="#${pr}">← ${bi('Back','السابق')}</a>`:`<a class="btn g" href="#${sid}">← ${bi('Topics','المواضيع')}</a>`}${nx?`<a class="btn" href="#${nx}">${bi('Next','التالي')} →</a>`:`<a class="btn" href="#${sid}">${bi('Done','انتهى')} ✓</a>`}</div></div>`)}));
+['exam','sandbox'].forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#ee">← ${bi('Back to Electrical Engineering','العودة للمادة')}</a></div>`));
+CPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#cpp">← ${bi('Back to Programming','العودة للمادة')}</a></div>`));
+GL.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g backS" href="#ee">← ${bi('Back to subject','العودة للمادة')}</a></div>`));
 const boxes=[...document.querySelectorAll('[data-s]')];
 let cur='';const hooks={};
-const eeDraw=()=>{const done=SEQ.filter(t=>S.done[t]).length;$('eeBar').style.width=done/SEQ.length*100+'%';$('eeProg').innerHTML=bi(`${done} of ${SEQ.length} understood`,`${done} من ${SEQ.length} مفهومة`);
- $('eeTop').innerHTML=TOP.map((t,i)=>{const b=S.best&&S.best[t];return`<a class="li" href="#${t}"><span class="nn">${S.done[t]?'<span style="color:var(--ok)">✓</span>':i+1}</span><span class="tt">${bi(PN(t)[1],PN(t)[2])}</span><span class="rt">${b!=null?b+'/100':''}</span></a>`}).join('');
- $('eeTools').innerHTML=PRA.map(t=>`<a class="li" href="#${t}"><span class="tt">${bi(PN(t)[1],PN(t)[2])}<small>${PRD[t]}</small></span><span class="rt">→</span></a>`).join('')};
+const subjDraw=sid=>{const sj=SJ[sid],px=sj.px,done=sj.seq.filter(t=>S.done[t]).length;$(px+'Bar').style.width=done/sj.seq.length*100+'%';$(px+'Prog').innerHTML=bi(`${done} of ${sj.seq.length} understood`,`${done} من ${sj.seq.length} مفهومة`);
+ $(px+'Top').innerHTML=sj.top.map((t,i)=>{const b=S.best&&S.best[t];return`<a class="li" href="#${t}"><span class="nn">${S.done[t]?'<span style="color:var(--ok)">✓</span>':i+1}</span><span class="tt">${bi(PN(t)[1],PN(t)[2])}</span><span class="rt">${b!=null?b+'/100':''}</span></a>`}).join('');
+ $(px+'Tools').innerHTML=sj.pr.map(t=>`<a class="li" href="#${t}"><span class="tt">${bi(PN(t)[1],PN(t)[2])}<small>${PRD[t]}</small></span><span class="rt">→</span></a>`).join('')};
+const eeDraw=()=>{subjDraw('ee');subjDraw('cpp')};
 const prog=()=>{eeDraw()};
 boxes.forEach(b=>{b.checked=!!S.done[b.dataset.s];b.onchange=()=>{S.done[b.dataset.s]=b.checked;save();prog()}});
 /* menus */
 const menu=$('menu');let mOpen='';
 const closeMenu=()=>{menu.hidden=true;mOpen='';$('subjB').setAttribute('aria-expanded','false');$('topB').setAttribute('aria-expanded','false')};
-const openMenu=k=>{if(mOpen===k){closeMenu();return}closeMenu();mOpen=k;let h='';
- if(k==='s')h=`<div class="mh">${bi('Subjects','المواد')}</div>`+SUBJ.map(x=>x[3]?`<a class="mi ${inEE(cur)?'cur':''}" href="#${x[0]}">${bi(x[1],x[2])}</a>`:`<span class="mi off">${bi(x[1],x[2])}<small>${bi('Soon','قريباً')}</small></span>`).join('');
- else h=`<a class="mi allS" href="#home">← ${bi('All subjects','كل المواد')}</a><a class="mi ${cur==='ee'?'cur':''}" href="#ee">${bi('Electrical Engineering overview','نظرة عامة على المادة')}</a><div class="mh">${bi('Topics','المواضيع')}</div>`+TOP.map((t,i)=>`<a class="mi ${t===cur?'cur':''}" href="#${t}"><span class="mn">${i+1}</span>${bi(PN(t)[1],PN(t)[2])}${S.done[t]?'<span class="ck">✓</span>':''}</a>`).join('')+`<div class="mh">${bi('Practice','التدريب')}</div>`+PRA.map(t=>`<a class="mi ${t===cur?'cur':''}" href="#${t}">${bi(PN(t)[1],PN(t)[2])}</a>`).join('');
+const openMenu=k=>{if(mOpen===k){closeMenu();return}closeMenu();mOpen=k;let h='';const sid=subjOf(cur)||curS,sj=SJ[sid];
+ if(k==='s')h=`<div class="mh">${bi('Subjects','المواد')}</div>`+SUBJ.map(x=>x[3]?`<a class="mi ${subjOf(cur)===x[0]?'cur':''}" href="#${x[0]}">${bi(x[1],x[2])}</a>`:`<span class="mi off">${bi(x[1],x[2])}<small>${bi('Soon','قريباً')}</small></span>`).join('');
+ else h=`<a class="mi allS" href="#home">← ${bi('All subjects','كل المواد')}</a><a class="mi ${cur===sid?'cur':''}" href="#${sid}">${bi(sj.n+' overview','نظرة عامة على المادة')}</a><div class="mh">${bi('Topics','المواضيع')}</div>`+sj.top.map((t,i)=>`<a class="mi ${t===cur?'cur':''}" href="#${t}"><span class="mn">${i+1}</span>${bi(PN(t)[1],PN(t)[2])}${S.done[t]?'<span class="ck">✓</span>':''}</a>`).join('')+`<div class="mh">${bi('Practice','التدريب')}</div>`+sj.pr.map(t=>`<a class="mi ${t===cur?'cur':''}" href="#${t}">${bi(PN(t)[1],PN(t)[2])}</a>`).join('');
  menu.innerHTML=`<div ${k==='t'?'style="margin-inline-start:auto;margin-inline-end:0"':''}>${h}</div>`;menu.hidden=false;$(k==='s'?'subjB':'topB').setAttribute('aria-expanded','true')};
 $('subjB').onclick=e=>{e.stopPropagation();openMenu('s')};$('topB').onclick=e=>{e.stopPropagation();openMenu('t')};
 document.addEventListener('click',e=>{if(!menu.hidden&&(!e.target.closest('#menu')||e.target.closest('a')))closeMenu()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-const hdr=h=>{const ee=inEE(h);$('subjB').innerHTML='<span class="lb">'+(ee?bi('Electrical Eng.','الهندسة الكهربائية'):bi('Subjects','المواد'))+'</span><span class="cv">▾</span>';document.querySelector('.top').classList.toggle('inee',ee);
- $('topB').hidden=$('tSl').hidden=!ee;if(ee)$('topB').innerHTML='<span class="lb">'+(h==='ee'?bi('Electrical Engineering','الهندسة الكهربائية'):bi(PN(h)[1],PN(h)[2]))+'</span><span class="cv">▾</span>'};
+const BOLT='<path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#7cb4ff"/>',CODE='<path d="M7 6 1 13l6 7M15 6l6 7-6 7" fill="none" stroke="#7ee787" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+const hdr=h=>{const sid=subjOf(h),ee=!!sid;$('subjB').innerHTML='<span class="lb">'+(ee?bi(SJ[sid].s,SJ[sid].sa):bi('Subjects','المواد'))+'</span><span class="cv">▾</span>';document.querySelector('.top').classList.toggle('inee',ee);
+ $('topB').hidden=$('tSl').hidden=!ee;if(ee)$('topB').innerHTML='<span class="lb">'+(h===sid?bi(SJ[sid].n,SJ[sid].a):bi(PN(h)[1],PN(h)[2]))+'</span><span class="cv">▾</span>';
+ document.body.classList.toggle('th-cpp',sid==='cpp');document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:BOLT;
+ document.querySelectorAll('.backS').forEach(a=>{a.href='#'+curS;a.innerHTML='← '+bi('Back to '+SJ[curS].s,'العودة للمادة')})};
 const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';closeMenu();if(h===cur)return;cur=h;
+ const sid=subjOf(h);if(sid&&!GL.includes(h)){curS=sid;S.lastS=sid}
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
- hdr(h);if(TOP.includes(h)||PRA.includes(h)){S.lastT=h;save()}
+ hdr(h);if(TOP.includes(h)||PRA.includes(h)||CTOP.includes(h)||CPRA.includes(h)){S.lastT=h;save()}
  window.scrollTo(0,0);if(hooks._any)hooks._any();if(hooks[h])hooks[h]();if(window.EEB&&EEB.onPage)EEB.onPage(h)};
 addEventListener('hashchange',go);
-addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const i=SEQ.indexOf(cur);if(i<0)return;if(e.key==='ArrowRight'&&i<SEQ.length-1)location.hash=SEQ[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=SEQ[i-1]});
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const sid=subjOf(cur);if(!sid)return;const sq=SJ[sid].seq,i=sq.indexOf(cur);if(i<0)return;if(e.key==='ArrowRight'&&i<sq.length-1)location.hash=sq[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=sq[i-1]});
+
+
+/* ===== C++ data (banks, names, worked problems) ===== */
+const CIDS=['comp','binary','langs','errors','algo','hello','io','vars','incdec','logic','bits'];
+const CLN={comp:'Computers & programs · الحاسوب والبرامج',binary:'Bits & binary · النظام الثنائي',langs:'Languages & translators · اللغات والمترجمات',errors:'Errors & dev cycle · الأخطاء ودورة التطوير',algo:'Algorithms & flowcharts · الخوارزميات',hello:'First program · البرنامج الأول',io:'Input & output · الإدخال والإخراج',vars:'Variables & arithmetic · المتغيرات',incdec:'Increment & decrement · الزيادة والنقصان',logic:'Relational & logical · العوامل المنطقية',bits:'Bitwise operators · عوامل البتات'};
+const bin=(n,w=8)=>(n>>>0).toString(2).padStart(w,'0').slice(-w);
+const CB={
+comp:[
+ r=>mk(r,'A program must be in ___ before the CPU can run it.','RAM (main memory)',['the hard disk','the cache only','ROM'],'The CPU fetches instructions from RAM, not from the disk.'),
+ r=>mk(r,'Order of the machine cycle?','Fetch → Decode → Execute → Store',['Decode → Fetch → Store → Execute','Execute → Fetch → Decode → Store','Fetch → Execute → Decode → Store'],'Fetch, decode, execute, store.'),
+ r=>{const it=rp(r,[['a web browser','Application'],['a printer driver','System'],['a C++ compiler','System'],['a video game','Application'],['Windows','System'],['Microsoft Excel','Application'],['an antivirus','System']]);return mk(r,`${it[0]} is ___ software.`,it[1],[it[1]==='System'?'Application':'System','Hardware','Firmware only'],'System software runs the computer; application software does the user\'s task.')},
+ r=>mk(r,'Which memory is the fastest?','CPU registers',['Cache','RAM','SSD'],'Registers sit inside the CPU: fastest and smallest.'),
+ r=>mk(r,'RAM is volatile. That means…','it loses its data when power is off',['it is very fast','it can never be changed','it is stored on the disk'],'Volatile = erased at power-off.'),
+ r=>mk(r,'Which part of the CPU does arithmetic and logic?','ALU',['Control unit','Bus','Cache'],'ALU = Arithmetic Logic Unit.')],
+binary:[
+ r=>{const n=rp(r,[5,9,13,25,37,100,42,19]);return mk(r,`${n} in binary?`,bin(n,n>63?7:6).replace(/^0+/,''),[bin(n+1,7).replace(/^0+/,''),bin(n^3,7).replace(/^0+/,''),bin(n*2,8).replace(/^0+/,'')],'Divide by 2 and read the remainders bottom-up.')},
+ r=>{const n=rp(r,[45,13,22,11,58,7]);const b=n.toString(2);return mk(r,`${b} (base 2) in decimal?`,String(n),[String(n+2),String(n-1),String(parseInt(b,10)%100)],'Add the place values that hold a 1.')},
+ r=>mk(r,'How many values can 1 byte hold?','256',['255','8','1024'],'8 bits → 2⁸ = 256 values (0 to 255).'),
+ r=>mk(r,'How many different values can 2 bytes represent?','65,536',['512','256','16'],'16 bits → 2¹⁶ = 65,536.'),
+ r=>{const c=rp(r,[['A',65],['B',66],['a',97],['0',48]]);return mk(r,`ASCII code of '${c[0]}'?`,String(c[1]),[String(c[1]+32),String(c[1]-1),String(c[1]+1)],"A = 65, a = 97, '0' = 48, space = 32.")},
+ r=>mk(r,'1 KB equals…','1,024 bytes',['1,000 bits','8 bytes','1,024 bits'],'1 KB = 1,024 bytes (disk makers often use 1,000).')],
+langs:[
+ r=>mk(r,'Which language does the CPU run directly?','Machine language',['Assembly','C++','Python'],'Only binary machine code runs on the CPU.'),
+ r=>mk(r,'Which tool translates assembly into machine code?','Assembler',['Compiler','Interpreter','Linker'],'Assembler: assembly → machine code.'),
+ r=>mk(r,'Translates the whole program first and makes an .exe?','Compiler',['Interpreter','Assembler','Editor'],'Compilers (C, C++) produce a stand-alone executable.'),
+ r=>mk(r,'Which file does the compiler produce?','object file (main.o)',['main.cpp','main.exe','iostream'],'Compiler → object file; linker → executable.'),
+ r=>mk(r,'Which step handles #include?','Preprocessor',['Linker','Loader','Assembler'],'The preprocessor handles # directives before compiling.'),
+ r=>mk(r,'Python and JavaScript usually run through…','an interpreter',['a compiler to .exe','an assembler','a linker only'],'They run statement by statement.')],
+errors:[
+ r=>mk(r,'Missing ; at the end of a statement is a…','syntax error',['logic error','run-time error','linker error'],'It breaks the language rules; the compiler stops.'),
+ r=>mk(r,'avg = a + b / 2; (meant the average) is a…','logic error',['syntax error','linker error','run-time error'],'It runs but gives the wrong answer. Use (a + b) / 2.'),
+ r=>mk(r,'Dividing an int by zero while running is a…','run-time error',['syntax error','logic error','linker error'],'It builds, then crashes while running.'),
+ r=>mk(r,'Which error can the compiler NOT detect?','logic error',['syntax error','missing semicolon','misspelled keyword'],'Only testing finds logic errors.'),
+ r=>mk(r,'First stage of the development life cycle?','Analyse the problem',['Write the code','Test','Document'],'Analyse → Design → Code → Test → Document → Maintain.'),
+ r=>mk(r,'Writing pseudocode or a flowchart happens in…','Design',['Maintain','Code','Analyse'],'Design = plan the algorithm.')],
+algo:[
+ r=>mk(r,'"An algorithm must stop after a limited number of steps." This property is…','finite',['definite','effective','input'],'Finite = it ends.'),
+ r=>mk(r,'Flowchart symbol for input/output?','parallelogram',['diamond','rectangle','oval'],'Parallelogram = read / print.'),
+ r=>mk(r,'Flowchart symbol for a decision?','diamond',['rectangle','oval','parallelogram'],'Diamond: yes/no with two exits.'),
+ r=>{const n=rp(r,[3,5,6,10]);return mk(r,`Sum of 1 to N algorithm with N = ${n} prints?`,String(n*(n+1)/2),[String(n*n),String(n*(n-1)/2),String(n+1)],'N(N+1)/2')},
+ r=>mk(r,'The three basic control structures are…','sequence, selection, repetition',['input, process, output','compile, link, run','if, else, end'],'Any algorithm can be built from these three.'),
+ r=>mk(r,'A loop never ends because…','the counter is never updated',['it has a Start symbol','it uses a diamond','it prints the result'],'Update the loop variable inside the loop.')],
+hello:[
+ r=>mk(r,'Where does every C++ program start running?','int main()',['#include','using namespace std;','the first comment'],'Execution always starts in main().'),
+ r=>mk(r,'What does #include <iostream> give you?','cin and cout',['main()','return 0','comments'],'iostream = input/output stream library.'),
+ r=>mk(r,'Why write using namespace std; ?','to write cout instead of std::cout',['to start the program','to include libraries','to end the program'],'It brings std names into scope.'),
+ r=>mk(r,'Which header gives sqrt and pow?','<cmath>',['<iostream>','<string>','<iomanip>'],'cmath = maths functions.'),
+ r=>mk(r,'return 0; in main means…','the program ended successfully',['print zero','restart the program','an error happened'],'0 reports success to the operating system.'),
+ r=>mk(r,'Cout << "Hi"; gives which error?',"'Cout' was not declared",["expected ';'","missing terminating \"","no error"],'C++ is case-sensitive: use cout.')],
+io:[
+ r=>mk(r,'cout << "A\\nB"; prints…','A and B on two lines',['A\\nB','AB','A B'],'\\n = new line.'),
+ r=>{const a=rp(r,[3,7,12]),b=rp(r,[2,5,8]);return mk(r,`cout << "Sum = " << ${a} + ${b};`,`Sum = ${a+b}`,[`Sum = ${a}${b}`,`Sum = ${a} + ${b}`,`"Sum = " ${a+b}`],'Expressions print their value.')},
+ r=>mk(r,'Which operator reads input with cin?','>>',['<<','==','->'],'cin >> x (extraction); cout << x (insertion).'),
+ r=>mk(r,'Which is a multi-line comment?','/* … */',['// …','<!-- … -->','# …'],'// is one line; /* */ can span lines.'),
+ r=>mk(r,'Escape sequence for a tab?','\\t',['\\n','\\\\','\\a'],'\\t = horizontal tab.'),
+ r=>mk(r,'cout << "C:\\\\Lab1"; prints…','C:\\Lab1',['C:\\\\Lab1','C:Lab1','an error'],'\\\\ prints one backslash.')],
+vars:[
+ r=>{const a=rp(r,[7,10,17,23]),b=rp(r,[2,3,4,5]);return mk(r,`int a = ${a}, b = ${b}; cout << a / b;`,String(Math.trunc(a/b)),[(a/b).toFixed(2).replace(/\.?0+$/,''),String(Math.trunc(a/b)+1),String(a%b)],'int ÷ int drops the decimals.')},
+ r=>{const a=rp(r,[7,10,17,23,29]),b=rp(r,[3,4,5,6]);return mk(r,`int a = ${a}, b = ${b}; cout << a % b;`,String(a%b),[String(Math.trunc(a/b)),String(b-a%b),String(a%b+1)],'% = remainder.')},
+ r=>mk(r,'Which type stores 3.75?','double',['int','char','bool'],'Decimals need double (or float).'),
+ r=>mk(r,'An unsigned char can hold…','0 to 255',['−128 to 127','0 to 127','−255 to 255'],'unsigned = no negatives; 8 bits → 0…255.'),
+ r=>{const a=rp(r,[4,6,8]),b=rp(r,[2,4,6]);return mk(r,`int a = ${a}, b = ${b}; cout << a + b / 2;`,String(a+Math.trunc(b/2)),[String(Math.trunc((a+b)/2)),String(a+b),String((a+b)*2)],'/ happens before +.')},
+ r=>mk(r,'Which is a correct declaration?','int count = 0;',['count int = 0;','int = count 0;','integer count = 0'],'type name = value;')],
+incdec:[
+ r=>{const x=rp(r,[3,5,9]);return mk(r,`int x = ${x}; int y = x++;  → y, x ?`,`y = ${x}, x = ${x+1}`,[`y = ${x+1}, x = ${x+1}`,`y = ${x}, x = ${x}`,`y = ${x+1}, x = ${x}`],'Post: use first, then increment.')},
+ r=>{const x=rp(r,[3,5,9]);return mk(r,`int x = ${x}; int y = ++x;  → y, x ?`,`y = ${x+1}, x = ${x+1}`,[`y = ${x}, x = ${x+1}`,`y = ${x}, x = ${x}`,`y = ${x+1}, x = ${x}`],'Pre: increment first, then use.')},
+ r=>{const x=rp(r,[4,6,10]);return mk(r,`int x = ${x}; cout << x--; then cout << x;`,`${x} then ${x-1}`,[`${x-1} then ${x-1}`,`${x} then ${x}`,`${x-1} then ${x-2}`],'Prints the old value, then decrements.')},
+ r=>mk(r,'++x means…','increment first, then use the value',['use the value, then increment','add 2','compare with x'],'Pre-increment.'),
+ r=>{const x=rp(r,[5,8]);return mk(r,`int x = ${x}; x++; ++x; x--; cout << x;`,String(x+1),[String(x+2),String(x),String(x+3)],'+1 +1 −1 = +1')}],
+logic:[
+ r=>{const a=rp(r,[10,15]),b=rp(r,[20,10]);return mk(r,`int a = ${a}, b = ${b}; cout << (a == b);`,a===b?'1':'0',['true','false',a===b?'0':'1'],'cout prints 1 for true and 0 for false.')},
+ r=>{const x=rp(r,[3,8,12]);const v=x>5&&x<10;return mk(r,`x = ${x}: (x > 5 && x < 10) is`,String(v),[String(!v),'error','5'],'&& needs both sides true.')},
+ r=>{const x=rp(r,[3,8,12]);const v=x<5||x>10;return mk(r,`x = ${x}: (x < 5 || x > 10) is`,String(v),[String(!v),'error','10'],'|| needs at least one side true.')},
+ r=>mk(r,'!(x == 10) when x = 10 is','false',['true','10','0'],'x == 10 is true, ! flips it.'),
+ r=>mk(r,'Which operator means "not equal"?','!=',['=!','<>','=='],'!= is not equal.'),
+ r=>mk(r,'if (x = 5) is usually a bug because…','= assigns, == compares',['5 is not a bool','x must be const','it needs &&'],'Use == to compare.')],
+bits:[
+ r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} & ${b} = ?`,String(a&b),[String(a|b),String(a^b),String(a+b)],`${bin(a,4)} & ${bin(b,4)} = ${bin(a&b,4)}`)},
+ r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} | ${b} = ?`,String(a|b),[String(a&b),String(a^b),String(a+b+1)],`${bin(a,4)} | ${bin(b,4)} = ${bin(a|b,4)}`)},
+ r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} ^ ${b} = ?`,String(a^b),[String(a|b),String(a&b),String(Math.abs(a-b)+1)],`${bin(a,4)} ^ ${bin(b,4)} = ${bin(a^b,4)}: 1 where bits differ`)},
+ r=>{const a=rp(r,[3,5,6,7]),n=rp(r,[1,2]);return mk(r,`${a} << ${n} = ?`,String(a<<n),[String(a>>n),String(a*n),String(a+n)],`Each left shift × 2`)},
+ r=>{const a=rp(r,[12,20,40,9]),n=rp(r,[1,2]);return mk(r,`${a} >> ${n} = ?`,String(a>>n),[String(a<<n),String(a/n),String(a-n)],`Each right shift ÷ 2 (decimals dropped)`)},
+ r=>mk(r,'~5 for an int equals','-6',['-5','10','2'],"~ flips every bit; in two's complement ~x = −x − 1.")]};
+const CWP={
+binary:['Convert 25 to binary, then check it. · حوّل 25 إلى ثنائي',['25 ÷ 2 = 12 remainder <b>1</b>','12 ÷ 2 = 6 remainder <b>0</b>, 6 ÷ 2 = 3 remainder <b>0</b>','3 ÷ 2 = 1 remainder <b>1</b>, 1 ÷ 2 = 0 remainder <b>1</b>','Read bottom-up: <b>11001</b>. Check: 16 + 8 + 1 = 25 ✓']],
+algo:['Trace the sum algorithm for N = 3. · تتبع الخوارزمية عندما N = 3',['Start: Sum = 0, i = 1','i = 1 ≤ 3 → Sum = 1, i = 2','i = 2 ≤ 3 → Sum = 3, i = 3','i = 3 ≤ 3 → Sum = 6, i = 4; then 4 ≤ 3 is false → print <b>6</b>. Check: 3 × 4 / 2 = 6 ✓']],
+errors:['Find the 3 errors: cout << "Sum: " << a + b   then   avg = a + b / 2;   then   cout << a / 0; · جد الأخطاء',['Line 1 has no <b>;</b> → <b>syntax</b> error, the compiler stops','Line 2 divides only b by 2 → <b>logic</b> error, use (a + b) / 2','Line 3 divides by zero → <b>run-time</b> error, crashes while running','Fix the syntax one first: later messages often disappear with it']],
+vars:['int a = 17, b = 5; find a / b, a % b, and (double)a / b. · أوجد النتائج',['a / b: both int, so 17 / 5 = 3.4 → decimals dropped → <b>3</b>','a % b: 17 = 5 × 3 + 2 → remainder <b>2</b>','Check: b × (a / b) + a % b = 5 × 3 + 2 = 17 ✓','(double)a / b = 17.0 / 5 = <b>3.4</b>: one double is enough to keep decimals']],
+incdec:['int x = 5; int y = x++ + 10; int z = --x; find x, y, z. · أوجد القيم',['y = x++ + 10 uses the OLD x: y = 5 + 10 = <b>15</b>, then x becomes 6','z = --x decrements FIRST: x becomes 5','then z gets the new value: z = <b>5</b>','Final: <b>x = 5, y = 15, z = 5</b>']],
+bits:['Find 12 & 10, 12 | 10, 12 ^ 10. · احسب',['12 = 1100, 10 = 1010','AND (both 1): 1000 = <b>8</b>','OR (either 1): 1110 = <b>14</b>','XOR (different): 0110 = <b>6</b>. Check: AND + XOR = OR → 8 + 6 = 14 ✓']],
+logic:['int x = 12. Evaluate (x > 5 && x < 10) || !(x == 12). · احسب',['x > 5 → true; x < 10 → false','true && false → <b>false</b>','x == 12 → true, so !(x == 12) → <b>false</b>','false || false → <b>false</b>; cout would print <b>0</b>']]};
 
 /* 1 basics */
 $('bConv').onclick=()=>{$('bFlow').classList.remove('rev');$('bTxt').textContent='Conventional current: + → −';press([$('bConv'),$('bElec')],$('bConv'))};
@@ -934,7 +1440,7 @@ rlc:[
  r=>mk(r,'In a pure inductor, the current… · في الملف النقي التيار','lags the voltage by 90°',['leads by 90°','is in phase','is zero'],'ELI: E before I'),
  r=>mk(r,'If frequency rises, X_L… · إذا زاد التردد','increases',['decreases','stays the same','becomes zero'],'X_L = 2πfL'),
  r=>{const p=rp(r,[[3,5],[6,10],[8,10],[12,13]]);return mk(r,`R = ${p[0]} Ω, Z = ${p[1]} Ω. Power factor?`,fx(p[0]/p[1]),[fx(p[1]/p[0]),fx(1-p[0]/p[1]),fx(p[0]/p[1]/2)],'cos φ = R/Z')}]};
-const LIDS=Object.keys(B);
+Object.assign(B,CB);Object.assign(LN,CLN);const LIDS=Object.keys(B),ELIDS=LIDS.filter(l=>!CIDS.includes(l));
 
 /* ===== mistakes ===== */
 const addMis=(l,q)=>{if(S.mis.some(m=>m.q===q.q))return;S.mis.unshift({l,q:q.q,o:q.o,a:q.a,why:q.why});S.mis=S.mis.slice(0,60);save()};
@@ -981,7 +1487,7 @@ super:['12 V with 4 Ω feeds node A; 4 Ω from A to ground; 3 A pushed into A. F
 thevenin:['E = 30 V, R₁ = 10 Ω series, R₂ = 15 Ω across A-B, load R_L = 6 Ω. Find I_L. · أوجد تيار الحمل',['Remove R_L. V_th = 30 × 15/25 = <b>18 V</b>','Sources off (30 V → short): R_th = 10 ∥ 15 = <b>6 Ω</b>','I_L = 18/(6 + 6) = <b>1.5 A</b>','Bonus: R_L = R_th, so this is max power: 18²/24 = 13.5 W']],
 ac:['v(t) = 170 sin(377t). Find V_m, V_rms, f and T. · أوجد القيم',['Compare with V_m sin(ωt): <b>V_m = 170 V</b>, ω = 377 rad/s','f = ω/2π = 377/6.283 ≈ <b>60 Hz</b>','T = 1/f ≈ <b>16.7 ms</b>','V_rms = 170/√2 ≈ <b>120 V</b>']],
 rlc:['Series R = 30 Ω, X_L = 60 Ω, X_C = 20 Ω, U = 100 V. Find Z, I, cos φ. · أوجد الممانعة والتيار',['X = X_L − X_C = 60 − 20 = 40 Ω','Z = √(30² + 40²) = √2500 = <b>50 Ω</b>','I = 100/50 = <b>2 A</b>, cos φ = 30/50 = <b>0.6</b>','X_L > X_C → inductive, current lags. U_R = 60 V, U_L = 120 V, U_C = 40 V']]};
-Object.entries(WP).forEach(([l,w])=>{const box=document.createElement('div');box.className='card wp';box.style.marginTop='22px';let k=0;
+Object.assign(WP,CWP);Object.entries(WP).forEach(([l,w])=>{const box=document.createElement('div');box.className='card wp';box.style.marginTop='22px';let k=0;
  const draw=()=>{box.innerHTML=`<h3 style="margin-top:0">✎ Worked problem · مسألة محلولة</h3><p style="font-weight:600">${w[0]}</p><ol>${w[1].slice(0,k).map(s=>`<li style="margin:6px 0">${s}</li>`).join('')}</ol><div style="display:flex;gap:10px;flex-wrap:wrap">${k<w[1].length?`<button class="btn" data-n>${k?'Next step · الخطوة التالية':'Show step 1 · أظهر الخطوة 1'}</button>`:''}${k?'<button class="btn g" data-r>Hide · إخفاء</button>':''}</div>${k<w[1].length&&k===0?'<p style="font-size:14px;color:var(--mute);margin:8px 0 0">Try it on paper first, then check each step · حاول على الورق أولاً</p>':''}`};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-n'))k++;if(b.hasAttribute('data-r'))k=0;draw()};draw();
  $('lc-'+l).before(box)});
@@ -1006,11 +1512,28 @@ const exDraw=()=>{const box=$('exm');
  box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${EX.i+1}/${EX.qs.length}</b><b id="exClock" style="font-size:22px;color:${left<120000?'var(--bad)':'var(--spark)'}">${mm}:${String(ss).padStart(2,'0')}</b></div><p style="color:var(--mute);font-size:14px;margin:8px 0 0">${LN[q.l]}</p><p style="font-weight:600;font-size:17px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${ans?'disabled':''} class="${ans?(j===q.a?'ok':EX.pick[EX.i]===j?'no':''):''}">${o}</button>`).join('')}</div>${ans?`<div class="why">${EX.res[EX.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${EX.i<EX.qs.length-1?'Next · التالي →':'Finish · إنهاء'}</button>`:''}`};
 const exFinish=up=>{if(EX.done)return;EX.done=true;EX.timeUp=up;clearInterval(exT);EX.qs.forEach((q,i)=>{if(EX.res[i]===undefined)EX.res[i]=false});const c=EX.res.filter(x=>x).length,pct=Math.round(c/EX.qs.length*100);EX.pct=pct;EX.newBest=S.best.exam==null||pct>S.best.exam;if(EX.newBest)S.best.exam=pct;save();addXP(c*5,'exam');homeStats();exDraw()};
 $('exm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...LIDS,...LIDS]).slice(0,12);EX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(exT);exT=setInterval(()=>{if(!EX||EX.done)return clearInterval(exT);if(Date.now()>=EX.end)return exFinish(true);const c=$('exClock');if(c){const left=EX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);exDraw();return}
+ if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...ELIDS,...ELIDS]).slice(0,12);EX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(exT);exT=setInterval(()=>{if(!EX||EX.done)return clearInterval(exT);if(Date.now()>=EX.end)return exFinish(true);const c=$('exClock');if(c){const left=EX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);exDraw();return}
  if(b.hasAttribute('data-share')){copy(`⚡ EE Basics Mock Exam: ${EX.pct}% (${EX.res.filter(x=>x).length}/12)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nThink you can beat it? 👉 ${URL0}#exam`,b);return}
  if(b.hasAttribute('data-next')){if(EX.i<EX.qs.length-1){EX.i++;exDraw()}else exFinish(false);return}
  if(b.dataset.o!=null&&EX.res[EX.i]===undefined){const j=+b.dataset.o,q=EX.qs[EX.i];EX.pick[EX.i]=j;EX.res[EX.i]=j===q.a;if(j!==q.a)addMis(q.l,q);exDraw()}};
 exDraw();
+
+/* ===== C++ mock exam ===== */
+let CX=null,cxT=0;
+const cxDraw=()=>{const box=$('cexm');
+ if(!CX){const b=S.best.cexam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(CX.done){const c=CX.res.filter(x=>x).length,pct=Math.round(c/CX.qs.length*100),weak=[...new Set(CX.qs.map((q,i)=>CX.res[i]?null:q.l).filter(Boolean))];
+  const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
+  box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${CX.qs.length} · ${g}</p><p style="color:var(--mute)">${CX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${CX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
+ const q=CX.qs[CX.i],ans=CX.res[CX.i]!==undefined,left=Math.max(0,CX.end-Date.now()),mm=Math.floor(left/60000),ss=Math.floor(left/1000)%60;
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${CX.i+1}/${CX.qs.length}</b><b id="exClock" style="font-size:22px;color:${left<120000?'var(--bad)':'var(--spark)'}">${mm}:${String(ss).padStart(2,'0')}</b></div><p style="color:var(--mute);font-size:14px;margin:8px 0 0">${LN[q.l]}</p><p style="font-weight:600;font-size:17px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${ans?'disabled':''} class="${ans?(j===q.a?'ok':CX.pick[CX.i]===j?'no':''):''}">${o}</button>`).join('')}</div>${ans?`<div class="why">${CX.res[CX.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${CX.i<CX.qs.length-1?'Next · التالي →':'Finish · إنهاء'}</button>`:''}`};
+const cxFinish=up=>{if(CX.done)return;CX.done=true;CX.timeUp=up;clearInterval(cxT);CX.qs.forEach((q,i)=>{if(CX.res[i]===undefined)CX.res[i]=false});const c=CX.res.filter(x=>x).length,pct=Math.round(c/CX.qs.length*100);CX.pct=pct;CX.newBest=S.best.cexam==null||pct>S.best.cexam;if(CX.newBest)S.best.cexam=pct;save();addXP(c*5,'exam');homeStats();cxDraw()};
+$('cexm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...CIDS,...CIDS]).slice(0,12);CX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(cxT);cxT=setInterval(()=>{if(!CX||CX.done)return clearInterval(cxT);if(Date.now()>=CX.end)return cxFinish(true);const c=$('exClock');if(c){const left=CX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);cxDraw();return}
+ if(b.hasAttribute('data-share')){copy(`⚡ C++ Mock Exam: ${CX.pct}% (${CX.res.filter(x=>x).length}/12)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nThink you can beat it? 👉 ${URL0}#cexam`,b);return}
+ if(b.hasAttribute('data-next')){if(CX.i<CX.qs.length-1){CX.i++;cxDraw()}else cxFinish(false);return}
+ if(b.dataset.o!=null&&CX.res[CX.i]===undefined){const j=+b.dataset.o,q=CX.qs[CX.i];CX.pick[CX.i]=j;CX.res[CX.i]=j===q.a;if(j!==q.a)addMis(q.l,q);cxDraw()}};
+cxDraw();
 
 /* ===== sandbox ===== */
 const PV={w:0,r2:2,r5:5,r10:10,bulb:6,e:Infinity},PNM={w:'Wire · سلك',r2:'2 Ω',r5:'5 Ω',r10:'10 Ω',bulb:'💡 Bulb 6 Ω',e:'✕ Remove · إزالة'};
@@ -1073,8 +1596,7 @@ const avatar=(photo,name)=>okPhoto(photo)?`<img class="av" src="${photo}" alt=""
 const homeStats=()=>{const done=LIDS.filter(l=>S.best[l]!=null),tot=done.reduce((s,l)=>s+S.best[l],0),nm=USER&&USER.name;
  $('hHi').innerHTML=nm?bi('Welcome back, '+escH(nm),'أهلاً بعودتك، '+escH(nm)):bi('Welcome','أهلاً بك');
  const lt=S.lastT;$('cont').innerHTML=lt?`<a class="cont" href="#${lt}"><span><span>${bi('Continue where you left off','تابع من حيث توقفت')}</span><b>${bi(PN(lt)[1],PN(lt)[2])}</b></span><span class="go">${bi('Continue','تابع')} →</span></a>`:`<a class="cont" href="#basics"><span><span>${bi('Start here','ابدأ من هنا')}</span><b>${bi('Electrical Engineering · Topic 1','الموضوع الأول')}</b></span><span class="go">${bi('Start','ابدأ')} →</span></a>`;
- const ed=SEQ.filter(t=>S.done[t]).length;
- $('subjL').innerHTML=SUBJ.map(x=>x[3]?`<a class="li" href="#${x[0]}"><span class="tt">${bi(x[1],x[2])}<small>${bi(`${ed}/${SEQ.length} topics understood`,`${ed}/${SEQ.length} مفهومة`)}</small><span class="pbar" style="display:block;margin-top:6px;max-width:240px"><i style="width:${ed/SEQ.length*100}%"></i></span></span><span class="rt">→</span></a>`:`<div class="li off"><span class="tt">${bi(x[1],x[2])}</span><span class="rt">${bi('Coming soon','قريباً')}</span></div>`).join('');
+ $('subjL').innerHTML=SUBJ.map(x=>{if(!x[3])return`<div class="li off"><span class="tt">${bi(x[1],x[2])}</span><span class="rt">${bi('Coming soon','قريباً')}</span></div>`;const sq=SJ[x[0]].seq,ed=sq.filter(t=>S.done[t]).length;return`<a class="li" href="#${x[0]}"><span class="tt">${bi(x[1],x[2])}<small>${bi(`${ed}/${sq.length} topics understood`,`${ed}/${sq.length} مفهومة`)}</small><span class="pbar" style="display:block;margin-top:6px;max-width:240px"><i style="width:${ed/sq.length*100}%"></i></span></span><span class="rt">→</span></a>`}).join('');
  const st=[[bi(LV[lvl()][0],LV[lvl()][1]),bi(`Level ${lvl()+1}`,`المستوى ${lvl()+1}`)],[S.xp,'XP'],['🔥 '+streakNow(),bi('Day streak','أيام متتالية')],[tot,bi('Lesson points /1000','نقاط الدروس')]];
  $('hs').innerHTML=st.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  $('pfStats').innerHTML=st.concat([[S.best.exam!=null?S.best.exam+'%':'—',bi('Best mock exam','أفضل امتحان')],[Object.values(S.daily||{}).filter(d=>d.ok).length,bi('Daily challenges solved','تحديات محلولة')]]).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
@@ -1092,7 +1614,198 @@ $('avFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
  const c=document.createElement('canvas'),z=192;c.width=c.height=z;const m=Math.min(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);
  let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>90000&&q>.4){q-=.15;d=c.toDataURL('image/jpeg',q)}S.photo=d;save();renderMe();toast('Photo updated ✓')}catch(er){toast('Could not read that image')}};
 $('shareAll').onclick=e=>{const tot=LIDS.reduce((s,l)=>s+(S.best[l]||0),0);copy(`⚡ My EE Basics scoreboard\n${LIDS.map(l=>`${LN[l].split(' · ')[0]}: ${S.best[l]!=null?S.best[l]+'/100 '+stars(S.best[l]):'—'}`).join('\n')}\nTotal: ${tot}/1000 · Exam best: ${S.best.exam!=null?S.best.exam+'%':'—'}\nLv ${lvl()+1} ${LV[lvl()][0]} · ${S.xp} XP · 🔥 ${streakNow()}\nCan you beat me? 👉 ${URL0}`,e.target)};
-hooks.home=homeStats;hooks.profile=homeStats;hooks.ee=eeDraw;homeStats();
+hooks.home=homeStats;hooks.profile=homeStats;hooks.ee=eeDraw;hooks.cpp=eeDraw;homeStats();
+
+const n_=n;
+
+/* ===== C++ interactions ===== */
+const hl=src=>String(src).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/(\/\/[^\n]*|\/\*[^\n]*?\*\/|\/\*[^\n]*$|^[^\n]*?\*\/)|(&quot;(?:\\&quot;|[^\n])*?&quot;|'(?:\\.|[^'])')|(#\w+(?:\s*&lt;\w+&gt;)?)|\b(int|double|float|char|bool|long|short|unsigned|signed|return|using|namespace|if|else|while|for|true|false|const|void|START|END|READ|SET|WHILE|DO|PRINT|IF|THEN|ELSE)\b|\b(cout|cin|endl|std|main)\b|\b(\d+(?:\.\d+)?)\b/g,(m,c,s,p,k,f,num)=>c?`<i class="hc">${c}</i>`:s?`<i class="hs">${s}</i>`:p?`<i class="hp">${p}</i>`:k?`<i class="hk">${k}</i>`:f?`<i class="hf">${f}</i>`:`<i class="hn">${num}</i>`);
+const codeHTML=(src,tap)=>src.split('\n').map((l,k)=>`<div class="ln${tap?' tap':''}" data-k="${k}"><span class="no">${k+1}</span><span>${hl(l)||' '}</span></div>`).join('');
+document.querySelectorAll('[data-hl]').forEach(e=>{e.innerHTML=codeHTML(e.dataset.hl)});
+const RMc=RM;
+/* generic tracer */
+const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div class="code">${codeHTML(src)}</div><div><div class="tr-h">Memory · الذاكرة</div><div class="mem"></div><div class="tr-h">Console · الشاشة</div><pre class="con"></pre></div></div><p class="tr-note"></p><div class="tr-ctl"><button data-a="r">⏮</button><button data-a="b">◀</button><button class="btn" data-a="s">Step ▶</button><button data-a="p">▶▶ Run</button></div>`;
+ const lines=[...el.querySelectorAll('.ln')],mem=el.querySelector('.mem'),con=el.querySelector('.con'),note=el.querySelector('.tr-note');
+ const draw=()=>{lines.forEach((l,k)=>l.classList.toggle('cur',i>=0&&steps[i].l===k));const st=i>=0?steps[i]:{v:{},n:'Press Step ▶ to run one line at a time. · اضغط Step لتنفيذ سطر بسطر'},pv=i>0?steps[i-1].v:{};
+  mem.innerHTML=Object.entries(st.v||{}).map(([k,v])=>`<div class="box ${pv[k]!==v[0]&&String(pv[k]&&pv[k][0])!==String(v[0])?'chg':''}"><b>${k}</b><span>${v[0]}</span><small>${v[1]}</small></div>`).join('')||'<span style="color:#6e7681;font-size:13px">empty</span>';
+  con.innerHTML=steps.slice(0,i+1).map(s=>s.o||'').join('').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<span class="cur"></span>';note.innerHTML=st.n||''};
+ el.querySelector('.tr-ctl').onclick=e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;clearInterval(tm);
+  if(k==='r')i=-1;if(k==='b')i=Math.max(-1,i-1);if(k==='s')i=Math.min(steps.length-1,i+1);
+  if(k==='p'){if(i>=steps.length-1)i=-1;tm=setInterval(()=>{if(i>=steps.length-1)return clearInterval(tm);i++;draw()},RMc?50:750)}draw()};draw()};
+
+/* C1 machine cycle */
+{const prog=[['LOAD 7','put 7 in the accumulator'],['ADD 5','add 5 to it'],['MUL 2','multiply by 2'],['STORE [5]','save the result in cell 5'],['HALT','stop']];
+ let st;const reset=()=>{st={pc:0,ir:'—',acc:0,ph:-1,mem5:'—',halt:false};mcDraw()};let tm=0;
+ const mcDraw=()=>{$('mcRam').innerHTML=prog.map((p,k)=>`<div class="${st.ph===0&&st.pc===k||(st.ph>0&&st.cur===k)?'on':''}"><span><small>${k}</small> ${p[0]}</span></div>`).join('')+`<div class="${st.ph===3&&st.cur===3?'on':''}"><span><small>5</small> data</span><b>${st.mem5}</b></div>`;
+  $('mcReg').innerHTML=`<div class="${st.ph===3?'on':''}"><span>PC</span><b>${st.pc}</b></div><div class="${st.ph===0||st.ph===1?'on':''}"><span>IR</span><b>${st.ir}</b></div><div class="${st.ph===2?'on':''}"><span>ACC (ALU)</span><b>${st.acc}</b></div>`;
+  [...$('mcPh').children].forEach((s,k)=>s.classList.toggle('on',k===st.ph));
+  const p=prog[st.cur!=null?st.cur:0];$('mcN').innerHTML=st.halt?'⏹ HALT reached. The program is done: 24 is stored in RAM cell 5. · انتهى البرنامج':st.ph<0?'A tiny program sits in RAM. Press Step ▶ to watch each phase. · برنامج صغير في الذاكرة':['<b>Fetch:</b> copy the instruction at address PC into the instruction register (IR).','<b>Decode:</b> the control unit works out what "'+p[0]+'" means: '+p[1]+'.','<b>Execute:</b> the ALU does the work. ACC is now '+st.acc+'.','<b>Store:</b> results are written back'+(p[0].startsWith('STORE')?' to RAM cell 5':'')+', and PC moves to the next instruction.'][st.ph]};
+ const step=()=>{if(st.halt)return;st.ph=(st.ph+1)%4;if(st.ph===0){st.cur=st.pc;st.ir=prog[st.pc][0]}const op=prog[st.cur][0];
+  if(st.ph===2){if(op.startsWith('LOAD'))st.acc=7;if(op.startsWith('ADD'))st.acc+=5;if(op.startsWith('MUL'))st.acc*=2}
+  if(st.ph===3){if(op.startsWith('STORE'))st.mem5=st.acc;if(op==='HALT'){st.halt=true}else st.pc++}mcDraw()};
+ $('mcStep').parentElement.onclick=e=>{const b=e.target.closest('button');if(!b)return;clearInterval(tm);const a=b.dataset.a;if(a==='r')reset();if(a==='s')step();if(a==='p'){if(st.halt)reset();tm=setInterval(()=>{if(st.halt)return clearInterval(tm);step()},RMc?60:650)}};reset();
+ $('hier').innerHTML=[['Registers','bytes',100,'fastest'],['Cache','KB–MB',80,'very fast'],['RAM','GB',58,'fast'],['SSD / disk','100s GB–TB',30,'slower'],['ROM','MB',45,'fast to read, keeps data']].map(h=>`<div><span style="width:92px;flex:none">${h[0]}</span><i style="width:${h[2]}%"></i><span class="muted" style="white-space:nowrap">${h[1]} · ${h[3]}</span></div>`).join('');
+ const SW=[['Google Chrome','a'],['Windows 11','s'],['A printer driver','s'],['Microsoft Word','a'],['g++ (C++ compiler)','s'],['PUBG Mobile','a'],['Linux','s'],['An antivirus','s'],['Telegram','a'],['Disk cleanup utility','s'],['A banking app','a'],['Android','s'],['Excel','a'],['A graphics card driver','s']];
+ let sq;const sNew=()=>{sq=pick(SW);$('cpSortQ').textContent=sq[0];$('cpSortM').textContent=''};
+ document.querySelectorAll('#p-comp [data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===sq[1];msg('cpSortM',ok,(ok?'⚡ Correct! ':'✗ ')+(sq[1]==='s'?'System software: it runs or manages the computer.':'Application: it does a task for the user.'));score('cpSort',ok);if(ok)setTimeout(sNew,1100)});sNew();showSc('cpSort')}
+
+/* C2 binary */
+{const mkBits=(row,pv,get,set)=>{$(pv).innerHTML=[128,64,32,16,8,4,2,1].map(v=>`<span>${v}</span>`).join('');const draw=()=>{const n=get();$(row).innerHTML=[7,6,5,4,3,2,1,0].map(k=>`<button class="bitb ${n>>k&1?'on':''}" data-k="${k}">${n>>k&1}</button>`).join('')};$(row).onclick=e=>{const b=e.target.closest('.bitb');if(!b)return;set(get()^(1<<+b.dataset.k));draw()};draw();return draw};
+ let bv=65;const bfU=()=>{$('bfD').textContent=bv;const parts=[128,64,32,16,8,4,2,1].filter(v=>bv&v);$('bfSum').textContent=(parts.join(' + ')||'0')+' =';$('bfA').textContent=bv>=32&&bv<127?`ASCII character: '${String.fromCharCode(bv)}'`:bv===0?'all bits off':'(not a printable ASCII character)'};
+ mkBits('bfB','bfP',()=>bv,v=>{bv=v;bfU()});bfU();
+ inp(['dbI'],()=>{let n=Math.floor(Math.abs(n_(($('dbI').value))));if(!isFinite(n)||n>100000){$('dbO').textContent='Enter a whole number up to 100000';return}if(n===0){$('dbO').innerHTML='0 → <b>0</b>';return}const rows=[];let x=n;while(x>0){rows.push([x,Math.floor(x/2),x%2]);x=Math.floor(x/2)}
+  $('dbO').innerHTML=`<table class="mono" style="font-size:14px"><tbody>${rows.map(r=>`<tr><td>${r[0]} ÷ 2</td><td>= ${r[1]}</td><td>remainder <b style="color:var(--e)">${r[2]}</b></td></tr>`).join('')}</tbody></table><p class="mono" style="margin:8px 0 0">Read bottom-up ↑ <b style="font-size:20px;color:var(--e)">${n.toString(2)}</b></p>`});
+ inp(['asI'],()=>{const t=$('asI').value;$('asO').innerHTML=[...t].map(c=>{const k=c.codePointAt(0);return`<div>'${c.replace(/</g,'&lt;')}' → ${k} → ${k<256?bin(k):'(Unicode, more than 1 byte)'}</div>`}).join('')||'—'});
+ let bt=0,tg=0,t0=0,tt=0;const btNew=()=>{tg=1+Math.floor(Math.random()*255);bt=0;t0=Date.now();$('btT').textContent=tg;$('btM').textContent='';btDraw();clearInterval(tt);tt=setInterval(()=>{if(cur!=='binary')return;$('btTime').textContent='⏱ '+Math.floor((Date.now()-t0)/1000)+'s'},500)};
+ const btDraw=mkBits('btB','btP',()=>bt,v=>{bt=v;$('btNow').textContent=`now: ${bt}`;if(bt===tg){clearInterval(tt);const s=Math.round((Date.now()-t0)/1000);msg('btM',1,`⚡ ${tg} = ${bin(tg)} in ${s}s!`);score('cpBit',true);setTimeout(btNew,1600)}});
+ $('btNew').onclick=btNew;btNew();showSc('cpBit')}
+
+/* C3 languages */
+{const LV=[['total = price * qty;','<b>High-level (C++)</b>: reads like English and maths. One line here becomes several machine instructions. · لغة عالية المستوى'],['MOV EAX, [price]\nIMUL EAX, [qty]\nMOV [total], EAX','<b>Assembly</b>: short mnemonics, one per machine instruction. Needs an <b>assembler</b>. · لغة التجميع'],['8B 05 .. 0F AF 05 .. 89 05 ..\n10001011 00000101 ...','<b>Machine code</b>: the raw bytes the CPU runs. Fastest, but almost impossible for humans to read. · لغة الآلة']];
+ const lv=k=>{$('lvC').innerHTML=codeHTML(LV[k][0]);$('lvN').innerHTML=LV[k][1];document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lv===k))};document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>lv(+b.dataset.lv));lv(0);
+ const PP=['You write <b>main.cpp</b> in an editor. This is the <b>source file</b>.','The <b>preprocessor</b> handles lines starting with # — e.g. pastes in &lt;iostream&gt;.','The <b>compiler</b> checks syntax and translates to machine code in an <b>object file</b> (main.o). Syntax errors stop here.','The <b>linker</b> joins your object code with library code (like cout). Missing pieces cause linker errors.','You get <b>main.exe</b> (Windows) or <b>main</b> (Linux): the only file that actually runs.'];
+ let pp=-1;const ppD=()=>{[...$('ppS').children].forEach((s,k)=>s.classList.toggle('on',k<=pp));$('ppN').innerHTML=pp<0?'Press Next ▶ to follow main.cpp through the build. · تابع رحلة الملف':PP[pp]};
+ $('ppS').parentElement.querySelector('.tr-ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;pp=b.dataset.a==='r'?-1:Math.min(4,pp+1);ppD()};ppD();
+ const TQ=[['Translates the whole program before it runs','c'],['Runs one statement at a time','i'],['Turns MOV and ADD into machine code','a'],['Produces a stand-alone .exe file','c'],['Stops at the first error it meets','i'],['Used by C++','c'],['Used by Python','i'],['Reports errors after checking all the code','c'],['No separate executable file','i'],['Used by JavaScript','i'],['Used by Go and Rust','c'],['Translates assembly language','a']];
+ let tq;const tNew=()=>{tq=pick(TQ);$('cpTrQ').textContent=tq[0];$('cpTrM').textContent=''};
+ document.querySelectorAll('#p-langs [data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===tq[1];msg('cpTrM',ok,(ok?'⚡ Right! ':'✗ It\'s the ')+({c:'compiler',i:'interpreter',a:'assembler'}[tq[1]])+'.');score('cpTr',ok);if(ok)setTimeout(tNew,1100)});tNew();showSc('cpTr')}
+
+/* C4 errors */
+{const src='#include <iostream>\nusing namespace std;\nint main() {\n    int a = 8, b = 4, zero = 0;\n    cout << "Sum: " << a + b\n    cout << "Average: " << a + b / 2 << endl;\n    cout << a / zero << endl;\n    return 0;\n}';
+ const BUG={4:['syntax','<b>Syntax error</b>: missing <code>;</code> at the end. The compiler refuses to build. · خطأ نحوي'],5:['logic','<b>Logic error</b>: prints 10, not 6. <code>/</code> runs before <code>+</code>, so write <code>(a + b) / 2</code>. · خطأ منطقي'],6:['runtime','<b>Run-time error</b>: integer division by zero crashes while running. · خطأ وقت التشغيل']};
+ $('bhC').innerHTML=codeHTML(src,true);const found=new Set();$('bhC').onclick=e=>{const l=e.target.closest('.ln');if(!l)return;const k=+l.dataset.k;$('bhC').querySelectorAll('.ln').forEach(x=>x.classList.toggle('sel',x===l));
+  if(BUG[k]){found.add(k);$('bhN').innerHTML=`🐞 ${BUG[k][1]}<br><span class="muted">${found.size}/3 found</span>${found.size===3?' ⚡ All bugs found!':''}`;if(found.size===3&&!S.goals.bug){S.goals.bug=1;save();addXP(15,'bug hunt')}}else $('bhN').innerHTML=`✓ Line ${k+1} is fine. <span class="muted">${found.size}/3 found</span>`};
+ const ST=['Analyse','Design','Code','Test & debug','Document','Maintain'];let op=[];const oNew=()=>{op=[];$('ordC').innerHTML=shuf(ST).map(s=>`<button data-s="${s}">${s}</button>`).join('');$('ordP').textContent='';$('ordM').textContent=''};
+ $('ordC').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const want=ST[op.length];if(b.dataset.s===want){op.push(want);b.disabled=true;b.classList.add('ok');$('ordP').textContent=op.map((s,i)=>`${i+1}.${s}`).join(' → ');if(op.length===6){msg('ordM',1,'⚡ Perfect order!');score('cpOrd',true)}}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');msg('ordM',0,`✗ Not yet. What comes after ${op.length?op[op.length-1]:'the start'}?`);score('cpOrd',false)}};$('ordN').onclick=oNew;oNew();showSc('cpOrd');
+ const ER=[['cout << "Hi" << endl','syntax','Missing ; → syntax error.'],['int mian() {\n    return 0;\n}','linker','No main() exists → the linker can\'t find the entry point.'],['int x = 10, y = 0;\ncout << x / y;','runtime','Builds fine, crashes dividing by zero.'],['double avg = a + b + c / 3;','logic','Only c is divided. Use (a + b + c) / 3.'],['Cout << "Hello";','syntax',"C++ is case-sensitive: 'Cout' was not declared."],['int area = length + width;','logic','Area needs *, not +. It runs but the answer is wrong.'],['cout << "Hello;','syntax','Unclosed string: missing terminating " character.'],['int age;\ncin >> age;  // user types "abc"','runtime','Invalid input at run time: age gets no valid number.'],['if (score > 50)  // pass mark is 50\n    cout << "Pass";','logic','A score of exactly 50 should pass: use >=.']];
+ let eq;const eNew=()=>{eq=pick(ER);$('erC').innerHTML=codeHTML(eq[0]);$('erM').textContent=''};
+ document.querySelectorAll('#p-errors [data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===eq[1];msg('erM',ok,(ok?'⚡ ':'✗ ')+eq[2]);score('cpErr',ok);if(ok)setTimeout(eNew,1500)});eNew();showSc('cpErr')}
+
+/* C5 flowchart */
+{const S0='fill="#161b22" stroke="#8b949e" stroke-width="2"',T=(x,y,t,sz=13)=>`<text x="${x}" y="${y}" fill="#e6edf3" font-size="${sz}" text-anchor="middle" font-family="JetBrains Mono,monospace">${t}</text>`;
+ const A=(d)=>`<path d="${d}" fill="none" stroke="#6e7681" stroke-width="2" marker-end="url(#ah)"/>`;
+ $('fcS').innerHTML=`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6e7681"/></marker></defs>`+
+ A('M180 42V62')+A('M180 98V118')+A('M180 154V172')+A('M180 238V262')+A('M180 298V318')+A('M120 336H60V205H118')+A('M242 205H330V262')+A('M330 298V330')+
+ `<text x="192" y="254" fill="#7ee787" font-size="12">Yes</text><text x="262" y="198" fill="#ff7b72" font-size="12">No</text>`+
+ `<g class="nd" data-n="0"><ellipse cx="180" cy="25" rx="55" ry="17" ${S0}/>${T(180,30,'Start')}</g>`+
+ `<g class="nd" data-n="1"><polygon points="125,62 245,62 235,98 115,98" ${S0}/>${T(180,85,'Read N')}</g>`+
+ `<g class="nd" data-n="2"><rect x="110" y="118" width="140" height="36" rx="3" ${S0}/>${T(180,141,'Sum←0, i←1',12)}</g>`+
+ `<g class="nd" data-n="3"><polygon points="180,172 242,205 180,238 118,205" ${S0}/>${T(180,210,'i ≤ N ?')}</g>`+
+ `<g class="nd" data-n="4"><rect x="110" y="262" width="140" height="36" rx="3" ${S0}/>${T(180,285,'Sum←Sum+i',12)}</g>`+
+ `<g class="nd" data-n="5"><rect x="120" y="318" width="120" height="36" rx="3" ${S0}/>${T(180,341,'i←i+1')}</g>`+
+ `<g class="nd" data-n="6"><polygon points="280,262 400,262 390,298 270,298" ${S0}/>${T(335,285,'Print Sum',12)}</g>`+
+ `<g class="nd" data-n="7"><ellipse cx="330" cy="350" rx="50" ry="17" ${S0}/>${T(330,355,'End')}</g>`;
+ let steps=[],i=-1,tm=0;const build=()=>{const N=+$('fcN').value;$('fcNL').textContent=N;steps=[{n:0},{n:1},{n:2,sum:0,i:1}];let sum=0,k=1;while(true){steps.push({n:3,sum,i:k,c:k<=N});if(k>N)break;sum+=k;steps.push({n:4,sum,i:k});k++;steps.push({n:5,sum,i:k})}steps.push({n:6,sum,i:k,out:sum});steps.push({n:7,sum,i:k});i=-1;draw()};
+ const NOTE=['Begin the algorithm.','Input N from the user.','Initialise: Sum = 0, i = 1.','Decision: is i ≤ N?','Add i to Sum.','Move the counter: i = i + 1.','Output the result.','Stop.'];
+ const draw=()=>{const s=i>=0?steps[i]:null;$('fcS').querySelectorAll('.nd').forEach(g=>g.classList.toggle('on',s&&+g.dataset.n===s.n));
+  $('fcT').innerHTML=steps.slice(0,i+1).filter(x=>x.n===3).map(x=>`<tr><td>${x.i}</td><td><span class="tf ${x.c?'t':'f'}">${x.c}</span></td><td>${x.sum}</td></tr>`).join('');
+  $('fcO').innerHTML=steps.slice(0,i+1).some(x=>x.out!=null)?String(steps.find(x=>x.out!=null).out):'<span class="cur"></span>';
+  $('fcNote').innerHTML=s?NOTE[s.n]+(s.n===3?` i = ${s.i}, N = ${$('fcN').value} → <b>${s.c?'Yes':'No'}</b>`:'')+(s.n===4?` Sum = ${s.sum}`:'')+(s.n===7?` Check: N(N+1)/2 = ${s.sum} ✓`:''):'Pick N, then press Step ▶. · اختر N ثم اضغط Step'};
+ $('fcN').oninput=build;$('fcS').parentElement.parentElement.querySelector('.tr-ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearInterval(tm);const a=b.dataset.a;if(a==='r')i=-1;if(a==='s')i=Math.min(steps.length-1,i+1);if(a==='p'){if(i>=steps.length-1)i=-1;tm=setInterval(()=>{if(i>=steps.length-1)return clearInterval(tm);i++;draw()},RMc?40:550)}draw()};build();
+ const SY=[['Terminal','Start / End','<ellipse cx="100" cy="45" rx="60" ry="22"'],['Input / Output','Read or print data','<polygon points="50,23 170,23 150,67 30,67"'],['Process','Calculation or assignment','<rect x="40" y="23" width="120" height="44" rx="2"'],['Decision','Yes/no question, two exits','<polygon points="100,10 160,45 100,80 40,45"'],['Connector','Joins flow lines','<circle cx="100" cy="45" r="22"']];
+ $('symS').innerHTML=SY.map((s,k)=>{const x=(k%3)*140,y=Math.floor(k/3)*105;return`<g transform="translate(${x},${y}) scale(.7)">${s[2]} fill="#161b22" stroke="#7ee787" stroke-width="2.5"/></g><text x="${x+70}" y="${y+76}" fill="#e6edf3" font-size="13" text-anchor="middle" font-weight="600">${s[0]}</text><text x="${x+70}" y="${y+93}" fill="#8b949e" font-size="11" text-anchor="middle">${s[1]}</text>`}).join('');
+ let sy;const syNew=()=>{sy=pick(SY);$('syQ').innerHTML=`${sy[2]} fill="#161b22" stroke="#7ee787" stroke-width="3"/>`;$('syC').innerHTML=shuf(SY).map(s=>`<button data-v="${s[0]}">${s[0]}</button>`).join('');$('syM').textContent=''};
+ $('syC').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===sy[0];msg('syM',ok,(ok?'⚡ Yes: ':'✗ It\'s the ')+sy[0]+' symbol — '+sy[1].toLowerCase()+'.');score('cpSym',ok);if(ok)setTimeout(syNew,1200)};syNew();showSc('cpSym')}
+
+/* C6 hello */
+{const src='// My first C++ program\n#include <iostream>\nusing namespace std;\nint main()\n{\n    cout << "Hello, World!" << endl;\n    return 0;\n}';
+ const EX=['<b>A comment.</b> The compiler ignores it; it is a note for humans. · تعليق يتجاهله المترجم','<b>Preprocessor directive.</b> Pastes in the input/output library so you can use cout and cin. · يضيف مكتبة الإدخال والإخراج','Lets you write <b>cout</b> instead of <b>std::cout</b>. · يتيح كتابة cout مباشرة','<b>The main function.</b> Every program starts running here. · الدالة الرئيسية: التنفيذ يبدأ هنا','<b>Opening brace.</b> The body of main starts. Every { needs a matching }. · بداية جسم الدالة','<b>Prints</b> Hello, World! on the screen, then <b>endl</b> moves to a new line. Note the ; at the end. · يطبع النص ثم ينتقل لسطر جديد','<b>Ends main</b> and tells the operating system "success" (0). · ينهي البرنامج بنجاح','<b>Closing brace.</b> The body of main ends. · نهاية جسم الدالة'];
+ $('anC').innerHTML=codeHTML(src,true);$('anN').innerHTML='👆 Tap a line. · اضغط على سطر';$('anC').onclick=e=>{const l=e.target.closest('.ln');if(!l)return;$('anC').querySelectorAll('.ln').forEach(x=>x.classList.toggle('sel',x===l));$('anN').innerHTML=EX[+l.dataset.k]};
+ const FX=[['#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hi" << endl\n    return 0;\n}',"error: expected ';' before 'return'",'Add ; after endl on line 4',['Add #include <string>','Change return 0 to return 1']],
+  ['#include <iostream>\nusing namespace std;\nint main() {\n    Cout << "Hi";\n    return 0;\n}',"error: 'Cout' was not declared in this scope",'Write cout in lowercase',['Add a semicolon','Remove using namespace std']],
+  ['using namespace std;\nint main() {\n    cout << "Hi";\n    return 0;\n}',"error: 'cout' was not declared in this scope",'Add #include <iostream> at the top',['Write Cout instead','Add return 1']],
+  ['#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hello;\n    return 0;\n}','error: missing terminating " character','Close the string: "Hello"',['Add another ;','Use cin instead']],
+  ['#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hi";\n    return 0;',"error: expected '}' at end of input",'Add the closing } at the end',['Add #include <cmath>','Delete return 0']],
+  ['#include <iostream.h>\nusing namespace std;\nint main() {\n    cout << "Hi";\n    return 0;\n}','fatal error: iostream.h: No such file or directory','Use #include <iostream> (no .h)',['Add another #include','Rename main to Main']]];
+ let fq;const fNew=()=>{fq=pick(FX);$('fxC').innerHTML=codeHTML(fq[0]);$('fxE').textContent=fq[1];$('fxO').innerHTML=shuf([fq[2],...fq[3]]).map(o=>`<button data-v="${o.replace(/"/g,'&quot;')}" style="text-align:start" class="mono">${o.replace(/</g,'&lt;')}</button>`).join('');$('fxM').textContent=''};
+ $('fxO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===fq[2];msg('fxM',ok,ok?'⚡ Build succeeded! 🟢':'✗ The compiler still complains. Read the message again.');score('cpFix',ok);if(ok)setTimeout(fNew,1400)};fNew();showSc('cpFix')}
+
+/* C7 io */
+{const render=s=>{let o='',i=0;while(i<s.length){if(s[i]==='\\'&&i+1<s.length){const c=s[i+1];o+=c==='n'?'\n':c==='t'?'\t':c==='\\'?'\\':c==='"'?'"':c==='a'?'🔔':'\\'+c;i+=2}else{o+=s[i];i++}}return o};
+ const up=()=>{const raw=$('esI').value;const bad=/(^|[^\\])"/.test(raw.replace(/\\\\/g,''));$('esO').innerHTML=bad?'<span style="color:#ff7b72">error: a bare " ends the string early. Write \\" instead.</span>':render(raw).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'\n<span class="cur"></span>'};
+ $('esI').oninput=up;document.querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const t=$('esI'),p=t.selectionStart??t.value.length;t.value=t.value.slice(0,p)+b.dataset.ins+t.value.slice(t.selectionEnd??p);t.focus();up()});up();
+ $('ciGo').onclick=()=>{const v=$('ciI').value.trim(),n=parseInt(v,10);$('ciO').textContent='Enter your age: ';let k=0;const typ=()=>{if(k<v.length){$('ciO').textContent+=v[k++];setTimeout(typ,RMc?0:120)}else $('ciO').textContent+='\n'+(isNaN(n)?'Next year you will be 1   ← "'+v+'" is not a number, so cin fails and age stays 0':'Next year you will be '+(n+1))};setTimeout(typ,RMc?0:300)};
+ const PO=[r=>{const a=rp(r,[3,7,12]),b=rp(r,[4,5,9]);return{c:`cout << "Sum = " << ${a} + ${b} << endl;`,a:`Sum = ${a+b}`,w:[`Sum = ${a}${b}`,`Sum = ${a} + ${b}`,`"Sum = " ${a+b}`]}},
+  r=>({c:'cout << "A\\tB\\nC";',a:'A    B\nC',w:['A\\tB\\nC','A B C','AB\nC']}),
+  r=>({c:'cout << "Hi" << "There";',a:'HiThere',w:['Hi There','Hi\nThere','"Hi""There"']}),
+  r=>({c:'cout << "Line one\\nLine two";',a:'Line one\nLine two',w:['Line one\\nLine two','Line one Line two','Line oneLine two']}),
+  r=>({c:'cout << "\\"Hi\\"";',a:'"Hi"',w:['\\"Hi\\"','Hi','""Hi""']}),
+  r=>({c:'cout << "C:\\\\Lab1";',a:'C:\\Lab1',w:['C:\\\\Lab1','C:Lab1','C:/Lab1']}),
+  r=>{const x=rp(r,[2,5,8]);return{c:`int x = ${x};\ncout << "x" << x << x * 2;`,a:`x${x}${x*2}`,w:[`x ${x} ${x*2}`,`${x}${x}${x*2}`,`x${x}x * 2`]}},
+  r=>({c:'cout << "A";  // cout << "B";\ncout << "C";',a:'AC',w:['ABC','A\nC','A // B C']})];
+ let pq;const pNew=()=>{pq=pick(PO)(Math.random);$('poC').innerHTML=codeHTML(pq.c);$('poO').innerHTML=shuf([pq.a,...pq.w]).map(o=>`<button style="white-space:pre;font-family:'JetBrains Mono',monospace;text-align:start" data-v="${o.replace(/"/g,'&quot;')}">${o.replace(/</g,'&lt;')}</button>`).join('');$('poM').textContent=''};
+ $('poO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===pq.a;b.classList.add(ok?'ok':'no');msg('poM',ok,ok?'⚡ Exactly!':'✗ Look at the escapes and spaces carefully.');score('cpOut',ok);if(ok)setTimeout(pNew,1300)};pNew();showSc('cpOut')}
+
+/* C8 vars tracer + playground */
+{tracer($('trV'),'// operating with variables\n#include <iostream>\nusing namespace std;\nint main() {\n    int a, b;\n    int result;\n    a = 5;\n    b = 2;\n    a = a + 1;\n    result = a - b;\n    cout << result;\n    return 0;\n}',
+ [{l:4,v:{a:['?','int'],b:['?','int']},n:'Declare <b>a</b> and <b>b</b>. Boxes exist but hold garbage (?) until assigned.'},{l:5,v:{a:['?','int'],b:['?','int'],result:['?','int']},n:'Declare <b>result</b>.'},{l:6,v:{a:[5,'int'],b:['?','int'],result:['?','int']},n:'<b>a = 5</b>: store 5 in a.'},{l:7,v:{a:[5,'int'],b:[2,'int'],result:['?','int']},n:'<b>b = 2</b>.'},{l:8,v:{a:[6,'int'],b:[2,'int'],result:['?','int']},n:'<b>a = a + 1</b>: read a (5), add 1, store 6 back in a. = means "store", not "equals"!'},{l:9,v:{a:[6,'int'],b:[2,'int'],result:[4,'int']},n:'<b>result = a − b</b> = 6 − 2 = 4.'},{l:10,v:{a:[6,'int'],b:[2,'int'],result:[4,'int']},o:'4',n:'Print result.'},{l:11,v:{a:[6,'int'],b:[2,'int'],result:[4,'int']},n:'return 0: done ✓'}]);
+ inp(['arA','arB','arT'],()=>{const t=$('arT').value,a=n_($('arA').value),b=n_($('arB').value);if(!isFinite(a)||!isFinite(b)){$('arO').textContent='Enter two numbers';return}const A=t==='int'?Math.trunc(a):a,Bv=t==='int'?Math.trunc(b):b;
+  const rows=[['a + b',A+Bv],['a - b',A-Bv],['a * b',A*Bv],['a / b',Bv===0?(t==='int'?'💥 crash: division by zero':(A===0?'nan':(A>0?'inf':'-inf'))):(t==='int'?Math.trunc(A/Bv):+(A/Bv).toFixed(6))],['a % b',t==='double'?'⛔ error: % needs integers':Bv===0?'💥 crash':A%Bv]];
+  $('arO').innerHTML=`<div style="color:var(--mute);font-size:13px">${t} a = ${A}, b = ${Bv};</div>`+rows.map(r=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${r[0]}</span><b style="color:var(--e)">${r[1]}</b></div>`).join('')+(t==='int'&&Bv&&A%Bv?`<p style="font-size:14px;color:var(--mute);margin:8px 0 0">Real answer ${+(A/Bv).toFixed(4)}, but int ÷ int drops the decimals → ${Math.trunc(A/Bv)}</p>`:'')});
+ const AQ=[()=>{const a=rnd(7,30),b=rnd(2,6);return{c:`int a = ${a}, b = ${b};\ncout << a / b;`,a:String(Math.trunc(a/b)),w:[String(+(a/b).toFixed(2)),String(a%b),String(Math.trunc(a/b)+1)]}},()=>{const a=rnd(7,30),b=rnd(2,6);return{c:`int a = ${a}, b = ${b};\ncout << a % b;`,a:String(a%b),w:[String(Math.trunc(a/b)),String(b),String((a%b+1)%b===a%b?a%b+2:(a%b+1))]}},()=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,4);return{c:`cout << ${a} + ${b} * ${c};`,a:String(a+b*c),w:[String((a+b)*c),String(a*b+c),String(a+b+c)]}},()=>{const a=rnd(10,40);return{c:`double x = ${a} / 4;\ncout << x;`,a:String(Math.trunc(a/4)),w:[String(a/4),String(a%4),String(Math.round(a/4)+1)]}},()=>{const a=rnd(10,40);return{c:`double x = ${a} / 4.0;\ncout << x;`,a:String(a/4),w:[String(Math.trunc(a/4)),String(a%4),String(a*4)]}}];
+ let aq;const aNew=()=>{aq=pick(AQ)();$('aqC').innerHTML=codeHTML(aq.c);$('aqO').innerHTML=shuf([aq.a,...[...new Set(aq.w)].filter(x=>x!==aq.a)]).map(o=>`<button data-v="${o}" class="mono">${o}</button>`).join('');$('aqM').textContent=''};
+ $('aqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===aq.a;b.classList.add(ok?'ok':'no');msg('aqM',ok,ok?'⚡ Correct!':`✗ Answer: ${aq.a}. Remember: int ÷ int drops decimals, % is the remainder, * before +.`);score('cpAr',ok);setTimeout(aNew,ok?1100:2600)};aNew();showSc('cpAr')}
+
+/* C9 incdec */
+{const v=x=>({x:[x,'int']});tracer($('trI'),'int x = 5;\ncout << "Initial value: " << x << endl;\ncout << "Post-Increment: " << x++ << endl;\ncout << "After Post-Increment: " << x << endl;\ncout << "Pre-Increment: " << ++x << endl;\ncout << "Post-Decrement: " << x-- << endl;\ncout << "After Post-Decrement: " << x << endl;\ncout << "Pre-Decrement: " << --x << endl;',
+ [{l:0,v:v(5),n:'x starts at 5.'},{l:1,v:v(5),o:'Initial value: 5\n',n:'Print x.'},{l:2,v:v(6),o:'Post-Increment: 5\n',n:'<b>x++</b>: prints the OLD value 5, <i>then</i> x becomes 6.'},{l:3,v:v(6),o:'After Post-Increment: 6\n',n:'Now we can see x is 6.'},{l:4,v:v(7),o:'Pre-Increment: 7\n',n:'<b>++x</b>: x becomes 7 FIRST, then prints 7.'},{l:5,v:v(6),o:'Post-Decrement: 7\n',n:'<b>x--</b>: prints 7, then x becomes 6.'},{l:6,v:v(6),o:'After Post-Decrement: 6\n',n:'x is 6.'},{l:7,v:v(5),o:'Pre-Decrement: 5\n',n:'<b>--x</b>: x becomes 5 first, then prints 5.'}]);
+ const IQ=['x++','++x','x--','--x'];let iq;const iNew=()=>{const x=rnd(2,12),op=pick(IQ),inc=op.includes('+')?1:-1,pre=op[0]!=='x',y=pre?x+inc:x,nx=x+inc;iq={a:`y = ${y}, x = ${nx}`};
+  $('idC').innerHTML=codeHTML(`int x = ${x};\nint y = ${op};`);$('idO').innerHTML=shuf([iq.a,`y = ${pre?x:x+inc}, x = ${nx}`,`y = ${y}, x = ${x}`,`y = ${nx}, x = ${x}`].filter((o,i,a)=>a.indexOf(o)===i)).map(o=>`<button data-v="${o}" class="mono">${o}</button>`).join('');$('idM').textContent=''};
+ $('idO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===iq.a;b.classList.add(ok?'ok':'no');msg('idM',ok,ok?'⚡ Nailed it!':`✗ ${iq.a}. Pre: change then use. Post: use then change.`);score('cpId',ok);setTimeout(iNew,ok?1100:2600)};iNew();showSc('cpId')}
+
+/* C10 logic */
+{const C=[['x > 5',x=>x>5],['x < 10',x=>x<10],['x > 5 && x < 10',x=>x>5&&x<10],['x < 5 || x > 10',x=>x<5||x>10],['!(x == 10)',x=>!(x==10)],['x == 8',x=>x==8],['x != 8',x=>x!=8],['x >= 10',x=>x>=10]];
+ const lg=()=>{const x=+$('lgX').value;$('lgXL').textContent=x;let s='';for(let k=0;k<=15;k++){const X=20+k*25;s+=`<rect x="${X-11}" y="14" width="22" height="18" rx="4" fill="${k>5&&k<10?'#13201a':k<5||k>10?'#2a1d10':'#161b22'}"/><text x="${X}" y="52" fill="${k===x?'#ffa657':'#8b949e'}" font-size="12" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="${k===x?700:400}">${k}</text>`}
+  s+=`<path d="M${20+x*25} 6l-6 -6h12z" fill="#ffa657" transform="translate(0,6)"/><text x="160" y="68" fill="#7ee787" font-size="10">green: 5 &lt; x &lt; 10</text><text x="300" y="68" fill="#ffa657" font-size="10">orange: x &lt; 5 or x &gt; 10</text>`;$('lgS').innerHTML=s;
+  $('lgL').innerHTML=C.map(c=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #30363d"><span>${c[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span><span class="tf ${c[1](x)?'t':'f'}">${c[1](x)}</span></div>`).join('')};
+ $('lgX').oninput=lg;lg();
+ $('ttB').innerHTML=[[1,1],[1,0],[0,1],[0,0]].map(([a,b])=>`<tr><td>${!!a}</td><td>${!!b}</td>${[a&&b,a||b,!a].map(v=>`<td><span class="tf ${v?'t':'f'}">${!!v}</span></td>`).join('')}</tr>`).join('');
+ const TF=[(a,b)=>[`a > b`,a>b],(a,b)=>[`a == b`,a==b],(a,b)=>[`a != b`,a!=b],(a,b)=>[`a <= b`,a<=b],(a,b)=>[`a > 5 && b < 10`,a>5&&b<10],(a,b)=>[`a < 3 || b > 7`,a<3||b>7],(a,b)=>[`!(a == b)`,!(a==b)],(a,b)=>[`a % 2 == 0`,a%2==0],(a,b)=>[`!(a > b) && b > 0`,!(a>b)&&b>0],(a,b)=>[`a >= b || a == 0`,a>=b||a==0]];
+ let tfq,run=false,end=0,pts=0,combo=0,tt=0;const tfNew=()=>{const a=rnd(0,12),b=rnd(0,12),q=pick(TF)(a,b);tfq={a,b,q:q[0],v:q[1]};$('tfV').textContent=`int a = ${a}, b = ${b};`;$('tfQ').textContent=q[0]};
+ const tfTick=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));$('tfT').textContent='⏱ '+left+'s';if(left<=0){run=false;clearInterval(tt);const best=S.best.ctf||0;if(pts>best){S.best.ctf=pts;save()}$('tfQ').textContent='Time!';$('tfV').textContent='';msg('tfM',1,`⚡ ${pts} points${pts>best?' — new best!':''} (best ${Math.max(best,pts)})`);addXP(Math.round(pts/4),'rush');$('tfGo').hidden=false}};
+ $('tfGo').onclick=()=>{run=true;pts=0;combo=0;end=Date.now()+30000;$('tfP').textContent='';$('tfM').textContent='';$('tfGo').hidden=true;tfNew();clearInterval(tt);tt=setInterval(tfTick,250);tfTick()};
+ document.querySelectorAll('#p-logic [data-v]').forEach(b=>b.onclick=()=>{if(!run)return;const ok=(b.dataset.v==='1')===tfq.v;if(ok){combo++;pts+=10*Math.min(5,combo)}else combo=0;$('tfP').textContent=`${pts} pts · combo ×${Math.min(5,Math.max(1,combo))}`;msg('tfM',ok,ok?'✓':`✗ ${tfq.q} is ${tfq.v}`);score('cpTf',ok);tfNew()});
+ $('tfT').textContent=S.best.ctf?`Best: ${S.best.ctf}`:'';showSc('cpTf')}
+
+/* C11 bitwise */
+{let A=12,Bb=10,op='&';const OPS=[['&','AND'],['|','OR'],['^','XOR'],['~','NOT'],['<<','<< 1'],['>>','>> 1']];
+ $('bwOp').innerHTML=OPS.map(o=>`<button data-o="${o[0]}" aria-pressed="${o[0]===op}" class="mono">${o[1].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</button>`).join('');
+ const row=(id,n,click)=>{$(id).innerHTML=[7,6,5,4,3,2,1,0].map(k=>`<${click?'button':'span'} class="bitb ${n>>k&1?'on':''}" data-k="${k}">${n>>k&1}</${click?'button':'span'}>`).join('')};
+ const bw=()=>{const un=op==='~'||op==='<<'||op==='>>';$('bwBw').style.display=un?'none':'';const R=(op==='&'?A&Bb:op==='|'?A|Bb:op==='^'?A^Bb:op==='~'?~A&255:op==='<<'?(A<<1)&255:A>>1);
+  row('bwA',A,1);row('bwB',Bb,1);row('bwR',R,0);$('bwAd').textContent=A;$('bwBd').textContent=Bb;$('bwRl').textContent=`A ${op}${un?(op==='~'?'':' 1'):' B'} = ${R}`.replace('A ~','~A');
+  $('bwN').innerHTML={'&':'1 only where <b>both</b> bits are 1. Used as a <b>mask</b> to pick bits.','|':'1 where <b>either</b> bit is 1. Used to <b>turn bits on</b> (set flags).','^':'1 where the bits <b>differ</b>. Used to <b>toggle</b> bits and in encryption.','~':`Flips every bit. Shown as 8 bits (unsigned char); for a normal int, ~${A} = ${~A}.`,'<<':`Shift left by 1 = × 2. ${A} × 2 = ${A*2}${A*2>255?' (the top bit falls off in 8 bits)':''}.`,'>>':`Shift right by 1 = ÷ 2 (decimals dropped). ${A} ÷ 2 = ${A>>1}.`}[op]};
+ $('bwA').onclick=e=>{const b=e.target.closest('.bitb');if(!b)return;A^=1<<+b.dataset.k;bw()};$('bwB').onclick=e=>{const b=e.target.closest('.bitb');if(!b)return;Bb^=1<<+b.dataset.k;bw()};
+ $('bwOp').onclick=e=>{const b=e.target.closest('button');if(!b)return;op=b.dataset.o;$('bwOp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));bw()};bw();
+ inp(['xoM','xoK'],()=>{const m=$('xoM').value,k=Math.max(0,Math.min(255,parseInt($('xoK').value,10)||0)),enc=[...m].map(c=>(c.charCodeAt(0)&255)^k);
+  $('xoO').innerHTML=`<div>message: ${[...m].map(c=>bin(c.charCodeAt(0))).join(' ')}</div><div>key:&nbsp;&nbsp;&nbsp;&nbsp; ${bin(k)} (${k})</div><div style="color:#ffa657">XOR →&nbsp;&nbsp; ${enc.map(x=>bin(x)).join(' ')}</div><div>scrambled: <b style="color:#ffa657">${enc.map(x=>x>=33&&x<127?String.fromCharCode(x):'·').join('').replace(/</g,'&lt;')}</b></div><div style="color:#7ee787">XOR again → <b>${enc.map(x=>String.fromCharCode(x^k)).join('').replace(/</g,'&lt;')}</b> ✓</div>`});
+ const BQ=[()=>{const a=rnd(1,15),b=rnd(1,15);return[`${a} & ${b}`,a&b,`${bin(a,4)} & ${bin(b,4)}`]},()=>{const a=rnd(1,15),b=rnd(1,15);return[`${a} | ${b}`,a|b,`${bin(a,4)} | ${bin(b,4)}`]},()=>{const a=rnd(1,15),b=rnd(1,15);return[`${a} ^ ${b}`,a^b,`${bin(a,4)} ^ ${bin(b,4)}`]},()=>{const a=rnd(1,12),n=rnd(1,3);return[`${a} << ${n}`,a<<n,`${bin(a,4)} shifted left ${n}`]},()=>{const a=rnd(8,60),n=rnd(1,2);return[`${a} >> ${n}`,a>>n,`${bin(a,6)} shifted right ${n}`]}];
+ let bq;const bNew=()=>{const q=pick(BQ)();bq=q;$('bqQ').textContent=q[0]+' = ?';$('bqH').textContent='hint: '+q[2];const w=new Set([q[1]]);while(w.size<4)w.add(Math.max(0,q[1]+rnd(-6,6)));$('bqO').innerHTML=shuf([...w]).map(o=>`<button data-v="${o}" class="mono">${o}</button>`).join('');$('bqM').textContent=''};
+ $('bqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.v===bq[1];b.classList.add(ok?'ok':'no');msg('bqM',ok,ok?'⚡ Bit-perfect!':`✗ ${bq[0]} = ${bq[1]}`);score('cpBw',ok);setTimeout(bNew,ok?1000:2200)};bNew();showSc('cpBw')}
+
+/* C flashcards */
+{const CF=[['Program','A set of step-by-step instructions for a computer'],['Machine cycle','Fetch → Decode → Execute → Store'],['RAM','Main memory: fast, volatile, holds running programs'],['ALU','Does arithmetic and logic inside the CPU'],['Bit / byte','0 or 1 / 8 bits = 256 values'],['13 in binary','1101'],["ASCII 'A'",'65 (a = 97, space = 32)'],['Compiler','Translates the whole program → executable'],['Interpreter','Runs one statement at a time'],['Assembler','Assembly → machine code'],['Linker','Joins object code + libraries → .exe'],['Logic error','Runs but gives a wrong answer'],['Algorithm','Finite, definite steps that solve a problem'],['Diamond symbol','Decision: Yes / No'],['Parallelogram','Input / output'],['#include <iostream>','Gives cin and cout'],['int main()','Where every program starts'],['\\n  \\t  \\\\  \\"','new line, tab, backslash, quote'],['cout << / cin >>','insertion (print) / extraction (read)'],['int ÷ int','Drops the decimals: 7 / 2 = 3'],['%','Remainder: 7 % 2 = 1 (integers only)'],['x++ vs ++x','use then add / add then use'],['== vs =','compare / assign'],['&& / || / !','both / at least one / flip'],['5 & 3, 5 | 3, 5 ^ 3','1, 7, 6'],['x << 1 / x >> 1','× 2 / ÷ 2']];
+ let o=CF.map((_,i)=>i);const d=()=>{$('cfs').innerHTML=o.map(i=>`<button data-i="${i}"><b class="mono">${CF[i][0].replace(/</g,'&lt;')}</b><span>?</span></button>`).join('')};
+ $('cfs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('span').textContent=on?CF[+b.dataset.i][1]:'?'};
+ $('cfShuf').onclick=()=>{o=shuf(o);d()};$('cfAll').onclick=()=>{const all=[...$('cfs').children],on=!all.every(b=>b.classList.contains('on'));all.forEach(b=>{b.classList.toggle('on',on);b.querySelector('span').textContent=on?CF[+b.dataset.i][1]:'?'})};d()}
+
+/* C output arcade */
+{const G=[()=>{const a=rnd(7,30),b=rnd(2,6);return[`int a = ${a}, b = ${b};\ncout << a / b;`,String(Math.trunc(a/b)),[String(+(a/b).toFixed(2)),String(a%b)]]},()=>{const a=rnd(7,30),b=rnd(3,7);return[`cout << ${a} % ${b};`,String(a%b),[String(Math.trunc(a/b)),String(b-a%b||b)]]},
+ ()=>{const x=rnd(2,9);return[`int x = ${x};\ncout << x++ << " " << x;`,`${x} ${x+1}`,[`${x+1} ${x+1}`,`${x} ${x}`]]},()=>{const x=rnd(2,9);return[`int x = ${x};\ncout << ++x << " " << x;`,`${x+1} ${x+1}`,[`${x} ${x+1}`,`${x+1} ${x}`]]},
+ ()=>{const a=rnd(1,15),b=rnd(1,15);return[`cout << (${a} & ${b});`,String(a&b),[String(a|b),String(a^b)]]},()=>{const a=rnd(1,15),b=rnd(1,15);return[`cout << (${a} ^ ${b});`,String(a^b),[String(a|b),String(a&b)]]},
+ ()=>{const a=rnd(1,10);return[`cout << (${a} << 2);`,String(a<<2),[String(a>>2),String(a*2)]]},()=>{const a=rnd(1,20),b=rnd(1,20);return[`cout << (${a} > ${b});`,a>b?'1':'0',['true','false']]},
+ ()=>{const x=rnd(0,15);return[`int x = ${x};\ncout << (x > 5 && x < 10);`,x>5&&x<10?'1':'0',[x>5&&x<10?'0':'1','true']]},()=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,4);return[`cout << ${a} + ${b} * ${c};`,String(a+b*c),[String((a+b)*c),String(a*b+c)]]},
+ ()=>[`cout << "A\\nB";`,'A\nB',['A\\nB','AB']],()=>[`cout << "Hi" << "!";`,'Hi!',['Hi !','"Hi""!"']],()=>{const a=rnd(10,40);return[`double d = ${a} / 4;\ncout << d;`,String(Math.trunc(a/4)),[String(a/4),String(a%4)]]}];
+ let st=null,tm=0;const box=$('arc');
+ const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:20px 0"><div class="mono" style="font-size:40px;color:#7ee787">&gt;_</div><p style="font-size:18px;font-weight:700;margin:6px 0">Output arcade</p><p class="muted" style="margin:0 0 14px">Best: <b class="mono" style="color:#ffa657">${S.best.carc||0}</b></p><button class="btn" data-go style="background:#7ee787;color:#0d1117">Insert coin ▶</button></div>`};
+ const q=()=>{const g=pick(G)();st.q={c:g[0],a:g[1],o:shuf([g[1],...[...new Set(g[2])].filter(x=>x!==g[1])])};draw()};
+ const draw=()=>{const left=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between" class="mono"><span>⏱ <b id="arT" style="color:${left<10?'#ff7b72':'#ffa657'}">${left}</b>s</span><span>score <b style="color:#7ee787">${st.pts}</b></span><span>combo <b style="color:#ffa657">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><div class="code">${codeHTML(st.q.c)}</div><div class="opts">${st.q.o.map((o,i)=>`<button data-i="${i}" style="white-space:pre;font-family:'JetBrains Mono',monospace">${o.replace(/</g,'&lt;')}</button>`).join('')}</div><p class="tr-note" id="arF">${st.fb||''}</p>`};
+ const over=()=>{clearInterval(tm);const best=S.best.carc||0,nb=st.pts>best;if(nb){S.best.carc=st.pts;save()}addXP(Math.round(st.pts/5),'arcade');
+  box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="mono" style="color:#8b949e;margin:0">GAME OVER</p><div class="mono big" style="font-size:56px;color:#7ee787">${st.pts}</div><p style="margin:0">${st.right} right · ${st.wrong} wrong${nb?' · <b style="color:#ffa657">new best!</b>':''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share style="background:#7ee787;color:#0d1117">Share score</button><button class="btn g" data-go>Play again</button></div></div>`;st.done=true};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-go')){st={pts:0,combo:0,right:0,wrong:0,end:Date.now()+60000};q();clearInterval(tm);tm=setInterval(()=>{if(!st||st.done)return clearInterval(tm);if(Date.now()>=st.end)return over();const t=$('arT');if(t){const l=Math.ceil((st.end-Date.now())/1000);t.textContent=l;if(l<10)t.style.color='#ff7b72'}},250);return}
+  if(b.hasAttribute('data-share')){copy(`>_ C++ Output Arcade: ${st.pts} points (${st.right} right)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#cpredict`,b);return}
+  if(b.dataset.i!=null&&st&&!st.done){const ok=st.q.o[+b.dataset.i]===st.q.a;if(ok){st.combo++;st.pts+=10*Math.min(5,st.combo);st.right++;st.fb='✓ +'+10*Math.min(5,st.combo)}else{st.combo=0;st.wrong++;st.fb='✗ it printed '+st.q.a.replace(/\n/g,'⏎');addMis('quiz',{q:'What does this print? '+st.q.c.replace(/\n/g,' '),o:st.q.o,a:st.q.o.indexOf(st.q.a),why:'Output: '+st.q.a})}q()}};
+ idle();hooks.cpredict=()=>{if(!st||st.done)idle()}}
 
 const AR=/[؀-ۿ]/;
 const splitBi=root=>{if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,option,.bi,.ba,.be'))return 2;const t=n.nodeValue;return t.indexOf(' · ')>=0&&AR.test(t)?1:2}});const ns=[];while(w.nextNode())ns.push(w.currentNode);
@@ -1101,7 +1814,7 @@ const splitBi=root=>{if(!root||root.nodeType!==1)return;const w=document.createT
 let spT=0;new MutationObserver(ms=>{if(spT)return;spT=requestAnimationFrame(()=>{spT=0;splitBi(document.body)})}).observe(document.body,{childList:true,subtree:true});
 splitBi(document.body);document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>splitBi(document.body)));
 hooks._any=stopSpeak;
-window.EEB={S:()=>S,saveLocal:save,lvl,LV,LIDS,LN,streakNow,toast,copy,push:null,onPage:null,setUser:u=>{USER=u;homeStats()},signOut:null,refresh:()=>{xpUI();boxes.forEach(b=>b.checked=!!S.done[b.dataset.s]);prog();homeStats();qDraw();if(cur==='mistakes')misDraw();if(cur==='daily')dlyDraw();if(cur==='sandbox')sbDraw()}};
+window.EEB={S:()=>S,saveLocal:save,lvl,LV,LIDS,ELIDS,LN,streakNow,toast,copy,push:null,onPage:null,setUser:u=>{USER=u;homeStats()},signOut:null,refresh:()=>{xpUI();boxes.forEach(b=>b.checked=!!S.done[b.dataset.s]);prog();homeStats();qDraw();if(cur==='mistakes')misDraw();if(cur==='daily')dlyDraw();if(cur==='sandbox')sbDraw()}};
 go();
 }
 </script>
@@ -1125,8 +1838,8 @@ const emsg=e=>ERR[e&&e.code]||(e&&e.code==='permission-denied'?'Permission denie
 
 /* ---- sync ---- */
 const okP=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p)&&p.length<120000;
-const pubData=()=>{const S=E.S(),best={};E.LIDS.forEach(l=>{if(S.best[l]!=null)best[l]=S.best[l]|0});const total=Object.values(best).reduce((a,b)=>a+b,0);
- return{name:prof.name,xp:Math.round(S.xp||0),lvl:E.lvl()+1,streak:S.streak|0,last:S.last||'',best,total,exam:S.best.exam!=null?S.best.exam|0:-1,friends:prof.friends||[],photo:okP(S.photo)?S.photo:'',updated:serverTimestamp()}};
+const pubData=()=>{const S=E.S(),best={};E.LIDS.forEach(l=>{if(S.best[l]!=null)best[l]=S.best[l]|0});const total=E.ELIDS.reduce((a,l)=>a+(best[l]||0),0),all=Object.values(best).reduce((a,b)=>a+b,0);
+ return{name:prof.name,xp:Math.round(S.xp||0),lvl:E.lvl()+1,streak:S.streak|0,last:S.last||'',best,total,all,exam:S.best.exam!=null?S.best.exam|0:-1,friends:prof.friends||[],photo:okP(S.photo)?S.photo:'',updated:serverTimestamp()}};
 const privData=()=>{const S=E.S();return{done:S.done||{},q:S.q||{},mis:(S.mis||[]).slice(0,60),daily:S.daily||{},goals:S.goals||{},sc:S.sc||{},updated:serverTimestamp()}};
 let pushT=0;const pushNow=async()=>{if(!me||!prof||!prof.name)return;try{await Promise.all([setDoc(doc(db,'users',me.uid),pubData()),setDoc(doc(db,'users',me.uid,'private','data'),privData())])}catch(e){console.warn('sync',e)}};
 E.push=()=>{if(!me||!prof||!prof.name)return;clearTimeout(pushT);pushT=setTimeout(pushNow,4000)};
@@ -1169,15 +1882,15 @@ const vName=(err='')=>{box.innerHTML=head(`<h3 style="margin-top:0">Pick a usern
   $('nErr').textContent='…';try{await setDoc(doc(db,'usernames',n),{uid:me.uid})}catch(e){let mine=false;try{const x=await getDoc(doc(db,'usernames',n));mine=x.exists()&&x.data().uid===me.uid}catch(_){}if(!mine){$('nErr').textContent=e.code==='permission-denied'?'That name is taken, try another · الاسم مأخوذ':emsg(e);return}}
   prof={name:n,friends:[]};try{await pushNow();E.setUser({name:n});E.toast('⚡ Welcome, '+esc(n)+'!');vMain()}catch(e){$('nErr').textContent=emsg(e)}}};
 
-const row=(u,i,mine)=>{const st=liveStreak(u.streak,u.last);return`<tr class="${u.id===me.uid?'me':''}"><td class="rk">${i+1}</td><td style="display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;flex:none;border-radius:50%;overflow:hidden">${okP(u.photo)?`<img class="av" src="${u.photo}" alt="">`:`<span class="av" style="font-size:14px">${esc((u.name||'?')[0].toUpperCase())}</span>`}</span><span><span class="nm">${esc(u.name)}</span><br><span style="font-size:12px;color:var(--mute)">Lv ${u.lvl|0} ${esc((E.LV[(u.lvl|0)-1]||E.LV[0])[0])}</span></span></td><td>${u.xp|0}</td><td>🔥 ${st}</td><td>${u.total|0}</td><td>${u.exam>=0?u.exam+'%':'—'}</td>${mine?`<td>${u.id!==me.uid?`<button class="x" data-rm="${esc(u.id)}" aria-label="Remove friend">✕</button>`:''}</td>`:''}</tr>`};
-const table=(rows,mine)=>`<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Name · الاسم</th><th>XP</th><th>Streak</th><th>Lessons /1000</th><th>Exam</th>${mine?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>`;
+const row=(u,i,mine)=>{const st=liveStreak(u.streak,u.last);return`<tr class="${u.id===me.uid?'me':''}"><td class="rk">${i+1}</td><td style="display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;flex:none;border-radius:50%;overflow:hidden">${okP(u.photo)?`<img class="av" src="${u.photo}" alt="">`:`<span class="av" style="font-size:14px">${esc((u.name||'?')[0].toUpperCase())}</span>`}</span><span><span class="nm">${esc(u.name)}</span><br><span style="font-size:12px;color:var(--mute)">Lv ${u.lvl|0} ${esc((E.LV[(u.lvl|0)-1]||E.LV[0])[0])}</span></span></td><td>${u.xp|0}</td><td>🔥 ${st}</td><td>${(u.all??u.total)|0}</td><td>${u.exam>=0?u.exam+'%':'—'}</td>${mine?`<td>${u.id!==me.uid?`<button class="x" data-rm="${esc(u.id)}" aria-label="Remove friend">✕</button>`:''}</td>`:''}</tr>`};
+const table=(rows,mine)=>`<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Name · الاسم</th><th>XP</th><th>Streak</th><th>Lesson pts</th><th>Exam</th>${mine?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>`;
 
 const vMain=async()=>{const S=E.S();
  box.innerHTML=head(`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><p style="margin:0;color:var(--mute);font-size:14px">Signed in as · مسجّل باسم</p><p style="margin:0;font-size:26px;font-weight:800;color:var(--e)">@${esc(prof.name)}</p><p style="margin:0;font-size:14px;color:var(--mute)">Lv ${E.lvl()+1} · ${S.xp} XP · 🔥 ${E.streakNow()} · progress synced ☁️</p></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="inv">Invite friends · ادعُ أصدقاءك</button><button class="btn g" id="out">Sign out · خروج</button></div></div>`)+
  head(`<h3 style="margin-top:0">Add a friend · أضف صديقاً</h3><form id="fF" style="display:flex;gap:8px;flex-wrap:wrap"><input id="fI" placeholder="their username · اسم المستخدم" autocapitalize="none" autocomplete="off" style="flex:1;min-width:180px;margin:0"><button class="btn">Add · أضف</button></form><p class="err" id="fErr"></p>`)+
  head(`<h3 style="margin-top:0">Friends leaderboard · ترتيب الأصدقاء</h3><div id="fL">Loading… · جارٍ التحميل</div>`)+
- head(`<h3 style="margin-top:0">Everyone · الجميع</h3><div class="tabs"><button class="btn ${board==='xp'?'':'g'}" data-b="xp">Top XP</button><button class="btn ${board==='total'?'':'g'}" data-b="total">Top lesson points</button><button class="btn ${board==='streak'?'':'g'}" data-b="streak">Top streaks</button></div><div id="gL">Loading… · جارٍ التحميل</div>`);
+ head(`<h3 style="margin-top:0">Everyone · الجميع</h3><div class="tabs"><button class="btn ${board==='xp'?'':'g'}" data-b="xp">Top XP</button><button class="btn ${board==='all'?'':'g'}" data-b="all">Top lesson points</button><button class="btn ${board==='streak'?'':'g'}" data-b="streak">Top streaks</button></div><div id="gL">Loading… · جارٍ التحميل</div>`);
  $('out').onclick=async()=>{await pushNow();A.signOut(auth)};
  $('inv').onclick=e=>E.copy(`⚡ Join me on EE Basics, the interactive Electrical Engineering study guide!\nAdd me as a friend: ${prof.name}\n👉 ${location.href.split('#')[0]}#friends`,e.target);
  $('fF').onsubmit=async ev=>{ev.preventDefault();const n=$('fI').value.trim().toLowerCase().replace(/^@/,'');if(!n)return;$('fErr').textContent='…';
@@ -1188,7 +1901,7 @@ const vMain=async()=>{const S=E.S();
  $('fL').onclick=async e=>{const b=e.target.closest('[data-rm]');if(!b)return;const id=b.dataset.rm;try{await updateDoc(doc(db,'users',me.uid),{friends:arrayRemove(id)});prof.friends=prof.friends.filter(x=>x!==id);loadFriends()}catch(er){E.toast(emsg(er))}};
  loadFriends();loadGlobal()};
 const loadFriends=async()=>{const el=$('fL');if(!el)return;await pushNow();const ids=[me.uid,...(prof.friends||[])];
- try{const ds=await Promise.all(ids.map(id=>getDoc(doc(db,'users',id))));const us=ds.filter(d=>d.exists()).map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.total|0)-(a.total|0)||(b.xp|0)-(a.xp|0));
+ try{const ds=await Promise.all(ids.map(id=>getDoc(doc(db,'users',id))));const us=ds.filter(d=>d.exists()).map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.all??b.total)|0)-((a.all??a.total)|0)||(b.xp|0)-(a.xp|0));
   el.innerHTML=(us.length<2?'<p style="color:var(--mute);margin:0 0 8px">No friends yet. Add classmates by username or tap Invite. · لا يوجد أصدقاء بعد</p>':'')+table(us.map((u,i)=>row(u,i,true)).join(''),true)}catch(e){el.textContent=emsg(e)}};
 const loadGlobal=async()=>{const el=$('gL');if(!el)return;el.textContent='Loading…';
  try{const qs=await getDocs(query(collection(db,'users'),orderBy(board,'desc'),limit(50)));let us=qs.docs.map(d=>({id:d.id,...d.data()}));
