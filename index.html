@@ -40,7 +40,7 @@ input,select,button{font:inherit;font-size:16px}button{cursor:pointer}:focus-vis
 </style>
 <header class="top"><div class="bar">
  <a class="brand" href="#home"><svg width="22" height="26" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#58beff"/></svg><span>EE Basics <span style="color:#8fa0b2;font-weight:600">· أسس الهندسة الكهربائية</span></span></a>
- <div class="hx"><div class="xpc"><span class="xpLv"></span><span><span class="xpN"></span> · <span class="xpSt"></span></span><i><b class="xpBar"></b></i></div><button id="lsn" class="lsn">🔊 Listen · استمع</button></div>
+ <div class="hx"><div class="xpc"><span class="xpLv"></span><span><span class="xpN"></span> · <span class="xpSt"></span></span><i><b class="xpBar"></b></i></div><a href="#friends" id="accB" class="lsn" style="text-decoration:none;display:inline-flex;align-items:center">👤 Sign in · دخول</a><button id="lsn" class="lsn">🔊 Listen · استمع</button></div>
  <div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="false">English</button><button data-l="both" aria-pressed="true">Both</button><button data-l="ar" aria-pressed="false">عربي</button></div>
 </div></header>
 
@@ -133,6 +133,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  .lts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.lt{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}.lt b{color:var(--spark);white-space:nowrap}</style>
  <div class="hs" id="hs"></div>
  <div class="feat">
+  <a href="#friends"><b>👥 Friends &amp; leaderboard</b><span>Make an account, add classmates, compete · نافس أصدقاءك</span></a>
   <a href="#daily"><b>⚡ Daily challenge</b><span>One problem a day, same for everyone · تحدي اليوم</span></a>
   <a href="#exam"><b>✎ Mock exam</b><span>12 questions, 15 minutes, a real grade · امتحان تجريبي</span></a>
   <a href="#sandbox"><b>⚒ Circuit sandbox</b><span>Build circuits, light bulbs, complete missions · مختبر الدوائر</span></a>
@@ -491,6 +492,22 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 </section>
 
 
+
+<!-- FRIENDS -->
+<style>
+.acc input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;margin:6px 0}
+.gbtn{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:10px;min-height:48px;font-weight:700}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:14px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.err{color:var(--bad);font-weight:700;min-height:1.4em;margin:6px 0 0}
+.lb{width:100%;border-collapse:collapse}.lb td,.lb th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;font-size:15px}.lb th{font-size:12px;color:var(--mute);font-weight:600}
+.lb tr.me td{background:var(--soft)}.lb .rk{font-weight:800;color:var(--mute);width:36px}.lb .nm{font-weight:700}.lb .x{background:none;border:0;color:var(--mute);min-height:36px;min-width:36px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+</style>
+<section class="page" id="p-friends">
+ <div class="ph"><div class="n">👥</div><div><h2>Friends &amp; leaderboard</h2><p class="ar"><b>الأصدقاء والترتيب</b></p></div></div>
+ <div class="acc" id="acc"><div class="card">Connecting… · جارٍ الاتصال</div></div>
+</section>
+
 <!-- DAILY -->
 <section class="page" id="p-daily">
  <div class="ph"><div class="n">⚡</div><div><h2>Daily challenge</h2><p class="ar"><b>تحدي اليوم</b></p></div></div>
@@ -559,7 +576,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let S={};try{S=JSON.parse(localStorage.getItem('eeg2')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('eeg2',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('eeg2',JSON.stringify(S))}catch(e){}if(window.EEB&&EEB.push)EEB.push()};
 S.done=S.done||{};S.sc=S.sc||{};
 let score=(k,ok)=>{const s=S.sc[k]||(S.sc[k]={r:0,t:0});s.t++;if(ok)s.r++;save();showSc(k)};
 const showSc=k=>{const s=S.sc[k],el=$(k+'S');if(el&&s)el.textContent=`${s.r}/${s.t}`};
@@ -581,7 +598,7 @@ const setL=l=>{document.documentElement.dataset.lang=l;document.querySelectorAll
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));if(S.lang)setL(S.lang);
 
 /* pages & routing */
-const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC'],['cheat','Flashcards','البطاقات'],['quiz','Quiz','الاختبار'],['daily','Daily challenge','تحدي اليوم','⚡'],['exam','Mock exam','امتحان تجريبي','✎'],['sandbox','Circuit sandbox','مختبر الدوائر','⚒'],['mistakes','Mistake notebook','دفتر الأخطاء','✗']];
+const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC'],['cheat','Flashcards','البطاقات'],['quiz','Quiz','الاختبار'],['friends','Friends & ranks','الأصدقاء والترتيب','👥'],['daily','Daily challenge','تحدي اليوم','⚡'],['exam','Mock exam','امتحان تجريبي','✎'],['sandbox','Circuit sandbox','مختبر الدوائر','⚒'],['mistakes','Mistake notebook','دفتر الأخطاء','✗']];
 const ids=P.map(p=>p[0]);
 $('sideL').innerHTML=P.map((p,i)=>`<a href="#${p[0]}" data-p="${p[0]}"><span class="d">${p[3]||i||'⌂'}</span><span><span class="en">${p[1]}</span><span class="ar" style="display:block;font-size:13px">${p[2]}</span></span></a>`).join('');
 $('jump').innerHTML=P.map((p,i)=>`<option value="${p[0]}">${p[3]?p[3]+' ':i?i+'. ':''}${p[1]} · ${p[2]}</option>`).join('');
@@ -596,7 +613,7 @@ let cur='';const hooks={};
 const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';if(h===cur)return;cur=h;
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
  document.querySelectorAll('.side a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('jump').value=h;window.scrollTo(0,0);if(hooks._any)hooks._any();if(hooks[h])hooks[h]()};
+ $('jump').value=h;window.scrollTo(0,0);if(hooks._any)hooks._any();if(hooks[h])hooks[h]();if(window.EEB&&EEB.onPage)EEB.onPage(h)};
 addEventListener('hashchange',go);
 addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const i=ids.indexOf(cur);if(e.key==='ArrowRight'&&i<ids.length-1)location.hash=ids[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=ids[i-1]});
 
@@ -1025,8 +1042,106 @@ $('shareAll').onclick=e=>{const tot=LIDS.reduce((s,l)=>s+(S.best[l]||0),0);copy(
 hooks.home=homeStats;homeStats();
 
 hooks._any=stopSpeak;
+window.EEB={S:()=>S,saveLocal:save,lvl,LV,LIDS,LN,streakNow,toast,copy,push:null,onPage:null,refresh:()=>{xpUI();boxes.forEach(b=>b.checked=!!S.done[b.dataset.s]);prog();homeStats();qDraw();if(cur==='mistakes')misDraw();if(cur==='daily')dlyDraw();if(cur==='sandbox')sbDraw()}};
 go();
 }
+</script>
+<script type="module">
+const E=window.EEB,$=id=>document.getElementById(id),box=$('acc');
+const cfg={apiKey:"AIzaSyCTvJxbR6oMmjkSRIbcjnP5yhA6BTE2b-M",authDomain:"study-guide-5f288.firebaseapp.com",projectId:"study-guide-5f288",storageBucket:"study-guide-5f288.firebasestorage.app",messagingSenderId:"599677906724",appId:"1:599677906724:web:c34bfb25b39aafc7384db1"};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+let A,F;
+try{[,A,F]=await Promise.all([import(B+'firebase-app.js').then(m=>{window.__fbApp=m.initializeApp(cfg);return m}),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')])}
+catch(e){box.innerHTML='<div class="card">Accounts are offline right now. Your progress is still saved on this device. · الحسابات غير متاحة حالياً</div>';$('accB').textContent='👤 Offline';throw e}
+const auth=A.getAuth(window.__fbApp),db=F.getFirestore(window.__fbApp);
+const {doc,getDoc,setDoc,updateDoc,collection,query,orderBy,limit,getDocs,serverTimestamp,arrayUnion,arrayRemove}=F;
+let me=null,prof=null,mode='signin',board='xp',busy=false;
+
+/* ---- helpers ---- */
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const liveStreak=(st,last)=>{const t=new Date(),y=new Date();y.setDate(y.getDate()-1);return last===dkey(t)||last===dkey(y)?(st|0):0};
+const ERR={'auth/invalid-credential':'Wrong email or password · البريد أو كلمة المرور خطأ','auth/wrong-password':'Wrong password · كلمة المرور خطأ','auth/user-not-found':'No account with that email · لا يوجد حساب','auth/email-already-in-use':'That email already has an account. Sign in instead · البريد مستخدم','auth/weak-password':'Password must be at least 6 characters · 6 أحرف على الأقل','auth/invalid-email':'That email looks wrong · البريد غير صحيح','auth/popup-closed-by-user':'Sign-in window closed · أُغلقت النافذة','auth/network-request-failed':'No internet connection · لا يوجد اتصال','auth/too-many-requests':'Too many tries, wait a minute · انتظر دقيقة','auth/unauthorized-domain':'This website is not yet allowed in Firebase (Authorized domains)'};
+const emsg=e=>ERR[e&&e.code]||(e&&e.code==='permission-denied'?'Permission denied: check the Firestore rules · تحقق من القواعد':(e&&e.message)||'Something went wrong');
+
+/* ---- sync ---- */
+const pubData=()=>{const S=E.S(),best={};E.LIDS.forEach(l=>{if(S.best[l]!=null)best[l]=S.best[l]|0});const total=Object.values(best).reduce((a,b)=>a+b,0);
+ return{name:prof.name,xp:Math.round(S.xp||0),lvl:E.lvl()+1,streak:S.streak|0,last:S.last||'',best,total,exam:S.best.exam!=null?S.best.exam|0:-1,friends:prof.friends||[],updated:serverTimestamp()}};
+const privData=()=>{const S=E.S();return{done:S.done||{},q:S.q||{},mis:(S.mis||[]).slice(0,60),daily:S.daily||{},goals:S.goals||{},sc:S.sc||{},updated:serverTimestamp()}};
+let pushT=0;const pushNow=async()=>{if(!me||!prof||!prof.name)return;try{await Promise.all([setDoc(doc(db,'users',me.uid),pubData()),setDoc(doc(db,'users',me.uid,'private','data'),privData())])}catch(e){console.warn('sync',e)}};
+E.push=()=>{if(!me||!prof||!prof.name)return;clearTimeout(pushT);pushT=setTimeout(pushNow,4000)};
+const merge=(pub,priv)=>{const S=E.S();
+ if(pub){S.xp=Math.max(S.xp||0,pub.xp||0);Object.entries(pub.best||{}).forEach(([k,v])=>{if(S.best[k]==null||v>S.best[k])S.best[k]=v});if(pub.exam>=0&&(S.best.exam==null||pub.exam>S.best.exam))S.best.exam=pub.exam;
+  if((pub.last||'')>(S.last||'')){S.last=pub.last;S.streak=pub.streak}else if(pub.last===S.last)S.streak=Math.max(S.streak|0,pub.streak|0)}
+ if(priv){Object.keys(priv.done||{}).forEach(k=>{if(priv.done[k])S.done[k]=true});S.daily=Object.assign({},priv.daily||{},S.daily);S.goals=Object.assign({},priv.goals||{},S.goals);
+  if(Object.keys(priv.q||{}).length>Object.keys(S.q||{}).length)S.q=priv.q;if(!(S.mis||[]).length&&(priv.mis||[]).length)S.mis=priv.mis;
+  Object.entries(priv.sc||{}).forEach(([k,v])=>{const c=S.sc[k];if(!c||v.t>c.t)S.sc[k]=v})}
+ E.saveLocal();E.refresh()};
+
+/* ---- views ---- */
+const head=t=>`<div class="card" style="margin-bottom:16px">${t}</div>`;
+const vSignin=(err='')=>{box.innerHTML=head(`<div class="two"><div>
+ <h3 style="margin-top:0">${mode==='signin'?'Sign in · تسجيل الدخول':'Create account · إنشاء حساب'}</h3>
+ <p class="en" style="margin:0;color:var(--mute);font-size:15px">An account is optional. With one, your progress follows you to any device, you can add friends, and you show up on the leaderboard.</p>
+ <p class="ar" style="margin:0;font-size:15px">الحساب اختياري. معه يتنقل تقدمك بين الأجهزة، وتضيف أصدقاءك، وتظهر في لوحة الترتيب.</p>
+ <button class="gbtn" id="gIn" style="margin-top:14px"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google · المتابعة بحساب Google</button>
+ <div class="or">or · أو</div>
+ <form id="eF"><input id="eM" type="email" autocomplete="email" placeholder="Email · البريد الإلكتروني" required><input id="eP" type="password" autocomplete="${mode==='signin'?'current-password':'new-password'}" placeholder="Password (6+ characters) · كلمة المرور" required minlength="6">
+ <button class="btn" style="width:100%;margin-top:6px">${mode==='signin'?'Sign in · دخول':'Create account · إنشاء'}</button></form>
+ <p class="err" id="aErr">${esc(err)}</p>
+ <p style="font-size:14px;margin:6px 0 0">${mode==='signin'?'New here? <a href="#" id="tog" style="color:var(--e)">Create an account · أنشئ حساباً</a> · <a href="#" id="rst" style="color:var(--e)">Forgot password?</a>':'Already have one? <a href="#" id="tog" style="color:var(--e)">Sign in · سجّل الدخول</a>'}</p>
+ </div><div class="stage" style="margin:0;display:grid;place-items:center;text-align:center"><div><div style="font-size:54px">👥⚡</div><p style="font-size:18px;font-weight:800;margin:6px 0">Study together, compete together</p><p style="color:#8fa0b2;margin:0">ادرسوا معاً وتنافسوا معاً</p></div></div></div>`);
+ $('gIn').onclick=async()=>{const p=new A.GoogleAuthProvider();try{await A.signInWithPopup(auth,p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await A.signInWithRedirect(auth,p)}catch(e2){vSignin(emsg(e2))}}else vSignin(emsg(e))}};
+ $('eF').onsubmit=async ev=>{ev.preventDefault();const m=$('eM').value.trim(),pw=$('eP').value;$('aErr').textContent='…';try{mode==='signin'?await A.signInWithEmailAndPassword(auth,m,pw):await A.createUserWithEmailAndPassword(auth,m,pw)}catch(e){$('aErr').textContent=emsg(e)}};
+ $('tog').onclick=e=>{e.preventDefault();mode=mode==='signin'?'signup':'signin';vSignin()};
+ const r=$('rst');if(r)r.onclick=async e=>{e.preventDefault();const m=$('eM').value.trim();if(!m){$('aErr').textContent='Type your email first · اكتب بريدك أولاً';return}try{await A.sendPasswordResetEmail(auth,m);$('aErr').style.color='var(--ok)';$('aErr').textContent='Reset email sent · أُرسل رابط إعادة التعيين'}catch(e){$('aErr').textContent=emsg(e)}}};
+
+const vName=(err='')=>{box.innerHTML=head(`<h3 style="margin-top:0">Pick a username · اختر اسم مستخدم</h3>
+ <p style="margin:0;color:var(--mute);font-size:15px">Friends will add you with this name, and it shows on the leaderboard. Use 3–20 lowercase letters, numbers or _. A nickname is fine; you don't need your real name.</p>
+ <p class="ar" style="margin:0;font-size:15px">أصدقاؤك سيضيفونك بهذا الاسم ويظهر في لوحة الترتيب. من 3 إلى 20 حرفاً إنجليزياً صغيراً أو أرقام أو _.</p>
+ <form id="nF" style="max-width:420px"><input id="nI" placeholder="e.g. volt_queen" autocapitalize="none" autocomplete="off" maxlength="20" pattern="[a-z0-9_]{3,20}" required><button class="btn" style="width:100%">Save username · حفظ</button></form>
+ <p class="err" id="nErr">${esc(err)}</p><button class="btn g" id="out2">Sign out · خروج</button>`);
+ $('nI').oninput=e=>{e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9_]/g,'')};
+ $('out2').onclick=()=>A.signOut(auth);
+ $('nF').onsubmit=async ev=>{ev.preventDefault();const n=$('nI').value;if(!/^[a-z0-9_]{3,20}$/.test(n)){$('nErr').textContent='3–20 characters: a-z, 0-9, _';return}
+  $('nErr').textContent='…';try{await setDoc(doc(db,'usernames',n),{uid:me.uid})}catch(e){let mine=false;try{const x=await getDoc(doc(db,'usernames',n));mine=x.exists()&&x.data().uid===me.uid}catch(_){}if(!mine){$('nErr').textContent=e.code==='permission-denied'?'That name is taken, try another · الاسم مأخوذ':emsg(e);return}}
+  prof={name:n,friends:[]};try{await pushNow();E.toast('⚡ Welcome, '+esc(n)+'!');vMain()}catch(e){$('nErr').textContent=emsg(e)}}};
+
+const row=(u,i,mine)=>{const st=liveStreak(u.streak,u.last);return`<tr class="${u.id===me.uid?'me':''}"><td class="rk">${i+1}</td><td><span class="nm">${esc(u.name)}</span><br><span style="font-size:12px;color:var(--mute)">Lv ${u.lvl|0} ${esc((E.LV[(u.lvl|0)-1]||E.LV[0])[0])}</span></td><td>${u.xp|0}</td><td>🔥 ${st}</td><td>${u.total|0}</td><td>${u.exam>=0?u.exam+'%':'—'}</td>${mine?`<td>${u.id!==me.uid?`<button class="x" data-rm="${esc(u.id)}" aria-label="Remove friend">✕</button>`:''}</td>`:''}</tr>`};
+const table=(rows,mine)=>`<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Name · الاسم</th><th>XP</th><th>Streak</th><th>Lessons /1000</th><th>Exam</th>${mine?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>`;
+
+const vMain=async()=>{const S=E.S();
+ box.innerHTML=head(`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><p style="margin:0;color:var(--mute);font-size:14px">Signed in as · مسجّل باسم</p><p style="margin:0;font-size:26px;font-weight:800;color:var(--e)">@${esc(prof.name)}</p><p style="margin:0;font-size:14px;color:var(--mute)">Lv ${E.lvl()+1} · ${S.xp} XP · 🔥 ${E.streakNow()} · progress synced ☁️</p></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="inv">Invite friends · ادعُ أصدقاءك</button><button class="btn g" id="out">Sign out · خروج</button></div></div>`)+
+ head(`<h3 style="margin-top:0">Add a friend · أضف صديقاً</h3><form id="fF" style="display:flex;gap:8px;flex-wrap:wrap"><input id="fI" placeholder="their username · اسم المستخدم" autocapitalize="none" autocomplete="off" style="flex:1;min-width:180px;margin:0"><button class="btn">Add · أضف</button></form><p class="err" id="fErr"></p>`)+
+ head(`<h3 style="margin-top:0">Friends leaderboard · ترتيب الأصدقاء</h3><div id="fL">Loading… · جارٍ التحميل</div>`)+
+ head(`<h3 style="margin-top:0">Everyone · الجميع</h3><div class="tabs"><button class="btn ${board==='xp'?'':'g'}" data-b="xp">Top XP</button><button class="btn ${board==='total'?'':'g'}" data-b="total">Top lesson points</button><button class="btn ${board==='streak'?'':'g'}" data-b="streak">Top streaks</button></div><div id="gL">Loading… · جارٍ التحميل</div>`);
+ $('out').onclick=async()=>{await pushNow();A.signOut(auth)};
+ $('inv').onclick=e=>E.copy(`⚡ Join me on EE Basics, the interactive Electrical Engineering study guide!\nAdd me as a friend: ${prof.name}\n👉 ${location.href.split('#')[0]}#friends`,e.target);
+ $('fF').onsubmit=async ev=>{ev.preventDefault();const n=$('fI').value.trim().toLowerCase().replace(/^@/,'');if(!n)return;$('fErr').textContent='…';
+  try{const s=await getDoc(doc(db,'usernames',n));if(!s.exists()){$('fErr').textContent='No user called "'+n+'" · لا يوجد مستخدم بهذا الاسم';return}const uid=s.data().uid;
+   if(uid===me.uid){$('fErr').textContent="That's you! 😄";return}if((prof.friends||[]).includes(uid)){$('fErr').textContent='Already your friend · صديقك بالفعل';return}
+   await updateDoc(doc(db,'users',me.uid),{friends:arrayUnion(uid)});prof.friends=[...(prof.friends||[]),uid];$('fI').value='';$('fErr').textContent='';E.toast('👥 Added '+esc(n));loadFriends()}catch(e){$('fErr').textContent=emsg(e)}};
+ box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{board=b.dataset.b;box.querySelectorAll('[data-b]').forEach(x=>x.className='btn '+(x.dataset.b===board?'':'g'));loadGlobal()});
+ $('fL').onclick=async e=>{const b=e.target.closest('[data-rm]');if(!b)return;const id=b.dataset.rm;try{await updateDoc(doc(db,'users',me.uid),{friends:arrayRemove(id)});prof.friends=prof.friends.filter(x=>x!==id);loadFriends()}catch(er){E.toast(emsg(er))}};
+ loadFriends();loadGlobal()};
+const loadFriends=async()=>{const el=$('fL');if(!el)return;await pushNow();const ids=[me.uid,...(prof.friends||[])];
+ try{const ds=await Promise.all(ids.map(id=>getDoc(doc(db,'users',id))));const us=ds.filter(d=>d.exists()).map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.total|0)-(a.total|0)||(b.xp|0)-(a.xp|0));
+  el.innerHTML=(us.length<2?'<p style="color:var(--mute);margin:0 0 8px">No friends yet. Add classmates by username or tap Invite. · لا يوجد أصدقاء بعد</p>':'')+table(us.map((u,i)=>row(u,i,true)).join(''),true)}catch(e){el.textContent=emsg(e)}};
+const loadGlobal=async()=>{const el=$('gL');if(!el)return;el.textContent='Loading…';
+ try{const qs=await getDocs(query(collection(db,'users'),orderBy(board,'desc'),limit(50)));let us=qs.docs.map(d=>({id:d.id,...d.data()}));
+  if(board==='streak')us=us.filter(u=>liveStreak(u.streak,u.last)>0);
+  el.innerHTML=us.length?table(us.map((u,i)=>row(u,i,false)).join(''),false):'<p style="color:var(--mute)">Nobody here yet. Be the first! ⚡</p>'}catch(e){el.textContent=emsg(e)}};
+
+/* ---- auth state ---- */
+A.getRedirectResult(auth).catch(e=>vSignin(emsg(e)));
+A.onAuthStateChanged(auth,async u=>{me=u;prof=null;
+ if(!u){$('accB').textContent='👤 Sign in · دخول';vSignin();return}
+ box.innerHTML=head('Loading your account… · جارٍ تحميل حسابك');
+ try{const[p,q]=await Promise.all([getDoc(doc(db,'users',u.uid)),getDoc(doc(db,'users',u.uid,'private','data'))]);
+  if(p.exists()){prof=p.data();merge(prof,q.exists()?q.data():null);$('accB').textContent='👤 @'+prof.name;await pushNow();vMain()}
+  else{$('accB').textContent='👤 Account';vName()}}catch(e){box.innerHTML=head('<p class="err">'+esc(emsg(e))+'</p>')}});
+E.onPage=h=>{if(h==='friends'&&me&&prof&&prof.name)vMain()};
 </script>
 </body>
 </html>
