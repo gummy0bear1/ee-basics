@@ -8,7 +8,7 @@
 <title>Study Guide</title>
 <meta name="claude:search" content="A minimalist study guide site for first-year university subjects, starting with Electrical Engineering, in English or Arabic. Students pick a subject, then a topic, and learn with interactive circuit diagrams, calculators, worked problems, lesson checks, a mock exam and a circuit sandbox. Includes accounts with profile photos, friends, streaks and leaderboards. Calm dark design with a faint circuit pattern.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lexend:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lexend:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Space+Grotesk:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f1115;--ink:#e7e9ee;--mute:#9aa3ae;--card:#161a20;--line:#262c35;--e:#7cb4ff;--soft:#1a212c;--spark:#e8c872;--ok:#6fcf97;--bad:#f08a8a}
 *{box-sizing:border-box;min-width:0}
@@ -1695,6 +1695,223 @@ body.th-hr{color-scheme:light;--bg:#f4c98c;--card:#fbe3bb;--soft:#f7d6a2;--ink:#
  <div class="card" id="hexm"></div>
 </section>
 
+<!-- ======================= INFORMATION SYSTEMS ======================= -->
+<style>
+body.th-is{color-scheme:dark;--bg:#22160f;--card:#2e1f15;--soft:#3a281b;--ink:#fbeedd;--mute:#cfae8e;--line:#4d3626;--e:#f5a524;--spark:#ff8a5c;--ok:#9bd88f;--bad:#ff8f7f;
+ background:#22160f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23f5a524' stroke-opacity='.07' stroke-width='1.6'%3E%3Cpath d='M0 60h70l20 20h60l20-20h70M60 240v-60l20-20v-50M180 0v50l-20 20M0 180h50l20 20h90l20 20h60'/%3E%3Ccircle cx='90' cy='80' r='3'/%3E%3Ccircle cx='150' cy='80' r='3'/%3E%3Ccircle cx='80' cy='160' r='3'/%3E%3Ccircle cx='160' cy='70' r='3'/%3E%3C/svg%3E")}
+.th-is .top{background:rgba(34,22,15,.9);border-color:#4d3626}.th-is .menu>div{box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.th-is h1,.th-is .ph h2,.th-is h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em}
+.th-is .ph .n{color:var(--e);-webkit-text-stroke:0;text-shadow:0 0 14px rgba(245,165,36,.45);font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;line-height:1.3}
+.th-is .stage{background:#1a110b;border-color:#4d3626;box-shadow:inset 0 0 60px #2e1f15;--ink:#fbeedd;--mute:#cfae8e;--line:#4d3626;--e:#f5a524;--card:#2e1f15;--spark:#ff8a5c;color:#fbeedd}
+.th-is .btn:not(.g){background:var(--e);color:#2a1606}.th-is .game{background:#2a1c13;border-color:#7a4f22}.th-is .game h3::before{content:"⚡ ";color:var(--e)}
+.th-is .fcs button.on{background:#2a1606;color:#fbeedd;border-color:#f5a524;box-shadow:0 0 18px rgba(245,165,36,.3)}.th-is .fcs button.on span{color:#f5a524}
+.th-is .seg button[aria-pressed=true]{background:#3a281b}.th-is .big{color:#f5a524;text-shadow:0 0 18px rgba(245,165,36,.45)}
+.isg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.isg button{background:#2e1f15;border:1px solid #4d3626;border-radius:16px;padding:12px;text-align:start;color:var(--ink);min-height:92px;display:flex;flex-direction:column;gap:4px;transition:background .2s,border-color .2s,transform .15s}
+.isg button:active{transform:scale(.98)}.isg button .ic{font-size:24px;line-height:1}.isg button b{font-family:"Space Grotesk",Inter,sans-serif;font-size:16px}
+.isg button small{color:var(--mute);font-size:13px;line-height:1.35}.isg button .bd{display:none;font-size:14px;line-height:1.5}
+.isg button.on{background:linear-gradient(160deg,#4a2c12,#2e1f15);border-color:#f5a524;grid-column:span 2;box-shadow:0 0 22px -6px rgba(245,165,36,.5)}.isg button.on .bd{display:block}
+@media(max-width:420px){.isg button.on{grid-column:1/-1}}
+.isd{background:#2a1c13;border:1px solid #4d3626;border-radius:14px;padding:14px 16px;margin-top:10px;min-height:96px}.isd h4{margin:0 0 6px;color:#f5a524;font-family:"Space Grotesk",Inter,sans-serif;font-size:18px}
+.istip{background:#2e1f15;border:1px dashed #7a4f22;border-radius:14px;padding:12px 16px;margin:14px 0}.istip::before{content:"💡 "}
+.isfind{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+.isfind p{margin:0;font-weight:600}.isfind p b{color:#f5a524}
+.ispart{cursor:pointer}.ispart>*:first-child{transition:filter .2s,stroke .2s}.ispart:hover>*:first-child{filter:brightness(1.25)}
+.ispart.on>*:first-child{stroke:#f5a524!important;stroke-width:2.5;filter:drop-shadow(0 0 6px #f5a524)}.ispart.ok>*:first-child{stroke:#9bd88f!important;stroke-width:3;filter:drop-shadow(0 0 8px #9bd88f)}.ispart.no>*:first-child{stroke:#ff8f7f!important;stroke-width:3}
+.isord{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.isord button{border:2px solid #4d3626;background:#22160f;color:var(--ink);border-radius:12px;padding:8px 12px;min-height:44px;font-weight:600}
+.isord button.done{border-color:#9bd88f;background:#26301d;color:#9bd88f;pointer-events:none}.isord button.no{border-color:#ff8f7f;animation:sh .3s}
+.isseq{display:grid;gap:6px;margin:8px 0;counter-reset:s}.isseq div{background:#2e1f15;border-inline-start:3px solid #f5a524;border-radius:8px;padding:8px 12px;font-size:15px}.isseq div::before{counter-increment:s;content:counter(s)". ";color:#f5a524;font-weight:700}
+.ismem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.ismem div{background:#2e1f15;border:1px solid #4d3626;border-radius:14px;padding:12px;text-align:center;transition:opacity .5s,filter .5s}
+.ismem b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:16px}.ismem code{display:block;margin-top:8px;font:600 14px "JetBrains Mono",monospace;color:#f5a524;letter-spacing:.08em;transition:all .6s}
+.ismem.off div.vol{opacity:.55;filter:grayscale(1)}.ismem.off div.vol code{color:transparent;text-shadow:0 0 8px rgba(245,165,36,.0)}
+.iswin{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:radial-gradient(ellipse at 30% 30%,#ffb35c,#d9572b 45%,#5a1f2c 100%);user-select:none}
+.iswin button{position:absolute;border:2px solid transparent;background:none;color:#fff;cursor:pointer;padding:0;display:grid;place-items:center;border-radius:6px;font-size:12px;text-shadow:0 1px 2px #000}
+.iswin button:hover{background:rgba(255,255,255,.12)}.iswin button.on{border-color:#f5a524;background:rgba(245,165,36,.25)}.iswin button.ok{border-color:#9bd88f;background:rgba(155,216,143,.3)}.iswin button.no{border-color:#ff8f7f;animation:sh .3s}
+.iswin .ico{width:58px;height:58px;font-size:26px;line-height:1.1;flex-direction:column}.iswin .ico span{font-size:10px}
+.iswin .tb{position:absolute;left:0;right:0;bottom:0;height:13%;background:rgba(20,14,10,.92);display:flex}
+.isio{display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:auto auto;gap:8px;align-items:center;margin:8px 0}
+.isio div{border-radius:14px;padding:10px;text-align:center;font-weight:700;background:#2e1f15;border:1px solid #4d3626;min-height:54px;display:grid;place-items:center;transition:all .3s}
+.isio div.hot{border-color:#f5a524;background:#4a2c12;box-shadow:0 0 18px -4px #f5a524}.isio small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+#isMB.quiz .lb{display:none}
+.isbar{height:12px;border-radius:6px;background:linear-gradient(90deg,#f5a524,#ff8a5c);transition:width .6s}
+</style>
+
+<section class="page" id="p-is">
+ <p class="kick">Subject · المادة</p>
+ <h1 class="en">Information Systems</h1><h1 class="ar">نظم المعلومات</h1>
+ <div class="pbar" style="margin-top:14px"><i id="isBar" style="width:0"></i></div>
+ <p class="muted" id="isProg" style="font-size:14px;margin:6px 0 0"></p>
+ <div class="stage" style="margin-top:18px"><svg viewBox="0 0 400 150" id="isHero" style="width:100%;height:auto;display:block" role="img" aria-label="Glowing chip"></svg></div>
+ <p class="en">From your lecture slides, Lab 1, Week 2 and the Windows 10 sheet. Tap, build, find and switch things off: the computer is yours to take apart.</p>
+ <p class="ar">من محاضرة نظم المعلومات واللاب الأول والأسبوع الثاني وورقة ويندوز 10. اضغط وركّب وابحث وأطفئ الجهاز: الحاسوب بين يديك لتفككه.</p>
+ <h3>Topics · المواضيع</h3><div class="list" id="isTop"></div>
+ <h3>Practice · التدريب</h3><div class="list" id="isTools"></div>
+</section>
+
+<!-- I1 -->
+<section class="page" id="p-iscomp">
+ <div class="ph"><div class="n"></div><div><h2>What is an information system?</h2><p class="ar"><b>مكونات نظام المعلومات</b></p></div></div>
+ <p class="en">Several components <b>work together</b> to add value to an organisation. There are <b>five</b>: hardware, software, data, people and process. Tap each one.</p>
+ <p class="ar">عدة مكونات <b>تعمل معاً</b> لإضافة قيمة للمؤسسة، وهي <b>خمسة</b>: المكونات المادية، البرمجيات، البيانات، الأشخاص، والإجراءات. اضغط على كل منها.</p>
+ <div class="isg" id="isC5"></div>
+ <p class="istip en"><b>Memory trick:</b> "Happy Students Do Projects Proudly": Hardware, Software, Data, People, Process. The first three (plus networks) are the <b>technology</b> part.</p>
+ <p class="istip ar"><b>للحفظ:</b> مكونات + برمجيات + بيانات = <b>التقنية</b> (ومعها الشبكات)، ثم الأشخاص والإجراءات.</p>
+ <h3>Hardware vs software · المكونات المادية والبرمجيات</h3>
+ <table class="stack"><tbody><tr><td><b>Hardware</b> · المكونات المادية</td><td class="en">The physical parts you can touch: system unit, mouse, keyboard, monitor…</td><td class="ar">الأجزاء المادية الملموسة: وحدة النظام، الفأرة، لوحة المفاتيح، الشاشة…</td></tr><tr><td><b>Software</b> · البرمجيات</td><td class="en">Instructions and documentation that tell the computer what to do: applications and the operating system.</td><td class="ar">تعليمات ووثائق تخبر الحاسوب ماذا يفعل: التطبيقات ونظام التشغيل.</td></tr></tbody></table>
+ <div class="game" id="isCG"></div>
+</section>
+
+<!-- I2 -->
+<section class="page" id="p-ishw">
+ <div class="ph"><div class="n"></div><div><h2>Hardware: inside the box</h2><p class="ar"><b>المكونات المادية: داخل الصندوق</b></p></div></div>
+ <p class="en">Every computer does four jobs: <b>input → processing → output</b>, with <b>storage</b> keeping things. Storage is <b>permanent</b> (HDD, CD/DVD) or <b>temporary</b> (RAM). Tap a device to see where it lives:</p>
+ <p class="ar">كل حاسوب يقوم بأربع مهام: <b>إدخال ← معالجة ← إخراج</b> مع <b>التخزين</b>. والتخزين <b>دائم</b> (القرص الصلب، CD/DVD) أو <b>مؤقت</b> (RAM). اضغط على جهاز لترى مكانه:</p>
+ <div class="stage"><div class="isio" id="isIPO"><div data-z="i">⌨️ Input<small>إدخال</small></div><div data-z="p">🧠 Processing (CPU)<small>المعالجة</small></div><div data-z="o">🖥️ Output<small>إخراج</small></div><div data-z="sp">💾 Permanent storage<small>تخزين دائم</small></div><div data-z="st">⚡ Temporary storage<small>تخزين مؤقت</small></div><div data-z="x" style="visibility:hidden"></div></div>
+  <div class="chips" id="isIPOb" style="justify-content:center"></div><p class="hint" id="isIPOm">Tap a device · اضغط على جهاز</p></div>
+ <h3>The case · صندوق الحاسوب</h3>
+ <p class="en">The case holds the power supply, motherboard, CPU, memory, drives and adapter cards. Its <b>form factor</b> is its physical design: <b>horizontal case, full-size tower, compact tower, all-in-one</b>.</p>
+ <p class="ar">يحوي الصندوق مزود الطاقة واللوحة الأم والمعالج والذاكرة والأقراص وبطاقات التوسعة، و<b>عامل الشكل</b> هو تصميمه المادي: <b>أفقي، برجي كامل، برجي مدمج، الكل في واحد</b>.</p>
+ <h3>The power supply · مزود الطاقة</h3>
+ <p class="en">Converts <b>AC</b> from the wall into lower-voltage <b>DC</b> for the parts inside. Form factors: <b>AT</b> (original, legacy), <b>ATX</b> (updated AT), <b>ATX12V</b> (most common today), <b>EPS12V</b> (made for servers, now in high-end desktops).</p>
+ <p class="ar">يحول تيار <b>AC</b> إلى تيار <b>DC</b> بجهد منخفض للمكونات الداخلية. أنواعه: <b>AT</b> (الأصلي القديم)، <b>ATX</b> (المحدث)، <b>ATX12V</b> (الأكثر شيوعاً اليوم)، <b>EPS12V</b> (للخوادم وأجهزة الأداء العالي).</p>
+ <div class="stage"><p style="margin:0 0 8px;font-weight:700">⚡ Voltage router · موزع الجهد</p><p class="en" style="margin:0">Digital circuits use <b>3.3 V</b> and <b>5 V</b>; <b>12 V</b> runs motors in disk drives and fans.</p><p class="ar" style="margin:0">الدوائر الرقمية تستخدم <b>3.3</b> و<b>5</b> فولت، و<b>12</b> فولت تشغّل محركات الأقراص والمراوح.</p><div class="game" id="isVG" style="margin-top:12px"></div></div>
+ <p class="en">Supplies can be <b>single, dual or multi rail</b>. A <b>rail</b> is the circuit board inside the supply that the external cables connect to.</p><p class="ar">قد يكون المزود <b>أحادي أو ثنائي أو متعدد المسارات</b>، و<b>المسار (Rail)</b> هو اللوحة المطبوعة داخل المزود التي تتصل بها الكابلات.</p>
+ <h3>Power connectors · موصلات الطاقة</h3>
+ <div class="isg" id="isPC"></div>
+ <h3>Cooling · التبريد</h3>
+ <p class="en">Parts work better cool. <b>Active</b> cooling needs power (a <b>case fan</b>). <b>Passive</b> cooling doesn't: <b>heat sinks</b> on chips, or slowing a part down.</p>
+ <p class="ar">المكونات تعمل أفضل وهي باردة. التبريد <b>النشط</b> يحتاج طاقة (<b>مروحة الصندوق</b>)، و<b>السلبي</b> لا يحتاج: <b>مشتتات حرارة</b> على الرقائق أو تقليل سرعة المكوّن.</p>
+ <div class="game" id="isKG"></div>
+</section>
+
+<!-- I3 -->
+<section class="page" id="p-ismobo">
+ <div class="ph"><div class="n"></div><div><h2>The motherboard</h2><p class="ar"><b>اللوحة الأم</b></p></div></div>
+ <p class="en">The <b>backbone</b> of the computer: a printed circuit board (PCB) with <b>buses</b> (electrical pathways) linking the parts. Parts are soldered on, or added with sockets, expansion slots and ports. It ties everything together in one spot so they can talk.</p>
+ <p class="ar"><b>العمود الفقري</b> للحاسوب: لوحة دوائر مطبوعة فيها <b>نواقل</b> (مسارات كهربائية) تربط المكونات، تُلحم عليها أو تضاف بالمقابس وفتحات التوسعة والمنافذ، فتجمع المكونات في مكان واحد ليتواصل بعضها مع بعض.</p>
+ <h3>Explore the board · استكشف اللوحة</h3>
+ <div class="stage"><svg viewBox="0 0 400 300" id="isMB" style="width:100%;height:auto;display:block"></svg>
+  <div class="isfind"><p id="isMBq">Tap any part to learn it · اضغط على أي جزء</p><button class="btn" id="isMBg">🎯 Find-the-part game · لعبة ابحث عن الجزء</button></div>
+  <div class="isd" id="isMBd"></div></div>
+ <h3>Chipset · الشرائح</h3>
+ <p class="en">Chips that control how hardware talks to the CPU. <b>Northbridge</b>: fast access to <b>RAM and the video card</b>. <b>Southbridge</b>: lets the CPU talk to <b>slower</b> devices: hard drives, USB, audio, serial ports, expansion slots.</p>
+ <p class="ar">دوائر تتحكم في تواصل المكونات مع المعالج. <b>الجسر الشمالي</b>: وصول سريع <b>للذاكرة وبطاقة الشاشة</b>. <b>الجسر الجنوبي</b>: تواصل المعالج مع الأجهزة <b>الأبطأ</b>: الأقراص وUSB والصوت والمنافذ التسلسلية وفتحات التوسعة.</p>
+ <p class="istip en"><b>North = fast, South = slow.</b> The north is up near the CPU and RAM.</p><p class="istip ar"><b>الشمالي = سريع، الجنوبي = بطيء.</b> الشمالي قرب المعالج والذاكرة.</p>
+ <h3>Form factors · عوامل الشكل</h3>
+ <p class="en">Size and shape of the board: <b>ATX</b>, <b>Micro-ATX</b>, <b>ITX</b>. The choice decides how parts attach, which power supply you need and the shape of the case.</p><p class="ar">حجم اللوحة وشكلها: <b>ATX</b> و<b>Micro-ATX</b> و<b>ITX</b>، ويحدد طريقة تركيب المكونات ونوع مزود الطاقة وشكل الصندوق.</p>
+ <div class="stage" id="isFF"></div>
+ <h3>Build a PC in order · ركّب الحاسوب بالترتيب</h3>
+ <p class="en"><b>Computer assembly</b> fits all the internal parts so the computer works, and there is a <b>proper sequence</b>. It is an essential job for an installation technician. Tap the steps in a typical order:</p>
+ <p class="ar"><b>تجميع الحاسوب</b> تركيب كل المكونات الداخلية ليعمل، ولها <b>تسلسل صحيح</b>، وهو عمل أساسي لفني التركيب. اضغط الخطوات بترتيب نموذجي:</p>
+ <div class="game" id="isAO"></div>
+</section>
+
+<!-- I4 -->
+<section class="page" id="p-ismem">
+ <div class="ph"><div class="n"></div><div><h2>Memory: RAM &amp; ROM</h2><p class="ar"><b>الذاكرة: RAM وROM</b></p></div></div>
+ <p class="en">Memory chips store data as <b>bytes</b>; a byte is <b>8 bits</b>, each a 0 or 1. <b>ROM</b> (read-only memory) keeps its contents. <b>RAM</b> is the <b>temporary working storage</b> for programs the CPU is using, and it is <b>volatile</b>. More RAM = better performance, but the <b>motherboard limits</b> how much you can add.</p>
+ <p class="ar">رقائق الذاكرة تخزن البيانات <b>بايتات</b>، والبايت <b>8 بتات</b> كل منها 0 أو 1. <b>ROM</b> ذاكرة للقراءة فقط تحتفظ بمحتواها. <b>RAM</b> <b>التخزين المؤقت</b> للبيانات والبرامج التي يستخدمها المعالج وهي <b>متطايرة</b>، وزيادتها تحسن الأداء لكن <b>اللوحة الأم تحدد</b> الحد الأقصى.</p>
+ <h3>Experiment: pull the plug · تجربة: افصل الكهرباء</h3>
+ <div class="stage"><div class="ismem" id="isMem"><div class="vol"><b>RAM</b><small class="muted">volatile · متطايرة</small><code>01001000</code></div><div><b>ROM / BIOS</b><small class="muted">non-volatile · دائمة</small><code>10110010</code></div><div><b>Disk</b><small class="muted">non-volatile · دائمة</small><code>11100101</code></div></div>
+  <div style="text-align:center"><button class="btn" id="isPow">🔌 Power off · أطفئ</button></div><p class="hint" id="isPowM"></p></div>
+ <h3>ROM family · أنواع ROM</h3><div class="isg" id="isROM"></div>
+ <h3>RAM family · أنواع RAM</h3><div class="isg" id="isRAM"></div>
+ <div class="game" id="isMG"></div>
+</section>
+
+<!-- I5 -->
+<section class="page" id="p-iscards">
+ <div class="ph"><div class="n"></div><div><h2>Adapter cards &amp; slots</h2><p class="ar"><b>بطاقات التوسعة والفتحات</b></p></div></div>
+ <p class="en">Adapter cards add features. They go into <b>expansion slots</b> on the motherboard, and the card's connector <b>must match</b> the slot.</p><p class="ar">بطاقات التوسعة تضيف وظائف، وتركب في <b>فتحات التوسعة</b> على اللوحة الأم، ويجب أن <b>يطابق</b> موصل البطاقة الفتحة.</p>
+ <h3>Common cards · البطاقات الشائعة</h3><div class="isg" id="isCards"></div>
+ <h3>Expansion slots · فتحات التوسعة</h3><div class="isg" id="isSlots"></div>
+ <div class="game" id="isSG"></div>
+</section>
+
+<!-- I6 -->
+<section class="page" id="p-isstore">
+ <div class="ph"><div class="n"></div><div><h2>Storage devices</h2><p class="ar"><b>أجهزة التخزين</b></p></div></div>
+ <p class="en">Drives give <b>non-volatile</b> storage: turn the computer off and nothing disappears. Some have <b>fixed</b> media, some <b>removable</b>. Sorted by the media the data sits on:</p>
+ <p class="ar">الأقراص توفر تخزيناً <b>غير متطاير</b>، فلا تضيع البيانات عند إطفاء الجهاز، وبعضها <b>ثابت</b> وبعضها <b>قابل للإزالة</b>. وتصنف حسب الوسط:</p>
+ <div class="stage"><div class="chips" id="isStT" style="justify-content:center"></div><div class="isd" id="isStD"></div></div>
+ <h3>HDD vs SSHD vs SSD · المقارنة</h3>
+ <div class="stage" id="isCmp"></div>
+ <div class="game" id="isStG"></div>
+</section>
+
+<!-- I7 -->
+<section class="page" id="p-isports">
+ <div class="ph"><div class="n"></div><div><h2>Ports, cables &amp; adapters</h2><p class="ar"><b>المنافذ والكابلات والمحولات</b></p></div></div>
+ <p class="en">A <b>video port</b> connects a monitor with a cable. Video ports and cables carry <b>analog</b>, <b>digital</b> or both. Tap each one:</p><p class="ar"><b>منفذ الفيديو</b> يربط الشاشة بالحاسوب بكابل، وينقل إشارات <b>تناظرية</b> أو <b>رقمية</b> أو كليهما. اضغط على كل منفذ:</p>
+ <div class="isg" id="isVP"></div>
+ <h3>Other ports · منافذ أخرى</h3><div class="isg" id="isOP"></div>
+ <h3>Adapter or converter? · محول أم مبدّل؟</h3>
+ <p class="en"><b>Adapter</b>: only <b>physically</b> connects one technology to another. <b>Converter</b>: does the same and also <b>translates the signal</b>. Examples: DVI→VGA, USB→Ethernet, USB→PS/2, DVI→HDMI, Molex→SATA adapters; HDMI→VGA converter.</p>
+ <p class="ar"><b>المحول (Adapter)</b>: يربط تقنية بأخرى <b>مادياً</b> فقط. <b>المبدّل (Converter)</b>: يفعل ذلك و<b>يترجم الإشارة</b> أيضاً. أمثلة: DVI→VGA، USB→Ethernet، USB→PS/2، DVI→HDMI، Molex→SATA (محولات)؛ HDMI→VGA (مبدّل).</p>
+ <p class="istip en">HDMI is <b>digital</b> and VGA is <b>analog</b>, so going HDMI→VGA means translating the signal: that's why it's a <b>converter</b>.</p><p class="istip ar">HDMI <b>رقمي</b> وVGA <b>تناظري</b>، فالانتقال بينهما يحتاج ترجمة الإشارة، لذا هو <b>مبدّل</b>.</p>
+ <div class="game" id="isPG"></div>
+</section>
+
+<!-- I8 -->
+<section class="page" id="p-isio">
+ <div class="ph"><div class="n"></div><div><h2>Input &amp; output devices</h2><p class="ar"><b>أجهزة الإدخال والإخراج</b></p></div></div>
+ <p class="en"><b>Input devices</b> let the user communicate with the computer. An <b>output device</b> takes binary information from the computer and turns it into something people understand. Travel through the generations:</p>
+ <p class="ar"><b>أجهزة الإدخال</b> تتيح للمستخدم التواصل مع الحاسوب، و<b>جهاز الإخراج</b> يأخذ المعلومات الثنائية ويحولها إلى شكل يفهمه المستخدم. تنقّل بين الأجيال:</p>
+ <div class="stage"><div class="chips" id="isGenT" style="justify-content:center"></div><div class="isg" id="isGen"></div></div>
+ <h3>Output devices · أجهزة الإخراج</h3>
+ <p class="en">Monitors, projectors, VR headsets, printers, speakers, headphones.</p><p class="ar">الشاشات، أجهزة العرض، نظارات الواقع الافتراضي، الطابعات، السماعات.</p>
+ <div class="isg" id="isOut"></div>
+ <div class="game" id="isIOG"></div>
+</section>
+
+<!-- I9 -->
+<section class="page" id="p-issw">
+ <div class="ph"><div class="n"></div><div><h2>Software &amp; programs</h2><p class="ar"><b>البرمجيات والبرامج</b></p></div></div>
+ <p class="en"><b>Software</b> decides what work is done and how, whatever the hardware. It is stored on the <b>disk</b> and loaded into <b>RAM</b> when you run it. Two categories:</p>
+ <p class="ar"><b>البرمجيات</b> تحدد العمل وكيف يُنجز بغض النظر عن المكونات، وتخزن على <b>القرص</b> وتحمّل إلى <b>RAM</b> عند تشغيلها. وهي صنفان:</p>
+ <table class="stack"><tbody><tr><td><b>Operating system</b> · نظام التشغيل</td><td class="en">Programs that <b>manage the hardware</b> and control its processes. Talks to the hardware.</td><td class="ar">برامج <b>تدير المكونات</b> وتتحكم في عملياتها، وتتعامل مع المكونات.</td></tr><tr><td><b>Application software</b> · البرامج التطبيقية</td><td class="en">Programs that make the computer <b>useful to the user</b>, solving specific problems or doing general jobs. Talks to the user.</td><td class="ar">برامج تجعل الحاسوب <b>مفيداً للمستخدم</b> وتحل مشكلات محددة أو تنفذ عمليات عامة، وتتعامل مع المستخدم.</td></tr></tbody></table>
+ <div class="game" id="isOG"></div>
+ <h3>What's a program? · ما هو البرنامج؟</h3>
+ <p class="en">A <b>program</b> is a list of instructions telling the computer what to do. The computer is a "dumb" machine: it only follows your instructions. A word processor is a program someone wrote in a programming language.</p>
+ <p class="ar"><b>البرنامج</b> قائمة تعليمات تخبر الحاسوب ماذا يفعل، فالحاسوب آلة تعمل حسب تعليماتك فقط، ومعالج النصوص برنامج كتبه شخص بلغة برمجة.</p>
+ <p class="en">An <b>algorithm</b> is a set of well-defined, <b>ordered</b> steps to do a task or solve a problem. <b>Machine language</b> is a sequence of binary numbers (1s and 0s) the CPU reads as commands. <b>Programming languages</b> use words instead, to make programming easier.</p>
+ <p class="ar"><b>الخوارزمية</b> مجموعة خطوات محددة <b>مرتبة</b> لأداء مهمة أو حل مشكلة. <b>لغة الآلة</b> سلسلة أرقام ثنائية (1 و0) يفسرها المعالج أوامر، و<b>لغات البرمجة</b> تستخدم الكلمات بدل الأرقام لتسهيل البرمجة.</p>
+ <div class="stage"><p style="margin:0 0 8px;font-weight:700">🤖 Speak machine · تكلّم بلغة الآلة</p><p class="en" style="margin:0">Type a word and watch the CPU's view of it.</p><p class="ar" style="margin:0">اكتب كلمة وشاهد كيف يراها المعالج.</p><input id="isBin" maxlength="8" value="Hi" style="margin-top:10px;width:100%;padding:10px;border:1px solid #4d3626;border-radius:10px;background:#22160f;color:#fbeedd;min-height:44px;font:600 18px 'JetBrains Mono',monospace" aria-label="Word"><div id="isBinO" style="margin-top:10px;font:600 15px 'JetBrains Mono',monospace;color:#f5a524;word-break:break-all;line-height:1.7"></div></div>
+ <h3>Program design · تصميم البرنامج</h3>
+ <p class="en">Six steps, in order. Tap them in the right sequence:</p><p class="ar">ست خطوات بالترتيب. اضغطها بالتسلسل الصحيح:</p>
+ <div class="game" id="isPD"></div>
+</section>
+
+<!-- I10 -->
+<section class="page" id="p-iswin">
+ <div class="ph"><div class="n"></div><div><h2>The Windows 10 desktop</h2><p class="ar"><b>سطح مكتب ويندوز 10</b></p></div></div>
+ <p class="en">After you log in, you land on the <b>Desktop</b>. It works like the top of a real desk: everything within reach. This one is clickable:</p>
+ <p class="ar">بعد تسجيل الدخول تصل إلى <b>سطح المكتب</b>، وهو كسطح مكتب حقيقي كل شيء في متناول يدك. هذا السطح قابل للنقر:</p>
+ <div class="stage"><div class="iswin" id="isWin"></div>
+  <div class="isfind"><p id="isWq">Tap anything on the desktop · اضغط على أي شيء</p><button class="btn" id="isWg">🎯 Find it! · ابحث عنه</button></div><div class="isd" id="isWd"></div></div>
+ <p class="en">The Desktop has <b>two areas</b>: the <b>taskbar</b> (the strip at the bottom, Start on the left, clock on the right) and the rest, where programs appear, with wallpaper and shortcuts. Desktops can be customised, so a library computer may look different (own logo, different software).</p>
+ <p class="ar">لسطح المكتب <b>منطقتان</b>: <b>شريط المهام</b> (الشريط السفلي، زر ابدأ يساراً والساعة يميناً)، وباقي المساحة حيث تظهر البرامج والخلفية والاختصارات. ويمكن تخصيصه، فحاسوب المكتبة قد يبدو مختلفاً.</p>
+ <p class="en"><b>Taskbar areas:</b> Start button, Quick Launch icons, notification area, clock; the rest is the taskbar itself.</p><p class="ar"><b>أجزاء شريط المهام:</b> زر ابدأ، أيقونات التشغيل السريع، منطقة الإشعارات، الساعة؛ وما تبقى هو شريط المهام نفسه.</p>
+</section>
+
+<!-- I PRACTICE -->
+<section class="page" id="p-isflash">
+ <div class="ph"><div class="n"></div><div><h2>Flashcards</h2><p class="ar"><b>بطاقات المراجعة</b></p></div></div>
+ <p class="en">Say it out loud, then tap to check.</p><p class="ar">قل الإجابة ثم اضغط للتحقق.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px"><button class="btn" id="ifShuf">Shuffle · خلط</button><button class="btn g" id="ifAll">Flip all · اقلب الكل</button></div>
+ <div class="fcs" id="ifs"></div>
+</section>
+<section class="page" id="p-isrush">
+ <div class="ph"><div class="n"></div><div><h2>Overclock rush</h2><p class="ar"><b>تحدي السرعة</b></p></div></div>
+ <p class="en">60 seconds of sorting parts, ports, memory and software. Right answers in a row overclock your combo.</p><p class="ar">60 ثانية لتصنيف القطع والمنافذ والذاكرة والبرمجيات، والإجابات المتتالية ترفع المضاعف.</p>
+ <div class="stage" id="isr"></div>
+</section>
+<section class="page" id="p-isexam">
+ <div class="ph"><div class="n"></div><div><h2>Mock exam</h2><p class="ar"><b>امتحان تجريبي</b></p></div></div>
+ <p class="en">12 random questions from every topic in 15 minutes.</p><p class="ar">12 سؤالاً عشوائياً خلال 15 دقيقة.</p>
+ <div class="card" id="isexm"></div>
+</section>
+
 <footer style="margin-top:40px;font-size:14px;color:var(--mute)">
  <p class="en" style="margin:0">A first-year study guide in plain words with original examples. Check your course notes for what your exam covers.</p>
  <p class="ar" style="margin:0">دليل دراسي للمرحلة الأولى بكلمات بسيطة وأمثلة جديدة. راجع ملازم مادتك لمعرفة ما يشمله الامتحان.</p>
@@ -1761,19 +1978,21 @@ const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage'
  ['cpp','Programming (C++)','أساسيات البرمجة'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي'],
  ['math','Math 1','الرياضيات 1'],['plane','Coordinate plane & increments','المستوى الإحداثي'],['slope','Slope','الميل'],['lineq','Equations of a line','معادلة المستقيم'],['perp','Parallel & perpendicular','التوازي والتعامد'],['dist','Distance formula','قانون المسافة'],['circle','The circle','الدائرة'],['func','Functions, domain & range','الدوال والمجال والمدى'],['graphs','Graphs & vertical line test','الرسم واختبار الخط العمودي'],['piece','Piecewise & increasing','الدوال متعددة القواعد'],['sym','Even & odd functions','الدوال الزوجية والفردية'],['common','Common functions','الدوال الشائعة'],['mflash','Math flashcards','بطاقات الرياضيات'],['marc','Graph match','طابق المنحنى'],['mexam','Math mock exam','امتحان رياضيات تجريبي'],
  ['draw','Engineering Drawing','الرسم الهندسي'],['edintro','What is engineering drawing?','ما هو الرسم الهندسي؟'],['tools','Drawing instruments','أدوات الرسم'],['sheet','Sheet sizes & layout','مقاسات اللوحة وتخطيطها'],['title','Title block & parts list','جدول البيانات وقائمة الأجزاء'],['lines','Line types A–K','أنواع الخطوط'],['drawlines','How to draw each line','كيف ترسم كل خط'],['materials','Materials (hatching)','تمثيل المواد'],['dims','Dimensioning','وضع الأبعاد'],['shapes2d','How to draw plane shapes','رسم الأشكال المستوية'],['shapes3d','How to draw 3D (isometric)','الرسم الأيزومتري'],['eflash','Drawing flashcards','بطاقات الرسم'],['earc','Line & hatch rush','تحدي الخطوط'],['eexam','Drawing mock exam','امتحان رسم تجريبي'],
- ['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان'],['hrmean','What are human rights?','مفهوم حقوق الإنسان وخصائصها'],['hrgen','Generations & basic rights','أجيال الحقوق والحقوق الأساسية'],['hrhist','Roots: Mesopotamia','الجذور: وادي الرافدين'],['hrislam','Human rights in Islam','حقوق الإنسان في الإسلام'],['dmean','What is democracy?','مفهوم الديمقراطية'],['dforms','Forms of democracy','أشكال الديمقراطية'],['dmerits','Merits, components & criteria','المزايا والمكونات والمعايير'],['hrdem','Human rights & democracy','الحقوق والديمقراطية'],['govsys','Systems of government','أنظمة الحكم'],['liberty','Freedom & its limits','الحرية وتنظيمها'],['freedoms','Five key freedoms','الحريات الأساسية'],['hflash','Flashcards','بطاقات المراجعة'],['harc','Sort-it rush','تحدي التصنيف'],['hexam','Mock exam','امتحان تجريبي']];
+ ['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان'],['hrmean','What are human rights?','مفهوم حقوق الإنسان وخصائصها'],['hrgen','Generations & basic rights','أجيال الحقوق والحقوق الأساسية'],['hrhist','Roots: Mesopotamia','الجذور: وادي الرافدين'],['hrislam','Human rights in Islam','حقوق الإنسان في الإسلام'],['dmean','What is democracy?','مفهوم الديمقراطية'],['dforms','Forms of democracy','أشكال الديمقراطية'],['dmerits','Merits, components & criteria','المزايا والمكونات والمعايير'],['hrdem','Human rights & democracy','الحقوق والديمقراطية'],['govsys','Systems of government','أنظمة الحكم'],['liberty','Freedom & its limits','الحرية وتنظيمها'],['freedoms','Five key freedoms','الحريات الأساسية'],['hflash','Flashcards','بطاقات المراجعة'],['harc','Sort-it rush','تحدي التصنيف'],['hexam','Mock exam','امتحان تجريبي'],
+ ['is','Information Systems','نظم المعلومات'],['iscomp','What is an information system?','مكونات نظام المعلومات'],['ishw','Hardware: inside the box','المكونات المادية'],['ismobo','The motherboard','اللوحة الأم'],['ismem','Memory: RAM & ROM','الذاكرة'],['iscards','Adapter cards & slots','بطاقات التوسعة'],['isstore','Storage devices','أجهزة التخزين'],['isports','Ports, cables & adapters','المنافذ والمحولات'],['isio','Input & output devices','الإدخال والإخراج'],['issw','Software & programs','البرمجيات والبرامج'],['iswin','The Windows 10 desktop','سطح مكتب ويندوز 10'],['isflash','Flashcards','بطاقات المراجعة'],['isrush','Overclock rush','تحدي السرعة'],['isexam','Mock exam','امتحان تجريبي']];
 const ids=P.map(p=>p[0]),PN=id=>P.find(p=>p[0]===id)||['','',''];
 const TOP=['basics','ohm','series','divider','kirchhoff','transform','super','thevenin','ac','rlc'],PRA=['cheat','quiz','exam','sandbox'],SEQ=[...TOP,'cheat','quiz'];
 const CTOP=['comp','binary','langs','errors','algo','hello','io','vars','incdec','logic','bits'],CPRA=['cflash','cpredict','cexam'],CSEQ=[...CTOP],GL=['daily','mistakes'];
 const MTOP=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common'],MPRA=['mflash','marc','mexam'],MSEQ=[...MTOP];
 const DTOP=['edintro','tools','sheet','title','lines','drawlines','materials','dims','shapes2d','shapes3d'],DPRA=['eflash','earc','eexam'],DSEQ=[...DTOP];
 const HTOP=['hrmean','hrgen','hrhist','hrislam','dmean','dforms','dmerits','hrdem','govsys','liberty','freedoms'],HPRA=['hflash','harc','hexam'],HSEQ=[...HTOP];
-const PRD={cheat:'Flip cards to memorise every formula',quiz:'12 questions across all topics',exam:'12 random questions in 15 minutes',daily:'One new problem every day',sandbox:'Build circuits and complete missions',mistakes:'Retry questions you got wrong',cflash:'Flip cards for every key term and operator',cpredict:'Read code, predict the output, beat the clock',cexam:'12 random C++ questions in 15 minutes',mflash:'Flip cards for every formula and rule',marc:'Match equations to graphs against the clock',mexam:'12 random math questions in 15 minutes',eflash:'Flip cards for sizes, lines and rules',earc:'Identify lines and hatchings against the clock',eexam:'12 random drawing questions in 15 minutes',hflash:'Flip cards for every date, number and list',harc:'Sort rights, laws and systems against the clock',hexam:'12 random questions in 15 minutes'};
-const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'},math:{n:'Math 1',a:'الرياضيات 1',s:'Math 1',sa:'الرياضيات',top:MTOP,pr:[...MPRA,...GL],seq:MSEQ,px:'mt'},draw:{n:'Engineering Drawing',a:'الرسم الهندسي',s:'Eng. Drawing',sa:'الرسم الهندسي',top:DTOP,pr:[...DPRA,...GL],seq:DSEQ,px:'eg'},hr:{n:'Democracy & Human Rights',a:'الديمقراطية وحقوق الإنسان',s:'Democracy & HR',sa:'الديمقراطية',top:HTOP,pr:[...HPRA,...GL],seq:HSEQ,px:'hr'}};
-const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['math','Math 1','الرياضيات 1',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['','Information Systems','نظم المعلومات'],['draw','Engineering Drawing','الرسم الهندسي',1],['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان',1]];
+const ITOP=['iscomp','ishw','ismobo','ismem','iscards','isstore','isports','isio','issw','iswin'],IPRA=['isflash','isrush','isexam'],ISEQ=[...ITOP];
+const PRD={cheat:'Flip cards to memorise every formula',quiz:'12 questions across all topics',exam:'12 random questions in 15 minutes',daily:'One new problem every day',sandbox:'Build circuits and complete missions',mistakes:'Retry questions you got wrong',cflash:'Flip cards for every key term and operator',cpredict:'Read code, predict the output, beat the clock',cexam:'12 random C++ questions in 15 minutes',mflash:'Flip cards for every formula and rule',marc:'Match equations to graphs against the clock',mexam:'12 random math questions in 15 minutes',eflash:'Flip cards for sizes, lines and rules',earc:'Identify lines and hatchings against the clock',eexam:'12 random drawing questions in 15 minutes',hflash:'Flip cards for every date, number and list',harc:'Sort rights, laws and systems against the clock',hexam:'12 random questions in 15 minutes',isflash:'Flip cards for every part, port and acronym',isrush:'Sort parts, ports and software against the clock',isexam:'12 random questions in 15 minutes'};
+const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'},math:{n:'Math 1',a:'الرياضيات 1',s:'Math 1',sa:'الرياضيات',top:MTOP,pr:[...MPRA,...GL],seq:MSEQ,px:'mt'},draw:{n:'Engineering Drawing',a:'الرسم الهندسي',s:'Eng. Drawing',sa:'الرسم الهندسي',top:DTOP,pr:[...DPRA,...GL],seq:DSEQ,px:'eg'},hr:{n:'Democracy & Human Rights',a:'الديمقراطية وحقوق الإنسان',s:'Democracy & HR',sa:'الديمقراطية',top:HTOP,pr:[...HPRA,...GL],seq:HSEQ,px:'hr'},is:{n:'Information Systems',a:'نظم المعلومات',s:'Info Systems',sa:'نظم المعلومات',top:ITOP,pr:[...IPRA,...GL],seq:ISEQ,px:'is'}};
+const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['math','Math 1','الرياضيات 1',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['is','Information Systems','نظم المعلومات',1],['draw','Engineering Drawing','الرسم الهندسي',1],['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان',1]];
 const bi=(en,ar)=>`<span class="be">${en}</span><span class="bs"> · </span><span class="ba">${ar}</span>`;
 let curS=S.lastS||'ee';
-const subjOf=h=>h==='ee'||TOP.includes(h)||PRA.includes(h)?'ee':h==='cpp'||CTOP.includes(h)||CPRA.includes(h)?'cpp':h==='math'||MTOP.includes(h)||MPRA.includes(h)?'math':h==='draw'||DTOP.includes(h)||DPRA.includes(h)?'draw':h==='hr'||HTOP.includes(h)||HPRA.includes(h)?'hr':GL.includes(h)?curS:'';
+const subjOf=h=>h==='ee'||TOP.includes(h)||PRA.includes(h)?'ee':h==='cpp'||CTOP.includes(h)||CPRA.includes(h)?'cpp':h==='math'||MTOP.includes(h)||MPRA.includes(h)?'math':h==='draw'||DTOP.includes(h)||DPRA.includes(h)?'draw':h==='hr'||HTOP.includes(h)||HPRA.includes(h)?'hr':h==='is'||ITOP.includes(h)||IPRA.includes(h)?'is':GL.includes(h)?curS:'';
 const inEE=h=>!!subjOf(h);
 /* page labels */
 TOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`Topic ${i+1} of ${TOP.length}`,`الموضوع ${i+1} من ${TOP.length}`)});
@@ -1781,6 +2000,7 @@ CTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.in
 MTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`Topic ${i+1} of ${MTOP.length}`,`الموضوع ${i+1} من ${MTOP.length}`)});MPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('Practice','تدريب')});
 DTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`SHEET ${i+1} OF ${DTOP.length}`,`الموضوع ${i+1} من ${DTOP.length}`)});DPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('PRACTICE','تدريب')});
 HTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`${i<4?'Human rights':'Democracy'} · lesson ${i+1} of ${HTOP.length}`,`${i<4?'حقوق الإنسان':'الديمقراطية'} · الدرس ${i+1} من ${HTOP.length}`)});HPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('Practice','تدريب')});
+ITOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`> module ${String(i+1).padStart(2,'0')} / ${ITOP.length}`,`الموضوع ${i+1} من ${ITOP.length}`)});IPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('> practice','تدريب')});
 PRA.concat(GL,CPRA,['friends']).forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=t==='friends'?'':CPRA.includes(t)?'practice':bi('Practice','تدريب')});
 /* bottom bars */
 Object.entries(SJ).forEach(([sid,sj])=>sj.seq.forEach((p,k)=>{const pg=$('p-'+p),pr=sj.seq[k-1],nx=sj.seq[k+1];
@@ -1789,6 +2009,7 @@ Object.entries(SJ).forEach(([sid,sj])=>sj.seq.forEach((p,k)=>{const pg=$('p-'+p)
 CPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#cpp">← ${bi('Back to Programming','العودة للمادة')}</a></div>`));
 DPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#draw">← ${bi('Back to Engineering Drawing','العودة للمادة')}</a></div>`));
 MPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#math">← ${bi('Back to Math 1','العودة للمادة')}</a></div>`));
+IPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#is">← ${bi('Back to Information Systems','العودة للمادة')}</a></div>`));
 HPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#hr">← ${bi('Back to Democracy & Human Rights','العودة للمادة')}</a></div>`));
 GL.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g backS" href="#ee">← ${bi('Back to subject','العودة للمادة')}</a></div>`));
 const boxes=[...document.querySelectorAll('[data-s]')];
@@ -1796,7 +2017,7 @@ let cur='';const hooks={};
 const subjDraw=sid=>{const sj=SJ[sid],px=sj.px,done=sj.seq.filter(t=>S.done[t]).length;$(px+'Bar').style.width=done/sj.seq.length*100+'%';$(px+'Prog').innerHTML=bi(`${done} of ${sj.seq.length} understood`,`${done} من ${sj.seq.length} مفهومة`);
  $(px+'Top').innerHTML=sj.top.map((t,i)=>{const b=S.best&&S.best[t];return`<a class="li" href="#${t}"><span class="nn">${S.done[t]?'<span style="color:var(--ok)">✓</span>':i+1}</span><span class="tt">${bi(PN(t)[1],PN(t)[2])}</span><span class="rt">${b!=null?b+'/100':''}</span></a>`}).join('');
  $(px+'Tools').innerHTML=sj.pr.map(t=>`<a class="li" href="#${t}"><span class="tt">${bi(PN(t)[1],PN(t)[2])}<small>${PRD[t]}</small></span><span class="rt">→</span></a>`).join('')};
-const eeDraw=()=>{subjDraw('ee');subjDraw('cpp');subjDraw('math');subjDraw('draw');subjDraw('hr')};
+const eeDraw=()=>{subjDraw('ee');subjDraw('cpp');subjDraw('math');subjDraw('draw');subjDraw('hr');subjDraw('is')};
 const prog=()=>{eeDraw()};
 boxes.forEach(b=>{b.checked=!!S.done[b.dataset.s];b.onchange=()=>{S.done[b.dataset.s]=b.checked;save();prog()}});
 /* menus */
@@ -1809,15 +2030,15 @@ const openMenu=k=>{if(mOpen===k){closeMenu();return}closeMenu();mOpen=k;let h=''
 $('subjB').onclick=e=>{e.stopPropagation();openMenu('s')};$('topB').onclick=e=>{e.stopPropagation();openMenu('t')};
 document.addEventListener('click',e=>{if(!menu.hidden&&(!e.target.closest('#menu')||e.target.closest('a')))closeMenu()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-const SUN='<circle cx="11" cy="13" r="5.5" fill="#e2572b"/><g stroke="#f59e4c" stroke-width="2.2" stroke-linecap="round"><path d="M11 2.5v3M11 20.5v3M.5 13h3M18.5 13h3M3.6 5.6l2.1 2.1M16.3 18.3l2.1 2.1M3.6 20.4l2.1-2.1M16.3 7.7l2.1-2.1"/></g>',SCALE='<path d="M11 4v19M5 24h12M2 8h18" stroke="#c2410c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M2 8-1 16h6zM20 8l-3 8h6z" fill="#c2410c"/><circle cx="11" cy="4" r="2.4" fill="#c2410c"/>',SQR='<path d="M3 23 L3 3 L21 23 Z M7 19 L7 13 L13 19 Z" fill="none" stroke="#8a2541" stroke-width="2.2" stroke-linejoin="round"/>',PI='<text x="11" y="21" text-anchor="middle" font-size="22" font-weight="700" fill="#b04a26" font-family="Lexend,serif">π</text>',BOLT='<path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#7cb4ff"/>',CODE='<path d="M7 6 1 13l6 7M15 6l6 7-6 7" fill="none" stroke="#7ee787" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+const CHIP='<rect x="4" y="6" width="14" height="14" rx="2" fill="none" stroke="#f5a524" stroke-width="2.2"/><rect x="8" y="10" width="6" height="6" fill="#f5a524"/><path d="M8 2v4M14 2v4M8 20v4M14 20v4M0 10h4M0 16h4M18 10h4M18 16h4" stroke="#f5a524" stroke-width="2"/>',SUN='<circle cx="11" cy="13" r="5.5" fill="#e2572b"/><g stroke="#f59e4c" stroke-width="2.2" stroke-linecap="round"><path d="M11 2.5v3M11 20.5v3M.5 13h3M18.5 13h3M3.6 5.6l2.1 2.1M16.3 18.3l2.1 2.1M3.6 20.4l2.1-2.1M16.3 7.7l2.1-2.1"/></g>',SCALE='<path d="M11 4v19M5 24h12M2 8h18" stroke="#c2410c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M2 8-1 16h6zM20 8l-3 8h6z" fill="#c2410c"/><circle cx="11" cy="4" r="2.4" fill="#c2410c"/>',SQR='<path d="M3 23 L3 3 L21 23 Z M7 19 L7 13 L13 19 Z" fill="none" stroke="#8a2541" stroke-width="2.2" stroke-linejoin="round"/>',PI='<text x="11" y="21" text-anchor="middle" font-size="22" font-weight="700" fill="#b04a26" font-family="Lexend,serif">π</text>',BOLT='<path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#7cb4ff"/>',CODE='<path d="M7 6 1 13l6 7M15 6l6 7-6 7" fill="none" stroke="#7ee787" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
 const hdr=h=>{const sid=subjOf(h),ee=!!sid;$('subjB').innerHTML='<span class="lb">'+(ee?bi(SJ[sid].s,SJ[sid].sa):bi('Subjects','المواد'))+'</span><span class="cv">▾</span>';document.querySelector('.top').classList.toggle('inee',ee);
  $('topB').hidden=$('tSl').hidden=!ee;if(ee)$('topB').innerHTML='<span class="lb">'+(h===sid?bi(SJ[sid].n,SJ[sid].a):bi(PN(h)[1],PN(h)[2]))+'</span><span class="cv">▾</span>';
- document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.body.classList.toggle('th-ed',sid==='draw');document.body.classList.toggle('th-hr',sid==='hr');document.body.classList.toggle('th-home',!sid);document.querySelector('meta[name=theme-color]').content=sid==='math'?'#d9cab3':sid==='draw'?'#d8bbb0':sid==='hr'?'#f4c98c':!sid?'#fbf0e3':'#0f1115';document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:sid==='math'?PI:sid==='draw'?SQR:sid==='hr'?SCALE:!sid?SUN:BOLT;
+ document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.body.classList.toggle('th-ed',sid==='draw');document.body.classList.toggle('th-hr',sid==='hr');document.body.classList.toggle('th-home',!sid);document.body.classList.toggle('th-is',sid==='is');document.querySelector('meta[name=theme-color]').content=sid==='math'?'#d9cab3':sid==='draw'?'#d8bbb0':sid==='hr'?'#f4c98c':sid==='is'?'#22160f':!sid?'#fbf0e3':'#0f1115';document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:sid==='math'?PI:sid==='draw'?SQR:sid==='hr'?SCALE:sid==='is'?CHIP:!sid?SUN:BOLT;
  document.querySelectorAll('.backS').forEach(a=>{a.href='#'+curS;a.innerHTML='← '+bi('Back to '+SJ[curS].s,'العودة للمادة')})};
 const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';closeMenu();if(h===cur)return;cur=h;
  const sid=subjOf(h);if(sid&&!GL.includes(h)){curS=sid;S.lastS=sid}
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
- hdr(h);if(TOP.includes(h)||PRA.includes(h)||CTOP.includes(h)||CPRA.includes(h)||MTOP.includes(h)||MPRA.includes(h)||DTOP.includes(h)||DPRA.includes(h)||HTOP.includes(h)||HPRA.includes(h)){S.lastT=h;save()}
+ hdr(h);if(TOP.includes(h)||PRA.includes(h)||CTOP.includes(h)||CPRA.includes(h)||MTOP.includes(h)||MPRA.includes(h)||DTOP.includes(h)||DPRA.includes(h)||HTOP.includes(h)||HPRA.includes(h)||ITOP.includes(h)||IPRA.includes(h)){S.lastT=h;save()}
  window.scrollTo(0,0);if(window.__gcN++&&window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+'#'+h,title:PN(h)[1]});if(hooks._any)hooks._any();if(hooks[h])hooks[h]();if(window.EEB&&EEB.onPage)EEB.onPage(h)};
 addEventListener('hashchange',go);
 addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const sid=subjOf(cur);if(!sid)return;const sq=SJ[sid].seq,i=sq.indexOf(cur);if(i<0)return;if(e.key==='ArrowRight'&&i<sq.length-1)location.hash=sq[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=sq[i-1]});
@@ -2368,6 +2589,93 @@ rlc:[
  r=>mk(r,'In a pure inductor, the current… · في الملف النقي التيار','lags the voltage by 90°',['leads by 90°','is in phase','is zero'],'ELI: E before I'),
  r=>mk(r,'If frequency rises, X_L… · إذا زاد التردد','increases',['decreases','stays the same','becomes zero'],'X_L = 2πfL'),
  r=>{const p=rp(r,[[3,5],[6,10],[8,10],[12,13]]);return mk(r,`R = ${p[0]} Ω, Z = ${p[1]} Ω. Power factor?`,fx(p[0]/p[1]),[fx(p[1]/p[0]),fx(1-p[0]/p[1]),fx(p[0]/p[1]/2)],'cos φ = R/Z')}]};
+/* ===== Information Systems: question bank ===== */
+const IIDS=['iscomp','ishw','ismobo','ismem','iscards','isstore','isports','isio','issw','iswin'];
+const ILN={iscomp:'IS components · مكونات النظام',ishw:'Hardware & power · المكونات والطاقة',ismobo:'Motherboard · اللوحة الأم',ismem:'RAM & ROM · الذاكرة',iscards:'Cards & slots · البطاقات والفتحات',isstore:'Storage · التخزين',isports:'Ports & adapters · المنافذ والمحولات',isio:'Input & output · الإدخال والإخراج',issw:'Software & programs · البرمجيات',iswin:'Windows 10 desktop · سطح مكتب ويندوز'};
+const iq=(q,c,w,why)=>r=>mk(r,q,c,w,why);
+const IB={
+iscomp:[
+ iq('How many components does an information system have? · كم مكوناً لنظام المعلومات؟','5',['3','4','7'],'Hardware, software, data, people, process. · خمسة.'),
+ iq('“A collection of facts” describes… · «مجموعة من الحقائق» تصف…','data · البيانات',['software · البرمجيات','process · الإجراءات','hardware · المكونات المادية'],'Data = facts. · البيانات حقائق.'),
+ iq('“A series of steps to achieve a desired outcome” is… · «سلسلة خطوات لتحقيق نتيجة» هي…','process · الإجراءات',['people · الأشخاص','data · البيانات','networks · الشبكات'],'Process. · الإجراءات.'),
+ iq('Suppliers outside the company count as… · الموردون خارج الشركة يعدّون…','people (users) · أشخاص (مستخدمين)',['hardware · مكونات','data · بيانات','process · إجراءات'],'People include outside partners. · الأشخاص يشملون الشركاء.'),
+ iq('Which software interacts with the hardware? · أي برمجيات تتعامل مع المكونات؟','the operating system · نظام التشغيل',['application software · البرامج التطبيقية','a spreadsheet · جدول بيانات','a web page · صفحة ويب'],'Apps interact with the user. · التطبيقات تتعامل مع المستخدم.'),
+ iq('What allows the transmission and sharing of data? · ما الذي يتيح نقل البيانات ومشاركتها؟','networks · الشبكات',['RAM','the case · الصندوق','a printer · الطابعة'],'Part of technology. · جزء من التقنية.'),
+ iq('Which is a benefit of a good process? · ما فائدة الإجراءات الجيدة؟','competitive advantage · ميزة تنافسية',['more electricity use · استهلاك أكبر للكهرباء','fewer users · مستخدمون أقل','slower decisions · قرارات أبطأ'],'Also productivity and better decisions. · والإنتاجية والقرارات الأفضل.')],
+ishw:[
+ iq('A power supply converts… · مزود الطاقة يحول…','AC to lower-voltage DC · AC إلى DC بجهد أقل',['DC to AC · DC إلى AC','12 V to 230 V','data to power · بيانات إلى طاقة'],'Parts need low-voltage DC. · المكونات تحتاج DC.'),
+ iq('The most common power supply today is… · أكثر مزودات الطاقة شيوعاً اليوم…','ATX12V',['AT','EPS12V','ATX'],'AT is legacy; EPS12V was for servers. · AT قديم وEPS12V للخوادم.'),
+ iq('Which voltage runs motors in drives and fans? · أي جهد يشغل محركات الأقراص والمراوح؟','12 V',['3.3 V','5 V','1.5 V'],'3.3 and 5 V are for digital circuits. · 3.3 و5 للدوائر الرقمية.'),
+ iq('A case fan is… cooling · مروحة الصندوق تبريد…','active · نشط',['passive · سلبي','liquid only · سائل فقط','not cooling · ليست تبريداً'],'Active = needs power. · النشط يحتاج طاقة.'),
+ iq('A heat sink is… cooling · مشتت الحرارة تبريد…','passive · سلبي',['active · نشط','electric · كهربائي','software · برمجي'],'No power needed. · لا يحتاج طاقة.'),
+ iq('RAM is which kind of storage? · RAM أي نوع تخزين؟','temporary · مؤقت',['permanent · دائم','optical · بصري','magnetic · مغناطيسي'],'HDD and CD/DVD are permanent. · القرص الصلب وCD دائمة.'),
+ iq('A rail in a power supply is… · المسار في مزود الطاقة…','the PCB the external cables connect to · اللوحة التي تتصل بها الكابلات',['a cooling fan · مروحة','a type of case · نوع صندوق','a USB port · منفذ USB'],'Single, dual or multi rail. · أحادي، ثنائي، متعدد.'),
+ iq('“Form factor” of a case means its… · عامل الشكل للصندوق يعني…','physical design and look · تصميمه المادي وشكله',['speed · سرعته','price · سعره','power use · استهلاكه'],'Tower, compact, all-in-one… · برجي، مدمج، الكل في واحد.')],
+ismobo:[
+ iq('The motherboard is called the computer’s… · تسمى اللوحة الأم…','backbone · العمود الفقري',['brain · الدماغ','memory · الذاكرة','skin · الغلاف'],'A PCB with buses linking parts. · لوحة دوائر بنواقل.'),
+ iq('Electrical pathways on the motherboard are called… · المسارات الكهربائية على اللوحة تسمى…','buses · النواقل',['rails · المسارات','sockets · المقابس','ports · المنافذ'],'Buses interconnect components. · النواقل تربط المكونات.'),
+ iq('Which chip gives fast access to RAM and the video card? · أي شريحة توفر وصولاً سريعاً للذاكرة وبطاقة الشاشة؟','Northbridge · الجسر الشمالي',['Southbridge · الجسر الجنوبي','BIOS','SATA'],'North = fast. · الشمالي سريع.'),
+ iq('USB ports and hard drives are managed by the… · منافذ USB والأقراص يديرها…','Southbridge · الجسر الجنوبي',['Northbridge · الجسر الشمالي','CPU socket · مقبس المعالج','AGP'],'South = slower devices. · الجنوبي للأجهزة الأبطأ.'),
+ iq('The program that starts up hardware at boot is the… · البرنامج الذي يهيئ المكونات عند الإقلاع…','BIOS',['SATA','IDE','RAM'],'Basic Input/Output System. · نظام الإدخال والإخراج الأساسي.'),
+ iq('SATA is an interface for connecting… · SATA واجهة لربط…','storage devices · أجهزة التخزين',['graphics cards · بطاقات الرسوم','monitors · الشاشات','keyboards · لوحات المفاتيح'],'Like the older IDE. · مثل IDE الأقدم.'),
+ iq('AGP connects… to the motherboard · AGP يربط… باللوحة','graphics cards · بطاقات الرسوم',['hard disks · الأقراص الصلبة','sound cards only · بطاقات الصوت فقط','the power supply · مزود الطاقة'],'Accelerated Graphics Port. · منفذ الرسوميات المسرّع.'),
+ iq('Which is NOT a motherboard form factor? · أي مما يأتي ليس عامل شكل للوحة؟','EPS12V',['ATX','Micro-ATX','ITX'],'EPS12V is a power supply. · EPS12V مزود طاقة.'),
+ iq('The part designed to hold the CPU is the… · الجزء المخصص لحمل المعالج…','processor socket · مقبس المعالج',['PCI slot · فتحة PCI','RAM slot · فتحة الذاكرة','south bridge · الجسر الجنوبي'],'CPU socket. · مقبس المعالج.')],
+ismem:[
+ iq('A byte is… · البايت يساوي…','8 bits · 8 بتات',['4 bits · 4 بتات','16 bits · 16 بت','1 bit · بت واحد'],'Each bit is 0 or 1. · كل بت 0 أو 1.'),
+ iq('RAM is… · RAM ذاكرة…','volatile: loses data when power is off · متطايرة',['non-volatile · غير متطايرة','read-only · للقراءة فقط','optical · بصرية'],'Temporary working storage. · تخزين عمل مؤقت.'),
+ iq('What limits how much RAM you can install? · ما الذي يحدد أقصى ذاكرة يمكن تركيبها؟','the motherboard · اللوحة الأم',['the monitor · الشاشة','the keyboard · لوحة المفاتيح','the case colour · لون الصندوق'],'Board decides the maximum. · اللوحة تحدد الحد الأقصى.'),
+ iq('Which is a type of ROM? · أي مما يأتي من أنواع ROM؟','EEPROM',['DRAM','SDRAM','SRAM'],'ROM, PROM, EPROM, EEPROM. · أنواع ROM.'),
+ iq('Which is a type of RAM? · أي مما يأتي من أنواع RAM؟','DDR SDRAM',['PROM','EPROM','EEPROM'],'DRAM, SRAM, SDRAM, DDR SDRAM. · أنواع RAM.'),
+ iq('DDR stands for… · DDR تعني…','Double Data Rate · معدل البيانات المضاعف',['Dynamic Data RAM','Digital Disk Reader','Direct Drive Rate'],'DDR SDRAM. · DDR SDRAM.'),
+ iq('Adding more RAM usually… · زيادة الذاكرة عادة…','improves performance · تحسن الأداء',['slows the computer · تبطئ الحاسوب','erases the disk · تمسح القرص','changes the OS · تغير نظام التشغيل'],'Up to the board’s limit. · ضمن حد اللوحة.')],
+iscards:[
+ iq('A NIC is a… · NIC هي…','network interface card · بطاقة شبكة',['new input controller','graphics card · بطاقة رسوم','sound card · بطاقة صوت'],'Network Interface Card. · بطاقة واجهة الشبكة.'),
+ iq('Adapter cards are installed in… · تركب بطاقات التوسعة في…','expansion slots · فتحات التوسعة',['the power supply · مزود الطاقة','RAM slots · فتحات الذاكرة','the CPU socket · مقبس المعالج'],'The connector must match the slot. · الموصل يطابق الفتحة.'),
+ iq('PCIe stands for… · PCIe تعني…','PCI Express',['PCI Extended','Peripheral Card Internal','Power Connector Interface'],'PCI-X is PCI extended. · PCI-X هي الممتدة.'),
+ iq('A capture card is used to… · بطاقة الالتقاط تستخدم لـ…','capture video into the computer · التقاط الفيديو',['cool the CPU · تبريد المعالج','print · الطباعة','store files · تخزين الملفات'],'One of the common adapter cards. · من البطاقات الشائعة.'),
+ iq('Which slot was made specifically for graphics cards? · أي فتحة صممت لبطاقات الرسوم؟','AGP',['PCI','Mini-PCI','IDE'],'Accelerated Graphics Port. · منفذ الرسوميات المسرّع.'),
+ iq('PCI is used for… · تستخدم PCI لـ…','add-in cards like sound and network cards · بطاقات الصوت والشبكة',['only RAM · الذاكرة فقط','the CPU · المعالج','the power cable · كابل الطاقة'],'Peripheral Component Interconnect. · ربط المكونات الطرفية.')],
+isstore:[
+ iq('A tape drive is mostly used for… · محرك الشريط يستخدم غالباً لـ…','archiving data · أرشفة البيانات',['gaming · الألعاب','fast booting · الإقلاع السريع','printing · الطباعة'],'Magnetic, removable cartridges. · مغناطيسي بخراطيش قابلة للإزالة.'),
+ iq('An SSD stores data as… · يخزن SSD البيانات على شكل…','electrical charges in flash memory · شحنات كهربائية في ذاكرة فلاش',['magnetised areas · مناطق ممغنطة','laser pits · حفر ليزرية','paper holes · ثقوب ورقية'],'Semiconductor storage. · تخزين بأشباه الموصلات.'),
+ iq('Which has no moving parts and makes no noise? · أي منها بلا أجزاء متحركة ولا ضجيج؟','SSD',['HDD','tape drive · محرك شريط','DVD drive · محرك DVD'],'Also cooler and more efficient. · وأبرد وأكفأ.'),
+ iq('An SSHD is… · SSHD هو…','HDD + flash cache: faster than HDD, cheaper than SSD · قرص صلب مع ذاكرة فلاش',['a type of DVD · نوع DVD','a tape · شريط','a RAM chip · رقاقة ذاكرة'],'A compromise. · حل وسط.'),
+ iq('Blu-ray discs are for… · أقراص Blu-ray لـ…','HD digital video and data · فيديو عالي الدقة وبيانات',['audio only · صوت فقط','RAM · الذاكرة','archiving tapes · الأشرطة'],'CD: audio & data, DVD: video & data. · CD صوت وبيانات وDVD فيديو.'),
+ iq('Optical drives read and write using… · الأقراص البصرية تقرأ وتكتب باستخدام…','lasers · الليزر',['magnets · المغناطيس','electric charges · الشحنات','sound · الصوت'],'They beat floppy-disk capacity limits. · تجاوزت سعة الأقراص المرنة.'),
+ iq('A hard disk drive is… storage · القرص الصلب تخزين…','magnetic · مغناطيسي',['optical · بصري','solid state · حالة صلبة','volatile · متطاير'],'Magnetised / non-magnetised areas = binary. · مناطق ممغنطة.')],
+isports:[
+ iq('Which video port is analog only? · أي منفذ فيديو تناظري فقط؟','VGA',['HDMI','DisplayPort','Thunderbolt 3'],'Video Graphics Array. · VGA.'),
+ iq('HDMI stands for… · HDMI تعني…','High-Definition Multimedia Interface',['High Digital Monitor Input','Home Display Media Interface','Hard Disk Media Input'],'Digital video and audio. · فيديو وصوت رقمي.'),
+ iq('A device that physically connects one technology to another is a… · الجهاز الذي يربط تقنيتين مادياً فقط…','adapter · محول',['converter · مبدّل','router · موجه','driver · مشغّل'],'Converter also translates signals. · المبدّل يترجم الإشارة.'),
+ iq('HDMI to VGA needs a… · من HDMI إلى VGA يحتاج…','converter · مبدّل',['adapter · محول','splitter · مقسم','nothing · لا شيء'],'Digital → analog: translate. · رقمي إلى تناظري.'),
+ iq('PS/2 ports were used for… · منافذ PS/2 كانت تستخدم لـ…','keyboard and mouse · لوحة المفاتيح والفأرة',['monitors · الشاشات','printers only · الطابعات','hard disks · الأقراص'],'Personal System 2. · PS/2.'),
+ iq('RCA stands for… · RCA تعني…','Radio Corporation of America',['Random Cable Adapter','Rapid Connect Audio','Remote Control Access'],'An analog video/audio connector. · موصل تناظري.')],
+isio:[
+ iq('A KVM switch lets you… · مفتاح KVM يتيح لك…','control several computers with one keyboard, monitor and mouse · التحكم بعدة حواسيب بلوحة وشاشة وفأرة واحدة',['print faster · الطباعة أسرع','charge a phone · شحن الهاتف','scan barcodes · مسح الباركود'],'Keyboard-Video-Mouse. · KVM.'),
+ iq('A printer is… · الطابعة…','an output device · جهاز إخراج',['an input device · جهاز إدخال','storage · تخزين','a CPU · معالج'],'It makes hard copies. · تنتج نسخاً مطبوعة.'),
+ iq('NFC devices are used to… · أجهزة NFC تستخدم لـ…','tap to pay · الدفع باللمس',['print · الطباعة','cool chips · تبريد الرقائق','store files · تخزين الملفات'],'Near Field Communication. · الاتصال قريب المدى.'),
+ iq('A smart card reader is used to… · قارئ البطاقة الذكية يستخدم لـ…','authenticate the user · التحقق من المستخدم',['draw artwork · الرسم','play games · اللعب','record voice · تسجيل الصوت'],'Microprocessor under a gold pad. · معالج تحت لوحة ذهبية.'),
+ iq('Printers talk to the operating system through a… · تتواصل الطابعات مع نظام التشغيل عبر…','driver · مشغّل (تعريف)',['BIOS','rail · مسار','KVM'],'All printers need a driver. · كل طابعة تحتاج تعريفاً.'),
+ iq('Which is among the NEWEST input devices? · أي منها من أحدث أجهزة الإدخال؟','facial recognition scanner · ماسح التعرف على الوجه',['keyboard · لوحة المفاتيح','joystick · عصا التحكم','flatbed scanner · الماسح المسطح'],'With fingerprint, voice, NFC, VR. · مع البصمة والصوت وNFC وVR.'),
+ iq('A stylus is a… · القلم الرقمي…','pen-like digitizer for artwork · أداة رقمية كالقلم للرسم',['a printer · طابعة','a speaker · سماعة','a cooling fan · مروحة'],'For designers and artists. · للمصممين والفنانين.')],
+issw:[
+ iq('Software is loaded into… when you run it · تحمل البرمجيات إلى… عند تشغيلها','RAM',['the BIOS','the monitor · الشاشة','the power supply · مزود الطاقة'],'Stored on disk, run from RAM. · تخزن على القرص وتعمل من RAM.'),
+ iq('A word processor is… · معالج النصوص…','application software · برنامج تطبيقي',['an operating system · نظام تشغيل','hardware · مكون مادي','machine language · لغة آلة'],'It is useful to the user. · مفيد للمستخدم.'),
+ iq('Windows is… · ويندوز…','an operating system · نظام تشغيل',['application software · برنامج تطبيقي','a BIOS chip · رقاقة BIOS','a programming language · لغة برمجة'],'Manages the hardware. · يدير المكونات.'),
+ iq('Machine language is made of… · تتكون لغة الآلة من…','binary numbers (1s and 0s) · أرقام ثنائية',['English words · كلمات إنجليزية','pictures · صور','decimal numbers · أرقام عشرية'],'The CPU reads them as commands. · يفسرها المعالج أوامر.'),
+ iq('An algorithm is… · الخوارزمية…','well-defined, ordered steps to solve a problem · خطوات محددة مرتبة لحل مشكلة',['a type of RAM · نوع ذاكرة','a programming language · لغة برمجة','a computer brand · نوع حاسوب'],'Sequentially ordered steps. · خطوات متسلسلة.'),
+ iq('The FIRST step of program design is… · الخطوة الأولى لتصميم البرنامج…','define the problem · تحديد المشكلة',['write the program · كتابة البرنامج','compile · الترجمة','test · الاختبار'],'Define → output → steps → write → compile → test. · تحديد، المخرجات، الخطوات، الكتابة، الترجمة، الاختبار.'),
+ iq('Which step comes right after writing the program? · ما الخطوة بعد كتابة البرنامج؟','compile it · ترجمته',['test it · اختباره','design the output · تصميم المخرجات','define the problem · تحديد المشكلة'],'Write → compile → test. · كتابة، ترجمة، اختبار.'),
+ iq('Why were programming languages invented? · لماذا اخترعت لغات البرمجة؟','to make programming easier with words · لتسهيل البرمجة بالكلمات',['to replace hardware · لاستبدال المكونات','to cool the CPU · لتبريد المعالج','to store data · لتخزين البيانات'],'Words instead of numbers. · كلمات بدل الأرقام.')],
+iswin:[
+ iq('Where is the Start button? · أين زر ابدأ؟','bottom left · أسفل اليسار',['top right · أعلى اليمين','bottom right · أسفل اليمين','centre · الوسط'],'Clock is on the right. · الساعة يميناً.'),
+ iq('File Explorer was formerly called… · كان مستكشف الملفات يسمى سابقاً…','Windows Explorer',['My Computer','Internet Explorer','Control Panel'],'A file manager. · مدير ملفات.'),
+ iq('Which Windows 10 feature gives a task switcher and virtual desktops? · أي ميزة توفر مبدل المهام وسطح المكتب الافتراضي؟','Task View · عرض المهام',['Recycle Bin · سلة المحذوفات','Start · ابدأ','Volume · الصوت'],'New in Windows 10. · جديدة في ويندوز 10.'),
+ iq('The Desktop is split into… areas · ينقسم سطح المكتب إلى… منطقة','2',['3','4','5'],'Taskbar + the rest. · شريط المهام والباقي.'),
+ iq('The thin strip across the bottom of the screen is the… · الشريط الرفيع أسفل الشاشة…','taskbar · شريط المهام',['title bar · شريط العنوان','menu bar · شريط القوائم','status bar · شريط الحالة'],'Start, quick launch, notification area, clock. · ابدأ، التشغيل السريع، الإشعارات، الساعة.'),
+ iq('Windows Search lets you find… · البحث في ويندوز يتيح إيجاد…','programs, folders and files · البرامج والمجلدات والملفات',['only websites · المواقع فقط','RAM chips · رقائق الذاكرة','only music · الموسيقى فقط'],'Next to Start. · بجانب ابدأ.')]};
+
 /* ===== Democracy & Human Rights: question bank ===== */
 const HIDS=['hrmean','hrgen','hrhist','hrislam','dmean','dforms','dmerits','hrdem','govsys','liberty','freedoms'];
 const HLN={hrmean:'Meaning & features · المفهوم والخصائص',hrgen:'Generations & basic rights · الأجيال والحقوق الأساسية',hrhist:'Mesopotamia · وادي الرافدين',hrislam:'Rights in Islam · الحقوق في الإسلام',dmean:'What is democracy · مفهوم الديمقراطية',dforms:'Forms of democracy · أشكال الديمقراطية',dmerits:'Merits, components, criteria · المزايا والمكونات والمعايير',hrdem:'Rights & democracy · الحقوق والديمقراطية',govsys:'Systems of government · أنظمة الحكم',liberty:'Freedom & its limits · الحرية وتنظيمها',freedoms:'Five key freedoms · الحريات الأساسية'};
@@ -2476,7 +2784,7 @@ freedoms:[
  hq('Freedom of thought, while it stays in your mind, … · حرية الفكر ما دامت في ذهن الإنسان…','cannot be prevented by anyone · لا يمكن لأحد منعها',['needs a permit · تحتاج تصريحاً','can be punished · يعاقب عليها','is a public freedom · حرية عامة'],'It hasn’t reached the outside world. · لم تظهر للعالم الخارجي.'),
  hq('A trade union, a club and a party are all examples of freedom of… · النقابة والنادي والحزب أمثلة على حرية…','organisation · التنظيم',['religion · الدين','movement · التنقل','privacy · الخصوصية'],'Linked to freedom of thought. · ترتبط بحرية الفكر.'),
  hq('Religious freedom includes the right to… · تشمل حرية الدين حق…','change one’s religion · تغيير الديانة',['force others to convert · إكراه الآخرين','ignore all laws · تجاهل القوانين','close other temples · إغلاق المعابد'],'UDHR. · الإعلان العالمي.')]};
-Object.assign(B,CB,MB,EB,HB);Object.assign(LN,CLN,MLN,ELN,HLN);const LIDS=Object.keys(B),ELIDS=LIDS.filter(l=>!CIDS.includes(l)&&!MIDS.includes(l)&&!EIDS.includes(l)&&!HIDS.includes(l));
+Object.assign(B,CB,MB,EB,HB,IB);Object.assign(LN,CLN,MLN,ELN,HLN,ILN);const LIDS=Object.keys(B),ELIDS=LIDS.filter(l=>!CIDS.includes(l)&&!MIDS.includes(l)&&!EIDS.includes(l)&&!HIDS.includes(l)&&!IIDS.includes(l));
 
 /* ===== mistakes ===== */
 const addMis=(l,q)=>{if(S.mis.some(m=>m.q===q.q))return;S.mis.unshift({l,q:q.q,o:q.o,a:q.a,why:q.why});S.mis=S.mis.slice(0,60);save()};
@@ -2570,6 +2878,23 @@ $('eexm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-next')){if(DX.i<DX.qs.length-1){DX.i++;dxDraw()}else dxFinish(false);return}
  if(b.dataset.o!=null&&DX.res[DX.i]===undefined){const j=+b.dataset.o,q=DX.qs[DX.i];DX.pick[DX.i]=j;DX.res[DX.i]=j===q.a;if(j!==q.a)addMis(q.l,q);dxDraw()}};
 dxDraw();
+
+/* ===== IS mock exam ===== */
+let IX=null,ixT=0;
+const ixDraw=()=>{const box=$('isexm');
+ if(!IX){const b=S.best.isexam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(IX.done){const c=IX.res.filter(x=>x).length,pct=Math.round(c/IX.qs.length*100),weak=[...new Set(IX.qs.map((q,i)=>IX.res[i]?null:q.l).filter(Boolean))];
+  const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
+  box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${IX.qs.length} · ${g}</p><p style="color:var(--mute)">${IX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${IX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
+ const q=IX.qs[IX.i],ans=IX.res[IX.i]!==undefined,left=Math.max(0,IX.end-Date.now()),mm=Math.floor(left/60000),ss=Math.floor(left/1000)%60;
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${IX.i+1}/${IX.qs.length}</b><b id="ixClock" style="font-size:22px;color:${left<120000?'var(--bad)':'var(--spark)'}">${mm}:${String(ss).padStart(2,'0')}</b></div><p style="color:var(--mute);font-size:14px;margin:8px 0 0">${LN[q.l]}</p><p style="font-weight:600;font-size:17px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${ans?'disabled':''} class="${ans?(j===q.a?'ok':IX.pick[IX.i]===j?'no':''):''}">${o}</button>`).join('')}</div>${ans?`<div class="why">${IX.res[IX.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${IX.i<IX.qs.length-1?'Next · التالي →':'Finish · إنهاء'}</button>`:''}`};
+const ixFinish=up=>{if(IX.done)return;IX.done=true;IX.timeUp=up;clearInterval(ixT);IX.qs.forEach((q,i)=>{if(IX.res[i]===undefined)IX.res[i]=false});const c=IX.res.filter(x=>x).length,pct=Math.round(c/IX.qs.length*100);IX.pct=pct;IX.newBest=S.best.isexam==null||pct>S.best.isexam;if(IX.newBest)S.best.isexam=pct;save();addXP(c*5,'exam');homeStats();ixDraw()};
+$('isexm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...IIDS,...IIDS]).slice(0,12);IX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(ixT);ixT=setInterval(()=>{if(!IX||IX.done)return clearInterval(ixT);if(Date.now()>=IX.end)return ixFinish(true);const c=$('ixClock');if(c){const left=IX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);ixDraw();return}
+ if(b.hasAttribute('data-share')){copy(`🔥 Information Systems Mock Exam: ${IX.pct}% (${IX.res.filter(x=>x).length}/12)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nThink you can beat it? 👉 ${URL0}#isexam`,b);return}
+ if(b.hasAttribute('data-next')){if(IX.i<IX.qs.length-1){IX.i++;ixDraw()}else ixFinish(false);return}
+ if(b.dataset.o!=null&&IX.res[IX.i]===undefined){const j=+b.dataset.o,q=IX.qs[IX.i];IX.pick[IX.i]=j;IX.res[IX.i]=j===q.a;if(j!==q.a)addMis(q.l,q);ixDraw()}};
+ixDraw();
 
 /* ===== HR mock exam ===== */
 let HX=null,hxT=0;
@@ -2683,7 +3008,7 @@ const avatar=(photo,name)=>okPhoto(photo)?`<img class="av" src="${photo}" alt=""
 const homeStats=()=>{const done=LIDS.filter(l=>S.best[l]!=null),tot=done.reduce((s,l)=>s+S.best[l],0),nm=USER&&USER.name;
  {const hr=new Date().getHours(),g=hr<12?['Good morning','صباح الخير']:hr<18?['Good afternoon','مساء الخير']:['Good evening','مساء الخير'];$('hHi').innerHTML=bi(g[0]+(nm?', '+escH(nm):'')+' ☀︎',g[1]+(nm?' يا '+escH(nm):'')+' ☀︎');const d=new Date();$('hmDate').innerHTML=bi(d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),d.toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'}))}
  const lt=S.lastT;$('cont').innerHTML=lt?`<a class="cont" href="#${lt}"><span><span>${bi('Continue where you left off','تابع من حيث توقفت')}</span><b>${bi(PN(lt)[1],PN(lt)[2])}</b></span><span class="go">${bi('Continue','تابع')} →</span></a>`:`<a class="cont" href="#basics"><span><span>${bi('Start here','ابدأ من هنا')}</span><b>${bi('Electrical Engineering · Topic 1','الموضوع الأول')}</b></span><span class="go">${bi('Start','ابدأ')} →</span></a>`;
- {const SC={ee:['#3d7be0',BOLT],math:['#b04a26',PI],cpp:['#2f9e57',CODE],draw:['#8a2541',SQR],hr:['#c2410c',SCALE]};
+ {const SC={ee:['#3d7be0',BOLT],math:['#b04a26',PI],cpp:['#2f9e57',CODE],draw:['#8a2541',SQR],hr:['#c2410c',SCALE],is:['#d98a0b',CHIP]};
  $('subjL').innerHTML=SUBJ.map(x=>{if(!x[3])return`<div class="hm-s off" style="--c:#c9b29a"><span class="hm-ic">💻</span><span class="hm-t">${bi(x[1],x[2])}</span><span class="hm-p">${bi('Coming soon','قريباً')}</span></div>`;const sq=SJ[x[0]].seq,ed=sq.filter(t=>S.done[t]).length,pc=Math.round(ed/sq.length*100),c=SC[x[0]];return`<a class="hm-s" href="#${x[0]}" style="--c:${c[0]}"><span class="hm-ic"><svg viewBox="0 0 22 26">${c[1]}</svg></span><span class="hm-t">${bi(x[1],x[2])}</span><span class="hm-p">${bi(`${ed} of ${sq.length} topics`,`أنجزت ${ed} من ${sq.length}`)}</span><svg class="hm-ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="color-mix(in srgb,${c[0]} 18%,#fff)" stroke-width="5"/><circle cx="23" cy="23" r="18" fill="none" stroke="${c[0]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pc/100*113.1).toFixed(1)} 113.1" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle">${pc}%</text></svg></a>`}).join('')}
  const st=[[bi(LV[lvl()][0],LV[lvl()][1]),bi(`Level ${lvl()+1}`,`المستوى ${lvl()+1}`)],[S.xp,'XP'],['🔥 '+streakNow(),bi('Day streak','أيام متتالية')],[tot,bi('Lesson points /1000','نقاط الدروس')]];
  $('hs').innerHTML=st.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
@@ -3444,6 +3769,172 @@ dhGame('dhPG','Is the publisher allowed to do this?','هل يجوز للناشر
   if(b.hasAttribute('data-share')){copy(`⚖️ Sort-it Rush (Democracy & Human Rights): ${st.pts} points (${st.right} right)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#harc`,b);return}
   if(b.dataset.i!=null&&st&&!st.done){const ok=+b.dataset.i===st.q.a;if(ok){st.combo++;st.pts+=10*Math.min(5,st.combo);st.right++;st.fb='✓ +'+10*Math.min(5,st.combo)}else{st.combo=0;st.wrong++;const c=st.q.o[st.q.a];st.fb='✗ '+bi(c[1],c[2])}q()}};
  idle();hooks.harc=()=>{if(!st||st.done)idle()}}
+}
+
+/* ===== Information Systems: widgets ===== */
+{
+const isCards=(id,arr)=>{const el=$(id);el.innerHTML=arr.map((c,i)=>`<button data-i="${i}" aria-expanded="false"><span class="ic">${c[0]}</span><b>${bi(c[1],c[2])}</b><small>${bi(c[3],c[4])}</small><span class="bd">${bi(c[5],c[6])}</span></button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)}};
+const ISETS={};
+const isGame=(id,te,ta,keys,items,sk)=>{ISETS[sk]={keys,items,te,ta};const el=$(id);
+ el.innerHTML=`<h3>${bi(te,ta)} <span class="score" id="${sk}S"></span></h3><p class="isgq" style="font-size:19px;font-weight:600;margin:6px 0;font-family:'Space Grotesk',Inter,sans-serif;line-height:1.4"></p><div class="chips">${keys.map(k=>`<button data-v="${k[0]}">${bi(k[1],k[2])}</button>`).join('')}</div><div class="msg" id="${sk}M"></div>`;
+ let q,last=-1,busy=0;const qe=el.querySelector('.isgq');
+ const n=()=>{let i;do{i=Math.floor(Math.random()*items.length)}while(i===last&&items.length>1);last=i;q=items[i];busy=0;qe.innerHTML=bi(q[0],q[1]);el.querySelectorAll('.chips button').forEach(b=>b.className='');$(sk+'M').className='msg';$(sk+'M').innerHTML=''};
+ el.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(!b||!q||busy)return;const ok=b.dataset.v===q[2];b.className=ok?'ok':'no';const k=keys.find(x=>x[0]===q[2]);
+  msg(sk+'M',ok,(ok?'✓ ':'✗ '+bi(k[1],k[2])+'. ')+(q[3]?bi(q[3],q[4]):''));score(sk,ok);if(ok){busy=1;setTimeout(n,1400)}};n();showSc(sk)};
+const isOrder=(id,te,ta,steps,sk)=>{const el=$(id);let nx=0,miss=0;
+ const draw=()=>{nx=0;miss=0;const o=shuf(steps.map((_,i)=>i));el.innerHTML=`<h3>${bi(te,ta)} <span class="score" id="${sk}S"></span></h3><div class="isseq" id="${sk}Q"></div><div class="isord">${o.map(i=>`<button data-i="${i}">${bi(steps[i][0],steps[i][1])}</button>`).join('')}</div><div class="msg" id="${sk}M"></div>`;showSc(sk)};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-again')){draw();return}const i=+b.dataset.i;if(isNaN(i))return;
+  if(i===nx){b.classList.add('done');$(sk+'Q').insertAdjacentHTML('beforeend',`<div>${bi(steps[i][0],steps[i][1])}</div>`);nx++;if(nx===steps.length){const ok=miss===0;score(sk,ok);msg(sk+'M',true,(ok?'⚡ '+bi('Perfect order!','ترتيب مثالي!'):'✓ '+bi(`Done, with ${miss} slip${miss>1?'s':''}`,`أنجزت مع ${miss} خطأ`))+` <button class="btn g" data-again style="margin-inline-start:8px;min-height:36px;padding:4px 12px">${bi('Again','مرة أخرى')}</button>`)}}
+  else{miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');msg(sk+'M',false,'✗ '+bi('Not yet: what comes next?','ليس بعد: ما الخطوة التالية؟'))}};draw()};
+
+/* hero chip */
+{let pins='',tr='';for(let i=0;i<7;i++){const y=38+i*12;pins+=`<rect x="139" y="${y}" width="12" height="4" rx="1" fill="#c98a3a"/><rect x="249" y="${y}" width="12" height="4" rx="1" fill="#c98a3a"/>`;tr+=`<path d="M139 ${y+2}H${70-i*6}V${20+i*4}H10" class="flow" stroke="#f5a524" stroke-opacity=".55" stroke-width="2" fill="none" style="--sp:${1.4+i*.2}s"/><path d="M261 ${y+2}H${330+i*6}V${130-i*4}H390" class="flow rev" stroke="#ff8a5c" stroke-opacity=".5" stroke-width="2" fill="none" style="--sp:${1.6+i*.2}s"/>`}
+ $('isHero').innerHTML=`${tr}<rect x="150" y="28" width="100" height="94" rx="12" fill="#3a2414" stroke="#f5a524" stroke-width="2" style="filter:drop-shadow(0 0 12px rgba(245,165,36,.6))"/><rect x="168" y="45" width="64" height="60" rx="6" fill="#22160f" stroke="#7a4f22"/><text x="200" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#f5a524">CPU</text>${pins}<text x="200" y="142" text-anchor="middle" font-size="12" fill="#cfae8e" class="en">input → process → output</text><text x="200" y="142" text-anchor="middle" font-size="12" fill="#cfae8e" class="ar">إدخال ← معالجة ← إخراج</text>`}
+
+/* I1 */
+isCards('isC5',[['🖥️','Hardware','المكونات المادية','The physical components','الأجزاء المادية','Things you can touch: system unit, keyboard, mouse, monitor. Part of the <b>technology</b> side, along with software, data and <b>networks</b> (which let data be sent and shared).','ما يمكن لمسه: وحدة النظام، لوحة المفاتيح، الفأرة، الشاشة. جزء من <b>التقنية</b> مع البرمجيات والبيانات و<b>الشبكات</b> التي تتيح نقل البيانات ومشاركتها.'],
+ ['💿','Software','البرمجيات','Instructions for the hardware','تعليمات للمكونات','Tells the physical parts what to do. <b>Operating systems</b> interact with the hardware; <b>application software</b> interacts with the user.','تخبر المكونات ماذا تفعل. <b>نظام التشغيل</b> يتعامل مع المكونات، و<b>البرامج التطبيقية</b> تتعامل مع المستخدم.'],
+ ['📊','Data','البيانات','A collection of facts','مجموعة من الحقائق','The raw facts the system stores and processes: names, marks, prices, dates.','الحقائق الخام التي يخزنها النظام ويعالجها: الأسماء، الدرجات، الأسعار، التواريخ.'],
+ ['🧑‍💻','People','الأشخاص','Also called users','يسمون المستخدمين','Anyone who uses and operates the computer, at <b>all levels</b> of the organisation, even <b>outside partners</b> such as suppliers.','كل من يستخدم الحاسوب ويشغله في <b>كل مستويات</b> المؤسسة، وحتى <b>الشركاء الخارجيون</b> كالموردين.'],
+ ['🔁','Process','الإجراءات','Steps to reach a goal','خطوات لتحقيق نتيجة','A series of steps to get a desired outcome. Benefits: more <b>productivity</b>, <b>better decisions</b>, better processes using data (inside the company and with suppliers and customers), <b>continuous improvement</b>, <b>competitive advantage</b>.','سلسلة خطوات لتحقيق نتيجة مرغوبة. فوائدها: زيادة <b>الإنتاجية</b>، <b>قرارات أفضل</b>، تحسين العمليات بالبيانات داخلياً ومع الموردين والزبائن، <b>التحسين المستمر</b>، <b>الميزة التنافسية</b>.']]);
+isGame('isCG','Which component is it?','أي مكوّن هذا؟',[['h','Hardware','مكونات'],['s','Software','برمجيات'],['d','Data','بيانات'],['p','People','أشخاص'],['r','Process','إجراءات']],[
+ ['The keyboard at the cashier','لوحة مفاتيح الكاشير','h'],['A list of 500 product prices','قائمة بأسعار 500 منتج','d'],['The steps for registering a new student','خطوات تسجيل طالب جديد','r'],['The supplier who logs in to check orders','المورد الذي يدخل لمتابعة الطلبات','p'],['Windows on the office PC','ويندوز على حاسوب المكتب','s'],['The bank teller using the system','موظف البنك الذي يستخدم النظام','p'],['Students’ exam marks','درجات امتحانات الطلاب','d'],['A spreadsheet program','برنامج جداول البيانات','s'],['The server in the data room','الخادم في غرفة البيانات','h'],['How a returned item gets refunded, step by step','خطوات إرجاع سلعة واسترداد ثمنها','r']],'isCq');
+
+/* I2 IPO */
+{const D=[['⌨️','Keyboard','لوحة المفاتيح','i'],['🖱️','Mouse','الفأرة','i'],['🖥️','Monitor','الشاشة','o'],['🖨️','Printer','الطابعة','o'],['🧠','CPU','المعالج','p'],['💽','Hard disk','القرص الصلب','sp'],['📀','CD/DVD','قرص CD/DVD','sp'],['⚡','RAM','الذاكرة RAM','st'],['🎤','Microphone','الميكروفون','i'],['🔊','Speakers','السماعات','o']];
+ const Z={i:['an input device','جهاز إدخال'],o:['an output device','جهاز إخراج'],p:['processing: the CPU','المعالجة: المعالج'],sp:['permanent storage','تخزين دائم'],st:['temporary storage','تخزين مؤقت']};
+ $('isIPOb').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="false">${d[0]} ${bi(d[1],d[2])}</button>`).join('');
+ const B=[...$('isIPOb').children];$('isIPOb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=D[+b.dataset.i];press(B,b);document.querySelectorAll('#isIPO div').forEach(z=>z.classList.toggle('hot',z.dataset.z===d[3]));$('isIPOm').innerHTML=bi(`${d[1]} is ${Z[d[3]][0]}`,`${d[2]}: ${Z[d[3]][1]}`)}}
+isGame('isVG','Which voltage?','أي جهد؟',[['d','3.3 V / 5 V · digital','3.3 أو 5 فولت · رقمي'],['m','12 V · motors','12 فولت · محركات']],[['Case fan','مروحة الصندوق','m'],['Hard disk motor','محرك القرص الصلب','m'],['Logic chips on the motherboard','الرقائق المنطقية على اللوحة','d'],['RAM chips','رقائق الذاكرة','d'],['CPU cooler fan','مروحة تبريد المعالج','m'],['Optical drive spindle','محرك القرص البصري','m'],['USB controller circuit','دائرة التحكم بـ USB','d']],'isVq');
+isCards('isPC',[['🔌','20 / 24-pin slotted','موصل 20/24 دبوس','Main motherboard power','الطاقة الرئيسية للوحة','The big connector that powers the motherboard.','الموصل الكبير الذي يغذي اللوحة الأم.'],['💽','SATA keyed','موصل SATA','Power for SATA drives','لأقراص SATA','Flat, keyed connector for SATA hard drives, SSDs and optical drives.','موصل مسطح لأقراص SATA الصلبة وSSD والبصرية.'],['🔧','Molex keyed','موصل Molex','Older drives and fans','الأقراص القديمة والمراوح','4-pin connector for older IDE drives, fans and accessories.','موصل 4 دبابيس للأقراص القديمة والمراوح.'],['📼','Berg keyed','موصل Berg','Floppy drives','محرك الأقراص المرنة','Small connector mainly used for floppy drives.','موصل صغير يستخدم أساساً لمحركات الأقراص المرنة.'],['🧠','4 to 8-pin auxiliary','موصل مساعد 4 إلى 8 دبابيس','Extra CPU power','طاقة إضافية للمعالج','Gives the CPU area extra power.','يزود منطقة المعالج بطاقة إضافية.'],['🎮','6/8-pin PCIe','موصل PCIe بـ 6/8 دبابيس','Graphics card power','طاقة بطاقة الرسوم','Extra power for powerful graphics cards.','طاقة إضافية لبطاقات الرسوم القوية.']]);
+isGame('isKG','Active or passive cooling?','تبريد نشط أم سلبي؟',[['a','Active (needs power)','نشط (يحتاج طاقة)'],['p','Passive (no power)','سلبي (بلا طاقة)']],[['Case fan','مروحة الصندوق','a'],['Heat sink on a chip','مشتت حرارة على رقاقة','p'],['Slowing the CPU down','تقليل سرعة المعالج','p'],['CPU fan','مروحة المعالج','a'],['Power supply fan','مروحة مزود الطاقة','a'],['Metal fins on the chipset','زعانف معدنية على الشرائح','p']],'isKq');
+
+/* I3 motherboard */
+{const PT={io:['Back-panel ports','منافذ اللوحة الخلفية','USB, audio, network, video… the ports you see at the back of the case.','منافذ USB والصوت والشبكة والفيديو التي تراها خلف الصندوق.'],
+ cpu:['CPU socket','مقبس المعالج','Designed to <b>hold the CPU</b>: the connection between motherboard and processor. The CPU interprets and executes commands; it is the computer’s "control center".','مصمم <b>لحمل المعالج</b> وهو الصلة بين اللوحة والمعالج. المعالج يفسر الأوامر وينفذها، وهو «مركز التحكم».'],
+ ram:['RAM slots','فتحات الذاكرة','Hold the RAM sticks: temporary working storage. The board decides the maximum RAM.','تحمل شرائح الذاكرة: التخزين المؤقت للعمل، واللوحة تحدد الحد الأقصى.'],
+ nb:['Northbridge','الجسر الشمالي','Manages communication between the CPU and the board: <b>fast</b> access to RAM and the video card.','يدير التواصل بين المعالج وأجزاء اللوحة: وصول <b>سريع</b> للذاكرة وبطاقة الشاشة.'],
+ sb:['Southbridge','الجسر الجنوبي','Manages the <b>slower</b> peripherals: USB, audio, serial ports, hard drives, expansion slots.','يدير الأجهزة <b>الأبطأ</b>: USB، الصوت، المنافذ التسلسلية، الأقراص، فتحات التوسعة.'],
+ agp:['AGP / PCIe graphics slot','فتحة الرسوميات AGP/PCIe','A high-speed interface to connect <b>graphics cards</b>. AGP is older; modern boards use PCIe.','واجهة عالية السرعة لربط <b>بطاقات الرسوم</b>، وAGP أقدم والحديثة تستخدم PCIe.'],
+ pci:['PCI slots','فتحات PCI','Peripheral Component Interconnect: connects network cards, sound cards, modems, extra USB or serial ports and other add-in boards.','ربط المكونات الطرفية: بطاقات الشبكة والصوت والمودم ومنافذ USB الإضافية وغيرها.'],
+ sata:['SATA connectors','موصلات SATA','Interface for moving data between the board and <b>storage devices</b>.','واجهة لنقل البيانات بين اللوحة و<b>أجهزة التخزين</b>.'],
+ ide:['IDE connector','موصل IDE','A popular older standard interface for connecting storage devices.','واجهة قياسية أقدم لربط أجهزة التخزين.'],
+ bios:['BIOS / UEFI chip','رقاقة BIOS/UEFI','A program fixed on a chip that <b>initialises the hardware</b> and manages data flow to and from the OS at <b>bootup</b>.','برنامج مثبت على رقاقة <b>يهيئ المكونات</b> ويدير تدفق البيانات من وإلى نظام التشغيل عند <b>الإقلاع</b>.'],
+ pwr:['24-pin power connector','موصل الطاقة 24 دبوس','Where the power supply’s main cable plugs in.','مكان توصيل كابل مزود الطاقة الرئيسي.'],
+ usb:['Internal USB connector','موصل USB الداخلي','For front-panel USB ports on the case.','لمنافذ USB الأمامية في الصندوق.']};
+ const g=(k,box,inner,lab,lx,ly)=>`<g class="ispart" data-p="${k}" tabindex="0" role="button" aria-label="${PT[k][0]}"><rect x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" rx="4" fill="transparent" stroke="transparent"/>${inner}<text class="lb" x="${lx}" y="${ly}" text-anchor="middle" font-size="10" font-weight="600" fill="#fbeedd" font-family="JetBrains Mono,monospace">${lab}</text></g>`;
+ let ram='';for(let i=0;i<4;i++)ram+=`<rect x="${262+i*12}" y="28" width="8" height="118" rx="2" fill="#5a3a22" stroke="#8a6a3a"/>`;
+ let sata='';for(let i=0;i<4;i++)sata+=`<rect x="${322+(i%2)*24}" y="${200+Math.floor(i/2)*18}" width="18" height="12" rx="2" fill="#c2410c"/>`;
+ let tr='';for(let i=0;i<9;i++)tr+=`<path d="M${70+i*8} 140 L${150} ${80+i*6}" stroke="#f5a524" stroke-opacity=".12" fill="none"/>`;
+ const svg=`<rect x="8" y="8" width="384" height="284" rx="12" fill="#2c1d12" stroke="#6b4a2a" stroke-width="2"/>${tr}`+
+  g('io',[16,22,50,118],`<rect x="18" y="24" width="46" height="114" rx="4" fill="#5a4a3e"/><rect x="26" y="34" width="30" height="12" rx="2" fill="#2a1a10"/><rect x="26" y="54" width="30" height="12" rx="2" fill="#2a1a10"/><circle cx="34" cy="88" r="5" fill="#9bd88f"/><circle cx="48" cy="88" r="5" fill="#ff8a5c"/><rect x="26" y="106" width="30" height="20" rx="2" fill="#2a1a10"/>`,'I/O',41,152)+
+  g('cpu',[146,30,98,98],`<rect x="150" y="34" width="90" height="90" rx="6" fill="#3d2a1c" stroke="#c98a3a" stroke-dasharray="3 3"/><rect x="168" y="52" width="54" height="54" rx="4" fill="#22160f" stroke="#7a4f22"/>`,'CPU',195,84)+
+  g('ram',[258,24,52,126],ram,'RAM',284,162)+
+  g('pwr',[336,26,32,90],`<rect x="340" y="30" width="24" height="82" rx="3" fill="#6a4a2e"/>${Array.from({length:6},(_,i)=>`<rect x="345" y="${36+i*12}" width="14" height="7" rx="1" fill="#22160f"/>`).join('')}`,'24-pin',352,128)+
+  g('nb',[168,140,56,56],`<rect x="172" y="144" width="48" height="48" rx="4" fill="#4d3626" stroke="#c98a3a"/>${Array.from({length:5},(_,i)=>`<line x1="178" y1="${150+i*9}" x2="214" y2="${150+i*9}" stroke="#8a6a3a" stroke-width="2"/>`).join('')}`,'NB',196,172)+
+  g('sb',[196,222,52,52],`<rect x="200" y="226" width="44" height="44" rx="4" fill="#4d3626" stroke="#8a6a3a"/>`,'SB',222,252)+
+  g('agp',[24,160,136,20],`<rect x="28" y="164" width="128" height="12" rx="2" fill="#7a5428"/>`,'AGP/PCIe',92,174)+
+  g('pci',[24,192,136,46],`<rect x="28" y="196" width="128" height="11" rx="2" fill="#e8dcc8"/><rect x="28" y="222" width="128" height="11" rx="2" fill="#e8dcc8"/>`,'PCI',92,250)+
+  g('sata',[318,196,50,36],sata,'SATA',343,246)+
+  g('ide',[332,128,28,64],`<rect x="336" y="132" width="20" height="56" rx="2" fill="#8a6a3a"/>`,'IDE',370,162)+
+  g('bios',[256,232,32,32],`<rect x="260" y="236" width="24" height="24" rx="3" fill="#1a110b" stroke="#f5a524"/>`,'BIOS',272,278)+
+  g('usb',[316,256,40,24],`<rect x="320" y="260" width="32" height="14" rx="2" fill="#3d5a8a"/>`,'USB',336,290);
+ $('isMB').innerHTML=svg;const parts=[...$('isMB').querySelectorAll('.ispart')];let game=null;
+ const info=k=>{$('isMBd').innerHTML=`<h4>${bi(PT[k][0],PT[k][1])}</h4><div class="en">${PT[k][2]}</div><div class="ar">${PT[k][3]}</div>`};
+ const ask=()=>{if(game.n>=6){const r=game.r;$('isMB').classList.remove('quiz');$('isMBq').innerHTML=bi(`Finished: ${r}/6 found ${r===6?'⚡ Board master!':''}`,`انتهيت: ${r} من 6 ${r===6?'⚡ خبير اللوحات!':''}`);$('isMBg').hidden=false;$('isMBg').innerHTML=bi('🎯 Play again','🎯 العب مجدداً');addXP(r*3,'board');game=null;return}
+  game.k=game.q[game.n];$('isMBq').innerHTML=bi(`Find (${game.n+1}/6): <b>${PT[game.k][0]}</b>`,`ابحث (${game.n+1}/6): <b>${PT[game.k][1]}</b>`)};
+ const pick1=p=>{const k=p.dataset.p;if(!game){parts.forEach(x=>x.classList.toggle('on',x===p));info(k);return}
+  const ok=k===game.k;p.classList.add(ok?'ok':'no');score('isMBf',ok);if(ok){game.r+=game.miss?0:1;info(k);game.miss=0;game.n++;setTimeout(()=>{parts.forEach(x=>x.classList.remove('ok','no'));ask()},700)}else{game.miss=1;setTimeout(()=>p.classList.remove('no'),500)}};
+ $('isMB').onclick=e=>{const p=e.target.closest('.ispart');if(p)pick1(p)};$('isMB').onkeydown=e=>{const p=e.target.closest('.ispart');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick1(p)}};
+ $('isMBg').onclick=()=>{game={q:shuf(Object.keys(PT)).slice(0,6),n:0,r:0,miss:0};parts.forEach(x=>x.classList.remove('on','ok','no'));$('isMB').classList.add('quiz');$('isMBg').hidden=true;$('isMBd').innerHTML='';ask()};
+ info('cpu');parts[1].classList.add('on')}
+{const F=[['ATX',305,244,'Full size: most slots','الحجم الكامل: أكثر الفتحات'],['Micro-ATX',244,244,'Square and smaller','مربعة وأصغر'],['Mini-ITX',170,170,'Tiny, for small cases','صغيرة جداً للصناديق الصغيرة']];
+ $('isFF').innerHTML=`<svg viewBox="0 50 400 140" style="width:100%;height:auto">${F.map((f,i)=>{const s=.38,x=[12,145,282][i],w=f[1]*s,h=f[2]*s;return`<rect x="${x}" y="${150-h}" width="${w}" height="${h}" rx="6" fill="#3d2a1c" stroke="#f5a524" stroke-width="2"/><text x="${x+w/2}" y="${150-h/2+5}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#f5a524">${f[0]}</text><text x="${x+w/2}" y="168" text-anchor="middle" font-size="11" fill="#cfae8e">${f[1]}×${f[2]} mm</text><text x="${x+w/2}" y="184" text-anchor="middle" font-size="11" fill="#cfae8e" class="en">${f[3]}</text><text x="${x+w/2}" y="184" text-anchor="middle" font-size="11" fill="#cfae8e" class="ar">${f[4]}</text>`}).join('')}</svg><p class="hint">${bi('Typical sizes, drawn to scale','أحجام نموذجية بمقياس رسم')}</p>`}
+isOrder('isAO','Assembly order','ترتيب التجميع',[['Put the CPU in its socket','ضع المعالج في مقبسه'],['Fit the CPU cooler (heat sink + fan)','ركّب مبرد المعالج'],['Insert the RAM','أدخل الذاكرة'],['Mount the motherboard in the case','ثبّت اللوحة في الصندوق'],['Install the power supply','ركّب مزود الطاقة'],['Install the drives (SATA)','ركّب الأقراص'],['Insert the adapter cards','أدخل بطاقات التوسعة'],['Connect the cables and power on','صِل الكابلات وشغّل']],'isAq');
+
+/* I4 memory */
+{let off=0;$('isPow').onclick=()=>{off=!off;$('isMem').classList.toggle('off',off);$('isPow').innerHTML=off?bi('⚡ Power on','⚡ شغّل'):bi('🔌 Power off','🔌 أطفئ');$('isPowM').innerHTML=off?bi('RAM forgot everything: it is volatile. ROM and the disk kept their data.','نسيت RAM كل شيء لأنها متطايرة، واحتفظت ROM والقرص ببياناتهما.'):bi('Power is on: everything holds data.','الكهرباء تعمل: كل الذواكر تحمل بيانات.');if(!off)document.querySelector('#isMem .vol code').textContent=Array.from({length:8},()=>Math.random()<.5?0:1).join('')};$('isPowM').innerHTML=bi('Press the button and watch which memory forgets.','اضغط الزر وشاهد أي ذاكرة تنسى.')}
+isCards('isROM',[['🔒','ROM','ROM','Written at the factory','تكتب في المصنع','Read-only: the contents are set when the chip is made and can’t be changed.','للقراءة فقط: تحدد محتوياتها عند التصنيع ولا تتغير.'],['✍️','PROM','PROM','Programmable once','تبرمج مرة واحدة','Programmable ROM: blank when made, written once, then fixed.','قابلة للبرمجة مرة واحدة ثم تثبت.'],['☀️','EPROM','EPROM','Erased with UV light','تمسح بالأشعة فوق البنفسجية','Erasable PROM: wipe it with ultraviolet light, then write it again.','قابلة للمسح بالأشعة فوق البنفسجية وإعادة الكتابة.'],['⚡','EEPROM','EEPROM','Erased electrically','تمسح كهربائياً','Electrically erasable: rewritten inside the computer (like updating the BIOS).','تمسح وتعاد كتابتها كهربائياً داخل الجهاز (كتحديث BIOS).']]);
+isCards('isRAM',[['🔄','DRAM','DRAM','Dynamic RAM','الذاكرة الديناميكية','Must be refreshed constantly to keep its data; used as main memory.','تحتاج تنشيطاً مستمراً للاحتفاظ بالبيانات، وتستخدم ذاكرة رئيسية.'],['🚀','SRAM','SRAM','Static RAM','الذاكرة الساكنة','No refreshing needed and faster, but more expensive; used for cache.','لا تحتاج تنشيطاً وأسرع لكنها أغلى، وتستخدم ذاكرة مخبئية.'],['⏱️','SDRAM','SDRAM','Synchronous DRAM','DRAM المتزامنة','Works in step with the system clock.','تعمل متزامنة مع ساعة النظام.'],['⏩','DDR SDRAM','DDR SDRAM','Double Data Rate','معدل البيانات المضاعف','Moves data twice per clock cycle: double the speed of SDRAM.','تنقل البيانات مرتين في كل دورة ساعة.']]);
+isGame('isMG','RAM family or ROM family?','من عائلة RAM أم ROM؟',[['ram','RAM (volatile)','RAM (متطايرة)'],['rom','ROM (keeps data)','ROM (تحتفظ بالبيانات)']],[['DRAM','DRAM','ram'],['EEPROM','EEPROM','rom'],['DDR SDRAM','DDR SDRAM','ram'],['PROM','PROM','rom'],['SRAM','SRAM','ram'],['EPROM','EPROM','rom'],['Temporary working storage for the CPU','تخزين عمل مؤقت للمعالج','ram'],['SDRAM','SDRAM','ram']],'isMq');
+
+/* I5 cards */
+const CARDS=[['🔊','Sound adapter','بطاقة الصوت','Audio in and out','إدخال وإخراج الصوت','Connects speakers, headphones and microphones.','لربط السماعات والميكروفون.'],['🌐','NIC','بطاقة الشبكة NIC','Network Interface Card','بطاقة واجهة الشبكة','Wired network connection with an Ethernet cable.','اتصال شبكي سلكي بكابل إيثرنت.'],['📶','Wireless NIC','بطاقة شبكة لاسلكية','Wi-Fi','واي فاي','Connects the computer to Wi-Fi.','تربط الحاسوب بالواي فاي.'],['🖥️','Video / display adapter','بطاقة الشاشة','Graphics card','بطاقة الرسوم','Produces the picture on the monitor.','تنتج الصورة على الشاشة.'],['🎥','Capture card','بطاقة الالتقاط','Bring video in','إدخال الفيديو','Records video from a camera or console into the computer.','تسجل الفيديو من كاميرا أو جهاز ألعاب.'],['📺','TV tuner card','بطاقة استقبال التلفاز','Watch TV','مشاهدة التلفاز','Receives TV signals on the computer.','تستقبل إشارات التلفاز.'],['🔌','USB controller card','بطاقة USB','More USB ports','منافذ USB إضافية','Adds extra USB ports.','تضيف منافذ USB.'],['💾','eSATA card','بطاقة eSATA','External SATA','SATA خارجي','Connects external SATA drives.','لربط أقراص SATA الخارجية.']];
+isCards('isCards',CARDS);
+isCards('isSlots',[['🧩','PCI','PCI','Peripheral Component Interconnect','ربط المكونات الطرفية','The classic slot for sound, network and other add-in cards.','الفتحة التقليدية لبطاقات الصوت والشبكة وغيرها.'],['💻','Mini-PCI','Mini-PCI','Small PCI','PCI المصغرة','A smaller PCI for laptops.','نسخة صغيرة لأجهزة اللابتوب.'],['🗄️','PCI-X','PCI-X','PCI extended','PCI الممتدة','A faster, wider PCI used mostly in servers.','نسخة أسرع وأعرض تستخدم في الخوادم.'],['🚀','PCIe','PCIe','PCI Express','PCI Express','The modern standard, used for graphics cards and more.','المعيار الحديث لبطاقات الرسوم وغيرها.'],['↪️','Riser card','بطاقة رافعة','Turns cards sideways','تدير البطاقات جانبياً','Lets cards fit sideways in slim cases.','تسمح بتركيب البطاقات جانبياً في الصناديق النحيفة.'],['🎮','AGP','AGP','Accelerated Graphics Port','منفذ الرسوميات المسرّع','Older high-speed slot just for graphics cards.','فتحة قديمة سريعة لبطاقات الرسوم فقط.']]);
+isGame('isSG','Which card do you need?','أي بطاقة تحتاج؟',CARDS.map((c,i)=>['c'+i,c[1],c[2]]),[['Connect to Wi-Fi','الاتصال بالواي فاي','c2'],['Plug in an Ethernet cable','توصيل كابل إيثرنت','c1'],['Plug in a monitor','توصيل شاشة','c3'],['Record your PlayStation gameplay','تسجيل لعب البلايستيشن','c4'],['Watch broadcast TV channels','مشاهدة قنوات التلفاز','c5'],['Add more USB ports','إضافة منافذ USB','c6'],['Connect speakers and a mic','توصيل سماعات وميكروفون','c0'],['Connect an external SATA drive','توصيل قرص SATA خارجي','c7']],'isSq');
+
+/* I6 storage */
+{const T=[['🧲 Magnetic','مغناطيسي','Stores binary as <b>magnetised / non-magnetised</b> areas.<ul><li><b>Hard Disk Drive (HDD)</b>: the traditional disk, GBs to TBs.</li><li><b>Tape drive</b>: mostly for <b>archiving</b>; magnetic read/write head and a removable cartridge; a few GBs to many TBs.</li></ul>','يمثل القيم الثنائية بمناطق <b>ممغنطة وغير ممغنطة</b>.<ul><li><b>القرص الصلب HDD</b>: التقليدي، من الجيجابايت إلى التيرابايت.</li><li><b>محرك الشريط</b>: غالباً <b>للأرشفة</b> برأس قراءة وكتابة وخرطوشة قابلة للإزالة.</li></ul>'],
+ ['⚡ Solid state','الحالة الصلبة','<b>SSD</b> stores data as <b>electrical charges</b> in semiconductor flash memory: much <b>faster</b> than HDD, <b>no moving parts</b>, silent, more efficient, cooler.<br><b>SSHD</b> (hybrid): an HDD + flash memory as a non-volatile cache: faster than HDD, cheaper than SSD.','<b>SSD</b> يخزن البيانات <b>شحنات كهربائية</b> في ذاكرة فلاش: <b>أسرع</b> بكثير، <b>بلا أجزاء متحركة</b>، صامت، أكفأ وأبرد.<br><b>SSHD</b> الهجين: قرص صلب مع ذاكرة فلاش كمخبأ: أسرع من HDD وأرخص من SSD.'],
+ ['💿 Optical','بصري','Removable media read and written with <b>lasers</b>. Made to beat the capacity limits of floppy discs.<ul><li><b>CD</b>: audio and data</li><li><b>DVD</b>: digital video and data</li><li><b>Blu-ray (BD)</b>: HD digital video and data</li></ul>','وسائط قابلة للإزالة تقرأ وتكتب <b>بالليزر</b>، طورت لتجاوز سعة الأقراص المرنة.<ul><li><b>CD</b>: صوت وبيانات</li><li><b>DVD</b>: فيديو رقمي وبيانات</li><li><b>Blu-ray</b>: فيديو عالي الدقة وبيانات</li></ul>']];
+ $('isStT').innerHTML=T.map((t,i)=>`<button data-i="${i}" aria-pressed="${!i}">${bi(t[0],t[1])}</button>`).join('');const B=[...$('isStT').children];
+ const show=i=>{press(B,B[i]);$('isStD').innerHTML=`<div class="en">${T[i][2]}</div><div class="ar">${T[i][3]}</div>`};B.forEach((b,i)=>b.onclick=()=>show(i));show(0)}
+{const R=[['Speed','السرعة',[1,2,3]],['Price (cheap = longer)','الرخص',[3,2,1]],['Silence','الهدوء',[1,2,3]],['Moving parts','أجزاء متحركة',[3,3,0]]],N=['HDD','SSHD','SSD'];
+ $('isCmp').innerHTML=R.map(r=>`<p style="margin:8px 0 4px;font-weight:600">${bi(r[0],r[1])}</p>`+N.map((n,i)=>`<div style="display:flex;gap:10px;align-items:center;margin:3px 0"><b style="width:52px;font:600 13px 'JetBrains Mono',monospace">${n}</b><div style="flex:1;background:#2e1f15;border-radius:6px"><div class="isbar" style="width:${Math.max(4,r[2][i]/3*100)}%"></div></div></div>`).join('')).join('')}
+isGame('isStG','Magnetic, solid state or optical?','مغناطيسي أم حالة صلبة أم بصري؟',[['m','Magnetic','مغناطيسي'],['s','Solid state','حالة صلبة'],['o','Optical','بصري']],[['Hard disk drive','القرص الصلب','m'],['Tape cartridge','خرطوشة شريط','m'],['SSD','SSD','s'],['Flash memory chips','رقائق ذاكرة فلاش','s'],['CD','CD','o'],['DVD','DVD','o'],['Blu-ray disc','قرص Blu-ray','o'],['Reads data with a laser','يقرأ البيانات بالليزر','o'],['No moving parts at all','بلا أجزاء متحركة','s']],'isTq');
+
+/* I7 ports */
+isCards('isVP',[['🔷','DVI','DVI','Digital Visual Interface','واجهة مرئية رقمية','Can carry digital, and some types analog too.','تنقل الرقمي وبعض أنواعها التناظري أيضاً.'],['🖥️','DisplayPort','DisplayPort','Digital','رقمي','A digital video (and audio) port, common on PCs and monitors.','منفذ فيديو وصوت رقمي.'],['📺','HDMI','HDMI','High-Definition Multimedia Interface','واجهة الوسائط عالية الدقة','Digital video and audio in one cable: TVs, monitors, consoles.','فيديو وصوت رقمي بكابل واحد.'],['⚡','Thunderbolt 1 or 2','Thunderbolt 1/2','Digital, fast','رقمي سريع','Uses the Mini DisplayPort connector; carries video and data.','يستخدم موصل Mini DisplayPort وينقل الفيديو والبيانات.'],['⚡','Thunderbolt 3','Thunderbolt 3','USB-C shape','بشكل USB-C','Uses the USB-C connector; video, data and power.','يستخدم موصل USB-C للفيديو والبيانات والطاقة.'],['🔵','VGA','VGA','Video Graphics Array','مصفوفة رسوميات الفيديو','The old blue <b>analog</b> port.','المنفذ الأزرق القديم <b>التناظري</b>.'],['🔴','RCA','RCA','Radio Corporation of America','شركة راديو أمريكا','Red/white/yellow <b>analog</b> plugs for audio and video.','مقابس تناظرية حمراء وبيضاء وصفراء.']]);
+isCards('isOP',[['⌨️','PS/2','PS/2','Personal System 2','النظام الشخصي 2','Round purple/green ports for keyboard and mouse.','منافذ دائرية للوحة المفاتيح والفأرة.'],['🎧','Audio & game port','منفذ الصوت والألعاب','Sound and joysticks','الصوت وأذرع الألعاب','Audio jacks and the old game port.','مقابس الصوت ومنفذ الألعاب القديم.'],['🌐','Network','الشبكة','Ethernet (RJ-45)','إيثرنت','Plugs the computer into a wired network.','لربط الحاسوب بشبكة سلكية.'],['💽','SATA','SATA','Serial AT Attachment','','Connects storage drives.','لربط أقراص التخزين.'],['📼','IDE','IDE','Integrated Drive Electronics','','Older wide ribbon connector for drives.','موصل شريطي عريض قديم للأقراص.'],['🔌','USB','USB','Universal Serial Bus','الناقل التسلسلي العام','The everywhere port for almost any device.','المنفذ العام لأغلب الأجهزة.']]);
+isGame('isPG','Adapter or converter?','محول أم مبدّل؟',[['a','Adapter','محول'],['c','Converter','مبدّل']],[['DVI to VGA','DVI إلى VGA','a','The slides list it as an adapter.','مذكور كمحول.'],['HDMI to VGA (digital → analog)','HDMI إلى VGA','c','The signal must be translated.','يجب ترجمة الإشارة.'],['USB to Ethernet','USB إلى Ethernet','a'],['USB to PS/2','USB إلى PS/2','a'],['DVI to HDMI','DVI إلى HDMI','a'],['Molex to SATA','Molex إلى SATA','a'],['Translates signals from one technology to another','يترجم الإشارات بين تقنيتين','c'],['Only physically connects one technology to another','يربط تقنيتين مادياً فقط','a']],'isPq');
+
+/* I8 IO */
+{const G=[['🕹️ Original','الأصلية',[['⌨️','Keyboard & mouse','لوحة المفاتيح والفأرة','The two most used','الأكثر استخداماً','The two most commonly used input devices.','أكثر جهازي إدخال استخداماً.'],['📠','ADF / flatbed scanner','الماسح الضوئي','Digitise documents','رقمنة المستندات','Turn an image or document into digital form.','تحويل صورة أو مستند إلى شكل رقمي.'],['🎮','Joystick & gamepad','عصا التحكم ولوحة الألعاب','For games','للألعاب','Used for playing games.','تستخدم للعب.'],['🔀','KVM switch','مفتاح KVM','Many PCs, one set','عدة حواسيب بطقم واحد','Control more than one computer with a single keyboard, monitor and mouse.','التحكم بأكثر من حاسوب بلوحة مفاتيح وشاشة وفأرة واحدة.']]],
+ ['✨ New','الجديدة',[['👆','Touch screen','شاشة اللمس','Touch / pressure','لمس أو ضغط','Screens sensitive to touch or pressure.','شاشات حساسة للمس أو الضغط.'],['✒️','Stylus','القلم الرقمي','Pen-like digitizer','أداة كالقلم','Lets designers and artists draw with a pen-like tool.','يتيح للمصممين والفنانين الرسم بأداة كالقلم.'],['💳','Magnetic strip reader','قارئ الشريط المغناطيسي','Card backs','ظهر البطاقات','Reads info magnetically encoded on the back of plastic cards.','يقرأ المعلومات المشفرة مغناطيسياً على ظهر البطاقات.'],['🏷️','Barcode scanner','ماسح الباركود','Product codes','رموز المنتجات','Reads the barcodes on products.','يقرأ الباركود على المنتجات.']]],
+ ['📸 More new','أحدث',[['📷','Digital camera','الكاميرا الرقمية','Images & video','صور وفيديو','Captures digital images and videos.','تلتقط الصور والفيديو الرقمي.'],['🎦','Webcam','كاميرا الويب','Built-in video','فيديو مدمج','A video camera that can be built into a computer.','كاميرا فيديو مدمجة بالحاسوب.'],['✍️','Signature pad','لوحة التوقيع','Capture a signature','التقاط التوقيع','Records a person’s signature electronically.','تلتقط التوقيع إلكترونياً.'],['🪪','Smart card reader','قارئ البطاقة الذكية','Authenticate the user','التحقق من المستخدم','Card with a microprocessor under a gold contact pad.','بطاقة فيها معالج تحت لوحة تماس ذهبية.'],['🎤','Microphone','الميكروفون','Voice in','إدخال الصوت','Digitises your voice.','يرقمن صوتك.']]],
+ ['🚀 Newest','الأحدث',[['📲','NFC devices','أجهزة NFC','Tap to pay','الدفع باللمس','Near Field Communication terminals.','الاتصال قريب المدى.'],['🙂','Facial recognition','التعرف على الوجه','Unique face','ملامح فريدة','Identifies a user by facial features.','يتعرف على المستخدم من ملامح وجهه.'],['☝️','Fingerprint scanner','ماسح البصمة','Unique fingerprint','بصمة فريدة','Identifies a user by fingerprint.','يتعرف على المستخدم من بصمته.'],['🗣️','Voice recognition','التعرف على الصوت','Unique voice','صوت فريد','Identifies a user by voice.','يتعرف على المستخدم من صوته.'],['🥽','VR headset','نظارة الواقع الافتراضي','Games & simulators','ألعاب ومحاكيات','Used with games, simulators and training.','تستخدم في الألعاب والمحاكاة والتدريب.']]]];
+ $('isGenT').innerHTML=G.map((g,i)=>`<button data-i="${i}" aria-pressed="${!i}">${bi(g[0],g[1])}</button>`).join('');const B=[...$('isGenT').children];
+ const show=i=>{press(B,B[i]);isCards('isGen',G[i][2])};B.forEach((b,i)=>b.onclick=()=>show(i));show(0)}
+isCards('isOut',[['🖥️','Monitor','الشاشة','Visual output','إخراج مرئي','Shows the computer’s output as pictures.','تعرض المخرجات صوراً.'],['📽️','Projector','جهاز العرض','Big screen','شاشة كبيرة','Projects the picture onto a wall or screen.','يعرض الصورة على حائط أو شاشة.'],['🖨️','Printer','الطابعة','Hard copies','نسخ مطبوعة','Makes hard copies: paper, or plastic from a 3D printer. Types: <b>inkjet, impact, thermal, laser, 3D</b>. Wired or wireless. Needs material (ink, toner, liquid plastic) and a <b>driver</b> to talk to the OS.','تنتج نسخاً على الورق أو بلاستيكاً بالطابعة ثلاثية الأبعاد. أنواعها: <b>نافثة للحبر، تصادمية، حرارية، ليزرية، ثلاثية الأبعاد</b>. سلكية أو لاسلكية، وتحتاج مادة طباعة و<b>تعريفاً</b> للتواصل مع النظام.'],['🔊','Speakers','السماعات','Auditory output','إخراج صوتي','Audio support is built into the motherboard or on an adapter card.','دعم الصوت مدمج في اللوحة أو على بطاقة.'],['🎧','Headphones','سماعات الرأس','Personal audio','صوت شخصي','Headphones, earbuds and headsets: wired, or wireless (Wi-Fi/Bluetooth).','سماعات رأس وأذن: سلكية أو لاسلكية (واي فاي/بلوتوث).'],['🥽','VR headset','نظارة الواقع الافتراضي','Also output','وإخراج أيضاً','Shows the virtual world: it is listed as both input and output.','تعرض العالم الافتراضي فهي إدخال وإخراج معاً.']]);
+isGame('isIOG','Input, output or both?','إدخال أم إخراج أم كلاهما؟',[['i','Input','إدخال'],['o','Output','إخراج'],['b','Both','كلاهما']],[['Keyboard','لوحة المفاتيح','i'],['Printer','الطابعة','o'],['Touch screen','شاشة اللمس','b','You see it and you touch it.','تراها وتلمسها.'],['VR headset','نظارة الواقع الافتراضي','b'],['Speakers','السماعات','o'],['Webcam','كاميرا الويب','i'],['Projector','جهاز العرض','o'],['Barcode scanner','ماسح الباركود','i'],['Fingerprint scanner','ماسح البصمة','i'],['Headphones','سماعات الرأس','o']],'isIq');
+
+/* I9 software */
+isGame('isOG','Operating system or application?','نظام تشغيل أم تطبيق؟',[['o','Operating system','نظام تشغيل'],['a','Application','برنامج تطبيقي']],[['Windows 10','ويندوز 10','o'],['A word processor','معالج النصوص','a'],['Linux','لينكس','o'],['A web browser','متصفح الإنترنت','a'],['A video game','لعبة فيديو','a'],['Android','أندرويد','o'],['A calculator app','تطبيق الحاسبة','a'],['macOS','macOS','o'],['Manages the hardware and controls its processes','يدير المكونات ويتحكم بعملياتها','o']],'isOq');
+{const f=()=>{const v=$('isBin').value||'';$('isBinO').innerHTML=v?[...v].map(c=>`<span title="${c}">${c.charCodeAt(0).toString(2).padStart(8,'0').slice(-8)}</span>`).join(' '):'—'};$('isBin').addEventListener('input',f);f()}
+isOrder('isPD','Program design order','ترتيب تصميم البرنامج',[['Define the problem','حدد المشكلة'],['Design the output (what the user sees)','صمم المخرجات'],['Break the problem into logical steps','قسّم المشكلة لخطوات منطقية'],['Write the program in the editor','اكتب البرنامج في المحرر'],['Compile the program','ترجم البرنامج'],['Test that it works as expected','اختبر البرنامج']],'isDq');
+
+/* I10 Windows desktop */
+{const W={sc:['Desktop shortcuts','اختصارات سطح المكتب','Shortcuts to files, folders and the Recycle Bin.','اختصارات للملفات والمجلدات وسلة المحذوفات.'],
+ st:['Start button','زر ابدأ','Bottom left. Opens programs and settings such as Windows Settings.','أسفل اليسار، يفتح البرامج والإعدادات مثل إعدادات ويندوز.'],
+ se:['Windows Search','البحث في ويندوز','Search for programs, folders and files.','للبحث عن البرامج والمجلدات والملفات.'],
+ tv:['Task View','عرض المهام','New in Windows 10: a task switcher and Virtual Desktops.','جديدة في ويندوز 10: مبدل المهام وأسطح المكتب الافتراضية.'],
+ fe:['File Explorer','مستكشف الملفات','Formerly Windows Explorer: a file manager to open files and folders.','كان اسمه Windows Explorer: مدير ملفات للوصول إلى الملفات والمجلدات.'],
+ tp:['Taskbar programs','برامج شريط المهام','Quick access to open or pinned programs (Quick Launch icons).','وصول سريع للبرامج المفتوحة أو المثبتة.'],
+ vo:['Volume','الصوت','Adjust the computer’s volume (in the notification area).','لضبط مستوى الصوت (في منطقة الإشعارات).'],
+ dt:['Date / time','التاريخ والوقت','The clock: opens the date and time options.','الساعة: تفتح خيارات التاريخ والوقت.'],
+ tb:['The taskbar','شريط المهام','The thin strip across the bottom: Start, Quick Launch icons, notification area and clock. Everything else on it is the taskbar itself.','الشريط الرفيع أسفل الشاشة: ابدأ، التشغيل السريع، الإشعارات، الساعة، والباقي هو شريط المهام نفسه.']};
+ const d=new Date(),tm=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ $('isWin').innerHTML=`<button data-k="sc" class="ico" style="left:2%;top:3%">🗑️<span>Recycle Bin</span></button><button data-k="sc" class="ico" style="left:2%;top:24%">💻<span>This PC</span></button><button data-k="sc" class="ico" style="left:2%;top:45%">📁<span>Notes</span></button>
+  <div class="tb" data-k="tb"><button data-k="st" style="position:static;width:7%;font-size:20px">⊞</button><button data-k="se" style="position:static;width:26%;justify-content:start;background:rgba(255,255,255,.9);color:#555;text-shadow:none;margin:6px 4px;border-radius:2px;padding-inline-start:8px;display:flex;align-items:center">🔍 <span style="margin-inline-start:4px;font-size:10px">Search</span></button><button data-k="tv" style="position:static;width:7%;font-size:16px">⧉</button><button data-k="fe" style="position:static;width:7%;font-size:17px">📁</button><button data-k="tp" style="position:static;width:13%;font-size:15px">🌐✉️</button><span style="flex:1" data-k="tb"></span><button data-k="vo" style="position:static;width:7%;font-size:15px">🔊</button><button data-k="dt" style="position:static;width:16%;font-size:10px;line-height:1.2">${tm}<br>${d.toLocaleDateString('en-GB')}</button></div>`;
+ const all=[...$('isWin').querySelectorAll('button')];let game=null;
+ const Q=[['sc','Where are the shortcuts to files and the Recycle Bin?','أين اختصارات الملفات وسلة المحذوفات؟'],['st','Where do you open Windows Settings?','أين تفتح إعدادات ويندوز؟'],['se','You need to find a file called “report”.','تريد إيجاد ملف اسمه report.'],['tv','Switch to a Virtual Desktop.','انتقل إلى سطح مكتب افتراضي.'],['fe','Open the file manager.','افتح مدير الملفات.'],['tp','Open a program pinned to the taskbar.','افتح برنامجاً مثبتاً في شريط المهام.'],['vo','The music is too loud!','الموسيقى عالية جداً!'],['dt','Change the date and time options.','غيّر خيارات التاريخ والوقت.']];
+ const info=k=>{$('isWd').innerHTML=`<h4>${bi(W[k][0],W[k][1])}</h4>${bi(W[k][2],W[k][3])}`};
+ const ask=()=>{if(game.n>=6){$('isWq').innerHTML=bi(`Done: ${game.r}/6 first try ${game.r===6?'⚡ Windows pro!':''}`,`انتهيت: ${game.r} من 6 ${game.r===6?'⚡ محترف ويندوز!':''}`);$('isWg').hidden=false;addXP(game.r*3,'desktop');game=null;return}const q=game.q[game.n];$('isWq').innerHTML=`🎯 ${bi(q[1],q[2])}`};
+ $('isWin').onclick=e=>{const b=e.target.closest('button')||e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+  if(!game){all.forEach(x=>x.classList.toggle('on',x.dataset.k===k));info(k);return}
+  if(!b.matches('button'))return;const ok=k===game.q[game.n][0];b.classList.add(ok?'ok':'no');score('isWf',ok);if(ok){if(!game.m)game.r++;game.m=0;info(k);game.n++;setTimeout(()=>{all.forEach(x=>x.classList.remove('ok','no'));ask()},700)}else{game.m=1;setTimeout(()=>b.classList.remove('no'),500)}};
+ $('isWg').onclick=()=>{game={q:shuf(Q).slice(0,6),n:0,r:0,m:0};all.forEach(x=>x.classList.remove('on'));$('isWd').innerHTML='';$('isWg').hidden=true;ask()};info('st')}
+
+/* flashcards */
+{const F=[['5 IS components · مكونات النظام الخمسة','Hardware, software, data, people, process · مكونات، برمجيات، بيانات، أشخاص، إجراءات'],['Data · البيانات','A collection of facts · مجموعة حقائق'],['Process · الإجراءات','Steps to a desired outcome · خطوات لنتيجة مرغوبة'],['Power supply · مزود الطاقة','AC → lower-voltage DC · تحويل AC إلى DC'],['Most common PSU · الأكثر شيوعاً','ATX12V'],['12 V','Motors: drives & fans · المحركات والمراوح'],['3.3 V & 5 V','Digital circuits · الدوائر الرقمية'],['Active vs passive cooling · التبريد','Fan (power) vs heat sink (no power) · مروحة مقابل مشتت حراري'],['Motherboard · اللوحة الأم','The backbone: a PCB with buses · العمود الفقري'],['Northbridge · الجسر الشمالي','Fast: RAM & video card · سريع: الذاكرة وبطاقة الشاشة'],['Southbridge · الجسر الجنوبي','Slow: USB, audio, drives · بطيء: USB والصوت والأقراص'],['Board form factors · عوامل شكل اللوحة','ATX, Micro-ATX, ITX'],['BIOS','Initialises hardware at boot · يهيئ المكونات عند الإقلاع'],['SATA / IDE','Storage interfaces · واجهات التخزين'],['AGP','Graphics card slot · فتحة بطاقة الرسوم'],['PCI','Network, sound, modem cards · بطاقات الشبكة والصوت'],['Byte · البايت','8 bits · 8 بتات'],['ROM types · أنواع ROM','ROM, PROM, EPROM, EEPROM'],['RAM types · أنواع RAM','DRAM, SRAM, SDRAM, DDR SDRAM'],['NIC','Network Interface Card · بطاقة الشبكة'],['Tape drive · محرك الشريط','Archiving · الأرشفة'],['SSD vs HDD','Faster, silent, no moving parts · أسرع وصامت بلا أجزاء متحركة'],['SSHD','HDD + flash cache · قرص صلب مع فلاش'],['CD / DVD / BD','Audio & data / video & data / HD video & data · صوت / فيديو / فيديو عالي الدقة'],['Analog video ports · منافذ تناظرية','VGA, RCA'],['Adapter vs converter · محول ومبدّل','Physical only vs also translates signal · مادي فقط مقابل ترجمة الإشارة'],['KVM switch · مفتاح KVM','Many PCs, one keyboard/monitor/mouse · عدة حواسيب بطقم واحد'],['Printer types · أنواع الطابعات','Inkjet, impact, thermal, laser, 3D · نافثة، تصادمية، حرارية، ليزرية، ثلاثية الأبعاد'],['OS vs application · النظام والتطبيق','OS ↔ hardware, app ↔ user · النظام للمكونات والتطبيق للمستخدم'],['Algorithm · الخوارزمية','Ordered, well-defined steps · خطوات محددة مرتبة'],['Program design (6) · تصميم البرنامج','Define, output, steps, write, compile, test · تحديد، مخرجات، خطوات، كتابة، ترجمة، اختبار'],['Task View · عرض المهام','Task switcher + Virtual Desktops · مبدل المهام وأسطح افتراضية'],['File Explorer','Formerly Windows Explorer · سابقاً Windows Explorer']];
+ let o=F.map((_,i)=>i);const d=()=>{$('ifs').innerHTML=o.map(i=>`<button data-i="${i}"><b>${F[i][0]}</b><span>?</span></button>`).join('')};
+ $('ifs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('span').textContent=on?F[+b.dataset.i][1]:'?'};
+ $('ifShuf').onclick=()=>{o=shuf(o);d()};$('ifAll').onclick=()=>{const all=[...$('ifs').children],on=!all.every(b=>b.classList.contains('on'));all.forEach(b=>{b.classList.toggle('on',on);b.querySelector('span').textContent=on?F[+b.dataset.i][1]:'?'})};d()}
+
+/* overclock rush */
+{const box=$('isr');let st=null,tm=0;const sets=Object.values(ISETS);
+ const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">🔥</div><p style="font-size:22px;font-weight:700;margin:6px 0;font-family:'Space Grotesk',Inter,sans-serif">${bi('Overclock rush','تحدي السرعة')}</p><p class="muted" style="margin:0 0 14px">${bi('Best','الأفضل')}: <b style="color:var(--e)">${S.best.isrush||0}</b></p><button class="btn" data-go>${bi('Start','ابدأ')} ▶</button></div>`};
+ const q=()=>{const s=pick(sets),it=pick(s.items),c=s.keys.find(k=>k[0]===it[2]),o=shuf([c,...shuf(s.keys.filter(k=>k!==c)).slice(0,3)]);st.q={t:bi(s.te,s.ta),p:bi(it[0],it[1]),o,a:o.indexOf(c)};draw()};
+ const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000)),cb=Math.min(5,Math.max(1,st.combo));box.innerHTML=`<div style="display:flex;justify-content:space-between;font:600 16px 'JetBrains Mono',monospace"><span>⏱ <b id="isrT" style="color:var(--e)">${l}</b>s</span><span>${st.pts} pts</span><span style="color:var(--spark)">${(3.0+cb*.4).toFixed(1)} GHz ×${cb}</span></div><p class="hint" style="margin-top:12px">${st.q.t}</p><p style="font-size:19px;font-weight:600;text-align:center;margin:6px 0 14px;font-family:'Space Grotesk',Inter,sans-serif">${st.q.p}</p><div class="opts">${st.q.o.map((x,i)=>`<button data-i="${i}">${bi(x[1],x[2])}</button>`).join('')}</div><p class="hint">${st.fb||''}</p>`};
+ const over=()=>{clearInterval(tm);const best=S.best.isrush||0,nb=st.pts>best;if(nb){S.best.isrush=st.pts;save()}addXP(Math.round(st.pts/5),'rush');st.done=true;
+  box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="muted" style="margin:0">${bi('Thermal limit reached!','وصلت حد الحرارة!')}</p><div class="big" style="font-size:56px">${st.pts}</div><p style="margin:0">${st.right} ✓ · ${st.wrong} ✗${nb?` · <b style="color:var(--spark)">${bi('new best!','رقم قياسي!')}</b>`:''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share>${bi('Share score','شارك')}</button><button class="btn g" data-go>${bi('Play again','العب مجدداً')}</button></div></div>`};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-go')){st={pts:0,combo:0,right:0,wrong:0,end:Date.now()+60000};q();clearInterval(tm);tm=setInterval(()=>{if(!st||st.done)return clearInterval(tm);if(Date.now()>=st.end)return over();const t=$('isrT');if(t)t.textContent=Math.ceil((st.end-Date.now())/1000)},250);return}
+  if(b.hasAttribute('data-share')){copy(`🔥 Overclock Rush (Information Systems): ${st.pts} points (${st.right} right)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#isrush`,b);return}
+  if(b.dataset.i!=null&&st&&!st.done){const ok=+b.dataset.i===st.q.a;if(ok){st.combo++;st.pts+=10*Math.min(5,st.combo);st.right++;st.fb='✓ +'+10*Math.min(5,st.combo)}else{st.combo=0;st.wrong++;const c=st.q.o[st.q.a];st.fb='✗ '+bi(c[1],c[2])}q()}};
+ idle();hooks.isrush=()=>{if(!st||st.done)idle()}}
 }
 
 const AR=/[؀-ۿ]/;
