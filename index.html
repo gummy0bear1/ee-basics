@@ -8,7 +8,7 @@
 <title>Study Guide</title>
 <meta name="claude:search" content="A minimalist study guide site for first-year university subjects, starting with Electrical Engineering, in English or Arabic. Students pick a subject, then a topic, and learn with interactive circuit diagrams, calculators, worked problems, lesson checks, a mock exam and a circuit sandbox. Includes accounts with profile photos, friends, streaks and leaderboards. Calm dark design with a faint circuit pattern.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lexend:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lexend:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f1115;--ink:#e7e9ee;--mute:#9aa3ae;--card:#161a20;--line:#262c35;--e:#7cb4ff;--soft:#1a212c;--spark:#e8c872;--ok:#6fcf97;--bad:#f08a8a}
 *{box-sizing:border-box;min-width:0}
@@ -1009,7 +1009,7 @@ body.th-math{color-scheme:light;--bg:#d9cab3;--card:#e8ddcb;--soft:#dfd0b8;--ink
  <p class="en" style="font-size:15px">Increments can be negative (moving left or down) or zero (a vertical move has Δx = 0).</p><p class="ar" style="font-size:15px">التزايد قد يكون سالباً (حركة لليسار أو للأسفل) أو صفراً.</p>
  <div class="game"><h3>Plot the point · ارسم النقطة <span class="score" id="mPlS"></span></h3>
   <p style="margin:0">Tap the grid at · اضغط على: <b style="font-size:22px;color:var(--e)" id="ppT"></b></p>
-  <svg class="gsv" id="ppS" style="margin-top:8px"></svg><div class="msg" id="ppM" style="text-align:center"></div></div>
+  <svg class="gsv" id="ppG" style="margin-top:8px"></svg><div class="msg" id="ppM" style="text-align:center"></div></div>
 </section>
 
 <!-- M2 SLOPE -->
@@ -1188,6 +1188,209 @@ body.th-math{color-scheme:light;--bg:#d9cab3;--card:#e8ddcb;--soft:#dfd0b8;--ink
  <div class="card" id="mexm"></div>
 </section>
 
+
+<!-- ======================= ENGINEERING DRAWING ======================= -->
+<style>
+body.th-ed{color-scheme:light;--bg:#d8bbb0;--card:#e9d4cb;--soft:#e0c6bb;--ink:#2b1a21;--mute:#6b4a54;--line:#c49e92;--e:#8a2541;--spark:#875a0c;--ok:#3b6b3a;--bad:#a22a1c;
+ background-color:#d8bbb0;background-image:linear-gradient(30deg,rgba(90,40,55,.06) 1px,transparent 1px),linear-gradient(150deg,rgba(90,40,55,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(90,40,55,.05) 1px,transparent 1px);background-size:36px 21px,36px 21px,36px 21px}
+.th-ed .top{background:rgba(216,187,176,.93);border-color:#c49e92}
+.th-ed h1,.th-ed .ph h2,.th-ed h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:600;letter-spacing:.01em}.th-ed h1{font-size:36px}.th-ed .ph h2{font-size:36px}.th-ed h3{font-size:21px}
+.th-ed .ph .n{color:var(--e);font-family:"Barlow Condensed",Inter,sans-serif;font-size:16px;letter-spacing:.06em;font-weight:600}
+.th-ed .stage{color:#2b1a21;background:#f3e6e0;border-color:#c9a79b;--ink:#2b1a21;--mute:#6b4a54;--line:#c9a79b;--e:#8a2541;--card:#f3e6e0;--spark:#875a0c}
+.th-ed .btn:not(.g){background:var(--e);color:#fff6f2}.th-ed .btn.g{color:var(--ink)}.th-ed .out{background:#e6cbc1}
+.th-ed .chips button[aria-pressed=true]{background:#f6e7e1;border-color:var(--e);color:var(--e)}
+.th-ed .opts button.ok{background:#d9e6cf}.th-ed .opts button.no{background:#f2d0c8}
+.th-ed .tr-ctl button{background:#f3e6e0;border-color:#c9a79b;color:#2b1a21}.th-ed .tr-ctl .btn{background:#8a2541;color:#fff6f2;border:0}.th-ed .tr-h{color:#6b4a54}
+.th-ed .fcs button.on{background:#8a2541;color:#fff6f2;border-color:#8a2541;box-shadow:none}.th-ed .fcs button.on span{color:#fff6f2}.th-ed .fcs button.on b{color:#f6e1d8}
+.th-ed input[type=range]{accent-color:#8a2541}.th-ed .seg button[aria-pressed=true]{background:#ead3c9}
+.th-ed .menu>div{box-shadow:0 12px 40px rgba(60,20,30,.25)}
+.dsv{width:100%;height:auto;display:block;margin:0 auto;max-width:560px}
+.paper{fill:#fdf6f2;stroke:#d7b8ac}.pg{stroke:#efdcd4;stroke-width:.6}
+.ik{stroke:#2b1a21;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.ith{stroke:#2b1a21;stroke-width:1.1;fill:none}.icn{stroke:#c08f86;stroke-width:.9;fill:none;stroke-dasharray:none}.ihd{stroke:#2b1a21;stroke-width:1.8;fill:none;stroke-dasharray:6 3}
+.ich{stroke:#2b1a21;stroke-width:1.1;fill:none;stroke-dasharray:16 3 2 3}.itx{fill:#2b1a21;font:600 11px "Barlow Condensed",Inter,sans-serif}.itm{fill:#8a2541;font:600 11px "Barlow Condensed",Inter,sans-serif}
+.nw>*{animation:nw 1s ease both}.nw .ik,.nw .ith,.nw .ihd,.nw .ich,.nw path,.nw line,.nw circle,.nw ellipse,.nw polygon,.nw polyline{stroke:#8a2541}.nw text{fill:#8a2541}
+@keyframes nw{from{opacity:0;transform:translateY(-2px)}}
+.tp{cursor:pointer}.tp:hover>*{stroke:#8a2541}.tp.on>*{stroke:#8a2541!important;filter:drop-shadow(0 0 3px rgba(138,37,65,.5))}
+.ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ins button{background:#f3e6e0;border:1px solid #c9a79b;border-radius:14px;padding:10px;text-align:center;color:var(--ink);min-height:150px}
+.ins button svg{width:100%;height:80px}.ins button b{display:block;font:600 17px "Barlow Condensed",Inter,sans-serif}.ins button span{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.ins button.on{background:#8a2541;color:#fff6f2;border-color:#8a2541}.ins button.on span{color:#f6e1d8}.ins button.on svg *{stroke:#fff6f2}
+.gstep{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#f6e7e1;border-inline-start:3px solid var(--e);margin-top:10px}
+.gstep b{font:600 18px "Barlow Condensed",Inter,sans-serif;color:var(--e);flex:none}.tool{display:inline-block;font-size:12px;border:1px solid #c9a79b;border-radius:999px;padding:1px 8px;margin:4px 4px 0 0;color:var(--mute)}
+.pat{width:100%;height:auto;max-width:220px}
+.tb input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fdf6f2;color:var(--ink);min-height:40px}
+</style>
+
+<!-- SUBJECT PAGE -->
+<section class="page" id="p-draw">
+ <p class="kick">Subject · المادة</p>
+ <h1 class="en">Engineering Drawing</h1><h1 class="ar">الرسم الهندسي</h1>
+ <div class="pbar" style="margin-top:14px"><i id="egBar" style="width:0"></i></div>
+ <p class="muted" id="egProg" style="font-size:14px;margin:6px 0 0"></p>
+ <div class="stage" style="margin-top:18px"><svg class="dsv" viewBox="0 0 400 150" id="egHero"></svg></div>
+ <h3>Topics · المواضيع</h3><div class="list" id="egTop"></div>
+ <h3>Practice · التدريب</h3><div class="list" id="egTools"></div>
+</section>
+
+<!-- E1 INTRO -->
+<section class="page" id="p-edintro">
+ <div class="ph"><div class="n"></div><div><h2>What is engineering drawing?</h2><p class="ar"><b>ما هو الرسم الهندسي؟</b></p></div></div>
+ <p class="en">Drawing is a way of conveying ideas with systematic lines on paper. An <b>engineering drawing</b> is a technical drawing that fully and clearly defines an engineered item. It's a <b>graphical language</b>: it carries every detail from the engineer who designs a part to the workers who make it.</p>
+ <p class="ar">الرسم وسيلة لنقل الأفكار بخطوط منتظمة على الورق. <b>الرسم الهندسي</b> رسم تقني يحدد المنتج الهندسي بشكل كامل وواضح، وهو <b>لغة بيانية</b> تنقل كل التفاصيل من المهندس المصمم إلى العمال المنفذين.</p>
+ <table class="stack"><thead><tr><th>Artistic drawing · الرسم الفني</th><th>Engineering drawing · الرسم الهندسي</th></tr></thead><tbody><tr><td>Expresses feelings; free style</td><td>Gives exact information; follows standards</td></tr><tr><td>Anyone can interpret it differently</td><td>Must have only one meaning</td></tr></tbody></table>
+ <h3>Plane vs solid geometry · الهندسة المستوية والمجسمة</h3>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 170" id="psS"></svg><div class="chips" style="justify-content:center"><button id="psP" aria-pressed="true">Plane (2D) · مستوي</button><button id="psD" aria-pressed="false">Solid (3D) · مجسم</button></div><p class="hint" id="psN" style="text-align:center"></p></div>
+ <h3>Types of engineering drawing · أنواع الرسم الهندسي</h3>
+ <table class="stack"><tbody>
+  <tr><td><b>1. Geometrical</b> · هندسي</td><td>Plane (2D: length × breadth, e.g. square, triangle) and solid (3D: + thickness, e.g. cube, prism, cone, cylinder)</td></tr>
+  <tr><td><b>2. Mechanical / machine</b> · ميكانيكي</td><td>Machines and machine parts</td></tr>
+  <tr><td><b>3. Civil</b> · مدني</td><td>Roads, buildings, bridges, dams</td></tr>
+  <tr><td><b>4. Electrical &amp; electronics</b> · كهربائي</td><td>Transformers, wiring diagrams</td></tr></tbody></table>
+ <p class="en">You'll find engineering drawings behind <b>ships</b>, <b>cars</b> and every <b>building</b> under construction.</p><p class="ar">تجد الرسم الهندسي خلف صناعة <b>السفن</b> و<b>السيارات</b> وكل <b>مبنى</b>.</p>
+ <div class="game"><h3>Which type of drawing? · أي نوع رسم؟ <span class="score" id="eTyS"></span></h3>
+  <p id="tyQ" style="font-size:22px;font-weight:600;margin:6px 0;font-family:'Barlow Condensed',Inter,sans-serif"></p>
+  <div class="chips"><button data-v="g">Geometrical</button><button data-v="m">Mechanical</button><button data-v="c">Civil</button><button data-v="e">Electrical</button></div><div class="msg" id="tyM"></div></div>
+</section>
+
+<!-- E2 TOOLS -->
+<section class="page" id="p-tools">
+ <div class="ph"><div class="n"></div><div><h2>Drawing instruments</h2><p class="ar"><b>أدوات الرسم</b></p></div></div>
+ <p class="en">Instruments make drawings easy and accurate, and the accuracy depends largely on their quality. Tap each one to see what it's for.</p>
+ <p class="ar">الأدوات تجعل الرسم سهلاً ودقيقاً، والدقة تعتمد كثيراً على جودتها. اضغط على كل أداة لمعرفة استخدامها.</p>
+ <div class="ins" id="inG"></div>
+ <h3>Pencil grades · درجات أقلام الرصاص</h3>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 90" id="pnS"></svg><label style="display:block;max-width:420px;margin:6px auto 0">Grade · الدرجة: <b id="pnL">HB</b><input type="range" id="pnR" min="0" max="10" value="5" style="width:100%;min-height:36px"></label><p class="hint" id="pnN" style="text-align:center"></p></div>
+ <p class="en"><b>HB</b> is medium. The number in front of <b>H</b> (hard) makes it harder and lighter: H, 2H, 3H. The number in front of <b>B</b> (black) makes it softer and darker: B, 2B, 3B. Use <b>2H/H</b> for light construction lines and <b>HB</b> for outlines and lettering.</p>
+ <p class="ar"><b>HB</b> متوسط. الرقم قبل <b>H</b> يزيد الصلابة ويفتح اللون، والرقم قبل <b>B</b> يزيد الليونة ويغمق اللون. استخدم <b>2H</b> للخطوط الإنشائية و<b>HB</b> للخطوط الخارجية والكتابة.</p>
+ <div class="game"><h3>Which instrument? · أي أداة؟ <span class="score" id="eInS"></span></h3>
+  <p id="iqQ" style="font-size:18px;margin:6px 0"></p><div class="opts" id="iqO"></div><div class="msg" id="iqM"></div></div>
+</section>
+
+<!-- E3 SHEET -->
+<section class="page" id="p-sheet">
+ <div class="ph"><div class="n"></div><div><h2>Sheet sizes &amp; layout</h2><p class="ar"><b>مقاسات اللوحة وتخطيطها</b></p></div></div>
+ <p class="en">Drawing sheets follow the <b>A-series</b>. Each size is exactly <b>half</b> of the one before: fold A0 in half and you get A1, and so on. Tap <b>Fold</b>.</p>
+ <p class="ar">لوحات الرسم تتبع سلسلة <b>A</b>، وكل مقاس هو <b>نصف</b> المقاس الذي قبله. اضغط <b>Fold</b>.</p>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 290" id="asS"></svg><div class="tr-ctl" style="justify-content:center"><button data-a="r">↺ A0</button><button class="btn" data-a="f">Fold ✂</button></div><p class="mval" id="asV" style="font-family:'Barlow Condensed',Inter,sans-serif"></p></div>
+ <table class="stack"><thead><tr><th>Sheet</th><th>Trimmed (mm)</th><th>Untrimmed (mm)</th></tr></thead><tbody><tr><td>A0</td><td>841 × 1189</td><td>880 × 1230</td></tr><tr><td>A1</td><td>594 × 841</td><td>625 × 880</td></tr><tr><td>A2</td><td>420 × 594</td><td>450 × 625</td></tr><tr><td>A3</td><td>297 × 420</td><td>330 × 450</td></tr><tr><td>A4</td><td>210 × 297</td><td>240 × 330</td></tr><tr><td>A5</td><td>148 × 210</td><td>165 × 240</td></tr></tbody></table>
+ <h3>Parts of the sheet · أجزاء اللوحة</h3>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 270" id="slS2"></svg><p class="tr-note" id="slN2" style="color:#2b1a21">👆 Tap a part of the sheet · اضغط على جزء من اللوحة</p></div>
+ <ul class="en"><li><b>Margin</b>: the strip between the trimmed edge and the border, drawn with margin lines.</li><li><b>Border</b>: <b>20 mm</b> for A0 and A1, <b>10 mm</b> for A2–A5. The frame inside is your clear drawing space.</li><li><b>Orientation (centring) marks</b> and a <b>grid reference</b> (letters and numbers along the edges) help locate details.</li><li><b>Title block</b>: always in the <b>bottom right</b> corner.</li></ul>
+ <ul class="ar"><li><b>الهامش</b>: الشريط بين حافة القص والإطار.</li><li><b>الإطار</b>: 20 مم للمقاسين A0 وA1، و10 مم من A2 إلى A5.</li><li><b>علامات التوجيه</b> و<b>شبكة المراجع</b> تساعد في تحديد مواقع التفاصيل.</li><li><b>جدول البيانات</b> دائماً في <b>الزاوية السفلى اليمنى</b>.</li></ul>
+ <div class="game"><h3>Which size? · أي مقاس؟ <span class="score" id="eShS"></span></h3>
+  <p id="szQ" style="font-size:20px;margin:6px 0;font-family:'Barlow Condensed',Inter,sans-serif"></p><div class="opts" id="szO"></div><div class="msg" id="szM"></div></div>
+</section>
+
+<!-- E4 TITLE BLOCK -->
+<section class="page" id="p-title">
+ <div class="ph"><div class="n"></div><div><h2>Title block &amp; parts list</h2><p class="ar"><b>جدول البيانات وقائمة الأجزاء</b></p></div></div>
+ <p class="en">The <b>title block</b> sits in the bottom-right corner and is <b>185 mm × 65 mm</b> on every sheet size. Fill in the boxes below to build your own.</p>
+ <p class="ar"><b>جدول البيانات</b> في الزاوية السفلى اليمنى ومقاسه <b>185 × 65 مم</b> لكل المقاسات. املأ الحقول لتصمم جدولك.</p>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 165" id="tbS2"></svg>
+  <div class="row tb" style="margin-top:10px"><div><label>Firm / university</label><input id="tbF" value="Al-Esraa University"></div><div><label>Title</label><input id="tbT2" value="Line types"></div><div><label>Drawn by</label><input id="tbD" value="Student"></div><div><label>Scale</label><input id="tbSc" value="1 : 1"></div><div><label>Drawing no.</label><input id="tbN" value="ED-01"></div></div></div>
+ <table class="stack"><tbody><tr><td>Name of the firm</td><td>Who the drawing belongs to</td></tr><tr><td>Designed / drawn / checked / standard / approved</td><td>Names and dates of each person who worked on it</td></tr><tr><td>Scale + projection symbol</td><td>Drawing size vs real size, and the projection method</td></tr><tr><td>Title</td><td>What the object is</td></tr><tr><td>Drawing no. / sheet x of y</td><td>Unique number and its place in the set</td></tr></tbody></table>
+ <h3>List of parts (bill of materials) · قائمة الأجزاء</h3>
+ <p class="en">When several parts of an object are drawn on one sheet, list them in a table <b>above or beside the title block</b>: part number, name, material, quantity.</p>
+ <p class="ar">عند رسم عدة أجزاء على لوحة واحدة، توضع قائمة بها في جدول <b>فوق جدول البيانات أو بجانبه</b>.</p>
+ <div class="scroll"><table><thead><tr><th>No.</th><th>Part</th><th>Material</th><th>Qty</th></tr></thead><tbody><tr><td>1</td><td>Base plate</td><td>Cast iron</td><td>1</td></tr><tr><td>2</td><td>Bolt M10</td><td>Steel</td><td>4</td></tr><tr><td>3</td><td>Gasket</td><td>Rubber</td><td>1</td></tr></tbody></table></div>
+ <div class="game"><h3>Title block quiz · اختبار جدول البيانات <span class="score" id="eTbS"></span></h3>
+  <p id="tqQ" style="font-size:18px;margin:6px 0"></p><div class="opts" id="tqO"></div><div class="msg" id="tqM"></div></div>
+</section>
+
+<!-- E5 LINE TYPES -->
+<section class="page" id="p-lines">
+ <div class="ph"><div class="n"></div><div><h2>Line types A–K</h2><p class="ar"><b>أنواع الخطوط</b></p></div></div>
+ <p class="en">Every line on a drawing means something. Thick or thin, continuous, dashed or chain: each type has a letter and a job. Tap any line in the bracket below to identify it.</p>
+ <p class="ar">لكل خط في الرسم معنى. سميك أو رفيع، متصل أو متقطع أو سلسلة: لكل نوع حرف ووظيفة. اضغط أي خط في الرسم لتعرفه.</p>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 300" id="lbS"></svg><p class="tr-note" id="lbN" style="color:#2b1a21">👆 Tap a line · اضغط على خط</p></div>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 470" id="ltS"></svg></div>
+ <ul class="en" style="font-size:15px"><li><b>Dimension lines</b> end in arrowheads touching outlines, extension or centre lines.</li><li><b>Extension lines</b> go about <b>3 mm</b> past the dimension line.</li><li><b>Hatching</b> is usually at <b>45°</b>, spaced <b>1–2 mm</b> apart.</li><li><b>Hidden lines</b>: dashes about <b>2 mm</b> long with <b>1 mm</b> gaps, medium thickness.</li><li><b>Centre lines</b>: long dash and dot, about 1 mm apart. Used for axes of cylinders, cones, spheres, and the centres of circles and arcs.</li></ul>
+ <ul class="ar" style="font-size:15px"><li>خطوط الأبعاد تنتهي برؤوس أسهم.</li><li>خطوط الامتداد تتجاوز خط البعد بحوالي 3 مم.</li><li>التهشير بزاوية 45° وبمسافات 1–2 مم.</li><li>الخطوط المخفية: شرطات 2 مم وفراغات 1 مم.</li><li>خطوط المحاور: شرطة طويلة ونقطة.</li></ul>
+ <div class="game"><h3>Spot the line · تعرّف على الخط <span class="score" id="eLnS"></span></h3>
+  <svg class="dsv" viewBox="0 0 400 50" id="slQ" style="max-width:420px"></svg><div class="opts" id="slO"></div><div class="msg" id="slM"></div></div>
+</section>
+
+<!-- E6 HOW TO DRAW LINES -->
+<section class="page" id="p-drawlines">
+ <div class="ph"><div class="n"></div><div><h2>How to draw each line by hand</h2><p class="ar"><b>كيف ترسم كل خط باليد</b></p></div></div>
+ <p class="en">Pick a line type, then press <b>Next step</b>. New strokes appear in red so you can follow them on your own paper.</p>
+ <p class="ar">اختر نوع الخط ثم اضغط <b>الخطوة التالية</b>. الخطوط الجديدة تظهر باللون الأحمر لتتابعها على ورقتك.</p>
+ <div class="chips" id="dlC" style="justify-content:center"></div>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 170" id="dlS"></svg><div id="dlT"></div><div class="tr-ctl"><button data-a="r">⏮ Restart</button><button data-a="b">◀</button><button class="btn" data-a="s">Next step ▶</button></div></div>
+ <div class="card"><h3 style="margin-top:0">General tips · نصائح عامة</h3><ul class="en"><li>Tape the paper square to the board using the T-square, so horizontal lines are truly horizontal.</li><li>Draw everything first with light <b>construction lines</b> (2H). Darken the final lines at the end (HB).</li><li>Rotate the pencil slowly while you pull it, so the line stays the same thickness.</li><li>Pull the pencil (left → right, bottom → top); don't push it.</li></ul><ul class="ar"><li>ثبّت الورقة مستقيمة على اللوحة باستخدام مسطرة T.</li><li>ارسم أولاً بخطوط إنشائية خفيفة (2H) ثم غمّق الخطوط النهائية (HB).</li><li>أدر القلم ببطء أثناء الرسم ليبقى السمك ثابتاً.</li><li>اسحب القلم ولا تدفعه.</li></ul></div>
+</section>
+
+<!-- E7 MATERIALS -->
+<section class="page" id="p-materials">
+ <div class="ph"><div class="n"></div><div><h2>Conventional representation of materials</h2><p class="ar"><b>التمثيل الاصطلاحي للمواد</b></p></div></div>
+ <p class="en">When a part is cut (sectioned), the cut face is filled with a <b>hatching pattern</b> that tells the reader what it's made of.</p>
+ <p class="ar">عند قطع جزء ما، يُملأ سطح القطع <b>بنمط تهشير</b> يدل على مادته.</p>
+ <div class="stage"><div class="ins" id="mtG"></div></div>
+ <h3>Hatching playground · ملعب التهشير</h3>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 170" id="hpS"></svg><div class="row" style="max-width:460px;margin:8px auto 0"><label>Angle <b id="hpAL">45°</b><input type="range" id="hpA" min="0" max="90" step="15" value="45" style="width:100%;min-height:36px"></label><label>Spacing <b id="hpGL">1.5 mm</b><input type="range" id="hpG" min="0.5" max="4" step="0.5" value="1.5" style="width:100%;min-height:36px"></label></div><p class="hint" id="hpN" style="text-align:center"></p></div>
+ <div class="game"><h3>Name the material · ما هي المادة؟ <span class="score" id="eMtS"></span></h3>
+  <svg viewBox="0 0 220 110" class="pat" id="mqS" style="display:block;margin:0 auto"></svg><div class="opts" id="mqO"></div><div class="msg" id="mqM"></div></div>
+</section>
+
+<!-- E8 DIMENSIONING -->
+<section class="page" id="p-dims">
+ <div class="ph"><div class="n"></div><div><h2>Dimensioning</h2><p class="ar"><b>وضع الأبعاد</b></p></div></div>
+ <p class="en">Every drawing must give the exact length, breadth, height and the size and position of holes and grooves. Adding this information with lines, numbers, symbols and notes is called <b>dimensioning</b>.</p>
+ <p class="ar">يجب أن يعطي كل رسم الطول والعرض والارتفاع وأحجام ومواقع الثقوب بدقة. إضافة هذه المعلومات تسمى <b>وضع الأبعاد</b>.</p>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 230" id="dmS"></svg>
+  <div class="chips" id="dmT" style="justify-content:center"></div>
+  <div class="chips" id="dmA" style="justify-content:center"></div><p class="tr-note" id="dmN" style="color:#2b1a21"></p></div>
+ <table class="stack"><tbody><tr><td><b>Dimension line</b></td><td>Thin continuous line ending in arrowheads that touch outlines, extension or centre lines</td></tr><tr><td><b>Extension line</b></td><td>Thin continuous line extending the outline, about 3 mm past the dimension line</td></tr><tr><td><b>Arrowhead</b></td><td>At each end of a dimension line. Length about 3 × its width</td></tr><tr><td><b>Leader</b></td><td>Thin line joining a note or dimension to the feature it describes</td></tr><tr><td><b>Note</b></td><td>Information about a specific operation, e.g. "Ø10 drill, 2 holes"</td></tr></tbody></table>
+ <h3>Types of dimension · أنواع الأبعاد</h3>
+ <ul class="en"><li><b>Size / functional (F)</b>: sizes that matter for the part to work.</li><li><b>Location / datum (L)</b>: positions of features, such as a hole's distance from an edge.</li><li><b>Non-functional (NF)</b>: sizes that don't affect how it works.</li></ul>
+ <ul class="ar"><li><b>أبعاد الحجم/الوظيفية (F)</b>: مهمة لعمل القطعة.</li><li><b>أبعاد الموقع (L)</b>: مواقع العناصر كبعد الثقب عن الحافة.</li><li><b>أبعاد غير وظيفية (NF)</b>: لا تؤثر على عمل القطعة.</li></ul>
+ <div class="game"><h3>Name the part · سمِّ الجزء <span class="score" id="eDmS"></span></h3>
+  <svg class="dsv" viewBox="0 0 400 230" id="dqS"></svg><div class="opts" id="dqO2"></div><div class="msg" id="dqM2"></div></div>
+</section>
+
+<!-- E9 2D SHAPES -->
+<section class="page" id="p-shapes2d">
+ <div class="ph"><div class="n"></div><div><h2>How to draw plane shapes</h2><p class="ar"><b>كيف ترسم الأشكال المستوية</b></p></div></div>
+ <p class="en">Plane (2D) shapes have length and breadth only. Follow the steps with your board, T-square, set squares and compass. Light lines first, dark lines last.</p>
+ <p class="ar">الأشكال المستوية لها طول وعرض فقط. اتبع الخطوات باستخدام اللوحة ومسطرة T والمثلثات والفرجار. الخطوط الخفيفة أولاً والغامقة أخيراً.</p>
+ <div class="chips" id="s2C" style="justify-content:center"></div>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 230" id="s2S"></svg><div id="s2T"></div><div class="tr-ctl"><button data-a="r">⏮ Restart</button><button data-a="b">◀</button><button class="btn" data-a="s">Next step ▶</button></div></div>
+</section>
+
+<!-- E10 3D -->
+<section class="page" id="p-shapes3d">
+ <div class="ph"><div class="n"></div><div><h2>How to draw solids in 3D (isometric)</h2><p class="ar"><b>كيف ترسم المجسمات بالأبعاد الثلاثة (أيزومتري)</b></p></div></div>
+ <p class="en">In an <b>isometric</b> drawing the three axes are spread evenly: one <b>vertical</b>, two at <b>30°</b> to the horizontal. Draw the 30° lines with the 30°–60° set square sliding on the T-square. Measure true lengths along the axes.</p>
+ <p class="ar">في الرسم <b>الأيزومتري</b> تتوزع المحاور الثلاثة بالتساوي: محور <b>رأسي</b> ومحوران بزاوية <b>30°</b> مع الأفق. ارسم خطوط 30° بالمثلث 30–60 على مسطرة T.</p>
+ <h3>Isometric box builder · صانع الصندوق الأيزومتري</h3>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 260" id="ibS"></svg>
+  <div class="row" style="max-width:460px;margin:6px auto 0"><label>Length <b id="ibLL">4</b><input type="range" id="ibL" min="1" max="6" value="4" style="width:100%;min-height:36px"></label><label>Width <b id="ibWL">3</b><input type="range" id="ibW" min="1" max="6" value="3" style="width:100%;min-height:36px"></label><label>Height <b id="ibHL">2</b><input type="range" id="ibH" min="1" max="5" value="2" style="width:100%;min-height:36px"></label></div>
+  <div class="chips" style="justify-content:center"><button id="ibHd" aria-pressed="false">Show hidden edges · أظهر الحواف المخفية</button><button id="ibAx" aria-pressed="true">Axes · المحاور</button></div></div>
+ <h3>Step-by-step solids · المجسمات خطوة بخطوة</h3>
+ <div class="chips" id="s3C" style="justify-content:center"></div>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 260" id="s3S"></svg><div id="s3T"></div><div class="tr-ctl"><button data-a="r">⏮ Restart</button><button data-a="b">◀</button><button class="btn" data-a="s">Next step ▶</button></div></div>
+ <p class="en">An isometric <b>circle</b> becomes an ellipse. Draw the isometric square (a rhombus) around it first, then sketch the ellipse so it touches the <b>midpoint of each side</b>.</p>
+ <p class="ar">الدائرة في الرسم الأيزومتري تصبح قطعاً ناقصاً. ارسم المربع الأيزومتري (معين) حولها أولاً ثم ارسم القطع الناقص ملامساً <b>لمنتصف كل ضلع</b>.</p>
+</section>
+
+<!-- E PRACTICE -->
+<section class="page" id="p-eflash">
+ <div class="ph"><div class="n"></div><div><h2>Drawing flashcards</h2><p class="ar"><b>بطاقات الرسم الهندسي</b></p></div></div>
+ <p class="en">Say the answer out loud, then tap to check.</p><p class="ar">قل الإجابة ثم اضغط للتحقق.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px"><button class="btn" id="efShuf">Shuffle · خلط</button><button class="btn g" id="efAll">Flip all · اقلب الكل</button></div>
+ <div class="fcs" id="efs"></div>
+</section>
+<section class="page" id="p-earc">
+ <div class="ph"><div class="n"></div><div><h2>Line &amp; hatch rush</h2><p class="ar"><b>تحدي الخطوط والتهشير</b></p></div></div>
+ <p class="en">60 seconds: identify line types and material hatchings as fast as you can. Every right answer in a row raises your combo.</p><p class="ar">60 ثانية: تعرّف على الخطوط وأنماط التهشير بأسرع ما يمكن.</p>
+ <div class="stage" id="er"></div>
+</section>
+<section class="page" id="p-eexam">
+ <div class="ph"><div class="n"></div><div><h2>Drawing mock exam</h2><p class="ar"><b>امتحان رسم هندسي تجريبي</b></p></div></div>
+ <p class="en">12 random questions from every topic in 15 minutes.</p><p class="ar">12 سؤالاً عشوائياً خلال 15 دقيقة.</p>
+ <div class="card" id="eexm"></div>
+</section>
+
 <footer style="margin-top:40px;font-size:14px;color:var(--mute)">
  <p class="en" style="margin:0">A first-year study guide in plain words with original examples. Check your course notes for what your exam covers.</p>
  <p class="ar" style="margin:0">دليل دراسي للمرحلة الأولى بكلمات بسيطة وأمثلة جديدة. راجع ملازم مادتك لمعرفة ما يشمله الامتحان.</p>
@@ -1250,28 +1453,32 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset
 /* pages & routing */
 const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['profile','Profile','الملف الشخصي'],
  ['cpp','Programming (C++)','أساسيات البرمجة'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي'],
- ['math','Math 1','الرياضيات 1'],['plane','Coordinate plane & increments','المستوى الإحداثي'],['slope','Slope','الميل'],['lineq','Equations of a line','معادلة المستقيم'],['perp','Parallel & perpendicular','التوازي والتعامد'],['dist','Distance formula','قانون المسافة'],['circle','The circle','الدائرة'],['func','Functions, domain & range','الدوال والمجال والمدى'],['graphs','Graphs & vertical line test','الرسم واختبار الخط العمودي'],['piece','Piecewise & increasing','الدوال متعددة القواعد'],['sym','Even & odd functions','الدوال الزوجية والفردية'],['common','Common functions','الدوال الشائعة'],['mflash','Math flashcards','بطاقات الرياضيات'],['marc','Graph match','طابق المنحنى'],['mexam','Math mock exam','امتحان رياضيات تجريبي']];
+ ['math','Math 1','الرياضيات 1'],['plane','Coordinate plane & increments','المستوى الإحداثي'],['slope','Slope','الميل'],['lineq','Equations of a line','معادلة المستقيم'],['perp','Parallel & perpendicular','التوازي والتعامد'],['dist','Distance formula','قانون المسافة'],['circle','The circle','الدائرة'],['func','Functions, domain & range','الدوال والمجال والمدى'],['graphs','Graphs & vertical line test','الرسم واختبار الخط العمودي'],['piece','Piecewise & increasing','الدوال متعددة القواعد'],['sym','Even & odd functions','الدوال الزوجية والفردية'],['common','Common functions','الدوال الشائعة'],['mflash','Math flashcards','بطاقات الرياضيات'],['marc','Graph match','طابق المنحنى'],['mexam','Math mock exam','امتحان رياضيات تجريبي'],
+ ['draw','Engineering Drawing','الرسم الهندسي'],['edintro','What is engineering drawing?','ما هو الرسم الهندسي؟'],['tools','Drawing instruments','أدوات الرسم'],['sheet','Sheet sizes & layout','مقاسات اللوحة وتخطيطها'],['title','Title block & parts list','جدول البيانات وقائمة الأجزاء'],['lines','Line types A–K','أنواع الخطوط'],['drawlines','How to draw each line','كيف ترسم كل خط'],['materials','Materials (hatching)','تمثيل المواد'],['dims','Dimensioning','وضع الأبعاد'],['shapes2d','How to draw plane shapes','رسم الأشكال المستوية'],['shapes3d','How to draw 3D (isometric)','الرسم الأيزومتري'],['eflash','Drawing flashcards','بطاقات الرسم'],['earc','Line & hatch rush','تحدي الخطوط'],['eexam','Drawing mock exam','امتحان رسم تجريبي']];
 const ids=P.map(p=>p[0]),PN=id=>P.find(p=>p[0]===id)||['','',''];
 const TOP=['basics','ohm','series','divider','kirchhoff','transform','super','thevenin','ac','rlc'],PRA=['cheat','quiz','exam','sandbox'],SEQ=[...TOP,'cheat','quiz'];
 const CTOP=['comp','binary','langs','errors','algo','hello','io','vars','incdec','logic','bits'],CPRA=['cflash','cpredict','cexam'],CSEQ=[...CTOP],GL=['daily','mistakes'];
 const MTOP=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common'],MPRA=['mflash','marc','mexam'],MSEQ=[...MTOP];
-const PRD={cheat:'Flip cards to memorise every formula',quiz:'12 questions across all topics',exam:'12 random questions in 15 minutes',daily:'One new problem every day',sandbox:'Build circuits and complete missions',mistakes:'Retry questions you got wrong',cflash:'Flip cards for every key term and operator',cpredict:'Read code, predict the output, beat the clock',cexam:'12 random C++ questions in 15 minutes',mflash:'Flip cards for every formula and rule',marc:'Match equations to graphs against the clock',mexam:'12 random math questions in 15 minutes'};
-const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'},math:{n:'Math 1',a:'الرياضيات 1',s:'Math 1',sa:'الرياضيات',top:MTOP,pr:[...MPRA,...GL],seq:MSEQ,px:'mt'}};
-const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['math','Math 1','الرياضيات 1',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['','Information Systems','نظم المعلومات'],['','Engineering Drawing','الرسم الهندسي'],['','Democracy & Human Rights','الديمقراطية وحقوق الإنسان']];
+const DTOP=['edintro','tools','sheet','title','lines','drawlines','materials','dims','shapes2d','shapes3d'],DPRA=['eflash','earc','eexam'],DSEQ=[...DTOP];
+const PRD={cheat:'Flip cards to memorise every formula',quiz:'12 questions across all topics',exam:'12 random questions in 15 minutes',daily:'One new problem every day',sandbox:'Build circuits and complete missions',mistakes:'Retry questions you got wrong',cflash:'Flip cards for every key term and operator',cpredict:'Read code, predict the output, beat the clock',cexam:'12 random C++ questions in 15 minutes',mflash:'Flip cards for every formula and rule',marc:'Match equations to graphs against the clock',mexam:'12 random math questions in 15 minutes',eflash:'Flip cards for sizes, lines and rules',earc:'Identify lines and hatchings against the clock',eexam:'12 random drawing questions in 15 minutes'};
+const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'},math:{n:'Math 1',a:'الرياضيات 1',s:'Math 1',sa:'الرياضيات',top:MTOP,pr:[...MPRA,...GL],seq:MSEQ,px:'mt'},draw:{n:'Engineering Drawing',a:'الرسم الهندسي',s:'Eng. Drawing',sa:'الرسم الهندسي',top:DTOP,pr:[...DPRA,...GL],seq:DSEQ,px:'eg'}};
+const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['math','Math 1','الرياضيات 1',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['','Information Systems','نظم المعلومات'],['draw','Engineering Drawing','الرسم الهندسي',1],['','Democracy & Human Rights','الديمقراطية وحقوق الإنسان']];
 const bi=(en,ar)=>`<span class="be">${en}</span><span class="bs"> · </span><span class="ba">${ar}</span>`;
 let curS=S.lastS||'ee';
-const subjOf=h=>h==='ee'||TOP.includes(h)||PRA.includes(h)?'ee':h==='cpp'||CTOP.includes(h)||CPRA.includes(h)?'cpp':h==='math'||MTOP.includes(h)||MPRA.includes(h)?'math':GL.includes(h)?curS:'';
+const subjOf=h=>h==='ee'||TOP.includes(h)||PRA.includes(h)?'ee':h==='cpp'||CTOP.includes(h)||CPRA.includes(h)?'cpp':h==='math'||MTOP.includes(h)||MPRA.includes(h)?'math':h==='draw'||DTOP.includes(h)||DPRA.includes(h)?'draw':GL.includes(h)?curS:'';
 const inEE=h=>!!subjOf(h);
 /* page labels */
 TOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`Topic ${i+1} of ${TOP.length}`,`الموضوع ${i+1} من ${TOP.length}`)});
 CTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=`topic_${String(i+1).padStart(2,'0')}.cpp`});
 MTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`Topic ${i+1} of ${MTOP.length}`,`الموضوع ${i+1} من ${MTOP.length}`)});MPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('Practice','تدريب')});
+DTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`SHEET ${i+1} OF ${DTOP.length}`,`الموضوع ${i+1} من ${DTOP.length}`)});DPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('PRACTICE','تدريب')});
 PRA.concat(GL,CPRA,['friends']).forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=t==='friends'?'':CPRA.includes(t)?'practice':bi('Practice','تدريب')});
 /* bottom bars */
 Object.entries(SJ).forEach(([sid,sj])=>sj.seq.forEach((p,k)=>{const pg=$('p-'+p),pr=sj.seq[k-1],nx=sj.seq[k+1];
  pg.insertAdjacentHTML('beforeend',`<div class="got"><label><input type="checkbox" data-s="${p}"> ${bi('I understand this topic','فهمت هذا الموضوع')}</label><div class="pn">${pr?`<a class="btn g" href="#${pr}">← ${bi('Back','السابق')}</a>`:`<a class="btn g" href="#${sid}">← ${bi('Topics','المواضيع')}</a>`}${nx?`<a class="btn" href="#${nx}">${bi('Next','التالي')} →</a>`:`<a class="btn" href="#${sid}">${bi('Done','انتهى')} ✓</a>`}</div></div>`)}));
 ['exam','sandbox'].forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#ee">← ${bi('Back to Electrical Engineering','العودة للمادة')}</a></div>`));
 CPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#cpp">← ${bi('Back to Programming','العودة للمادة')}</a></div>`));
+DPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#draw">← ${bi('Back to Engineering Drawing','العودة للمادة')}</a></div>`));
 MPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#math">← ${bi('Back to Math 1','العودة للمادة')}</a></div>`));
 GL.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g backS" href="#ee">← ${bi('Back to subject','العودة للمادة')}</a></div>`));
 const boxes=[...document.querySelectorAll('[data-s]')];
@@ -1279,7 +1486,7 @@ let cur='';const hooks={};
 const subjDraw=sid=>{const sj=SJ[sid],px=sj.px,done=sj.seq.filter(t=>S.done[t]).length;$(px+'Bar').style.width=done/sj.seq.length*100+'%';$(px+'Prog').innerHTML=bi(`${done} of ${sj.seq.length} understood`,`${done} من ${sj.seq.length} مفهومة`);
  $(px+'Top').innerHTML=sj.top.map((t,i)=>{const b=S.best&&S.best[t];return`<a class="li" href="#${t}"><span class="nn">${S.done[t]?'<span style="color:var(--ok)">✓</span>':i+1}</span><span class="tt">${bi(PN(t)[1],PN(t)[2])}</span><span class="rt">${b!=null?b+'/100':''}</span></a>`}).join('');
  $(px+'Tools').innerHTML=sj.pr.map(t=>`<a class="li" href="#${t}"><span class="tt">${bi(PN(t)[1],PN(t)[2])}<small>${PRD[t]}</small></span><span class="rt">→</span></a>`).join('')};
-const eeDraw=()=>{subjDraw('ee');subjDraw('cpp');subjDraw('math')};
+const eeDraw=()=>{subjDraw('ee');subjDraw('cpp');subjDraw('math');subjDraw('draw')};
 const prog=()=>{eeDraw()};
 boxes.forEach(b=>{b.checked=!!S.done[b.dataset.s];b.onchange=()=>{S.done[b.dataset.s]=b.checked;save();prog()}});
 /* menus */
@@ -1292,20 +1499,99 @@ const openMenu=k=>{if(mOpen===k){closeMenu();return}closeMenu();mOpen=k;let h=''
 $('subjB').onclick=e=>{e.stopPropagation();openMenu('s')};$('topB').onclick=e=>{e.stopPropagation();openMenu('t')};
 document.addEventListener('click',e=>{if(!menu.hidden&&(!e.target.closest('#menu')||e.target.closest('a')))closeMenu()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-const PI='<text x="11" y="21" text-anchor="middle" font-size="22" font-weight="700" fill="#b04a26" font-family="Lexend,serif">π</text>',BOLT='<path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#7cb4ff"/>',CODE='<path d="M7 6 1 13l6 7M15 6l6 7-6 7" fill="none" stroke="#7ee787" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+const SQR='<path d="M3 23 L3 3 L21 23 Z M7 19 L7 13 L13 19 Z" fill="none" stroke="#8a2541" stroke-width="2.2" stroke-linejoin="round"/>',PI='<text x="11" y="21" text-anchor="middle" font-size="22" font-weight="700" fill="#b04a26" font-family="Lexend,serif">π</text>',BOLT='<path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#7cb4ff"/>',CODE='<path d="M7 6 1 13l6 7M15 6l6 7-6 7" fill="none" stroke="#7ee787" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
 const hdr=h=>{const sid=subjOf(h),ee=!!sid;$('subjB').innerHTML='<span class="lb">'+(ee?bi(SJ[sid].s,SJ[sid].sa):bi('Subjects','المواد'))+'</span><span class="cv">▾</span>';document.querySelector('.top').classList.toggle('inee',ee);
  $('topB').hidden=$('tSl').hidden=!ee;if(ee)$('topB').innerHTML='<span class="lb">'+(h===sid?bi(SJ[sid].n,SJ[sid].a):bi(PN(h)[1],PN(h)[2]))+'</span><span class="cv">▾</span>';
- document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.querySelector('meta[name=theme-color]').content=sid==='math'?'#d9cab3':'#0f1115';document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:sid==='math'?PI:BOLT;
+ document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.body.classList.toggle('th-ed',sid==='draw');document.querySelector('meta[name=theme-color]').content=sid==='math'?'#d9cab3':sid==='draw'?'#d8bbb0':'#0f1115';document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:sid==='math'?PI:sid==='draw'?SQR:BOLT;
  document.querySelectorAll('.backS').forEach(a=>{a.href='#'+curS;a.innerHTML='← '+bi('Back to '+SJ[curS].s,'العودة للمادة')})};
 const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';closeMenu();if(h===cur)return;cur=h;
  const sid=subjOf(h);if(sid&&!GL.includes(h)){curS=sid;S.lastS=sid}
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
- hdr(h);if(TOP.includes(h)||PRA.includes(h)||CTOP.includes(h)||CPRA.includes(h)||MTOP.includes(h)||MPRA.includes(h)){S.lastT=h;save()}
+ hdr(h);if(TOP.includes(h)||PRA.includes(h)||CTOP.includes(h)||CPRA.includes(h)||MTOP.includes(h)||MPRA.includes(h)||DTOP.includes(h)||DPRA.includes(h)){S.lastT=h;save()}
  window.scrollTo(0,0);if(hooks._any)hooks._any();if(hooks[h])hooks[h]();if(window.EEB&&EEB.onPage)EEB.onPage(h)};
 addEventListener('hashchange',go);
 addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const sid=subjOf(cur);if(!sid)return;const sq=SJ[sid].seq,i=sq.indexOf(cur);if(i<0)return;if(e.key==='ArrowRight'&&i<sq.length-1)location.hash=sq[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=sq[i-1]});
 
 
+
+
+/* ===== Engineering Drawing data ===== */
+const EIDS=['edintro','tools','sheet','title','lines','drawlines','materials','dims','shapes2d','shapes3d'];
+const ELN={edintro:'What is ED · ما هو الرسم الهندسي',tools:'Instruments · الأدوات',sheet:'Sheet sizes & layout · مقاسات اللوحة',title:'Title block · جدول البيانات',lines:'Line types · أنواع الخطوط',drawlines:'Drawing lines by hand · رسم الخطوط',materials:'Materials · تمثيل المواد',dims:'Dimensioning · الأبعاد',shapes2d:'Plane shapes · الأشكال المستوية',shapes3d:'Isometric solids · المجسمات'};
+const LT=[['A','Continuous thick','Visible outlines and edges, margin lines'],['B','Continuous thin','Dimension, extension, leader, hatching lines'],['C','Thin freehand wavy','Short breaks, limits of partial views'],['D','Thin with zigzags','Long breaks'],['E','Dashed thick','Permissible surface treatment'],['F','Dashed thin','Hidden outlines and edges'],['G','Chain thin','Centre lines, symmetry, pitch circles'],['H','Chain thin, thick ends','Cutting planes'],['J','Chain thick','Surfaces with a special requirement'],['K','Chain thin double-dashed','Adjacent parts, moving-part positions']];
+const MATS=[['steel','Metals: steel, cast iron, copper, aluminium'],['lead','Metals: lead, zinc, tin, white metal'],['glass','Glass'],['porc','Porcelain, stoneware, marble, slate'],['insul','Packing & insulating: fibre, felt, cork, rubber, leather'],['liq','Liquids: water, oil, petrol'],['wood','Wood, plywood'],['conc','Concrete (cement, sand, gravel)']];
+const EB={
+edintro:[
+ r=>mk(r,'Engineering drawing is best described as…','a graphical language with one exact meaning',['a form of artistic expression','a freehand sketch','a photograph of a part'],'It communicates exact information from designer to maker.'),
+ r=>mk(r,'A drawing with length and breadth only is…','plane geometrical drawing',['solid geometrical drawing','machine drawing','civil drawing'],'Plane = 2D. Solid adds thickness (3D).'),
+ r=>{const t=rp(r,[['a bridge','civil'],['a wiring diagram','electrical'],['a gear','mechanical'],['a cube and a cone','geometrical (solid)'],['a dam','civil'],['a transformer','electrical']]);return mk(r,`A drawing of ${t[0]} is…`,t[1],['civil','electrical','mechanical','geometrical (solid)'],'Types: geometrical, mechanical, civil, electrical & electronics.')},
+ r=>mk(r,'A cube, prism and cone belong to…','solid geometrical drawing',['plane geometrical drawing','civil drawing','artistic drawing'],'Solids have length, breadth and thickness.'),
+ r=>mk(r,'Who reads an engineering drawing to make the part?','the workers / manufacturers',['only the designer','artists','customers only'],'It carries the design to the people who build it.')],
+tools:[
+ r=>mk(r,'Which instrument draws horizontal lines?','T-square',['protractor','compass','French curve'],'The T-square slides along the board edge.'),
+ r=>mk(r,'Which draws circles and arcs?','compass',['set square','scale','T-square'],'Set the radius on the scale, then turn the compass.'),
+ r=>mk(r,'Which pencil grade is medium?','HB',['2H','6B','4H'],'HB sits in the middle.'),
+ r=>mk(r,'Compared with H, a 2H pencil is…','harder and lighter',['softer and darker','the same','thicker'],'More H = harder.'),
+ r=>mk(r,'Irregular curves are drawn with a…','French curve',['protractor','T-square','scale'],'French curves guide smooth non-circular curves.'),
+ r=>mk(r,'Angles are measured with a…','protractor',['compass','T-square','drawing board'],'Protractor = angles in degrees.'),
+ r=>mk(r,'Set squares usually come as…','45° and 30°–60°',['15° and 75°','90° only','10° and 80°'],'Together they make 15° steps.')],
+sheet:[
+ r=>{const s=rp(r,[['A0','841 × 1189'],['A1','594 × 841'],['A2','420 × 594'],['A3','297 × 420'],['A4','210 × 297'],['A5','148 × 210']]);return mk(r,`Trimmed size of ${s[0]} (mm)?`,s[1],['841 × 1189','594 × 841','420 × 594','297 × 420','210 × 297','148 × 210'],'Each size is half the previous one.')},
+ r=>mk(r,'A3 is half of…','A2',['A4','A1','A0'],'Halve the long side of A2 → A3.'),
+ r=>mk(r,'Border width for A0 and A1?','20 mm',['10 mm','5 mm','40 mm'],'20 mm for A0/A1, 10 mm for A2–A5.'),
+ r=>mk(r,'Border width for A3?','10 mm',['20 mm','5 mm','15 mm'],'10 mm for A2, A3, A4, A5.'),
+ r=>mk(r,'How many A4 sheets fit in one A0?','16',['4','8','32'],'A0→A1 (2)→A2 (4)→A3 (8)→A4 (16).'),
+ r=>mk(r,'Where must the title block go?','bottom right corner',['top left corner','centre','bottom left corner'],'Always bottom right.')],
+title:[
+ r=>mk(r,'Recommended title block size?','185 × 65 mm',['210 × 297 mm','100 × 50 mm','185 × 100 mm'],'Same for every sheet size.'),
+ r=>mk(r,'Where does the list of parts go?','above or beside the title block',['on a separate sheet only','top left','inside the margin'],'In a table near the title block.'),
+ r=>mk(r,'Which box shows how big the drawing is compared with the real object?','Scale',['Title','Drawing no.','Approved'],'e.g. 1 : 2 means drawing is half size.'),
+ r=>mk(r,'"Sheet 3 of 12" tells you…','this sheet\'s place in the set',['the scale','the paper size','the date'],'It numbers sheets in a set.'),
+ r=>mk(r,'The bill of materials is another name for…','the list of parts',['the title block','the scale','the border'],'Part no., name, material, quantity.')],
+lines:[
+ r=>{const l=rp(r,LT);return mk(r,`Line type ${l[0]} is…`,l[1],LT.map(x=>x[1]),l[2])},
+ r=>{const l=rp(r,LT);return mk(r,`Which line is used for: ${l[2].toLowerCase()}?`,l[0]+' · '+l[1],LT.map(x=>x[0]+' · '+x[1]),'')},
+ r=>mk(r,'Visible edges are drawn with…','continuous thick lines (A)',['dashed thin (F)','chain thin (G)','continuous thin (B)'],'Outlines = A.'),
+ r=>mk(r,'Hidden edges are drawn with…','dashed lines (F)',['continuous thick (A)','chain thin (G)','wavy freehand (C)'],'Hidden = dashed.'),
+ r=>mk(r,'Centre lines are…','thin chain lines: long dash, dot',['thick dashed lines','thin wavy lines','thick continuous'],'Type G.'),
+ r=>mk(r,'Extension lines extend about ___ beyond the dimension line.','3 mm',['10 mm','1 mm','20 mm'],'About 3 mm.')],
+drawlines:[
+ r=>mk(r,'Construction lines should be drawn with…','a hard pencil (2H), very light',['a 6B pencil, dark','ink','a thick marker'],'Light lines are easy to darken or leave.'),
+ r=>mk(r,'Hidden line dashes are about ___ long with ___ gaps.','2 mm, 1 mm',['10 mm, 5 mm','1 mm, 2 mm','5 mm, 5 mm'],'As your lecture states: ≈2 mm dashes, ≈1 mm gaps.'),
+ r=>mk(r,'Why rotate the pencil while drawing?','to keep the line thickness even',['to sharpen it','to make dashes','to draw curves'],'The lead wears evenly.'),
+ r=>mk(r,'Centre lines should cross at…','long dashes, not dots or gaps',['dots','gaps','arrowheads'],'The crossing marks the exact centre.'),
+ r=>mk(r,'A cutting-plane line is thick…','at its ends',['in the middle','everywhere','nowhere'],'Type H: chain thin with thick ends.'),
+ r=>mk(r,'Short-break lines are drawn…','freehand',['with a T-square','with a compass','with a French curve'],'Type C: thin, wavy, freehand.')],
+materials:[
+ r=>{const m=rp(r,MATS);return mk(r,`Which hatching means ${m[1].split(':').pop().trim().toLowerCase()}?`,m[0]==='steel'?'45° parallel lines':m[0]==='lead'?'cross-hatching':m[0]==='glass'?'small groups of short diagonal strokes':m[0]==='porc'?'short broken diagonal dashes':m[0]==='insul'?'diagonal lines crossed by horizontal lines':m[0]==='liq'?'horizontal dashed lines':m[0]==='wood'?'wavy grain lines':'dots and small triangles',['45° parallel lines','cross-hatching','horizontal dashed lines','wavy grain lines','dots and small triangles'],'Each material has its own convention.')},
+ r=>mk(r,'Section lines are usually drawn at…','45°',['30°','90°','10°'],'45° to the main outline.'),
+ r=>mk(r,'Hatching lines are spaced about…','1–2 mm apart',['10 mm apart','0.1 mm apart','5–8 mm apart'],'Uniform spacing 1–2 mm.'),
+ r=>mk(r,'Dots and small triangles represent…','concrete',['glass','wood','steel'],'Cement, sand and gravel.'),
+ r=>mk(r,'Cross-hatching represents…','lead, zinc, tin',['steel','wood','liquids'],'Soft metals.')],
+dims:[
+ r=>mk(r,'A dimension line is…','thin and continuous, ending in arrowheads',['thick and dashed','a chain line','freehand and wavy'],'Type B with arrowheads.'),
+ r=>mk(r,'"F" on a drawing marks a…','functional dimension',['frame','French curve','folding mark'],'F = functional, NF = non-functional, L = location.'),
+ r=>mk(r,'A leader connects…','a note to the feature it describes',['two dimension lines','the border to the margin','two views'],'Thin line, often with an arrow.'),
+ r=>mk(r,'An arrowhead is about how long compared to its width?','3 times',['equal','10 times','half'],'Length ≈ 3 × width.'),
+ r=>mk(r,'The distance of a hole from an edge is a…','location (datum) dimension',['size dimension','non-functional dimension','note'],'It locates the feature.'),
+ r=>mk(r,'"Ø10 DRILL, 2 HOLES" written on a drawing is a…','note',['dimension line','leader','title block'],'Notes describe an operation.')],
+shapes2d:[
+ r=>mk(r,'To draw a vertical line, rest the set square on the…','T-square',['compass','protractor','French curve'],'The T-square gives the horizontal base.'),
+ r=>mk(r,'Equilateral triangle with a compass: set the radius to…','the base length',['half the base','the height','any size'],'Arcs from both ends meet at the apex.'),
+ r=>mk(r,'Stepping the radius around a circle gives how many points?','6 (a hexagon)',['4','8','5'],'The radius fits exactly 6 times.'),
+ r=>mk(r,'Before drawing a circle, first draw…','two centre lines crossing at the centre',['the title block','a hidden line','a leader'],'Centre lines locate the centre.'),
+ r=>mk(r,'Which lines do you darken at the end?','the final outlines (HB)',['construction lines','every line','nothing'],'Light first, dark last.')],
+shapes3d:[
+ r=>mk(r,'Isometric axes are drawn at…','30° to the horizontal, plus a vertical',['45° and 45°','60° and 60°','0° and 90° only'],'Use the 30°–60° set square.'),
+ r=>mk(r,'An isometric circle looks like…','an ellipse',['a circle','a rhombus','a square'],'Draw it inside an isometric square.'),
+ r=>mk(r,'The isometric ellipse touches the rhombus at…','the midpoint of each side',['the corners','one side only','nowhere'],'4 midpoints.'),
+ r=>mk(r,'In isometric, vertical edges stay…','vertical',['at 30°','at 45°','horizontal'],'Only width and length go to 30°.'),
+ r=>mk(r,'Hidden edges in an isometric drawing are shown…','dashed (or left out)',['thick','chain','wavy'],'Hidden = dashed.')]};
+const EWP={
+sheet:['How many A4 sheets make one A0? · كم ورقة A4 في A0؟',['A0 → A1: one fold, 2 pieces','A1 → A2: 4 pieces','A2 → A3: 8 pieces','A3 → A4: <b>16 pieces</b>. Each step doubles the count.']],
+lines:['Which lines do you need to draw a cylinder with a hole through it? · أي خطوط تحتاج؟',['The visible outline of the cylinder: <b>A</b> (continuous thick)','The axis down the middle: <b>G</b> (centre line)','The hole you can\'t see: <b>F</b> (dashed thin, hidden)','Its sizes: <b>B</b> (dimension and extension lines)']],
+dims:['Dimension a 60 × 30 mm plate with a Ø10 hole whose centre is 15 mm from the left edge. · ضع الأبعاد',['Draw thin extension lines from the corners, about 3 mm past where the dimension lines will be','Draw the 60 and 30 size dimensions (F) with arrowheads and the numbers above the lines','Add the 15 mm location dimension (L) from the left edge to the hole\'s centre line','Use a leader to the hole with the note "Ø10 DRILL"']],
+shapes3d:['Draw an isometric cube of side 40 mm. · ارسم مكعباً أيزومترياً',['Draw a 40 mm vertical line: the front edge','From its bottom, draw two 40 mm lines at 30° (left and right)','Draw 40 mm verticals at their ends, then join the tops with 30° lines','Close the top face with two more 30° lines and darken the visible edges']]};
 
 /* ===== Math data ===== */
 const MIDS=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common'];
@@ -1772,7 +2058,7 @@ rlc:[
  r=>mk(r,'In a pure inductor, the current… · في الملف النقي التيار','lags the voltage by 90°',['leads by 90°','is in phase','is zero'],'ELI: E before I'),
  r=>mk(r,'If frequency rises, X_L… · إذا زاد التردد','increases',['decreases','stays the same','becomes zero'],'X_L = 2πfL'),
  r=>{const p=rp(r,[[3,5],[6,10],[8,10],[12,13]]);return mk(r,`R = ${p[0]} Ω, Z = ${p[1]} Ω. Power factor?`,fx(p[0]/p[1]),[fx(p[1]/p[0]),fx(1-p[0]/p[1]),fx(p[0]/p[1]/2)],'cos φ = R/Z')}]};
-Object.assign(B,CB,MB);Object.assign(LN,CLN,MLN);const LIDS=Object.keys(B),ELIDS=LIDS.filter(l=>!CIDS.includes(l)&&!MIDS.includes(l));
+Object.assign(B,CB,MB,EB);Object.assign(LN,CLN,MLN,ELN);const LIDS=Object.keys(B),ELIDS=LIDS.filter(l=>!CIDS.includes(l)&&!MIDS.includes(l)&&!EIDS.includes(l));
 
 /* ===== mistakes ===== */
 const addMis=(l,q)=>{if(S.mis.some(m=>m.q===q.q))return;S.mis.unshift({l,q:q.q,o:q.o,a:q.a,why:q.why});S.mis=S.mis.slice(0,60);save()};
@@ -1819,7 +2105,7 @@ super:['12 V with 4 Ω feeds node A; 4 Ω from A to ground; 3 A pushed into A. F
 thevenin:['E = 30 V, R₁ = 10 Ω series, R₂ = 15 Ω across A-B, load R_L = 6 Ω. Find I_L. · أوجد تيار الحمل',['Remove R_L. V_th = 30 × 15/25 = <b>18 V</b>','Sources off (30 V → short): R_th = 10 ∥ 15 = <b>6 Ω</b>','I_L = 18/(6 + 6) = <b>1.5 A</b>','Bonus: R_L = R_th, so this is max power: 18²/24 = 13.5 W']],
 ac:['v(t) = 170 sin(377t). Find V_m, V_rms, f and T. · أوجد القيم',['Compare with V_m sin(ωt): <b>V_m = 170 V</b>, ω = 377 rad/s','f = ω/2π = 377/6.283 ≈ <b>60 Hz</b>','T = 1/f ≈ <b>16.7 ms</b>','V_rms = 170/√2 ≈ <b>120 V</b>']],
 rlc:['Series R = 30 Ω, X_L = 60 Ω, X_C = 20 Ω, U = 100 V. Find Z, I, cos φ. · أوجد الممانعة والتيار',['X = X_L − X_C = 60 − 20 = 40 Ω','Z = √(30² + 40²) = √2500 = <b>50 Ω</b>','I = 100/50 = <b>2 A</b>, cos φ = 30/50 = <b>0.6</b>','X_L > X_C → inductive, current lags. U_R = 60 V, U_L = 120 V, U_C = 40 V']]};
-Object.assign(WP,CWP,MWP);Object.entries(WP).forEach(([l,w])=>{const box=document.createElement('div');box.className='card wp';box.style.marginTop='22px';let k=0;
+Object.assign(WP,CWP,MWP,EWP);Object.entries(WP).forEach(([l,w])=>{const box=document.createElement('div');box.className='card wp';box.style.marginTop='22px';let k=0;
  const draw=()=>{box.innerHTML=`<h3 style="margin-top:0">✎ Worked problem · مسألة محلولة</h3><p style="font-weight:600">${w[0]}</p><ol>${w[1].slice(0,k).map(s=>`<li style="margin:6px 0">${s}</li>`).join('')}</ol><div style="display:flex;gap:10px;flex-wrap:wrap">${k<w[1].length?`<button class="btn" data-n>${k?'Next step · الخطوة التالية':'Show step 1 · أظهر الخطوة 1'}</button>`:''}${k?'<button class="btn g" data-r>Hide · إخفاء</button>':''}</div>${k<w[1].length&&k===0?'<p style="font-size:14px;color:var(--mute);margin:8px 0 0">Try it on paper first, then check each step · حاول على الورق أولاً</p>':''}`};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-n'))k++;if(b.hasAttribute('data-r'))k=0;draw()};draw();
  $('lc-'+l).before(box)});
@@ -1850,6 +2136,23 @@ $('exm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.o!=null&&EX.res[EX.i]===undefined){const j=+b.dataset.o,q=EX.qs[EX.i];EX.pick[EX.i]=j;EX.res[EX.i]=j===q.a;if(j!==q.a)addMis(q.l,q);exDraw()}};
 exDraw();
 
+/* ===== ED mock exam ===== */
+let DX=null,dxT=0;
+const dxDraw=()=>{const box=$('eexm');
+ if(!DX){const b=S.best.eexam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(DX.done){const c=DX.res.filter(x=>x).length,pct=Math.round(c/DX.qs.length*100),weak=[...new Set(DX.qs.map((q,i)=>DX.res[i]?null:q.l).filter(Boolean))];
+  const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
+  box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${DX.qs.length} · ${g}</p><p style="color:var(--mute)">${DX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${DX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
+ const q=DX.qs[DX.i],ans=DX.res[DX.i]!==undefined,left=Math.max(0,DX.end-Date.now()),mm=Math.floor(left/60000),ss=Math.floor(left/1000)%60;
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${DX.i+1}/${DX.qs.length}</b><b id="dxClock" style="font-size:22px;color:${left<120000?'var(--bad)':'var(--spark)'}">${mm}:${String(ss).padStart(2,'0')}</b></div><p style="color:var(--mute);font-size:14px;margin:8px 0 0">${LN[q.l]}</p><p style="font-weight:600;font-size:17px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${ans?'disabled':''} class="${ans?(j===q.a?'ok':DX.pick[DX.i]===j?'no':''):''}">${o}</button>`).join('')}</div>${ans?`<div class="why">${DX.res[DX.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${DX.i<DX.qs.length-1?'Next · التالي →':'Finish · إنهاء'}</button>`:''}`};
+const dxFinish=up=>{if(DX.done)return;DX.done=true;DX.timeUp=up;clearInterval(dxT);DX.qs.forEach((q,i)=>{if(DX.res[i]===undefined)DX.res[i]=false});const c=DX.res.filter(x=>x).length,pct=Math.round(c/DX.qs.length*100);DX.pct=pct;DX.newBest=S.best.eexam==null||pct>S.best.eexam;if(DX.newBest)S.best.eexam=pct;save();addXP(c*5,'exam');homeStats();dxDraw()};
+$('eexm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...EIDS,...EIDS]).slice(0,12);DX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(dxT);dxT=setInterval(()=>{if(!DX||DX.done)return clearInterval(dxT);if(Date.now()>=DX.end)return dxFinish(true);const c=$('dxClock');if(c){const left=DX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);dxDraw();return}
+ if(b.hasAttribute('data-share')){copy(`⚡ Engineering Drawing Mock Exam: ${DX.pct}% (${DX.res.filter(x=>x).length}/12)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nThink you can beat it? 👉 ${URL0}#eexam`,b);return}
+ if(b.hasAttribute('data-next')){if(DX.i<DX.qs.length-1){DX.i++;dxDraw()}else dxFinish(false);return}
+ if(b.dataset.o!=null&&DX.res[DX.i]===undefined){const j=+b.dataset.o,q=DX.qs[DX.i];DX.pick[DX.i]=j;DX.res[DX.i]=j===q.a;if(j!==q.a)addMis(q.l,q);dxDraw()}};
+dxDraw();
+
 /* ===== Math mock exam ===== */
 let MX=null,mxT=0;
 const mxDraw=()=>{const box=$('mexm');
@@ -1858,10 +2161,10 @@ const mxDraw=()=>{const box=$('mexm');
   const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
   box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${MX.qs.length} · ${g}</p><p style="color:var(--mute)">${MX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${MX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
  const q=MX.qs[MX.i],ans=MX.res[MX.i]!==undefined,left=Math.max(0,MX.end-Date.now()),mm=Math.floor(left/60000),ss=Math.floor(left/1000)%60;
- box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${MX.i+1}/${MX.qs.length}</b><b id="exClock" style="font-size:22px;color:${left<120000?'var(--bad)':'var(--spark)'}">${mm}:${String(ss).padStart(2,'0')}</b></div><p style="color:var(--mute);font-size:14px;margin:8px 0 0">${LN[q.l]}</p><p style="font-weight:600;font-size:17px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${ans?'disabled':''} class="${ans?(j===q.a?'ok':MX.pick[MX.i]===j?'no':''):''}">${o}</button>`).join('')}</div>${ans?`<div class="why">${MX.res[MX.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${MX.i<MX.qs.length-1?'Next · التالي →':'Finish · إنهاء'}</button>`:''}`};
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${MX.i+1}/${MX.qs.length}</b><b id="mxClock" style="font-size:22px;color:${left<120000?'var(--bad)':'var(--spark)'}">${mm}:${String(ss).padStart(2,'0')}</b></div><p style="color:var(--mute);font-size:14px;margin:8px 0 0">${LN[q.l]}</p><p style="font-weight:600;font-size:17px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${ans?'disabled':''} class="${ans?(j===q.a?'ok':MX.pick[MX.i]===j?'no':''):''}">${o}</button>`).join('')}</div>${ans?`<div class="why">${MX.res[MX.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${MX.i<MX.qs.length-1?'Next · التالي →':'Finish · إنهاء'}</button>`:''}`};
 const mxFinish=up=>{if(MX.done)return;MX.done=true;MX.timeUp=up;clearInterval(mxT);MX.qs.forEach((q,i)=>{if(MX.res[i]===undefined)MX.res[i]=false});const c=MX.res.filter(x=>x).length,pct=Math.round(c/MX.qs.length*100);MX.pct=pct;MX.newBest=S.best.mexam==null||pct>S.best.mexam;if(MX.newBest)S.best.mexam=pct;save();addXP(c*5,'exam');homeStats();mxDraw()};
 $('mexm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...MIDS,...MIDS]).slice(0,12);MX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(mxT);mxT=setInterval(()=>{if(!MX||MX.done)return clearInterval(mxT);if(Date.now()>=MX.end)return mxFinish(true);const c=$('exClock');if(c){const left=MX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);mxDraw();return}
+ if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...MIDS,...MIDS]).slice(0,12);MX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(mxT);mxT=setInterval(()=>{if(!MX||MX.done)return clearInterval(mxT);if(Date.now()>=MX.end)return mxFinish(true);const c=$('mxClock');if(c){const left=MX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);mxDraw();return}
  if(b.hasAttribute('data-share')){copy(`⚡ Math 1 Mock Exam: ${MX.pct}% (${MX.res.filter(x=>x).length}/12)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nThink you can beat it? 👉 ${URL0}#mexam`,b);return}
  if(b.hasAttribute('data-next')){if(MX.i<MX.qs.length-1){MX.i++;mxDraw()}else mxFinish(false);return}
  if(b.dataset.o!=null&&MX.res[MX.i]===undefined){const j=+b.dataset.o,q=MX.qs[MX.i];MX.pick[MX.i]=j;MX.res[MX.i]=j===q.a;if(j!==q.a)addMis(q.l,q);mxDraw()}};
@@ -1875,10 +2178,10 @@ const cxDraw=()=>{const box=$('cexm');
   const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
   box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${CX.qs.length} · ${g}</p><p style="color:var(--mute)">${CX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${CX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
  const q=CX.qs[CX.i],ans=CX.res[CX.i]!==undefined,left=Math.max(0,CX.end-Date.now()),mm=Math.floor(left/60000),ss=Math.floor(left/1000)%60;
- box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${CX.i+1}/${CX.qs.length}</b><b id="exClock" style="font-size:22px;color:${left<120000?'var(--bad)':'var(--spark)'}">${mm}:${String(ss).padStart(2,'0')}</b></div><p style="color:var(--mute);font-size:14px;margin:8px 0 0">${LN[q.l]}</p><p style="font-weight:600;font-size:17px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${ans?'disabled':''} class="${ans?(j===q.a?'ok':CX.pick[CX.i]===j?'no':''):''}">${o}</button>`).join('')}</div>${ans?`<div class="why">${CX.res[CX.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${CX.i<CX.qs.length-1?'Next · التالي →':'Finish · إنهاء'}</button>`:''}`};
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>Q ${CX.i+1}/${CX.qs.length}</b><b id="cxClock" style="font-size:22px;color:${left<120000?'var(--bad)':'var(--spark)'}">${mm}:${String(ss).padStart(2,'0')}</b></div><p style="color:var(--mute);font-size:14px;margin:8px 0 0">${LN[q.l]}</p><p style="font-weight:600;font-size:17px">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" ${ans?'disabled':''} class="${ans?(j===q.a?'ok':CX.pick[CX.i]===j?'no':''):''}">${o}</button>`).join('')}</div>${ans?`<div class="why">${CX.res[CX.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${CX.i<CX.qs.length-1?'Next · التالي →':'Finish · إنهاء'}</button>`:''}`};
 const cxFinish=up=>{if(CX.done)return;CX.done=true;CX.timeUp=up;clearInterval(cxT);CX.qs.forEach((q,i)=>{if(CX.res[i]===undefined)CX.res[i]=false});const c=CX.res.filter(x=>x).length,pct=Math.round(c/CX.qs.length*100);CX.pct=pct;CX.newBest=S.best.cexam==null||pct>S.best.cexam;if(CX.newBest)S.best.cexam=pct;save();addXP(c*5,'exam');homeStats();cxDraw()};
 $('cexm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...CIDS,...CIDS]).slice(0,12);CX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(cxT);cxT=setInterval(()=>{if(!CX||CX.done)return clearInterval(cxT);if(Date.now()>=CX.end)return cxFinish(true);const c=$('exClock');if(c){const left=CX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);cxDraw();return}
+ if(b.hasAttribute('data-go')){const ls=rsh(Math.random,[...CIDS,...CIDS]).slice(0,12);CX={qs:ls.map(l=>Object.assign(rp(Math.random,B[l])(Math.random),{l})),i:0,res:[],pick:[],end:Date.now()+15*60000};clearInterval(cxT);cxT=setInterval(()=>{if(!CX||CX.done)return clearInterval(cxT);if(Date.now()>=CX.end)return cxFinish(true);const c=$('cxClock');if(c){const left=CX.end-Date.now();c.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<120000)c.style.color='var(--bad)'}},1000);cxDraw();return}
  if(b.hasAttribute('data-share')){copy(`⚡ C++ Mock Exam: ${CX.pct}% (${CX.res.filter(x=>x).length}/12)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nThink you can beat it? 👉 ${URL0}#cexam`,b);return}
  if(b.hasAttribute('data-next')){if(CX.i<CX.qs.length-1){CX.i++;cxDraw()}else cxFinish(false);return}
  if(b.dataset.o!=null&&CX.res[CX.i]===undefined){const j=+b.dataset.o,q=CX.qs[CX.i];CX.pick[CX.i]=j;CX.res[CX.i]=j===q.a;if(j!==q.a)addMis(q.l,q);cxDraw()}};
@@ -1963,7 +2266,7 @@ $('avFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
  const c=document.createElement('canvas'),z=192;c.width=c.height=z;const m=Math.min(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);
  let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>90000&&q>.4){q-=.15;d=c.toDataURL('image/jpeg',q)}S.photo=d;save();renderMe();toast('Photo updated ✓')}catch(er){toast('Could not read that image')}};
 $('shareAll').onclick=e=>{const tot=LIDS.reduce((s,l)=>s+(S.best[l]||0),0);copy(`⚡ My EE Basics scoreboard\n${LIDS.map(l=>`${LN[l].split(' · ')[0]}: ${S.best[l]!=null?S.best[l]+'/100 '+stars(S.best[l]):'—'}`).join('\n')}\nTotal: ${tot}/1000 · Exam best: ${S.best.exam!=null?S.best.exam+'%':'—'}\nLv ${lvl()+1} ${LV[lvl()][0]} · ${S.xp} XP · 🔥 ${streakNow()}\nCan you beat me? 👉 ${URL0}`,e.target)};
-hooks.home=homeStats;hooks.profile=homeStats;hooks.ee=eeDraw;hooks.cpp=eeDraw;hooks.math=eeDraw;homeStats();
+hooks.home=homeStats;hooks.profile=homeStats;hooks.ee=eeDraw;hooks.cpp=eeDraw;hooks.math=eeDraw;hooks.draw=eeDraw;homeStats();
 
 const n_=n;
 
@@ -2147,11 +2450,11 @@ const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div 
  let st=null,tm=0;const box=$('arc');
  const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:20px 0"><div class="mono" style="font-size:40px;color:#7ee787">&gt;_</div><p style="font-size:18px;font-weight:700;margin:6px 0">Output arcade</p><p class="muted" style="margin:0 0 14px">Best: <b class="mono" style="color:#ffa657">${S.best.carc||0}</b></p><button class="btn" data-go style="background:#7ee787;color:#0d1117">Insert coin ▶</button></div>`};
  const q=()=>{const g=pick(G)();st.q={c:g[0],a:g[1],o:shuf([g[1],...[...new Set(g[2])].filter(x=>x!==g[1])])};draw()};
- const draw=()=>{const left=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between" class="mono"><span>⏱ <b id="arT" style="color:${left<10?'#ff7b72':'#ffa657'}">${left}</b>s</span><span>score <b style="color:#7ee787">${st.pts}</b></span><span>combo <b style="color:#ffa657">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><div class="code">${codeHTML(st.q.c)}</div><div class="opts">${st.q.o.map((o,i)=>`<button data-i="${i}" style="white-space:pre;font-family:'JetBrains Mono',monospace">${o.replace(/</g,'&lt;')}</button>`).join('')}</div><p class="tr-note" id="arF">${st.fb||''}</p>`};
+ const draw=()=>{const left=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between" class="mono"><span>⏱ <b id="arcT" style="color:${left<10?'#ff7b72':'#ffa657'}">${left}</b>s</span><span>score <b style="color:#7ee787">${st.pts}</b></span><span>combo <b style="color:#ffa657">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><div class="code">${codeHTML(st.q.c)}</div><div class="opts">${st.q.o.map((o,i)=>`<button data-i="${i}" style="white-space:pre;font-family:'JetBrains Mono',monospace">${o.replace(/</g,'&lt;')}</button>`).join('')}</div><p class="tr-note" id="arF">${st.fb||''}</p>`};
  const over=()=>{clearInterval(tm);const best=S.best.carc||0,nb=st.pts>best;if(nb){S.best.carc=st.pts;save()}addXP(Math.round(st.pts/5),'arcade');
   box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="mono" style="color:#8b949e;margin:0">GAME OVER</p><div class="mono big" style="font-size:56px;color:#7ee787">${st.pts}</div><p style="margin:0">${st.right} right · ${st.wrong} wrong${nb?' · <b style="color:#ffa657">new best!</b>':''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share style="background:#7ee787;color:#0d1117">Share score</button><button class="btn g" data-go>Play again</button></div></div>`;st.done=true};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-go')){st={pts:0,combo:0,right:0,wrong:0,end:Date.now()+60000};q();clearInterval(tm);tm=setInterval(()=>{if(!st||st.done)return clearInterval(tm);if(Date.now()>=st.end)return over();const t=$('arT');if(t){const l=Math.ceil((st.end-Date.now())/1000);t.textContent=l;if(l<10)t.style.color='#ff7b72'}},250);return}
+  if(b.hasAttribute('data-go')){st={pts:0,combo:0,right:0,wrong:0,end:Date.now()+60000};q();clearInterval(tm);tm=setInterval(()=>{if(!st||st.done)return clearInterval(tm);if(Date.now()>=st.end)return over();const t=$('arcT');if(t){const l=Math.ceil((st.end-Date.now())/1000);t.textContent=l;if(l<10)t.style.color='#ff7b72'}},250);return}
   if(b.hasAttribute('data-share')){copy(`>_ C++ Output Arcade: ${st.pts} points (${st.right} right)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#cpredict`,b);return}
   if(b.dataset.i!=null&&st&&!st.done){const ok=st.q.o[+b.dataset.i]===st.q.a;if(ok){st.combo++;st.pts+=10*Math.min(5,st.combo);st.right++;st.fb='✓ +'+10*Math.min(5,st.combo)}else{st.combo=0;st.wrong++;st.fb='✗ it printed '+st.q.a.replace(/\n/g,'⏎');addMis('quiz',{q:'What does this print? '+st.q.c.replace(/\n/g,' '),o:st.q.o,a:st.q.o.indexOf(st.q.a),why:'Output: '+st.q.a})}q()}};
  idle();hooks.cpredict=()=>{if(!st||st.done)idle()}}
@@ -2181,9 +2484,9 @@ const quad=(x,y)=>x>0&&y>0?'Quadrant I (+, +)':x<0&&y>0?'Quadrant II (−, +)':x
 {const g=mkG($('plS'));let p=[3,2];const d=()=>{const[x,y]=p;const qx=x>=0?0:-6,qy=y>=0?0:-6;$('plS').innerHTML=(x&&y?`<rect x="${g.X(x>0?0:-6)}" y="${g.Y(y>0?6:0)}" width="${g.X(6)-g.X(0)}" height="${g.Y(0)-g.Y(6)}" class="sh1"/>`:'')+g.grid()+g.seg(x,0,x,y,'l4')+g.seg(0,y,x,y,'l4')+g.pt(x,y,'hd',9)+g.lab(x,y,`P(${P2(x)}, ${P2(y)})`)+['I','II','III','IV'].map((q,i)=>`<text x="${g.X([4.5,-4.5,-4.5,4.5][i])}" y="${g.Y([5,5,-5,-5][i])}" class="gl" font-size="14" text-anchor="middle" style="font-size:15px;font-weight:700">${q}</text>`).join('');$('plV').innerHTML=`P(<b>${P2(x)}</b>, <b>${P2(y)}</b>) is in ${quad(x,y)}`};g.drag(()=>[[0,...p]],(i,x,y)=>{p=[x,y];d()});d()}
 {const g=mkG($('inS'));let A=[4,-3],B=[2,5];const d=()=>{const dx=B[0]-A[0],dy=B[1]-A[1];$('inS').innerHTML=g.grid()+`<defs><marker id="ma" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7d5f0e"/></marker></defs>`+(dx?`<line x1="${g.X(A[0])}" y1="${g.Y(A[1])}" x2="${g.X(B[0])}" y2="${g.Y(A[1])}" stroke="#7d5f0e" stroke-width="2.5" marker-end="url(#ma)"/>`:'')+(dy?`<line x1="${g.X(B[0])}" y1="${g.Y(A[1])}" x2="${g.X(B[0])}" y2="${g.Y(B[1])}" stroke="#7d5f0e" stroke-width="2.5" marker-end="url(#ma)"/>`:'')+g.seg(A[0],A[1],B[0],B[1],'l4')+g.pt(A[0],A[1],'hd',9)+g.pt(B[0],B[1],'hd2',9)+g.lab(A[0],A[1],`A(${P2(A[0])}, ${P2(A[1])})`)+g.lab(B[0],B[1],`B(${P2(B[0])}, ${P2(B[1])})`)+(dx?g.lab((A[0]+B[0])/2,A[1],'Δx = '+P2(dx),0,dy>0?18:-8,'middle'):'')+(dy?g.lab(B[0],(A[1]+B[1])/2,'Δy = '+P2(dy),10,4):'');
  $('inV').innerHTML=`Δx = ${P2(B[0])} − (${P2(A[0])}) = <b>${P2(dx)}</b> &nbsp;·&nbsp; Δy = ${P2(B[1])} − (${P2(A[1])}) = <b>${P2(dy)}</b>`};g.drag(()=>[['A',...A],['B',...B]],(i,x,y)=>{if(i==='A')A=[x,y];else B=[x,y];d()});d()}
-{const g=mkG($('ppS'));let t,last=null;const n=()=>{do{t=[rnd(-5,5),rnd(-5,5)]}while(!t[0]&&!t[1]);last=null;$('ppT').textContent=`(${P2(t[0])}, ${P2(t[1])})`;$('ppM').textContent='';d()};
- const d=()=>{$('ppS').innerHTML=g.grid()+(last?g.pt(last[0],last[1],last[0]===t[0]&&last[1]===t[1]?'hd2':'hd',9):'')};
- $('ppS').style.cursor='crosshair';$('ppS').addEventListener('click',e=>{const[wx,wy]=g.toW(e);last=[Math.round(wx),Math.round(wy)];const ok=last[0]===t[0]&&last[1]===t[1];d();msg('ppM',ok,ok?`⚡ Bullseye! ${quad(t[0],t[1])}`:`✗ You tapped (${P2(last[0])}, ${P2(last[1])}). x first (left/right), then y (up/down).`);score('mPl',ok);if(ok)setTimeout(n,1300)});n();showSc('mPl')}
+{const g=mkG($('ppG'));let t,last=null;const n=()=>{do{t=[rnd(-5,5),rnd(-5,5)]}while(!t[0]&&!t[1]);last=null;$('ppT').textContent=`(${P2(t[0])}, ${P2(t[1])})`;$('ppM').textContent='';d()};
+ const d=()=>{$('ppG').innerHTML=g.grid()+(last?g.pt(last[0],last[1],last[0]===t[0]&&last[1]===t[1]?'hd2':'hd',9):'')};
+ $('ppG').style.cursor='crosshair';$('ppG').addEventListener('click',e=>{const[wx,wy]=g.toW(e);last=[Math.round(wx),Math.round(wy)];const ok=last[0]===t[0]&&last[1]===t[1];d();msg('ppM',ok,ok?`⚡ Bullseye! ${quad(t[0],t[1])}`:`✗ You tapped (${P2(last[0])}, ${P2(last[1])}). x first (left/right), then y (up/down).`);score('mPl',ok);if(ok)setTimeout(n,1300)});n();showSc('mPl')}
 
 /* M2 slope */
 {const g=mkG($('slS'));let A=[-2,-1],B=[3,4];const d=()=>{const dx=B[0]-A[0],dy=B[1]-A[1];let s=g.grid();
@@ -2329,6 +2632,177 @@ const quad=(x,y)=>x>0&&y>0?'Quadrant I (+, +)':x<0&&y>0?'Quadrant II (−, +)':x
   if(b.hasAttribute('data-share')){copy(`📈 Math Graph Match: ${st.pts} points (${st.right} right)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#marc`,b);return}
   if(b.dataset.i!=null&&st&&!st.done){const ok=+b.dataset.i===st.q.a;if(ok){st.combo++;st.pts+=10*Math.min(5,st.combo);st.right++;st.fb='✓ +'+10*Math.min(5,st.combo)}else{st.combo=0;st.wrong++;st.fb='✗ that was graph '+(st.q.a+1)}q()}};
  idle();hooks.marc=()=>{if(!st||st.done)idle()}}
+
+
+/* ===== Engineering Drawing interactions ===== */
+const LD=(k,x1,x2,y,ex='')=>{const L=(c,d='',w='')=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="${c}" ${d?`stroke-dasharray="${d}"`:''} ${w?`stroke-width="${w}"`:''} ${ex}/>`;
+ if(k==='A')return L('ik');if(k==='B')return L('ith');
+ if(k==='C'){let d=`M${x1} ${y}`;for(let x=x1;x<x2;x+=14)d+=` q${3.5} ${-4} 7 0 t7 0`;return`<path d="${d}" class="ith" ${ex}/>`}
+ if(k==='D'){let d=`M${x1} ${y}`;const n=Math.max(1,Math.floor((x2-x1)/90));for(let i=1;i<=n;i++){const xm=x1+(x2-x1)*i/(n+1);d+=` L${xm-4} ${y} l3 -9 l3 18 l3 -9`}return`<path d="${d} L${x2} ${y}" class="ith" ${ex}/>`}
+ if(k==='E')return L('ik','10 5');if(k==='F')return L('ith','8 4','1.6');if(k==='G')return L('ith','18 4 2 4');if(k==='J')return L('ik','18 5 2.5 5');if(k==='K')return L('ith','18 3 2 3 2 3');
+ if(k==='H'){const a=x1+22,b=x2-22;return`<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" class="ith" stroke-dasharray="18 4 2 4" ${ex}/><line x1="${x1}" y1="${y}" x2="${a}" y2="${y}" class="ik" ${ex}/><line x1="${b}" y1="${y}" x2="${x2}" y2="${y}" class="ik" ${ex}/>`}return''};
+const PAPER=(w=400,h=230)=>{let g=`<rect x="6" y="6" width="${w-12}" height="${h-12}" rx="4" class="paper"/>`;for(let x=26;x<w-6;x+=20)g+=`<line x1="${x}" y1="8" x2="${x}" y2="${h-8}" class="pg"/>`;for(let y=26;y<h-6;y+=20)g+=`<line x1="8" y1="${y}" x2="${w-8}" y2="${y}" class="pg"/>`;return g};
+/* hidden pattern defs */
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="pt-steel" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#2b1a21" stroke-width="1.1"/></pattern>
+<pattern id="pt-lead" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#2b1a21" stroke-width="1"/><line x1="0" y1="0" x2="8" y2="0" stroke="#2b1a21" stroke-width="1"/></pattern>
+<pattern id="pt-glass" width="70" height="40" patternUnits="userSpaceOnUse"><g stroke="#2b1a21" stroke-width="1"><line x1="20" y1="26" x2="30" y2="14"/><line x1="24" y1="27" x2="33" y2="16"/><line x1="16" y1="24" x2="25" y2="13"/></g></pattern>
+<pattern id="pt-porc" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#2b1a21" stroke-width="1" stroke-dasharray="2 2.5"/></pattern>
+<pattern id="pt-insul" width="10" height="10" patternUnits="userSpaceOnUse"><line x1="0" y1="10" x2="10" y2="0" stroke="#2b1a21" stroke-width="1"/><line x1="0" y1="5" x2="10" y2="5" stroke="#2b1a21" stroke-width="1"/></pattern>
+<pattern id="pt-liq" width="20" height="7" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="20" y2="4" stroke="#2b1a21" stroke-width="1" stroke-dasharray="7 4"/></pattern>
+<pattern id="pt-wood" width="40" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 q10 -6 20 0 t20 0" fill="none" stroke="#2b1a21" stroke-width="1"/></pattern>
+<pattern id="pt-conc" width="30" height="30" patternUnits="userSpaceOnUse"><g fill="#2b1a21"><circle cx="4" cy="5" r="1"/><circle cx="18" cy="9" r=".9"/><circle cx="25" cy="22" r="1"/><circle cx="9" cy="24" r=".8"/><circle cx="14" cy="16" r=".7"/><path d="M20 3l3 5h-5z"/><path d="M6 13l3 5h-5z"/><path d="M24 13l2.5 4h-5z"/><path d="M12 26l3 4h-5z"/></g></pattern>
+</defs></svg>`);
+const MAT=k=>{if(k==='liq')return`<rect x="2" y="2" width="216" height="106" fill="#fdf6f2" stroke="#2b1a21" stroke-width="1.5"/><rect x="2" y="40" width="216" height="68" fill="url(#pt-liq)"/><line x1="2" y1="40" x2="218" y2="40" stroke="#2b1a21" stroke-width="1"/>`;return`<rect x="2" y="2" width="216" height="106" fill="#fdf6f2"/><rect x="2" y="2" width="216" height="106" fill="url(#pt-${k})" stroke="#2b1a21" stroke-width="1.5"/>`};
+const ISO=(ox,oy,s)=>(x,y,z)=>[ox+(x-y)*0.866*s,oy-(x+y)*0.5*s-z*s];
+const PL=(p,cls,ex='')=>`<polyline points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" class="${cls}" ${ex}/>`;
+const SG=(a,b,cls)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${cls}"/>`;
+/* generic stepper */
+const stepper=(svgId,txtId,ctlRoot,guides,chipsId)=>{let gi=0,k=0;const svg=$(svgId),W=+svg.viewBox.baseVal.width||400,H=+svg.viewBox.baseVal.height||230;
+ if(chipsId)$(chipsId).innerHTML=guides.map((g,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${g.n}</button>`).join('');
+ const d=()=>{const G=guides[gi],st=G.s;svg.innerHTML=PAPER(W,H)+st.slice(0,k+1).map((s,i)=>`<g class="${i===k?'nw':''}">${s.g}</g>`).join('');
+  $(txtId).innerHTML=`<div class="gstep"><b>${k+1}/${st.length}</b><div>${st[k].t}<div>${(st[k].tl||'').split(',').filter(Boolean).map(t=>`<span class="tool">${t.trim()}</span>`).join('')}</div></div></div>`};
+ ctlRoot.querySelector('.tr-ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,n=guides[gi].s.length;k=a==='r'?0:a==='b'?Math.max(0,k-1):Math.min(n-1,k+1);d()};
+ if(chipsId)$(chipsId).onclick=e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;k=0;$(chipsId).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));d()};d()};
+
+/* hero */
+{const P=ISO(120,120,14);const c=[[0,0,0],[4,0,0],[4,4,0],[0,4,0]];let g=PL([P(0,0,0),P(4,0,0),P(4,0,4),P(0,0,4),P(0,0,0)],'ik')+PL([P(0,0,0),P(0,4,0),P(0,4,4),P(0,0,4)],'ik')+PL([P(0,0,4),P(4,0,4),P(4,4,4),P(0,4,4)],'ik');
+ g+=LD('A',220,380,30)+LD('F',220,380,55)+LD('G',220,380,80)+LD('H',220,380,105)+`<text x="215" y="34" class="itx" text-anchor="end">A</text><text x="215" y="59" class="itx" text-anchor="end">F</text><text x="215" y="84" class="itx" text-anchor="end">G</text><text x="215" y="109" class="itx" text-anchor="end">H</text>`;$('egHero').innerHTML=g}
+
+/* E1 plane/solid */
+{const P=ISO(250,140,16);const plane=`<rect x="140" y="40" width="110" height="110" class="ik"/><text x="195" y="165" class="itx" text-anchor="middle">length × breadth</text>`;
+ const solid=PL([P(0,0,0),P(5,0,0),P(5,0,5),P(0,0,5),P(0,0,0)],'ik')+PL([P(0,0,0),P(0,5,0),P(0,5,5),P(0,0,5)],'ik')+PL([P(0,0,5),P(5,0,5),P(5,5,5),P(0,5,5)],'ik')+`<text x="250" y="165" class="itx" text-anchor="middle">length × breadth × thickness</text>`;
+ const set=s=>{$('psS').innerHTML=PAPER(400,170)+(s?solid:plane);$('psN').innerHTML=s?'Solid geometrical drawing: 3D, e.g. cube, prism, cone, cylinder · رسم مجسم':'Plane geometrical drawing: 2D, e.g. square, triangle · رسم مستوي';$('psP').setAttribute('aria-pressed',!s);$('psD').setAttribute('aria-pressed',!!s)};
+ $('psP').onclick=()=>set(0);$('psD').onclick=()=>set(1);set(0);
+ const TY=[['A cube and a cone','g'],['A gear and shaft','m'],['A bridge','c'],['A house floor plan','c'],['A wiring diagram','e'],['A transformer','e'],['An engine piston','m'],['Constructing a hexagon','g'],['A road junction','c'],['A machine bolt','m'],['A circuit layout','e'],['A square and triangle','g'],['A dam','c'],['A car gearbox','m'],['A ship\'s hull plan','m']];let q;
+ const n=()=>{q=pick(TY);$('tyQ').textContent=q[0];$('tyM').textContent=''};
+ document.querySelectorAll('#p-edintro .game [data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q[1];msg('tyM',ok,(ok?'⚡ Right: ':'✗ It\'s ')+{g:'geometrical',m:'mechanical / machine',c:'civil',e:'electrical & electronics'}[q[1]]+' drawing.');score('eTy',ok);if(ok)setTimeout(n,1000)});n();showSc('eTy')}
+
+/* E2 instruments */
+{const IN=[['Drawing board','Smooth flat board the paper is fixed to; its straight left edge guides the T-square','<rect x="20" y="10" width="110" height="65" rx="3" class="ik"/><line x1="24" y1="14" x2="24" y2="71" class="ith"/>'],['T-square','Slides along the board\'s edge to draw horizontal lines; supports set squares','<rect x="12" y="20" width="14" height="50" class="ik"/><rect x="26" y="38" width="112" height="10" class="ik"/>'],['Set squares','45° and 30°–60° triangles for vertical and angled lines','<polygon points="15,70 70,70 15,15" class="ik"/><polygon points="80,70 140,70 80,22" class="ik"/>'],['Compass','Draws circles and arcs; set the radius on the scale','<path d="M75 10 L50 72 M75 10 L100 72" class="ik"/><circle cx="75" cy="10" r="4" class="ik"/>'],['Scales','Measure and transfer lengths, full or reduced size','<rect x="10" y="30" width="130" height="20" class="ik"/>'+[...Array(13)].map((_,i)=>`<line x1="${15+i*10}" y1="30" x2="${15+i*10}" y2="${i%5?36:42}" class="ith"/>`).join('')],['Protractor','Measures and sets out angles','<path d="M20 65 A55 55 0 0 1 130 65 Z" class="ik"/>'+[30,60,90,120,150].map(a=>{const r=a*Math.PI/180;return`<line x1="${75+48*Math.cos(r)}" y1="${65-48*Math.sin(r)}" x2="${75+55*Math.cos(r)}" y2="${65-55*Math.sin(r)}" class="ith"/>`}).join('')],['French curves','Guide smooth curves that aren\'t circles','<path d="M20 60 C30 10 70 20 80 40 S120 70 135 25 C125 70 70 75 20 60Z" class="ik"/>'],['Drawing paper','Good-quality sheets cut to A-sizes','<path d="M30 8 H105 L125 28 V75 H30 Z M105 8 V28 H125" class="ik"/>'],['Pencils H, 2H, HB','Hard for light construction lines, HB for outlines and lettering','<polygon points="15,40 115,30 135,40 115,50" class="ik"/><line x1="115" y1="30" x2="115" y2="50" class="ith"/>']];
+ $('inG').innerHTML=IN.map((x,i)=>`<button data-i="${i}"><svg viewBox="0 0 150 80">${x[2]}</svg><b>${x[0]}</b><span>Tap to see its use</span></button>`).join('');
+ $('inG').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('span').textContent=on?IN[+b.dataset.i][1]:'Tap to see its use'};
+ const GR=['6H','4H','3H','2H','H','HB','B','2B','3B','4B','6B'];const pn=()=>{const v=+$('pnR').value,g=GR[v],dark=.25+v*.075,w=.6+v*.32;$('pnL').textContent=g;
+  $('pnS').innerHTML=`<rect x="6" y="6" width="388" height="78" rx="4" class="paper"/><path d="M30 45 C90 20 150 70 210 45 S330 25 370 45" fill="none" stroke="#2b1a21" stroke-opacity="${dark.toFixed(2)}" stroke-width="${w.toFixed(2)}" stroke-linecap="round"/><text x="30" y="76" class="itx">${v<5?'harder · lighter · stays sharp':v===5?'medium':'softer · darker · smudges more'}</text>`;
+  $('pnN').textContent=v<=3?'Good for construction lines · مناسب للخطوط الإنشائية':v<=5?'Good for outlines and lettering · مناسب للخطوط الخارجية والكتابة':'Too soft for technical drawing; for sketching · لين جداً للرسم الهندسي'};$('pnR').oninput=pn;pn();
+ let q;const n=()=>{q=pick(IN);$('iqQ').textContent=q[1].replace(/;.*/,'');$('iqO').innerHTML=shuf([q[0],...shuf(IN.filter(x=>x!==q).map(x=>x[0])).slice(0,3)]).map(o=>`<button data-v="${o}">${o}</button>`).join('');$('iqM').textContent=''};
+ $('iqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q[0];b.classList.add(ok?'ok':'no');msg('iqM',ok,ok?'⚡ Right tool!':`✗ That's the ${q[0]}.`);score('eIn',ok);setTimeout(n,ok?1000:2200)};n();showSc('eIn')}
+
+/* E3 sheet */
+{const SZ=[[841,1189],[594,841],[420,594],[297,420],[210,297],[148,210]];let n=0;const d=()=>{let r=[20,20,357,252],g=`<rect x="20" y="20" width="357" height="252" fill="#fdf6f2" stroke="#2b1a21" stroke-width="2"/>`;
+  for(let i=1;i<=n;i++){const[x,y,w,h]=r;let a,b;if(w>=h){a=[x,y,w/2,h];b=[x+w/2,y,w/2,h]}else{a=[x,y,w,h/2];b=[x,y+h/2,w,h/2]}g+=`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" fill="${i===n?'#8a2541':'none'}" fill-opacity=".15" stroke="#2b1a21" stroke-width="1.5"/><text x="${a[0]+a[2]/2}" y="${a[1]+a[3]/2+6}" text-anchor="middle" class="itx" style="font-size:${Math.max(11,24-i*3)}px">A${i}</text>`;r=b}
+  g+=`<text x="${r[0]+r[2]/2}" y="${r[1]+r[3]/2+6}" text-anchor="middle" class="itm" style="font-size:${Math.max(11,24-n*3)}px">A${n}</text>`;$('asS').innerHTML=g;$('asV').innerHTML=`A${n}: <b>${SZ[n][0]} × ${SZ[n][1]} mm</b>${n?` = half of A${n-1}`:' = 1 m² of paper'}`};
+ $('asS').parentElement.querySelector('.tr-ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=b.dataset.a==='r'?0:Math.min(5,n+1);d()};d();
+ const PT={untr:['Untrimmed sheet','The full sheet as bought, before trimming (e.g. A1: 625 × 880 mm).','<rect x="10" y="10" width="380" height="250" class="ith"/>'],trim:['Trimmed size','The sheet after cutting to its exact A-size (e.g. A1: 594 × 841 mm).','<rect x="22" y="20" width="356" height="230" class="ith"/>'],marg:['Margin & margin line','The strip between the trimmed edge and the border. The print is trimmed along the margin line (type A).','<rect x="22" y="20" width="356" height="230" fill="none" stroke="transparent" stroke-width="16"/><line x1="22" y1="20" x2="22" y2="250" class="ik"/>'],bord:['Border line','Encloses the clear working space. 20 mm wide for A0/A1, 10 mm for A2–A5.','<rect x="50" y="32" width="316" height="206" class="ik"/>'],title:['Title block','185 × 65 mm, always in the bottom right corner.','<rect x="256" y="196" width="110" height="42" class="ik" fill="#fdf6f2"/><text x="311" y="221" class="itx" text-anchor="middle">TITLE BLOCK</text>'],fold:['Folding marks','Show where to fold the print so the title block stays on the outside.','<g class="ik">'+[130,208,286].map(x=>`<line x1="${x}" y1="32" x2="${x}" y2="40"/><line x1="${x}" y1="230" x2="${x}" y2="238"/>`).join('')+'</g>'],cent:['Orientation (centring) marks','Short thick lines at the middle of each side, used to position the drawing.','<g class="ik"><line x1="208" y1="20" x2="208" y2="32"/><line x1="208" y1="238" x2="208" y2="250"/><line x1="22" y1="135" x2="50" y2="135"/><line x1="366" y1="135" x2="378" y2="135"/></g>'],grid:['Grid reference system','Letters along one edge and numbers along the other, like a map, to say "detail at C3".','<g class="itx">'+['A','B','C','D'].map((l,i)=>`<text x="${70+i*80}" y="29">${l}</text>`).join('')+[1,2,3].map((n2,i)=>`<text x="38" y="${80+i*65}">${n2}</text>`).join('')+'</g>']};
+ $('slS2').innerHTML=Object.entries(PT).map(([k,v])=>`<g class="tp" data-p="${k}">${v[2]}</g>`).join('');
+ $('slS2').onclick=e=>{const g=e.target.closest('.tp');if(!g)return;$('slS2').querySelectorAll('.tp').forEach(x=>x.classList.toggle('on',x===g));const p=PT[g.dataset.p];$('slN2').innerHTML=`<b>${p[0]}</b>: ${p[1]}`};
+ const SQ=[()=>{const i=rnd(0,5);return[`Which sheet is ${SZ[i][0]} × ${SZ[i][1]} mm?`,'A'+i,['A0','A1','A2','A3','A4','A5']]},()=>{const i=rnd(1,5);return[`A${i} is half of…`,'A'+(i-1),['A0','A1','A2','A3','A4'].filter(x=>x!=='A'+i)]},()=>{const i=rnd(0,5);return[`Border width for A${i}?`,i<2?'20 mm':'10 mm',['20 mm','10 mm','5 mm','40 mm']]},()=>{const i=rnd(0,3),j=i+rnd(1,2);return[`How many A${j} sheets in one A${i}?`,String(2**(j-i)),['2','4','8','16','3']]}];
+ let q;const nq=()=>{q=pick(SQ)();$('szQ').textContent=q[0];$('szO').innerHTML=shuf([q[1],...shuf([...new Set(q[2])].filter(x=>x!==q[1])).slice(0,3)]).map(o=>`<button data-v="${o}">${o}</button>`).join('');$('szM').textContent=''};
+ $('szO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q[1];b.classList.add(ok?'ok':'no');msg('szM',ok,ok?'⚡ Correct!':`✗ ${q[1]}`);score('eSh',ok);setTimeout(nq,ok?1000:2200)};nq();showSc('eSh')}
+
+/* E4 title block */
+{const esc2=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).slice(0,34);
+ const d=()=>{const F=esc2($('tbF').value),T=esc2($('tbT2').value),D=esc2($('tbD').value),Sc=esc2($('tbSc').value),N=esc2($('tbN').value),s=2.05,X=v=>12+v*s,Y=v=>14+v*s,today=new Date();const dt=today.getDate()+'/'+(today.getMonth()+1);
+  let g=`<rect x="${X(0)}" y="${Y(0)}" width="${185*s}" height="${65*s}" class="ik" fill="#fdf6f2"/>`;g+=`<line x1="${X(0)}" y1="${Y(45)}" x2="${X(185)}" y2="${Y(45)}" class="ith"/><line x1="${X(130)}" y1="${Y(0)}" x2="${X(130)}" y2="${Y(65)}" class="ith"/><line x1="${X(25)}" y1="${Y(45)}" x2="${X(25)}" y2="${Y(65)}" class="ith"/><line x1="${X(150)}" y1="${Y(0)}" x2="${X(150)}" y2="${Y(45)}" class="ith"/><line x1="${X(175)}" y1="${Y(0)}" x2="${X(175)}" y2="${Y(45)}" class="ith"/>`;
+  [10,17,24,31,38].forEach(v=>g+=`<line x1="${X(130)}" y1="${Y(v)}" x2="${X(185)}" y2="${Y(v)}" class="ith"/>`);
+  g+=`<text x="${X(3)}" y="${Y(8)}" class="itx" style="font-size:13px">${F.toUpperCase()}</text><text x="${X(152)}" y="${Y(7)}" class="itx" style="font-size:8px">NAME</text><text x="${X(176)}" y="${Y(7)}" class="itx" style="font-size:8px">DATE</text>`;
+  ['DESIGNED','DRAWN','CHECKED','STANDARD','APPROVED'].forEach((l,i)=>{g+=`<text x="${X(131)}" y="${Y(15+i*7)}" class="itx" style="font-size:7.5px">${l}</text>`;if(l==='DRAWN')g+=`<text x="${X(151)}" y="${Y(22)}" class="itm" style="font-size:8px">${D}</text><text x="${X(176)}" y="${Y(22)}" class="itm" style="font-size:7.5px">${dt}</text>`});
+  g+=`<text x="${X(2)}" y="${Y(51)}" class="itx" style="font-size:8px">SCALE</text><text x="${X(3)}" y="${Y(61)}" class="itm" style="font-size:11px">${Sc}</text><text x="${X(27)}" y="${Y(51)}" class="itx" style="font-size:8px">TITLE</text><text x="${X(30)}" y="${Y(60)}" class="itm" style="font-size:15px">${T.toUpperCase()}</text><text x="${X(132)}" y="${Y(51)}" class="itx" style="font-size:8px">DRAWING NO.</text><text x="${X(134)}" y="${Y(60)}" class="itm" style="font-size:13px">${N}</text><text x="${X(160)}" y="${Y(64)}" class="itx" style="font-size:7px">SHEET 1 OF 1</text>`;
+  g+=`<text x="${X(92)}" y="${Y(-1.5)}" class="itx" text-anchor="middle" style="font-size:9px">185 mm</text><text x="${X(187)}" y="${Y(33)}" class="itx" style="font-size:9px">65</text>`;$('tbS2').innerHTML=g};['tbF','tbT2','tbD','tbSc','tbN'].forEach(i=>$(i).oninput=d);d();
+ const TQ=[['Which corner holds the title block?','Bottom right',['Top left','Bottom left','Top right']],['Size of the title block?','185 × 65 mm',['210 × 297 mm','150 × 50 mm','185 × 100 mm']],['Which box tells you drawing size vs real size?','Scale',['Title','Approved','Drawing no.']],['Where is the list of parts placed?','Above or beside the title block',['Top left corner','On the back','Inside the border margin']],['Who signs the "CHECKED" box?','The person who checked the drawing',['The worker','The customer','Nobody']],['Does the title block size change for A0 vs A4?','No, it is 185 × 65 mm for all',['Yes, it doubles','Only for A0','Only for A4']]];
+ let q;const n=()=>{q=pick(TQ);$('tqQ').textContent=q[0];$('tqO').innerHTML=shuf([q[1],...q[2]]).map(o=>`<button data-v="${o}">${o}</button>`).join('');$('tqM').textContent=''};
+ $('tqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q[1];b.classList.add(ok?'ok':'no');msg('tqM',ok,ok?'⚡ Correct!':`✗ ${q[1]}`);score('eTb',ok);setTimeout(n,ok?1000:2200)};n();showSc('eTb')}
+
+/* E5 line types */
+{const BR=[['A','Outline (A)','Visible edges: continuous thick.',`<path d="M110 230 V150 A90 90 0 0 1 290 150 V230 Z" class="ik"/><path d="M290 200 H360 V230 H290" class="ik"/>`],['G','Centre line (G)','Axis of the hole and the curved top: thin chain, long dash and dot.',`<line x1="200" y1="40" x2="200" y2="245" class="ich"/><line x1="140" y1="150" x2="260" y2="150" class="ich"/>`],['F','Hidden line (F)','The slot you can\'t see: thin dashed.',`<line x1="110" y1="200" x2="290" y2="200" class="ihd" stroke-width="1.6"/><line x1="320" y1="200" x2="320" y2="230" class="ihd" stroke-width="1.6"/><line x1="340" y1="200" x2="340" y2="230" class="ihd" stroke-width="1.6"/>`],['B','Dimension line (B)','Thin, with arrowheads touching the extension lines. The number sits above it.',`<line x1="110" y1="265" x2="360" y2="265" class="ith"/><path d="M110 265 l9 -3 v6 z M360 265 l-9 -3 v6 z" fill="#2b1a21"/><text x="235" y="260" class="itx" text-anchor="middle" style="font-size:13px">120</text>`],['B2','Extension lines (B)','Thin, starting a small gap from the outline and running about 3 mm past the dimension line.',`<line x1="110" y1="236" x2="110" y2="272" class="ith"/><line x1="360" y1="236" x2="360" y2="272" class="ith"/>`],['H','Cutting-plane line (H)','Where we imagine cutting the part: chain thin with thick ends, plus arrows for the view direction.',`<line x1="80" y1="150" x2="330" y2="150" class="ith" stroke-dasharray="18 4 2 4"/><line x1="70" y1="150" x2="95" y2="150" class="ik"/><line x1="315" y1="150" x2="340" y2="150" class="ik"/><path d="M82 150 V125 M76 132 L82 124 L88 132 M328 150 V125 M322 132 L328 124 L334 132" class="ith"/><text x="76" y="118" class="itx">P</text><text x="324" y="118" class="itx">P</text>`]];
+ $('lbS').innerHTML=PAPER(400,300)+`<circle cx="200" cy="150" r="30" class="ik"/>`+BR.map(b=>`<g class="tp" data-k="${b[0]}">${b[3]}<g stroke="transparent" stroke-width="14" fill="none">${b[3].replace(/class="[^"]*"/g,'')}</g></g>`).join('');
+ $('lbS').onclick=e=>{const g=e.target.closest('.tp');if(!g)return;$('lbS').querySelectorAll('.tp').forEach(x=>x.classList.toggle('on',x===g));const b=BR.find(x=>x[0]===g.dataset.k);$('lbN').innerHTML=`<b>${b[1]}</b>: ${b[2]}`};
+ $('ltS').innerHTML=`<rect x="0" y="0" width="400" height="470" fill="none"/>`+LT.map((l,i)=>{const y=24+i*45;return`<text x="8" y="${y+5}" class="itm" style="font-size:16px">${l[0]}</text>${LD(l[0],30,175,y)}<text x="188" y="${y}" class="itx" style="font-size:12.5px">${l[1]}</text><text x="188" y="${y+15}" class="itx" style="font-size:10.5px;font-weight:400;fill:#6b4a54">${l[2]}</text>`}).join('');
+ let q;const n=()=>{q=pick(LT);$('slQ').innerHTML=`<rect x="0" y="0" width="400" height="50" rx="6" class="paper"/>`+LD(q[0],30,370,25);$('slO').innerHTML=shuf([q,...shuf(LT.filter(x=>x!==q)).slice(0,3)]).map(o=>`<button data-v="${o[0]}">${o[0]} · ${o[1]}</button>`).join('');$('slM').textContent=''};
+ $('slO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q[0];b.classList.add(ok?'ok':'no');msg('slM',ok,(ok?'⚡ ':'✗ ')+`${q[0]} · ${q[1]}: ${q[2]}`);score('eLn',ok);setTimeout(n,ok?1200:2600)};n();showSc('eLn')}
+
+/* E6 how to draw lines */
+{const tick=(x,y)=>`<line x1="${x}" y1="${y-5}" x2="${x}" y2="${y+5}" class="ith"/>`,cons=`<line x1="40" y1="85" x2="360" y2="85" class="icn"/>`,ends=tick(40,85)+tick(360,85);
+ const ruler=y=>{let g=`<rect x="40" y="${y}" width="140" height="16" fill="#f3e6e0" stroke="#c49e92"/>`;for(let i=0;i<=28;i++)g+=`<line x1="${40+i*5}" y1="${y}" x2="${40+i*5}" y2="${y+(i%2?4:7)}" stroke="#6b4a54" stroke-width=".7"/>`;return g+`<text x="184" y="${y+12}" class="itx" style="font-size:9px">1 square = 1 mm here</text>`};
+ const DL=[{n:'A · Outline',s:[{t:'Mark the start and end points lightly · علّم نقطتي البداية والنهاية',tl:'2H pencil, scale',g:ends},{t:'Rest the T-square under the line and draw a faint guide · ارسم خطاً إرشادياً خفيفاً',tl:'T-square, 2H',g:cons},{t:'Go over it with an HB pencil, pulling left → right and slowly rotating the pencil. Dark, even, about 0.7 mm thick · مرّر قلم HB مع تدويره ببطء',tl:'HB pencil, T-square',g:LD('A',40,360,85)}]},
+ {n:'B · Thin',s:[{t:'Mark the ends · علّم الطرفين',tl:'2H',g:ends},{t:'Draw one smooth stroke with a sharp 2H or H pencil, light pressure. About 0.35 mm, crisp but thin · خط واحد رفيع بقلم مدبب',tl:'2H / H pencil, T-square',g:LD('B',40,360,85)},{t:'Used for dimension, extension, leader and hatching lines. Keep them all the same thinness · يستخدم للأبعاد والامتداد والتهشير',g:`<text x="200" y="125" class="itx" text-anchor="middle">thin and light, but still sharp</text>`}]},
+ {n:'C · Short break',s:[{t:'No ruler: this one is freehand · بدون مسطرة: يرسم باليد',tl:'H pencil, freehand',g:ends},{t:'Draw a thin, gently wavy line across the break · خط رفيع متموج',g:LD('C',40,360,85)}]},
+ {n:'D · Long break',s:[{t:'Rule a thin line with the T-square · ارسم خطاً رفيعاً بالمسطرة',tl:'2H, T-square',g:LD('B',40,360,85)},{t:'Add short sharp zigzags along it, spaced out evenly · أضف تعرجات قصيرة على مسافات متساوية',tl:'2H, freehand',g:`<line x1="40" y1="85" x2="360" y2="85" stroke="#fdf6f2" stroke-width="4"/>`+LD('D',40,360,85)}]},
+ {n:'F · Hidden (dashed)',s:[{t:'Draw a faint construction line · خط إنشائي خفيف',tl:'2H, T-square',g:cons+ruler(120)},{t:'Mark dashes about 2 mm long with 1 mm gaps (keep them equal by eye) · شرطات 2 مم وفراغات 1 مم',tl:'scale',g:[...Array(22)].map((_,i)=>tick(40+i*15,85)).join('')},{t:'Darken each dash with medium pressure. Start and end on a dash, touching the outline · غمّق الشرطات',tl:'H / HB pencil',g:LD('F',40,360,85)},{t:'Where two hidden lines meet at a corner, make the dashes touch · عند الزوايا تتلامس الشرطات',g:`<line x1="360" y1="85" x2="360" y2="150" class="ith" stroke-dasharray="8 4" stroke-width="1.6"/>`}]},
+ {n:'G · Centre line',s:[{t:'Draw a circle\'s faint centre lines first, longer than the circle · ابدأ بخطين إنشائيين أطول من الدائرة',tl:'2H, T-square, set square',g:`<circle cx="200" cy="85" r="45" class="ik"/><line x1="140" y1="85" x2="260" y2="85" class="icn"/><line x1="200" y1="25" x2="200" y2="145" class="icn"/>`},{t:'Make long dashes (12–15 mm) separated by short dots, with about 1 mm gaps · شرطات طويلة ونقاط قصيرة',tl:'H pencil',g:`<line x1="140" y1="85" x2="260" y2="85" class="ich"/><line x1="200" y1="25" x2="200" y2="145" class="ich"/>`},{t:'Cross the two lines on long dashes at the exact centre, and let them stick out about 3 mm past the circle · تتقاطع الشرطات الطويلة في المركز',g:`<circle cx="200" cy="85" r="3" fill="none" stroke="#8a2541" stroke-width="1.5"/><text x="270" y="89" class="itx">≈3 mm past the edge</text>`}]},
+ {n:'H · Cutting plane',s:[{t:'Draw a thin chain line across the part where you want to cut · خط سلسلة رفيع عبر القطعة',tl:'H pencil',g:`<rect x="120" y="45" width="160" height="80" class="ik"/>`+`<line x1="90" y1="85" x2="310" y2="85" class="ich"/>`},{t:'Thicken a short piece at each end · غمّق طرفي الخط',tl:'HB pencil',g:`<line x1="80" y1="85" x2="105" y2="85" class="ik"/><line x1="295" y1="85" x2="320" y2="85" class="ik"/>`},{t:'Add arrows at the ends pointing in the viewing direction, and label them A–A · أضف أسهماً وحروفاً',g:`<path d="M90 85 V55 M84 63 L90 54 L96 63 M310 85 V55 M304 63 L310 54 L316 63" class="ith"/><text x="86" y="48" class="itx">A</text><text x="306" y="48" class="itx">A</text>`}]},
+ {n:'J · Chain thick',s:[{t:'Faint construction line first · خط إنشائي أولاً',tl:'2H',g:cons},{t:'Draw a thick chain (long dash, dot) along the surface that needs special treatment · خط سلسلة سميك',tl:'HB pencil',g:LD('J',40,360,85)}]},
+ {n:'K · Double-dot chain',s:[{t:'Faint construction line · خط إنشائي',tl:'2H',g:cons},{t:'Thin long dashes separated by two dots. Use it for adjacent parts or the extreme position of a moving part · شرطة طويلة ونقطتان',tl:'H pencil',g:LD('K',40,360,85)}]}];
+ stepper('dlS','dlT',$('dlS').parentElement,DL,'dlC')}
+
+/* E7 materials */
+{$('mtG').innerHTML=MATS.map(m=>`<button><svg viewBox="0 0 220 110" style="height:80px">${MAT(m[0])}</svg><b>${m[1].split(':')[0]}</b><span>${m[1].includes(':')?m[1].split(':')[1]:''}</span></button>`).join('');
+ const hp=()=>{const a=+$('hpA').value,gp=+$('hpG').value,sp=gp*6;$('hpAL').textContent=a+'°';$('hpGL').textContent=gp+' mm';
+  $('hpS').innerHTML=`<defs><clipPath id="hpc"><path d="M60 140 V40 H180 V80 H340 V140 Z"/></clipPath></defs><rect x="6" y="6" width="388" height="158" rx="4" class="paper"/><g clip-path="url(#hpc)"><g transform="rotate(${-a} 200 90)">${[...Array(Math.ceil(500/sp))].map((_,i)=>`<line x1="${-50+i*sp}" y1="-200" x2="${-50+i*sp}" y2="400" stroke="#2b1a21" stroke-width="1"/>`).join('')}</g></g><path d="M60 140 V40 H180 V80 H340 V140 Z" class="ik"/>`;
+  $('hpN').textContent=a===45&&gp>=1&&gp<=2?'✓ Standard: 45°, 1–2 mm apart · هذا هو القياسي':a!==45?'Standard hatching is at 45° to the main outline · القياسي 45°':gp<1?'Too tight: it will turn into a grey blob · متقارب جداً':'Too far apart: the section is hard to read · متباعد جداً'};['hpA','hpG'].forEach(i=>$(i).oninput=hp);hp();
+ let q;const n=()=>{q=pick(MATS);$('mqS').innerHTML=MAT(q[0]);$('mqO').innerHTML=shuf([q,...shuf(MATS.filter(x=>x!==q)).slice(0,3)]).map(o=>`<button data-v="${o[0]}">${o[1].replace('Metals: ','').replace('Packing & insulating: ','Insulation: ')}</button>`).join('');$('mqM').textContent=''};
+ $('mqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q[0];b.classList.add(ok?'ok':'no');msg('mqM',ok,ok?'⚡ Correct!':`✗ That's ${q[1]}.`);score('eMt',ok);setTimeout(n,ok?1000:2400)};n();showSc('eMt')}
+
+/* E8 dimensioning */
+{const AR=[['open90','Open 90°'],['open20','Open 20°'],['closed','Closed'],['filled','Closed & filled'],['oblique','Oblique stroke'],['dot','Small open circle']];let at='filled';const on={ext:1,dim:1,val:1,lead:1,lab:0};
+ const arrow=(x,y,dir,t)=>{const L=10,W=3.3;if(t==='open90')return`<path d="M${x+dir*7} ${y-7} L${x} ${y} L${x+dir*7} ${y+7}" class="ith"/>`;if(t==='open20')return`<path d="M${x+dir*L} ${y-1.8} L${x} ${y} L${x+dir*L} ${y+1.8}" class="ith"/>`;if(t==='closed')return`<path d="M${x} ${y} L${x+dir*L} ${y-W} L${x+dir*L} ${y+W} Z" class="ith" fill="#fdf6f2"/>`;if(t==='filled')return`<path d="M${x} ${y} L${x+dir*L} ${y-W} L${x+dir*L} ${y+W} Z" fill="#2b1a21"/>`;if(t==='oblique')return`<line x1="${x-5}" y1="${y+5}" x2="${x+5}" y2="${y-5}" class="ith" stroke-width="1.6"/>`;return`<circle cx="${x}" cy="${y}" r="3" class="ith" fill="#fdf6f2"/>`};
+ const part=`<rect x="80" y="80" width="240" height="80" class="ik"/><circle cx="140" cy="120" r="16" class="ik"/><line x1="140" y1="95" x2="140" y2="145" class="ich"/><line x1="115" y1="120" x2="165" y2="120" class="ich"/>`;
+ const EL={ext:`<line x1="80" y1="164" x2="80" y2="206" class="ith"/><line x1="320" y1="164" x2="320" y2="206" class="ith"/><line x1="140" y1="76" x2="140" y2="44" class="ith"/><line x1="80" y1="76" x2="80" y2="44" class="ith"/>`,dim:()=>`<line x1="80" y1="198" x2="320" y2="198" class="ith"/>${arrow(80,198,1,at)}${arrow(320,198,-1,at)}<line x1="80" y1="52" x2="140" y2="52" class="ith"/>${arrow(80,52,1,at)}${arrow(140,52,-1,at)}`,val:`<text x="200" y="193" class="itx" text-anchor="middle" style="font-size:14px">120</text><text x="110" y="47" class="itx" text-anchor="middle" style="font-size:14px">30</text>`,lead:`<path d="M151 109 L185 70 H215" class="ith"/>${''}<text x="218" y="74" class="itx" style="font-size:12px">Ø32 DRILL</text>`,lab:`<text x="232" y="214" class="itm" style="font-size:14px">F</text><text x="146" y="40" class="itm" style="font-size:14px">L</text>`};
+ $('dmT').innerHTML=[['ext','Extension lines'],['dim','Dimension lines'],['val','Values'],['lead','Leader + note'],['lab','F / L labels']].map(x=>`<button data-t="${x[0]}" aria-pressed="${!!on[x[0]]}">${x[1]}</button>`).join('');
+ $('dmA').innerHTML=AR.map(a=>`<button data-a="${a[0]}" aria-pressed="${a[0]===at}">${a[1]}</button>`).join('');
+ const NOTE={ext:'Extension lines: thin, start a small gap from the outline, end ~3 mm past the dimension line.',dim:'Dimension lines: thin, with arrowheads touching the extension lines.',val:'Values sit above the dimension line, readable from the bottom of the sheet.',lead:'A leader (thin line) joins the note to the hole it describes.',lab:'F = functional size (the 120 mm length). L = location (the hole is 30 mm from the edge).'};
+ const d=last=>{$('dmS').innerHTML=PAPER(400,230)+part+(on.ext?EL.ext:'')+(on.dim?EL.dim():'')+(on.val?EL.val:'')+(on.lead?EL.lead:'')+(on.lab?EL.lab:'');$('dmN').innerHTML=last?NOTE[last]:'Toggle each part on and off, and try different arrowheads. · شغّل وأطفئ كل جزء'};
+ $('dmT').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;on[t]=!on[t];b.setAttribute('aria-pressed',!!on[t]);d(t)};
+ $('dmA').onclick=e=>{const b=e.target.closest('button');if(!b)return;at=b.dataset.a;$('dmA').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));d();$('dmN').textContent=`Arrowhead: ${AR.find(a=>a[0]===at)[1]}. Length about 3 × width.`};d();
+ const DQ=[['Dimension line',`<line x1="80" y1="198" x2="320" y2="198" class="ith"/>`],['Extension line',`<line x1="320" y1="164" x2="320" y2="206" class="ith"/>`],['Arrowhead',`<path d="M320 198 l-10 -3.3 v6.6 z" />`],['Leader',`<path d="M151 109 L185 70 H215" class="ith"/>`],['Note',`<text x="218" y="74" class="itx" style="font-size:12px">Ø32 DRILL</text>`],['Centre line',`<line x1="140" y1="95" x2="140" y2="145" class="ich"/>`],['Outline',`<rect x="80" y="80" width="240" height="80" class="ik"/>`]];
+ let q;const base=PAPER(400,230).replace('height="218"','height="188"')+part+EL.ext+`<line x1="80" y1="198" x2="320" y2="198" class="ith"/>${arrow(80,198,1,'filled')}${arrow(320,198,-1,'filled')}`+EL.val+EL.lead;
+ const n=()=>{q=pick(DQ);$('dqS').innerHTML=base+`<g class="nw" style="filter:drop-shadow(0 0 3px rgba(138,37,65,.7))">${q[1].replace('/>',' stroke="#8a2541" fill="'+(q[0]==='Arrowhead'?'#8a2541':'none')+'" stroke-width="3"/>').replace('class="itx"','class="itm"')}</g>`;$('dqO2').innerHTML=shuf([q[0],...shuf(DQ.filter(x=>x!==q).map(x=>x[0])).slice(0,3)]).map(o=>`<button data-v="${o}">${o}</button>`).join('');$('dqM2').textContent=''};
+ $('dqO2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q[0];b.classList.add(ok?'ok':'no');msg('dqM2',ok,ok?'⚡ Correct!':`✗ That's the ${q[0].toLowerCase()}.`);score('eDm',ok);setTimeout(n,ok?1000:2200)};n();showSc('eDm')}
+
+/* E9 2D shapes */
+{const Tsq=y=>`<rect x="14" y="${y-4}" width="12" height="40" fill="#ecd6cd" stroke="#c49e92"/><rect x="26" y="${y-4}" width="330" height="8" fill="#ecd6cd" stroke="#c49e92" opacity=".8"/>`,tk=(x,y,l)=>`<line x1="${x}" y1="${y-5}" x2="${x}" y2="${y+5}" class="ith"/><text x="${x}" y="${y+18}" class="itm" text-anchor="middle">${l}</text>`;
+ const hx=[0,1,2,3,4,5].map(i=>[200+70*Math.cos(i*Math.PI/3),115-70*Math.sin(i*Math.PI/3)]);
+ const S2=[{n:'Square / rectangle',s:[{t:'Fix the paper square to the board. Put the T-square\'s head against the left edge · ثبّت الورقة وضع رأس مسطرة T على الحافة',tl:'board, T-square, tape',g:Tsq(190)},{t:'Draw a light horizontal line along the T-square for the bottom side · ارسم خطاً أفقياً خفيفاً للضلع السفلي',tl:'2H pencil',g:`<line x1="100" y1="180" x2="300" y2="180" class="icn"/>`},{t:'Measure 40 mm with the scale and mark A and B · قس 40 مم وعلّم A و B',tl:'scale',g:tk(140,180,'A')+tk(260,180,'B')},{t:'Rest a set square on the T-square and draw light verticals up from A and B · استخدم المثلث لرسم خطين رأسيين',tl:'set square, 2H',g:`<line x1="140" y1="185" x2="140" y2="40" class="icn"/><line x1="260" y1="185" x2="260" y2="40" class="icn"/>`},{t:'Measure 40 mm up each vertical and mark C and D (for a rectangle, use the height instead) · قس 40 مم للأعلى',tl:'scale',g:tk(140,60,'')+tk(260,60,'')+`<text x="128" y="56" class="itm">D</text><text x="266" y="56" class="itm">C</text>`},{t:'Slide the T-square up and join D to C · حرّك المسطرة وصل D بـ C',tl:'T-square',g:`<line x1="120" y1="60" x2="280" y2="60" class="icn"/>`},{t:'Darken the four sides with HB as outlines (type A). Done! · غمّق الأضلاع الأربعة',tl:'HB pencil',g:`<rect x="140" y="60" width="120" height="120" class="ik"/>`}]},
+ {n:'Equilateral triangle',s:[{t:'Draw the base AB = 50 mm with the T-square · ارسم القاعدة AB = 50 مم',tl:'T-square, scale, 2H',g:`<line x1="130" y1="190" x2="270" y2="190" class="icn"/>`+tk(130,190,'A')+tk(270,190,'B')},{t:'Open the compass to exactly AB (50 mm) · افتح الفرجار بطول AB',tl:'compass, scale',g:`<path d="M130 190 L200 120 L270 190" class="icn" stroke-dasharray="3 3"/>`},{t:'With the point on A, swing an arc above the base · ارسم قوساً من A',tl:'compass',g:`<path d="M240 125 A140 140 0 0 0 175 58" class="ith"/>`},{t:'With the point on B, swing a second arc. Where they cross is the apex C · قوس ثانٍ من B، التقاطع هو C',tl:'compass',g:`<path d="M160 125 A140 140 0 0 1 225 58" class="ith"/><circle cx="200" cy="68.8" r="3" fill="#8a2541"/><text x="208" y="62" class="itm">C</text>`},{t:'Join AC and BC, then darken all three sides with HB. (Shortcut: a 60° set square on the T-square gives the same angles.) · صل وغمّق الأضلاع',tl:'HB, set square 30°–60°',g:`<polygon points="130,190 270,190 200,68.8" class="ik"/>`}]},
+ {n:'Circle',s:[{t:'Draw a horizontal and a vertical centre line (type G) crossing at the centre O · ارسم خطي المحور المتقاطعين في O',tl:'T-square, set square, H',g:`<line x1="110" y1="115" x2="290" y2="115" class="ich"/><line x1="200" y1="25" x2="200" y2="205" class="ich"/><text x="206" y="110" class="itm">O</text>`},{t:'Set the compass radius on the scale, e.g. 30 mm · اضبط نصف القطر على المسطرة',tl:'compass, scale',g:`<line x1="200" y1="115" x2="270" y2="115" class="ith"/><text x="235" y="108" class="itm" text-anchor="middle">r</text>`},{t:'Put the needle exactly on O. Lean the compass slightly and turn it in one smooth sweep · ضع الإبرة في O وأدر الفرجار بحركة واحدة',tl:'compass with HB lead',g:`<circle cx="200" cy="115" r="70" class="ik"/>`},{t:'Check that the centre lines stick out about 3 mm past the circle. Done! · تأكد أن المحاور تتجاوز الدائرة قليلاً',g:`<circle cx="200" cy="115" r="2.5" fill="#8a2541"/>`}]},
+ {n:'Hexagon',s:[{t:'Draw centre lines and a light circle, radius = side of the hexagon (e.g. 30 mm) · ارسم دائرة نصف قطرها = طول الضلع',tl:'compass, 2H',g:`<line x1="110" y1="115" x2="290" y2="115" class="ich"/><line x1="200" y1="30" x2="200" y2="200" class="ich"/><circle cx="200" cy="115" r="70" class="icn"/>`},{t:'Keep the same compass opening. Put the point where the circle meets the centre line, and mark an arc on the circle · بنفس الفتحة علّم قوساً',tl:'compass',g:`<circle cx="270" cy="115" r="3" fill="#8a2541"/><path d="M250 47 A70 70 0 0 1 242 61" class="ith"/>`},{t:'Move the point to that mark and repeat. The radius fits exactly 6 times around · كرر 6 مرات حول الدائرة',tl:'compass',g:hx.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="#8a2541"/>`).join('')},{t:'Join the 6 points with straight lines and darken them · صل النقاط الست وغمّقها',tl:'scale/straight edge, HB',g:`<polygon points="${hx.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" class="ik"/>`}]}];
+ stepper('s2S','s2T',$('s2S').parentElement,S2,'s2C')}
+
+/* E10 isometric */
+{const draw=()=>{const L=+$('ibL').value,W=+$('ibW').value,H=+$('ibH').value;['L','W','H'].forEach(k=>$('ib'+k+'L').textContent=$('ib'+k).value);const s=Math.min(28,190/(L+W),150/(H+(L+W)/2));const P=ISO(200,235,s);
+  let g=PAPER(400,260);if($('ibAx').getAttribute('aria-pressed')==='true'){const o=P(0,0,0);g+=SG(o,P(L+1.2,0,0),'icn')+SG(o,P(0,W+1.2,0),'icn')+SG(o,P(0,0,H+1),'icn')+`<text x="${P(L+1.3,0,0)[0]}" y="${P(L+1.3,0,0)[1]}" class="itm">30°</text><text x="${P(0,W+1.3,0)[0]-22}" y="${P(0,W+1.3,0)[1]}" class="itm">30°</text>`}
+  if($('ibHd').getAttribute('aria-pressed')==='true')g+=SG(P(L,W,0),P(L,0,0),'ihd')+SG(P(L,W,0),P(0,W,0),'ihd')+SG(P(L,W,0),P(L,W,H),'ihd');
+  g+=PL([P(0,W,0),P(0,0,0),P(L,0,0),P(L,0,H),P(L,W,H),P(0,W,H),P(0,W,0)],'ik')+PL([P(0,0,0),P(0,0,H)],'ik')+PL([P(L,0,H),P(0,0,H),P(0,W,H)],'ik');
+  const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];const lx=m(P(0,0,0),P(L,0,0)),wx=m(P(0,0,0),P(0,W,0));g+=`<text x="${lx[0]+6}" y="${lx[1]+16}" class="itm">L = ${L}</text><text x="${wx[0]-48}" y="${wx[1]+16}" class="itm">W = ${W}</text><text x="${P(0,0,H/2)[0]+6}" y="${P(0,0,H/2)[1]}" class="itm">H = ${H}</text>`;$('ibS').innerHTML=g};
+ ['ibL','ibW','ibH'].forEach(i=>$(i).oninput=draw);['ibHd','ibAx'].forEach(i=>$(i).onclick=()=>{$(i).setAttribute('aria-pressed',$(i).getAttribute('aria-pressed')!=='true');draw()});draw();
+ const a=5,P=ISO(200,240,22),c=P;
+ const cube=[{t:'Draw a light vertical line for the front edge, 40 mm high · خط رأسي للحافة الأمامية',tl:'set square on T-square, 2H',g:SG(P(0,0,0),P(0,0,a),'icn')},{t:'From its bottom, draw two lines at 30° (right and left), each 40 mm · خطان بزاوية 30° من الأسفل',tl:'30°–60° set square on T-square',g:SG(P(0,0,0),P(a,0,0),'icn')+SG(P(0,0,0),P(0,a,0),'icn')+`<text x="${P(a,0,0)[0]-30}" y="${P(a,0,0)[1]+16}" class="itm">30°</text>`},{t:'Draw verticals at both ends, 40 mm high · خطوط رأسية عند الطرفين',tl:'set square',g:SG(P(a,0,0),P(a,0,a),'icn')+SG(P(0,a,0),P(0,a,a),'icn')},{t:'From the top of the front edge, draw 30° lines to the tops of the side edges · صل الأعلى بخطوط 30°',tl:'30°–60° set square',g:SG(P(0,0,a),P(a,0,a),'icn')+SG(P(0,0,a),P(0,a,a),'icn')},{t:'Close the top face with two more 30° lines meeting at the back corner · أغلق الوجه العلوي',tl:'30°–60° set square',g:SG(P(a,0,a),P(a,a,a),'icn')+SG(P(0,a,a),P(a,a,a),'icn')},{t:'(Optional) show hidden back edges as dashed lines · الحواف المخفية متقطعة',tl:'H pencil',g:SG(P(a,a,0),P(a,0,0),'ihd')+SG(P(a,a,0),P(0,a,0),'ihd')+SG(P(a,a,0),P(a,a,a),'ihd')},{t:'Darken all visible edges with HB. Your cube is done! · غمّق الحواف الظاهرة',tl:'HB pencil',g:PL([P(0,a,0),P(0,0,0),P(a,0,0),P(a,0,a),P(a,a,a),P(0,a,a),P(0,a,0)],'ik')+PL([P(0,0,0),P(0,0,a)],'ik')+PL([P(a,0,a),P(0,0,a),P(0,a,a)],'ik')}];
+ const r=2.2,h=5,Q=ISO(200,245,24),E=(z,half)=>{const[cx,cy]=Q(r,r,z),rx=1.2247*r*24,ry=.7071*r*24;return half==='f'?`<path d="M${cx-rx} ${cy} A${rx} ${ry} 0 0 0 ${cx+rx} ${cy}"`:half==='b'?`<path d="M${cx-rx} ${cy} A${rx} ${ry} 0 0 1 ${cx+rx} ${cy}"`:`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"`},rh=z=>PL([Q(0,0,z),Q(2*r,0,z),Q(2*r,2*r,z),Q(0,2*r,z),Q(0,0,z)],'icn'),mids=z=>[[r,0],[2*r,r],[r,2*r],[0,r]].map(p=>{const q=Q(p[0],p[1],z);return`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#8a2541"/>`}).join('');
+ const[tcx,tcy]=Q(r,r,h),[bcx,bcy]=Q(r,r,0),RX=1.2247*r*24;
+ const cyl=[{t:'Draw the vertical axis (centre line) and the isometric square (rhombus) for the top face. Side = diameter · المحور والمعين للوجه العلوي',tl:'30°–60° set square, 2H',g:`<line x1="${tcx}" y1="${tcy-30}" x2="${bcx}" y2="${bcy+20}" class="ich"/>`+rh(h)},{t:'Mark the midpoint of each side of the rhombus · علّم منتصف كل ضلع',tl:'scale',g:mids(h)},{t:'Sketch a smooth ellipse through the four midpoints, touching each side · ارسم قطعاً ناقصاً يمر بالمنتصفات',tl:'H pencil (or French curve)',g:E(h)+' class="ith"/>'},{t:'From the far left and right of the ellipse, drop two verticals by the height · خطان رأسيان بطول الارتفاع',tl:'set square',g:`<line x1="${tcx-RX}" y1="${tcy}" x2="${bcx-RX}" y2="${bcy}" class="icn"/><line x1="${tcx+RX}" y1="${tcy}" x2="${bcx+RX}" y2="${bcy}" class="icn"/>`},{t:'Draw the bottom ellipse the same way: front half solid, back half dashed (hidden) · القطع السفلي: الأمامي متصل والخلفي متقطع',tl:'H pencil',g:E(0,'f')+' class="ith"/>'+E(0,'b')+' class="ihd"/>'},{t:'Darken the top ellipse, the two sides and the front half of the bottom · غمّق الخطوط الظاهرة',tl:'HB pencil',g:E(h)+' class="ik"/>'+`<line x1="${tcx-RX}" y1="${tcy}" x2="${bcx-RX}" y2="${bcy}" class="ik"/><line x1="${tcx+RX}" y1="${tcy}" x2="${bcx+RX}" y2="${bcy}" class="ik"/>`+E(0,'f')+' class="ik"/>'}];
+ const[acx,acy]=Q(r,r,h+.5);
+ const cone=[{t:'Draw the rhombus for the base on the ground plane (side = base diameter) · المعين للقاعدة',tl:'30°–60° set square, 2H',g:rh(0)},{t:'Mark the midpoints and sketch the base ellipse through them · علّم المنتصفات وارسم القطع الناقص',tl:'H pencil',g:mids(0)+E(0)+' class="ith"/>'},{t:'Draw the vertical axis up from the centre to the height, and mark the apex · المحور حتى القمة',tl:'set square',g:`<line x1="${bcx}" y1="${bcy+15}" x2="${acx}" y2="${acy-10}" class="ich"/><circle cx="${acx}" cy="${acy}" r="3" fill="#8a2541"/><text x="${acx+8}" y="${acy}" class="itm">apex</text>`},{t:'Draw lines from the apex to the far left and right of the ellipse · خطان من القمة لطرفي القطع',tl:'straight edge',g:`<line x1="${acx}" y1="${acy}" x2="${bcx-RX}" y2="${bcy}" class="icn"/><line x1="${acx}" y1="${acy}" x2="${bcx+RX}" y2="${bcy}" class="icn"/>`},{t:'Darken the two sides and the front half of the base; dash the back half · غمّق الظاهر واجعل الخلفي متقطعاً',tl:'HB pencil',g:`<line x1="${acx}" y1="${acy}" x2="${bcx-RX}" y2="${bcy}" class="ik"/><line x1="${acx}" y1="${acy}" x2="${bcx+RX}" y2="${bcy}" class="ik"/>`+E(0,'f')+' class="ik"/>'+E(0,'b')+' class="ihd"/>'}];
+ const pr=[{t:'Draw the isometric axes: one vertical, two at 30° · المحاور الأيزومترية',tl:'T-square, 30°–60° set square',g:SG(P(0,0,0),P(6,0,0),'icn')+SG(P(0,0,0),P(0,3,0),'icn')+SG(P(0,0,0),P(0,0,4),'icn')},{t:'Draw the triangular end face on the left plane: base along the 30° axis, apex above its middle · الوجه المثلث',tl:'scale, set square',g:PL([P(0,0,0),P(0,3,0),P(0,1.5,3),P(0,0,0)],'icn')},{t:'From each corner of the triangle, draw lines parallel to the other 30° axis for the length · خطوط موازية للطول',tl:'30°–60° set square',g:SG(P(0,0,0),P(6,0,0),'icn')+SG(P(0,1.5,3),P(6,1.5,3),'icn')+SG(P(0,3,0),P(6,3,0),'ihd')},{t:'Join the far ends to make the second triangle · أغلق المثلث الثاني',tl:'straight edge',g:PL([P(6,0,0),P(6,1.5,3)],'icn')+SG(P(6,3,0),P(6,1.5,3),'ihd')+SG(P(6,3,0),P(6,0,0),'ihd')},{t:'Darken the visible edges with HB; leave hidden ones dashed · غمّق الحواف الظاهرة',tl:'HB pencil',g:PL([P(0,3,0),P(0,0,0),P(6,0,0),P(6,1.5,3),P(0,1.5,3),P(0,3,0)],'ik')+PL([P(0,0,0),P(0,1.5,3)],'ik')}];
+ stepper('s3S','s3T',$('s3S').parentElement,[{n:'Cube',s:cube},{n:'Cylinder',s:cyl},{n:'Cone',s:cone},{n:'Triangular prism',s:pr}],'s3C')}
+
+/* ED flashcards */
+{const EF=[['Engineering drawing','A graphical language with one exact meaning'],['Plane vs solid','2D (length, breadth) vs 3D (+ thickness)'],['T-square','Horizontal lines; guides set squares'],['Set squares','45° and 30°–60°'],['HB / 2H','Medium / harder and lighter'],['A3 size','297 × 420 mm'],['A4 size','210 × 297 mm'],['A-series rule','Each size = half the previous'],['Border width','20 mm (A0, A1) · 10 mm (A2–A5)'],['Title block','185 × 65 mm, bottom right'],['Line A','Continuous thick: visible outlines'],['Line B','Continuous thin: dimensions, extension, hatching'],['Line F','Dashed thin: hidden edges'],['Line G','Chain thin: centre lines'],['Line H','Chain, thick ends: cutting plane'],['Hidden dashes','≈2 mm dash, ≈1 mm gap'],['Extension line','≈3 mm past the dimension line'],['Hatching','45°, 1–2 mm apart'],['Steel hatching','45° parallel lines'],['Concrete','Dots and small triangles'],['F / NF / L','Functional / non-functional / location'],['Arrowhead','Length ≈ 3 × width'],['Isometric axes','Vertical + two at 30°'],['Isometric circle','Ellipse inside a rhombus']];
+ let o=EF.map((_,i)=>i);const d=()=>{$('efs').innerHTML=o.map(i=>`<button data-i="${i}"><b>${EF[i][0]}</b><span>?</span></button>`).join('')};
+ $('efs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('span').textContent=on?EF[+b.dataset.i][1]:'?'};
+ $('efShuf').onclick=()=>{o=shuf(o);d()};$('efAll').onclick=()=>{const all=[...$('efs').children],on=!all.every(b=>b.classList.contains('on'));all.forEach(b=>{b.classList.toggle('on',on);b.querySelector('span').textContent=on?EF[+b.dataset.i][1]:'?'})};d()}
+
+/* ED rush arcade */
+{const box=$('er');let st=null,tm=0;
+ const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">📐</div><p style="font-size:22px;font-weight:600;margin:6px 0;font-family:'Barlow Condensed',Inter,sans-serif">Line &amp; hatch rush</p><p class="muted" style="margin:0 0 14px">Best: <b style="color:var(--e)">${S.best.earc||0}</b></p><button class="btn" data-go>Start ▶</button></div>`};
+ const q=()=>{if(Math.random()<.55){const l=pick(LT);st.q={pic:`<svg viewBox="0 0 400 50" class="dsv" style="max-width:420px"><rect x="0" y="0" width="400" height="50" rx="6" class="paper"/>${LD(l[0],30,370,25)}</svg>`,a:l[1],o:shuf([l[1],...shuf(LT.filter(x=>x!==l).map(x=>x[1])).slice(0,3)])}}else{const m=pick(MATS),nm=x=>x[1].split(':').pop().trim().split(',')[0];st.q={pic:`<svg viewBox="0 0 220 110" class="pat" style="display:block;margin:0 auto;max-width:180px">${MAT(m[0])}</svg>`,a:nm(m),o:shuf([nm(m),...shuf(MATS.filter(x=>x!==m).map(nm)).slice(0,3)])}}draw()};
+ const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between;font-family:'Barlow Condensed',Inter,sans-serif;font-size:19px"><span>⏱ <b id="erT" style="color:var(--e)">${l}</b>s</span><span>score <b>${st.pts}</b></span><span>combo <b style="color:var(--spark)">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><div style="margin:10px 0">${st.q.pic}</div><div class="opts">${st.q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><p class="hint">${st.fb||'What is it? · ما هو؟'}</p>`};
+ const over=()=>{clearInterval(tm);const best=S.best.earc||0,nb=st.pts>best;if(nb){S.best.earc=st.pts;save()}addXP(Math.round(st.pts/5),'rush');st.done=true;
+  box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="muted" style="margin:0">Pencils down!</p><div class="big" style="font-size:56px;color:var(--e);font-family:'Barlow Condensed',Inter,sans-serif">${st.pts}</div><p style="margin:0">${st.right} right · ${st.wrong} wrong${nb?' · <b style="color:var(--spark)">new best!</b>':''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share>Share score</button><button class="btn g" data-go>Play again</button></div></div>`};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-go')){st={pts:0,combo:0,right:0,wrong:0,end:Date.now()+60000};q();clearInterval(tm);tm=setInterval(()=>{if(!st||st.done)return clearInterval(tm);if(Date.now()>=st.end)return over();const t=$('erT');if(t)t.textContent=Math.ceil((st.end-Date.now())/1000)},250);return}
+  if(b.hasAttribute('data-share')){copy(`📐 Line & Hatch Rush: ${st.pts} points (${st.right} right)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#earc`,b);return}
+  if(b.dataset.i!=null&&st&&!st.done){const ok=st.q.o[+b.dataset.i]===st.q.a;if(ok){st.combo++;st.pts+=10*Math.min(5,st.combo);st.right++;st.fb='✓ +'+10*Math.min(5,st.combo)}else{st.combo=0;st.wrong++;st.fb='✗ It was: '+st.q.a}q()}};
+ idle();hooks.earc=()=>{if(!st||st.done)idle()}}
 
 const AR=/[؀-ۿ]/;
 const splitBi=root=>{if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,option,.bi,.ba,.be'))return 2;const t=n.nodeValue;return t.indexOf(' · ')>=0&&AR.test(t)?1:2}});const ns=[];while(w.nextNode())ns.push(w.currentNode);
