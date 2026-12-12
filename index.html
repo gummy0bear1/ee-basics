@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical Engineering Basics</title>
+<meta name="claude:search" content="An interactive bilingual (English and Arabic) study site for first-year electrical engineering, with one page per topic and a menu to move between them. Each page has animated circuit diagrams, calculators and a small learning game, plus flashcards and a quiz. Dark graphite with soft electric-blue glow and circuit-trace patterns, like a lab bench at night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f5f9,#0a0e13);--ink:light-dark(#0e1620,#e6edf5);--mute:light-dark(#55616e,#8fa0b2);--card:light-dark(#fff,#111821);--line:light-dark(#d6dfe8,#1e2a37);--e:light-dark(#0a66f0,#58beff);--soft:light-dark(#e3eeff,#0f2236);--spark:light-dark(#a86e00,#ffd966);--ok:light-dark(#0b7a43,#4fd68a);--bad:light-dark(#c4001d,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2358beff' stroke-opacity='.09' stroke-width='1.5'%3E%3Cpath d='M0 40h50l20 20h40l20-20h30M40 160v-40l20-20v-30M120 0v30l-20 20M0 120h30l20 20h60'/%3E%3Ccircle cx='70' cy='60' r='3'/%3E%3Ccircle cx='60' cy='100' r='3'/%3E%3Ccircle cx='100' cy='50' r='3'/%3E%3C/svg%3E");color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;direction:rtl;text-align:right;color:var(--mute)}
+[data-lang=en] .ar,[data-lang=ar] .en{display:none!important}[data-lang=ar] .ar{color:inherit}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.08;margin:0 0 .35em}h3{font-size:19px;margin-top:1.3em}
+input,select,button{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+.si{stroke:var(--ink)}.se{stroke:var(--e)}.ss{stroke:var(--spark)}.sm{stroke:var(--line)}.fi{fill:var(--ink)}.fe{fill:var(--e)}.fs{fill:var(--spark)}.fm{fill:var(--mute)}.fc{fill:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#0a0e13 radial-gradient(600px 160px at 18% 0,#123a5c,transparent);color:#e6edf5;border-bottom:1px solid #1e2a37;position:sticky;top:0;z-index:20}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:10px 18px}
+.brand{font-weight:800;font-stretch:115%;display:flex;gap:10px;align-items:center;color:#e6edf5;text-decoration:none}
+.brand svg{filter:drop-shadow(0 0 6px #58beff)}
+.seg{display:flex;border:1px solid #2b3b4d;border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 14px;min-height:44px;color:#b9c6d4;font-weight:600}
+.seg button[aria-pressed=true]{background:#58beff;color:#0a0e13}
+@media(max-width:900px){.top{position:static}}
+</style>
+<header class="top"><div class="bar">
+ <a class="brand" href="#home"><svg width="22" height="26" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#58beff"/></svg><span>EE Basics <span style="color:#8fa0b2;font-weight:600">· أسس الهندسة الكهربائية</span></span></a>
+ <div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="false">English</button><button data-l="both" aria-pressed="true">Both</button><button data-l="ar" aria-pressed="false">عربي</button></div>
+</div></header>
+
+<style>
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+.side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+.side a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;min-height:42px}
+.side a:hover{background:var(--soft)}.side a[aria-current=page]{background:var(--e);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--e) 45%,transparent)}
+.side .d{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;font-weight:800}
+.side a.done .d{background:var(--ok);border-color:var(--ok);color:#fff}
+.side a[aria-current=page] .d{border-color:#fff}.side a[aria-current=page] .ar{color:#e8f4ff}
+.meter{height:6px;background:var(--line);border-radius:6px;margin:6px 10px 14px;overflow:hidden}.meter i{display:block;height:100%;background:var(--e);box-shadow:0 0 10px var(--e);transition:width .4s}
+.jump{display:none;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;margin-bottom:16px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.jump{display:block}}
+</style>
+<div class="app">
+<nav class="side" aria-label="Pages"><div style="font-size:13px;color:var(--mute);padding:0 10px">Progress · التقدم <b id="pc">0</b>/12</div><div class="meter"><i id="pm" style="width:0"></i></div><div id="sideL"></div></nav>
+<main>
+<select class="jump" id="jump" aria-label="Go to page"></select>
+
+<style>
+.page{display:none;animation:in .35s ease}.page.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.ph{display:flex;gap:18px;align-items:flex-end;margin-bottom:18px}
+.ph .n{font-size:72px;font-weight:800;font-stretch:125%;line-height:.85;color:transparent;-webkit-text-stroke:2px var(--e);text-shadow:0 0 22px color-mix(in srgb,var(--e) 40%,transparent)}
+.ph h2{font-size:clamp(28px,4.4vw,44px)}.ph p{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stage{background:#0a0e13;border:1px solid #1e2a37;border-radius:16px;padding:16px;color:#e6edf5;margin-bottom:22px;box-shadow:inset 0 0 60px #0f2236}
+.stage{--ink:#e6edf5;--mute:#8fa0b2;--line:#2a3a4c;--e:#58beff;--card:#111821;--spark:#ffd966}
+.stage svg{width:100%;height:auto;display:block;max-height:340px}
+.f{display:inline-block;background:var(--soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--e) 40%,transparent);font-weight:800;padding:4px 12px;border-radius:8px;font-size:18px;margin:4px 6px 4px 0;font-stretch:105%}
+.calc h3,.game h3{margin-top:0}.calc label,.game label{display:block;font-size:14px;color:var(--mute);margin:8px 0 2px}
+.calc input,.calc select,.game input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.out{margin-top:12px;font-size:16.5px;background:var(--soft);border-inline-start:4px solid var(--e);border-radius:10px;padding:10px 14px}
+.ex{border-inline-start:3px solid var(--spark);padding:2px 14px;margin:14px 0}
+.game{border:1px solid color-mix(in srgb,var(--spark) 55%,transparent);background:linear-gradient(var(--card),var(--card)) padding-box;border-radius:16px;padding:18px;margin-top:22px}
+.game h3::before{content:"⚡ ";color:var(--spark)}
+.btn{background:var(--e);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips button{min-height:44px;min-width:64px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:700}
+.chips button[aria-pressed=true]{border-color:var(--e);background:var(--soft)}
+.chips button.ok{border-color:var(--ok);color:var(--ok)}.chips button.no{border-color:var(--bad);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.msg{margin-top:10px;font-weight:700;min-height:1.6em}.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.score{float:inline-end;font-weight:800;color:var(--spark)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}
+.got{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.got label{display:inline-flex;gap:10px;align-items:center;font-weight:700;min-height:44px}.got input{width:22px;height:22px;accent-color:var(--ok)}
+.pn{display:flex;gap:10px}.pn a{text-decoration:none}
+.flow{stroke-dasharray:4 14;animation:fl var(--sp,1s) linear infinite}@keyframes fl{to{stroke-dashoffset:-36}}
+.rev{animation-direction:reverse}
+.glow{filter:drop-shadow(0 0 5px #58beff)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.ph .n{font-size:52px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}
+</style>
+
+<!-- HOME -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(36px,5.5vw,58px);font-stretch:118%}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:20px}
+.course{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none}
+.course.open{border-color:var(--e);box-shadow:0 0 22px color-mix(in srgb,var(--e) 25%,transparent)}
+.course small{display:block;color:var(--mute)}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="p-home">
+ <div class="hero">
+  <div>
+   <h1 class="en">Electricity, one spark at a time</h1>
+   <h1 class="ar">الكهرباء، شرارة بعد شرارة</h1>
+   <p class="en">A first-year Fundamentals of Electrical Engineering guide in 12 short pages. Each page has a moving diagram, a calculator and a mini-game.</p>
+   <p class="ar">دليل مادة أسس الهندسة الكهربائية للمرحلة الأولى في 12 صفحة قصيرة. كل صفحة فيها رسم متحرك وحاسبة ولعبة صغيرة.</p>
+   <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#basics" style="text-decoration:none">Start · ابدأ →</a><a class="btn g" href="#quiz" style="text-decoration:none">Jump to quiz · الاختبار</a></p>
+  </div>
+  <div class="stage" style="margin:0">
+   <svg viewBox="0 0 420 240" aria-hidden="true">
+    <path d="M30 200V60h120l20-20h80l20 20h120v140z" fill="none" stroke="#2a3a4c" stroke-width="4"/>
+    <path d="M30 200V60h120l20-20h80l20 20h120v140z" fill="none" stroke="#58beff" stroke-width="4" class="flow glow" style="--sp:1.4s"/>
+    <circle cx="210" cy="130" r="46" fill="#111821" stroke="#2a3a4c" stroke-width="3"/>
+    <path d="M216 92 190 136h18l-6 32 28-46h-18z" fill="#ffd966" class="glow"/>
+    <g fill="#58beff"><circle cx="30" cy="60" r="5"/><circle cx="390" cy="60" r="5"/><circle cx="30" cy="200" r="5"/><circle cx="390" cy="200" r="5"/></g>
+    <text x="210" y="222" fill="#8fa0b2" font-size="13" text-anchor="middle">V = I × R</text>
+   </svg>
+  </div>
+ </div>
+ <h3 style="margin-top:34px">Your courses · موادك</h3>
+ <div class="courses">
+  <a class="course open" href="#basics"><b>Electrical Engineering</b><small>أسس الهندسة الكهربائية · open ⚡</small></a>
+  <div class="course"><b>Math 1</b><small>الرياضيات 1 · coming soon</small></div>
+  <div class="course"><b>Programming (C++)</b><small>أساسيات البرمجة · coming soon</small></div>
+  <div class="course"><b>Information Systems</b><small>مقدمة في نظم المعلومات · coming soon</small></div>
+  <div class="course"><b>Engineering Drawing</b><small>الرسم الهندسي · coming soon</small></div>
+  <div class="course"><b>Democracy &amp; Human Rights</b><small>الديمقراطية وحقوق الإنسان · coming soon</small></div>
+ </div>
+</section>
+
+<!-- 1 BASICS -->
+<section class="page" id="p-basics">
+ <div class="ph"><div class="n">1</div><div><h2>Charge, current, voltage</h2><p class="ar"><b>الشحنة، التيار، الجهد</b></p></div></div>
+ <div class="stage">
+  <svg viewBox="0 0 420 170" aria-label="A loop with moving current">
+   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#2a3a4c" stroke-width="5"/>
+   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#58beff" stroke-width="5" class="flow glow" id="bFlow" style="--sp:1.2s"/>
+   <rect x="20" y="55" width="40" height="50" fill="#0a0e13"/><line x1="24" y1="68" x2="56" y2="68" stroke="#e6edf5" stroke-width="4"/><line x1="31" y1="80" x2="49" y2="80" stroke="#e6edf5" stroke-width="4"/><line x1="24" y1="92" x2="56" y2="92" stroke="#e6edf5" stroke-width="4"/>
+   <text x="68" y="64" fill="#ffd966" font-size="16" font-weight="800">+</text><text x="68" y="104" fill="#ffd966" font-size="18" font-weight="800">−</text>
+   <text x="210" y="162" fill="#8fa0b2" font-size="13" text-anchor="middle" id="bTxt">Conventional current: + → −</text>
+  </svg>
+  <div class="chips" style="justify-content:center"><button id="bConv" aria-pressed="true">Conventional current · الاتجاه الاصطلاحي</button><button id="bElec" aria-pressed="false">Electron flow · حركة الإلكترونات</button></div>
+ </div>
+ <div class="two"><div>
+  <p class="en"><b>Charge (Q)</b> is the "stuff" of electricity, measured in coulombs (C). An electron carries −1.602×10⁻¹⁹ C; a proton carries the same amount, positive.</p>
+  <p class="ar"><b>الشحنة (Q)</b> أساس الكهرباء وتقاس بالكولوم (C). شحنة الإلكترون سالبة 1.602×10⁻¹⁹ C، والبروتون له نفس المقدار لكن موجب.</p>
+  <p class="en"><b>Current (I)</b> is moving charge, in amperes (A). It needs a <b>closed loop</b> and a push. Conventional current goes + → −, opposite to the electrons. Tap the buttons above to see both.</p>
+  <p class="ar"><b>التيار (I)</b> حركة الشحنات ويقاس بالأمبير (A). يحتاج <b>دائرة مغلقة</b> وقوة دافعة. الاتجاه الاصطلاحي من + إلى −، عكس الإلكترونات. اضغط الأزرار في الأعلى لترى الاتجاهين.</p>
+  <p class="en"><b>Voltage (V)</b> is the push. A battery's push is the <b>EMF</b>. Voltage is always measured <i>between two points</i>, usually from <b>ground</b> (0 V).</p>
+  <p class="ar"><b>الجهد (V)</b> هو القوة الدافعة. دفع البطارية يسمى <b>القوة الدافعة الكهربائية EMF</b>. يقاس الجهد دائماً <i>بين نقطتين</i>، غالباً نسبةً إلى <b>الأرضي</b> (0 فولت).</p>
+  <div class="ex"><p class="en">Water picture: voltage = pressure, current = flow, resistance = a narrow pipe.</p><p class="ar">تشبيه الماء: الجهد = الضغط، التيار = التدفق، المقاومة = أنبوب ضيق.</p></div>
+  <p class="en"><b>DC</b> flows one way (battery). <b>AC</b> keeps flipping direction (wall socket).</p>
+  <p class="ar"><b>المستمر DC</b> باتجاه واحد (البطارية). <b>المتناوب AC</b> يغيّر اتجاهه باستمرار (كهرباء البيت).</p>
+ </div><div>
+  <table class="stack"><thead><tr><th>Part · العنصر</th><th>Job · الوظيفة</th><th>Unit</th></tr></thead><tbody>
+   <tr><td>Resistor R · مقاومة</td><td>Opposes current · تعيق التيار</td><td>Ω</td></tr>
+   <tr><td>Capacitor C · متسعة</td><td>Stores energy in an electric field · تخزن طاقة في مجال كهربائي</td><td>F</td></tr>
+   <tr><td>Inductor L · ملف</td><td>Stores energy in a magnetic field · يخزن طاقة في مجال مغناطيسي</td><td>H</td></tr>
+   <tr><td>Source · مصدر</td><td>Supplies energy (active) · يعطي الطاقة (فعّال)</td><td>V / A</td></tr>
+  </tbody></table>
+  <h3>Prefixes · البادئات</h3>
+  <div class="calc card"><div class="row"><div><label>Value · القيمة</label><input id="pxV" inputmode="decimal" value="4.7"></div><div><label>Prefix</label><select id="pxP"></select></div></div><div class="out" id="pxO"></div></div>
+ </div></div>
+ <div class="game"><h3>Match the unit · طابق الوحدة</h3><span class="score" id="mS"></span>
+  <p style="margin:0;color:var(--mute);font-size:15px">Tap a quantity, then its unit · اضغط الكمية ثم وحدتها</p>
+  <div class="two" style="gap:10px"><div class="chips" id="mL"></div><div class="chips" id="mR"></div></div>
+  <div class="msg" id="mM"></div><button class="btn g" id="mN">Shuffle · خلط</button>
+ </div>
+</section>
+
+<!-- 2 OHM -->
+<section class="page" id="p-ohm">
+ <div class="ph"><div class="n">2</div><div><h2>Ohm's law and power</h2><p class="ar"><b>قانون أوم والقدرة</b></p></div></div>
+ <div class="stage">
+  <svg viewBox="0 0 420 200" aria-label="Battery, resistor and bulb">
+   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#2a3a4c" stroke-width="5"/>
+   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#58beff" stroke-width="5" class="flow glow" id="oFl"/>
+   <rect x="18" y="75" width="44" height="50" fill="#0a0e13"/><line x1="22" y1="88" x2="58" y2="88" stroke="#e6edf5" stroke-width="5"/><line x1="30" y1="100" x2="50" y2="100" stroke="#e6edf5" stroke-width="5"/><line x1="22" y1="112" x2="58" y2="112" stroke="#e6edf5" stroke-width="5"/>
+   <text x="70" y="105" fill="#e6edf5" font-size="15" font-weight="700" id="oVT">12 V</text>
+   <rect x="150" y="18" width="110" height="24" fill="#0a0e13"/><polyline points="150,30 160,18 175,42 190,18 205,42 220,18 235,42 250,18 260,30" fill="none" stroke="#e6edf5" stroke-width="4"/>
+   <text x="205" y="66" fill="#e6edf5" font-size="15" font-weight="700" text-anchor="middle" id="oRT">R = 4 Ω</text>
+   <circle cx="380" cy="100" r="34" fill="#ffd966" id="oGlow" opacity=".3" style="filter:blur(6px)"/>
+   <circle cx="380" cy="100" r="26" fill="#0a0e13" stroke="#e6edf5" stroke-width="2"/><circle cx="380" cy="100" r="22" fill="#ffd966" id="oBulb" opacity=".5"/>
+   <path d="M370 112q10-26 20 0" fill="none" stroke="#0a0e13" stroke-width="3"/>
+  </svg>
+  <div class="row"><label style="color:#b9c6d4">Voltage · الجهد <b id="oVL" style="color:#ffd966">12 V</b><input type="range" id="oV" min="1" max="24" value="12" style="width:100%;accent-color:#58beff;min-height:36px"></label>
+  <label style="color:#b9c6d4">Resistance · المقاومة <b id="oRL" style="color:#ffd966">4 Ω</b><input type="range" id="oR" min="1" max="50" value="4" style="width:100%;accent-color:#58beff;min-height:36px"></label></div>
+  <p style="display:flex;gap:26px;flex-wrap:wrap;margin:8px 0 0;color:#8fa0b2;font-size:14px"><span>I = V / R <b id="oI" style="display:block;font-size:28px;color:#e6edf5">3.00 A</b></span><span>P = V × I <b id="oP" style="display:block;font-size:28px;color:#e6edf5">36.0 W</b></span></p>
+ </div>
+ <div class="two"><div>
+  <span class="f">V = I × R</span><span class="f">P = V × I</span><span class="f">P = I²R</span><span class="f">P = V²/R</span>
+  <p class="en">Cover the one you want: <b>V</b> on top, <b>I × R</b> underneath. So I = V/R and R = V/I. Notice in the circuit above: more voltage → brighter; more resistance → dimmer.</p>
+  <p class="ar">غطِّ الكمية المطلوبة: <b>V</b> فوق و<b>I × R</b> تحت. إذن I = V/R و R = V/I. لاحظ في الدائرة: جهد أكبر ← إضاءة أقوى، مقاومة أكبر ← إضاءة أضعف.</p>
+  <p class="en"><b>Power (P)</b>, in watts, is how fast energy is used. A resistor turns it into heat; too much and it burns.</p>
+  <p class="ar"><b>القدرة (P)</b> بالواط، سرعة استهلاك الطاقة. المقاومة تحوّلها إلى حرارة، وإذا زادت تحترق.</p>
+ </div><div class="calc card">
+  <h3>Ohm calculator · حاسبة أوم</h3><p style="margin:0;font-size:14px;color:var(--mute)">Fill two, leave one empty · املأ اثنتين واترك واحدة فارغة</p>
+  <div class="row"><div><label>V (V)</label><input id="cV" inputmode="decimal" value="12"></div><div><label>I (A)</label><input id="cI" inputmode="decimal"></div><div><label>R (Ω)</label><input id="cR" inputmode="decimal" value="4"></div></div>
+  <div class="out" id="cO"></div>
+ </div></div>
+ <div class="game"><h3>Hit the target current · أصب التيار المطلوب</h3><span class="score" id="tS"></span>
+  <p id="tQ" style="font-size:18px;margin:4px 0"></p>
+  <label>Pick R · اختر المقاومة: <b id="tRL">10 Ω</b></label><input type="range" id="tR" min="0.5" max="60" step="0.5" value="10" style="width:100%;accent-color:var(--e);min-height:36px">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="tGo">Check · تحقق</button><button class="btn g" id="tNew">New · جديد</button></div>
+  <div class="msg" id="tM"></div>
+ </div>
+</section>
+
+<!-- 3 SERIES -->
+<section class="page" id="p-series">
+ <div class="ph"><div class="n">3</div><div><h2>Series and parallel</h2><p class="ar"><b>التوالي والتوازي</b></p></div></div>
+ <div class="stage">
+  <svg viewBox="0 0 420 200" id="spS" aria-label="Resistor network"></svg>
+  <div class="chips" style="justify-content:center"><button id="spSer" aria-pressed="true">Series · توالي</button><button id="spPar" aria-pressed="false">Parallel · توازي</button></div>
+  <p id="spT" style="text-align:center;margin:4px 0 0;color:#b9c6d4"></p>
+ </div>
+ <div class="two"><div>
+  <h3 style="margin-top:0">Series · التوالي</h3><span class="f">R = R₁ + R₂ + R₃</span>
+  <p class="en">One path. Same <b>current</b> everywhere; voltages add up. Total is bigger than any single resistor.</p>
+  <p class="ar">مسار واحد. نفس <b>التيار</b> في كل مكان، والجهود تُجمع. المجموع أكبر من أي مقاومة.</p>
+  <h3>Parallel · التوازي</h3><span class="f">1/R = 1/R₁ + 1/R₂ + 1/R₃</span><span class="f">R₁R₂/(R₁+R₂)</span>
+  <p class="en">Many paths. Same <b>voltage</b> on each; currents add up. Total is <b>smaller</b> than the smallest.</p>
+  <p class="ar">عدة مسارات. نفس <b>الجهد</b> على كل فرع، والتيارات تُجمع. المجموع <b>أصغر</b> من أصغر مقاومة.</p>
+  <h3>Open and short · المفتوحة والقصر</h3>
+  <p class="en"><b>Open</b>: a break, R = ∞, no current. <b>Short</b>: a bare wire, R = 0, no voltage across it.</p>
+  <p class="ar"><b>مفتوحة</b>: قطع، R = ∞، لا تيار. <b>قصر</b>: سلك مباشر، R = 0، لا جهد عليه.</p>
+  <div class="ex"><p class="en">Mixed circuits: start farthest from the source, combine step by step, redraw each time.</p><p class="ar">الدوائر المركبة: ابدأ من الأبعد عن المصدر، اجمع خطوة بخطوة، وأعد الرسم كل مرة.</p></div>
+ </div><div class="calc card">
+  <h3>Network values · قيم الدائرة</h3>
+  <div class="row"><div><label>E (V)</label><input id="sE" inputmode="decimal" value="12"></div><div><label>R₁ (Ω)</label><input id="s1" inputmode="decimal" value="10"></div><div><label>R₂ (Ω)</label><input id="s2" inputmode="decimal" value="20"></div><div><label>R₃ (Ω)</label><input id="s3" inputmode="decimal" value="30"></div></div>
+  <div class="out" id="sO"></div>
+ </div></div>
+ <div class="game"><h3>Build the target · ابنِ القيمة المطلوبة</h3><span class="score" id="gS"></span>
+  <p id="gQ" style="font-size:18px;margin:4px 0"></p>
+  <p style="margin:0;color:var(--mute);font-size:15px">Pick two resistors and a connection · اختر مقاومتين وطريقة التوصيل</p>
+  <div class="chips" id="gC"></div>
+  <div class="chips"><button id="gSer" aria-pressed="true">Series</button><button id="gPar" aria-pressed="false">Parallel</button></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="gGo">Connect · وصّل</button><button class="btn g" id="gNew">New · جديد</button></div>
+  <div class="msg" id="gM"></div>
+ </div>
+</section>
+
+<!-- 4 DIVIDERS -->
+<section class="page" id="p-divider">
+ <div class="ph"><div class="n">4</div><div><h2>Voltage and current dividers</h2><p class="ar"><b>مقسّم الجهد ومقسّم التيار</b></p></div></div>
+ <div class="stage">
+  <p style="margin:0 0 6px;color:#b9c6d4">Voltage share in series · توزيع الجهد في التوالي</p>
+  <div id="dvBar" style="display:flex;height:54px;border-radius:10px;overflow:hidden;font-weight:800"></div>
+  <p style="margin:16px 0 6px;color:#b9c6d4">Current share in parallel · توزيع التيار في التوازي</p>
+  <svg viewBox="0 0 420 130" id="cdS" aria-label="Current splitting into two branches"></svg>
+ </div>
+ <div class="two"><div>
+  <h3 style="margin-top:0">Voltage divider · مقسّم الجهد</h3><span class="f">Vₓ = E × Rₓ / R<sub>total</sub></span>
+  <p class="en">In series each resistor gets a share of the voltage <b>in proportion to its size</b>. Bigger R → bigger share.</p>
+  <p class="ar">في التوالي كل مقاومة تأخذ من الجهد <b>بنسبة قيمتها</b>. المقاومة الأكبر تأخذ أكثر.</p>
+  <div class="calc"><div class="row"><div><label>E (V)</label><input id="dE" inputmode="decimal" value="9"></div><div><label>R₁ (Ω)</label><input id="d1" inputmode="decimal" value="1000"></div><div><label>R₂ (Ω)</label><input id="d2" inputmode="decimal" value="2000"></div></div><div class="out" id="dO"></div></div>
+ </div><div>
+  <h3 style="margin-top:0">Current divider · مقسّم التيار</h3><span class="f">I₁ = I × R₂ / (R₁+R₂)</span>
+  <p class="en">The <b>other</b> resistor goes on top. Current likes the easy road, so the <b>smaller</b> R carries <b>more</b>.</p>
+  <p class="ar">المقاومة <b>الأخرى</b> في البسط. التيار يفضّل الطريق الأسهل، فالمقاومة <b>الأصغر</b> يمر بها تيار <b>أكبر</b>.</p>
+  <div class="calc"><div class="row"><div><label>I (A)</label><input id="qI" inputmode="decimal" value="3"></div><div><label>R₁ (Ω)</label><input id="q1" inputmode="decimal" value="6"></div><div><label>R₂ (Ω)</label><input id="q2" inputmode="decimal" value="3"></div></div><div class="out" id="qO"></div></div>
+ </div></div>
+ <div class="game"><h3>Which gets more? · أيهما يأخذ أكثر؟</h3><span class="score" id="wS"></span>
+  <p id="wQ" style="font-size:18px;margin:4px 0"></p>
+  <div class="chips"><button data-w="1">R₁</button><button data-w="2">R₂</button><button data-w="0">Equal · متساوي</button></div>
+  <div class="msg" id="wM"></div>
+ </div>
+</section>
+
+<!-- 5 KIRCHHOFF -->
+<section class="page" id="p-kirchhoff">
+ <div class="ph"><div class="n">5</div><div><h2>Kirchhoff's laws</h2><p class="ar"><b>قانونا كيرشوف</b></p></div></div>
+ <div class="two"><div>
+  <p class="en"><b>Node</b>: a point where 2+ parts join. <b>Loop</b>: any closed path. <b>Mesh</b>: a loop with no loop inside.</p>
+  <p class="ar"><b>العقدة</b>: نقطة يلتقي فيها عنصران أو أكثر. <b>الحلقة</b>: أي مسار مغلق. <b>الشبكة</b>: حلقة لا تحوي حلقة أخرى.</p>
+  <h3>KCL · قانون التيار</h3><span class="f">Σ I<sub>in</sub> = Σ I<sub>out</sub></span>
+  <p class="en">Whatever flows into a node must flow out. Nothing piles up.</p>
+  <p class="ar">ما يدخل العقدة يجب أن يخرج منها. لا شيء يتراكم.</p>
+ </div><div>
+  <h3 style="margin-top:0">KVL · قانون الجهد</h3><span class="f">Σ V around a loop = 0</span>
+  <p class="en">Around any loop, the voltage sources give = the voltage the resistors use.</p>
+  <p class="ar">حول أي حلقة، الجهد الذي تعطيه المصادر = الجهد الذي تستهلكه المقاومات.</p>
+  <div class="card" style="padding:14px">
+   <label style="font-size:14px;color:var(--mute)">E = 12 V · drop on R₁ · الهبوط على R₁: <b id="kvL">5 V</b></label><input type="range" id="kv" min="0" max="12" step="0.5" value="5" style="width:100%;accent-color:var(--e);min-height:36px">
+   <div id="kvB" style="display:flex;height:40px;border-radius:8px;overflow:hidden;font-weight:800;margin-top:8px"></div>
+   <p style="margin:6px 0 0;font-size:14px;color:var(--mute)">12 − V₁ − V₂ = 0</p>
+  </div>
+ </div></div>
+ <div class="game"><h3>Balance the node · وازن العقدة</h3><span class="score" id="kS"></span>
+  <div class="stage" style="margin:10px 0"><svg viewBox="0 0 420 220" id="kSvg" aria-label="A node with currents in and out"></svg></div>
+  <div class="row" style="max-width:420px"><div><label>? = (A)</label><input id="kA" inputmode="decimal"></div><div style="display:flex;gap:8px;align-items:end"><button class="btn" id="kGo">Check</button><button class="btn g" id="kNew">New</button></div></div>
+  <div class="msg" id="kM"></div>
+ </div>
+</section>
+
+<!-- 6 TRANSFORM -->
+<section class="page" id="p-transform">
+ <div class="ph"><div class="n">6</div><div><h2>Source transformation and Δ–Y</h2><p class="ar"><b>تحويل المصادر وتحويل دلتا ↔ ستار</b></p></div></div>
+ <div class="stage"><svg viewBox="0 0 420 195" id="stS" aria-label="Voltage source and equivalent current source"></svg></div>
+ <div class="two"><div>
+  <p class="en">A <b>voltage source E with R in series</b> acts exactly like a <b>current source E/R with the same R in parallel</b>. Swap to whichever makes the circuit easier.</p>
+  <p class="ar"><b>مصدر جهد E مع R على التوالي</b> يكافئ <b>مصدر تيار E/R مع نفس R على التوازي</b>. حوّل للشكل الأسهل.</p>
+  <span class="f">I = E / R</span><span class="f">E = I × R</span>
+  <div class="calc"><div class="row"><div><label>E (V)</label><input id="tE" inputmode="decimal" value="20"></div><div><label>R (Ω)</label><input id="tRr" inputmode="decimal" value="4"></div></div></div>
+ </div><div>
+  <p class="en">Some networks are neither series nor parallel (a bridge). Turn a <b>Δ (triangle)</b> into a <b>Y (star)</b> and they untangle.</p>
+  <p class="ar">بعض الدوائر ليست توالي ولا توازي (الجسر). حوّل <b>الدلتا (المثلث)</b> إلى <b>ستار (نجمة)</b> فتصبح سهلة.</p>
+  <span class="f">Star arm = (two neighbours multiplied) / (sum of all three)</span>
+  <p class="en" style="font-size:15px">All equal: R<sub>Y</sub> = R<sub>Δ</sub>/3.</p><p class="ar" style="font-size:15px">إذا تساوت: النجمة = المثلث ÷ 3.</p>
+ </div></div>
+ <div class="game"><h3>Δ → Y converter · محوّل دلتا إلى ستار</h3>
+  <div class="row"><div><label>R<sub>ab</sub> (Ω)</label><input id="yA" inputmode="decimal" value="9"></div><div><label>R<sub>bc</sub> (Ω)</label><input id="yB" inputmode="decimal" value="9"></div><div><label>R<sub>ca</sub> (Ω)</label><input id="yC" inputmode="decimal" value="9"></div></div>
+  <div class="stage" style="margin:12px 0 0"><svg viewBox="0 0 420 230" id="ySvg" aria-label="Delta with star overlay"></svg></div>
+  <div class="chips"><button id="yT" aria-pressed="true">Show star · أظهر النجمة</button></div>
+ </div>
+</section>
+
+<!-- 7 SUPERPOSITION -->
+<section class="page" id="p-super">
+ <div class="ph"><div class="n">7</div><div><h2>Superposition theorem</h2><p class="ar"><b>نظرية التراكب</b></p></div></div>
+ <div class="stage">
+  <svg viewBox="0 0 420 210" id="suS" aria-label="Circuit with two sources"></svg>
+  <div class="chips" style="justify-content:center"><button data-m="0" aria-pressed="false">① 10 V only</button><button data-m="1" aria-pressed="false">② 2 A only</button><button data-m="2" aria-pressed="true">③ Both · المجموع</button></div>
+  <p id="suT" style="text-align:center;margin:4px 0 0;color:#b9c6d4;font-size:17px"></p>
+ </div>
+ <div class="two"><div>
+  <p class="en">With <b>more than one source</b>: let each work <b>alone</b>, find its effect, then <b>add</b> them (watch the signs). Tap ①, ② and ③ above.</p>
+  <p class="ar">مع <b>أكثر من مصدر</b>: اجعل كل مصدر يعمل <b>وحده</b>، احسب تأثيره، ثم <b>اجمع</b> (انتبه للإشارات). اضغط ① ② ③ في الأعلى.</p>
+  <table class="stack"><thead><tr><th>To turn off · لإطفاء</th><th>Replace with · استبدل بـ</th></tr></thead><tbody>
+   <tr><td>Voltage source · مصدر جهد</td><td><b>Short</b> (wire) · قصر</td></tr>
+   <tr><td>Current source · مصدر تيار</td><td><b>Open</b> (remove) · دائرة مفتوحة</td></tr></tbody></table>
+  <p class="en" style="font-size:15px">Keep any internal resistance in place.</p><p class="ar" style="font-size:15px">اترك المقاومة الداخلية في مكانها.</p>
+ </div><div class="card">
+  <h3 style="margin-top:0">The example · المثال</h3>
+  <p class="en">10 V with 2 Ω in series feeds node A; 2 Ω from A to ground; a 2 A source pushes into A. Find V<sub>A</sub>.</p>
+  <p class="ar">مصدر 10 فولت مع 2 أوم يغذي العقدة A، و2 أوم من A إلى الأرضي، ومصدر 2 أمبير يدخل A. أوجد V<sub>A</sub>.</p>
+  <ol><li>10 V alone: 10 × 2/4 = <b>5 V</b></li><li>2 A alone: 2 ∥ 2 = 1 Ω → <b>2 V</b></li><li>Total: <b>7 V</b> ✓</li></ol>
+ </div></div>
+ <div class="game"><h3>Short or open? · قصر أم مفتوحة؟</h3><span class="score" id="soS"></span>
+  <p id="soQ" style="font-size:18px;margin:4px 0"></p>
+  <div class="chips"><button data-a="s">Short · قصر</button><button data-a="o">Open · مفتوحة</button></div>
+  <div class="msg" id="soM"></div>
+ </div>
+</section>
+
+<!-- 8 THEVENIN -->
+<section class="page" id="p-thevenin">
+ <div class="ph"><div class="n">8</div><div><h2>Thevenin, Norton, max power</h2><p class="ar"><b>ثفنن ونورتن وأقصى قدرة</b></p></div></div>
+ <div class="stage"><svg viewBox="0 0 420 170" id="thS" aria-label="Complex circuit reduced to Thevenin equivalent"></svg></div>
+ <div class="two"><div>
+  <p class="en"><b>Thevenin:</b> any linear circuit, seen from two terminals, shrinks to <b>V<sub>th</sub> in series with R<sub>th</sub></b>.</p>
+  <p class="ar"><b>ثفنن:</b> أي دائرة خطية من طرفين تُختصر إلى <b>V<sub>th</sub> مع R<sub>th</sub> على التوالي</b>.</p>
+  <ol class="en"><li>Remove the load.</li><li><b>V<sub>th</sub></b> = voltage across the open terminals.</li><li><b>R<sub>th</sub></b> = resistance seen from the terminals, sources off.</li><li>I<sub>L</sub> = V<sub>th</sub> / (R<sub>th</sub> + R<sub>L</sub>)</li></ol>
+  <ol class="ar"><li>انزع الحمل.</li><li><b>V<sub>th</sub></b> = الجهد بين الطرفين المفتوحين.</li><li><b>R<sub>th</sub></b> = المقاومة من الطرفين بعد إطفاء المصادر.</li><li>I<sub>L</sub> = V<sub>th</sub> / (R<sub>th</sub> + R<sub>L</sub>)</li></ol>
+  <p class="en"><b>Norton:</b> same, but a current source <b>I<sub>N</sub> = V<sub>th</sub>/R<sub>th</sub></b> in parallel with R<sub>N</sub> = R<sub>th</sub>.</p>
+  <p class="ar"><b>نورتن:</b> نفس الفكرة لكن مصدر تيار <b>I<sub>N</sub> = V<sub>th</sub>/R<sub>th</sub></b> على التوازي مع R<sub>th</sub>.</p>
+  <span class="f">R<sub>L</sub> = R<sub>th</sub> → P<sub>max</sub> = V<sub>th</sub>²/4R<sub>th</sub></span>
+  <div class="ex"><p class="en">Example: 24 V, 6 Ω series, 3 Ω across the terminals → V<sub>th</sub> = 8 V, R<sub>th</sub> = 2 Ω, I<sub>N</sub> = 4 A.</p><p class="ar">مثال: 24 فولت، 6 أوم توالي، 3 أوم بين الطرفين ← V<sub>th</sub> = 8، R<sub>th</sub> = 2، I<sub>N</sub> = 4 أمبير.</p></div>
+ </div><div class="calc card">
+  <div class="row"><div><label>V<sub>th</sub> (V)</label><input id="hV" inputmode="decimal" value="8"></div><div><label>R<sub>th</sub> (Ω)</label><input id="hR" inputmode="decimal" value="2"></div></div>
+  <div class="out" id="hO"></div>
+ </div></div>
+ <div class="game"><h3>Find the max power · جد أقصى قدرة</h3><span class="score" id="mpS"></span>
+  <p class="en" style="margin:0;font-size:15px;color:var(--mute)">Slide R<sub>L</sub> until the load gets the most power. The chart fills in as you explore.</p>
+  <p class="ar" style="margin:0;font-size:15px">حرّك R<sub>L</sub> حتى يأخذ الحمل أكبر قدرة.</p>
+  <label>R<sub>L</sub> = <b id="mpL">8</b> Ω · P = <b id="mpP"></b></label><input type="range" id="mpR" min="0.5" max="20" step="0.5" value="8" style="width:100%;accent-color:var(--e);min-height:36px">
+  <div style="height:100px;display:flex;align-items:flex-end;gap:2px;margin-top:8px" id="mpB" aria-hidden="true"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="mpGo">Lock it in · ثبّت</button><button class="btn g" id="mpNew">New circuit · دائرة جديدة</button></div>
+  <div class="msg" id="mpM"></div>
+ </div>
+</section>
+
+<!-- 9 AC -->
+<section class="page" id="p-ac">
+ <div class="ph"><div class="n">9</div><div><h2>AC: the sine wave</h2><p class="ar"><b>التيار المتناوب: الموجة الجيبية</b></p></div></div>
+ <div class="stage">
+  <svg viewBox="0 0 420 180" id="acS" aria-label="Rotating phasor drawing a sine wave"></svg>
+  <div class="row"><label style="color:#b9c6d4">V<sub>m</sub> <b id="acVL" style="color:#ffd966">311 V</b><input type="range" id="acV" min="10" max="400" value="311" style="width:100%;accent-color:#58beff;min-height:36px"></label>
+  <label style="color:#b9c6d4">f <b id="acFL" style="color:#ffd966">50 Hz</b><input type="range" id="acF" min="10" max="120" value="50" style="width:100%;accent-color:#58beff;min-height:36px"></label>
+  <label style="color:#b9c6d4">φ <b id="acPL" style="color:#ffd966">0°</b><input type="range" id="acP" min="-180" max="180" step="15" value="0" style="width:100%;accent-color:#58beff;min-height:36px"></label></div>
+  <p id="acO" style="margin:6px 0 0;color:#e6edf5"></p>
+ </div>
+ <div class="two"><div>
+  <span class="f">v(t) = V<sub>m</sub> sin(ωt + φ)</span><span class="f">f = 1/T</span><span class="f">ω = 2πf</span><span class="f">V<sub>rms</sub> = V<sub>m</sub>/√2</span>
+  <p class="en">A sine wave is the shadow of a spinning arrow (the <b>phasor</b>). One full turn = one cycle.</p>
+  <p class="ar">الموجة الجيبية هي ظل سهم يدور (<b>الطور</b>). دورة كاملة للسهم = دورة واحدة للموجة.</p>
+  <div class="ex"><p class="en">Home power: 220 V rms, 50 Hz → peak ≈ 311 V, T = 20 ms.</p><p class="ar">كهرباء البيت: 220 فولت فعّال، 50 هرتز ← القمة تقريباً 311 فولت، والزمن الدوري 20 ملي ثانية.</p></div>
+ </div><div>
+  <table class="stack"><tbody>
+   <tr><td><b>Peak V<sub>m</sub></b> · القيمة العظمى</td><td>Highest value from zero</td></tr>
+   <tr><td><b>Peak-to-peak</b> · من القمة للقمة</td><td>Top to bottom = 2V<sub>m</sub></td></tr>
+   <tr><td><b>Period T</b> · الزمن الدوري</td><td>Time for one cycle (s)</td></tr>
+   <tr><td><b>Frequency f</b> · التردد</td><td>Cycles per second (Hz)</td></tr>
+   <tr><td><b>Phase φ</b> · زاوية الطور</td><td>Shift of the wave left/right</td></tr>
+   <tr><td><b>rms</b> · القيمة الفعالة</td><td>DC value that gives the same heat</td></tr>
+  </tbody></table>
+ </div></div>
+ <div class="game"><h3>Read the wave · اقرأ الموجة</h3><span class="score" id="rwS"></span>
+  <div class="stage" style="margin:10px 0"><svg viewBox="0 0 420 150" id="rwSvg" aria-label="Mystery wave"></svg></div>
+  <p id="rwQ" style="font-size:18px;margin:4px 0"></p><div class="chips" id="rwC"></div><div class="msg" id="rwM"></div>
+ </div>
+</section>
+
+<!-- 10 RLC -->
+<section class="page" id="p-rlc">
+ <div class="ph"><div class="n">10</div><div><h2>R, L and C in AC</h2><p class="ar"><b>المقاومة والملف والمتسعة في المتناوب</b></p></div></div>
+ <div class="stage"><svg viewBox="0 0 420 170" id="rpS" aria-label="Voltage and current waves for R, L and C"></svg>
+  <div class="chips" style="justify-content:center"><button data-k="R" aria-pressed="true">R</button><button data-k="L" aria-pressed="false">L</button><button data-k="C" aria-pressed="false">C</button></div>
+  <p id="rpT" style="text-align:center;margin:4px 0 0;color:#b9c6d4"></p></div>
+ <div class="two"><div>
+  <table class="stack"><thead><tr><th>Part</th><th>Opposition</th><th>I vs V</th></tr></thead><tbody>
+   <tr><td>R · مقاومة</td><td>R</td><td>In phase · متطابقان</td></tr>
+   <tr><td>L · ملف</td><td>X<sub>L</sub> = 2πfL</td><td>I <b>lags</b> 90° · متأخر</td></tr>
+   <tr><td>C · متسعة</td><td>X<sub>C</sub> = 1/(2πfC)</td><td>I <b>leads</b> 90° · متقدم</td></tr></tbody></table>
+  <span class="f">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</span><span class="f">cos φ = R / Z</span>
+  <p class="en">Series: <b>X<sub>L</sub> &gt; X<sub>C</sub></b> → inductive (I lags). <b>X<sub>L</sub> &lt; X<sub>C</sub></b> → capacitive (I leads). Equal → acts like pure R (resonance).</p>
+  <p class="ar">توالي: <b>X<sub>L</sub> أكبر</b> ← حثّية (التيار متأخر). <b>X<sub>C</sub> أكبر</b> ← سعوية (متقدم). متساويان ← كمقاومة فقط (رنين).</p>
+  <p class="en" style="font-size:15px">Memory trick: <b>ELI the ICE man</b>. L: E before I. C: I before E.</p>
+  <p class="ar" style="font-size:15px">للحفظ: <b>ELI the ICE man</b>. في الملف الجهد قبل التيار، وفي المتسعة التيار قبل الجهد.</p>
+  <p class="en" style="font-size:15px">Parallel RLC: I<sub>L</sub> &gt; I<sub>C</sub> → inductive; I<sub>C</sub> &gt; I<sub>L</sub> → capacitive; cos φ = I<sub>R</sub>/I.</p>
+  <p class="ar" style="font-size:15px">التوازي: تيار الملف أكبر ← حثّية؛ تيار المتسعة أكبر ← سعوية.</p>
+ </div><div class="calc card">
+  <h3>Series RLC solver · حاسبة التوالي</h3>
+  <div class="row"><div><label>U (V)</label><input id="zU" inputmode="decimal" value="220"></div><div><label>R (Ω)</label><input id="zR" inputmode="decimal" value="8"></div><div><label>X<sub>L</sub></label><input id="zL" inputmode="decimal" value="10"></div><div><label>X<sub>C</sub></label><input id="zC" inputmode="decimal" value="4"></div></div>
+  <svg id="zS" viewBox="0 0 300 190" style="width:100%;max-width:340px;height:auto;margin-top:12px;display:block" role="img" aria-label="Impedance triangle"></svg>
+  <div class="out" id="zO"></div>
+ </div></div>
+ <div class="game"><h3>Inductive or capacitive? · حثّية أم سعوية؟</h3><span class="score" id="icS"></span>
+  <p id="icQ" style="font-size:18px;margin:4px 0"></p>
+  <div class="chips"><button data-t="L">Inductive · حثّية</button><button data-t="C">Capacitive · سعوية</button><button data-t="R">Resonance · رنين</button></div>
+  <div class="msg" id="icM"></div>
+ </div>
+</section>
+
+<!-- 11 FLASHCARDS -->
+<style>
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fcs button{min-height:110px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:14px;text-align:start;transition:transform .25s,background .25s}
+.fcs button b{display:block;font-size:13px;color:var(--mute);font-weight:600}.fcs button span{font-size:18px;font-weight:700}
+.fcs button.on{background:#0a0e13;color:#e6edf5;border-color:#58beff;box-shadow:0 0 18px #58beff44}.fcs button.on span{color:#58beff;font-size:20px}
+.fcs button:active{transform:scale(.97)}
+</style>
+<section class="page" id="p-cheat">
+ <div class="ph"><div class="n">11</div><div><h2>Formula flashcards</h2><p class="ar"><b>بطاقات القوانين</b></p></div></div>
+ <p class="en">Say the formula out loud, then tap the card to check. Got them all? Shuffle and go again.</p>
+ <p class="ar">قل القانون بصوت عالٍ ثم اضغط البطاقة للتأكد. إذا حفظتها كلها، اخلط وأعد.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px"><button class="btn" id="fShuf">Shuffle · خلط</button><button class="btn g" id="fAll">Flip all · اقلب الكل</button></div>
+ <div class="fcs" id="fcs"></div>
+</section>
+
+<!-- 12 QUIZ -->
+<style>
+.q{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}
+.q p{margin:0 0 8px;font-weight:600}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opts button{min-height:44px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--ok) 40%,transparent)}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.why{margin-top:8px;font-size:15px;color:var(--mute)}
+.big{font-size:44px;font-weight:800;font-stretch:118%;color:var(--e);text-shadow:0 0 18px color-mix(in srgb,var(--e) 40%,transparent)}
+</style>
+<section class="page" id="p-quiz">
+ <div class="ph"><div class="n">12</div><div><h2>Test yourself</h2><p class="ar"><b>اختبر نفسك</b></p></div></div>
+ <p><span class="big" id="qsc">0</span> / <span id="qt">0</span> <span class="en">right on the first try</span><span class="ar">صحيحة من أول محاولة</span> · <button id="qr" class="btn g">Reset · إعادة</button></p>
+ <div id="qs"></div>
+</section>
+
+<footer style="margin-top:40px;font-size:14px;color:var(--mute)">
+ <p class="en" style="margin:0">A first-year study guide in plain words with original examples. Check your course notes for what your exam covers.</p>
+ <p class="ar" style="margin:0">دليل دراسي للمرحلة الأولى بكلمات بسيطة وأمثلة جديدة. راجع ملازم مادتك لمعرفة ما يشمله الامتحان.</p>
+</footer>
+</main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const n=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:NaN};
+const fx=(x,d=3)=>{if(!isFinite(x))return'—';const a=Math.abs(x);return a!==0&&(a>=1e6||a<1e-3)?x.toExponential(2):(+x.toFixed(d)).toString()};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S={};try{S=JSON.parse(localStorage.getItem('eeg2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('eeg2',JSON.stringify(S))}catch(e){}};
+S.done=S.done||{};S.sc=S.sc||{};
+const score=(k,ok)=>{const s=S.sc[k]||(S.sc[k]={r:0,t:0});s.t++;if(ok)s.r++;save();showSc(k)};
+const showSc=k=>{const s=S.sc[k],el=$(k+'S');if(el&&s)el.textContent=`${s.r}/${s.t}`};
+const msg=(id,ok,t)=>{const m=$(id);m.className='msg '+(ok?'ok':'no');m.innerHTML=t};
+const press=(btns,on)=>btns.forEach(b=>b.setAttribute('aria-pressed',b===on));
+const inp=(ids,f)=>{ids.forEach(id=>$(id).addEventListener('input',f));f()};
+
+/* svg helpers */
+const L=(x1,y1,x2,y2,c='si',w=2.5,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}" stroke-width="${w}" ${ex}/>`;
+const T=(x,y,s,c='fi',a='middle',sz=13,w=600)=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" font-size="${sz}" font-weight="${w}">${s}</text>`;
+const zz=(x1,y1,x2,y2,c='si')=>{const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),px=-dy/len*7,py=dx/len*7;let p=[[x1,y1]];for(let i=0;i<6;i++){const t=(i+.5)/6,s=i%2?-1:1;p.push([x1+dx*t+px*s,y1+dy*t+py*s])}p.push([x2,y2]);return`<polyline points="${p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" class="${c}" stroke-width="2.5" stroke-linejoin="round"/>`};
+const R=(x1,y1,x2,y2,lab,c='si')=>{const a=[x1+(x2-x1)*.3,y1+(y2-y1)*.3],b=[x1+(x2-x1)*.7,y1+(y2-y1)*.7],v=x1===x2;return L(x1,y1,a[0],a[1],c)+zz(a[0],a[1],b[0],b[1],c)+L(b[0],b[1],x2,y2,c)+(lab?T(v?x1+14:(x1+x2)/2,v?(y1+y2)/2+5:y1-12,lab,'fs',v?'start':'middle'):'')};
+const VS=(x,y,lab)=>`<circle cx="${x}" cy="${y}" r="17" class="fc si" stroke-width="2.5"/>`+T(x,y-3,'+','fs','middle',14,800)+T(x,y+12,'−','fs','middle',14,800)+(lab?T(x-24,y+5,lab,'fi','end'):'');
+const IS=(x,y,lab,up=true)=>`<circle cx="${x}" cy="${y}" r="17" class="fc si" stroke-width="2.5"/>`+L(x,y+(up?9:-9),x,y+(up?-9:9),'se',2.5)+`<path d="M${x-5} ${y+(up?-4:4)}L${x} ${y+(up?-11:11)}L${x+5} ${y+(up?-4:4)}" fill="none" class="se" stroke-width="2.5"/>`+(lab?T(x+24,y+5,lab,'fi','start'):'');
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" class="fe"/>`;
+
+/* language */
+const setL=l=>{document.documentElement.dataset.lang=l;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));S.lang=l;save()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));if(S.lang)setL(S.lang);
+
+/* pages & routing */
+const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC'],['cheat','Flashcards','البطاقات'],['quiz','Quiz','الاختبار']];
+const ids=P.map(p=>p[0]);
+$('sideL').innerHTML=P.map((p,i)=>`<a href="#${p[0]}" data-p="${p[0]}"><span class="d">${i||'⌂'}</span><span><span class="en">${p[1]}</span><span class="ar" style="display:block;font-size:13px">${p[2]}</span></span></a>`).join('');
+$('jump').innerHTML=P.map((p,i)=>`<option value="${p[0]}">${i?i+'. ':''}${p[1]} · ${p[2]}</option>`).join('');
+$('jump').onchange=e=>location.hash=e.target.value;
+/* bottom bars */
+P.slice(1).forEach((p,k)=>{const i=k+1,pg=$('p-'+p[0]),pr=P[i-1],nx=P[i+1];
+ pg.insertAdjacentHTML('beforeend',`<div class="got"><label><input type="checkbox" data-s="${p[0]}"> <span class="en">I understand this page</span><span class="ar">فهمت هذه الصفحة</span></label><div class="pn"><a class="btn g" href="#${pr[0]}">← <span class="en">Back</span><span class="ar">السابق</span></a>${nx?`<a class="btn" href="#${nx[0]}"><span class="en">Next</span><span class="ar">التالي</span> →</a>`:''}</div></div>`)});
+const boxes=[...document.querySelectorAll('[data-s]')];
+const prog=()=>{const c=boxes.filter(b=>b.checked).length;$('pc').textContent=c;$('pm').style.width=c/12*100+'%';document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('done',!!S.done[a.dataset.p]))};
+boxes.forEach(b=>{b.checked=!!S.done[b.dataset.s];b.onchange=()=>{S.done[b.dataset.s]=b.checked;save();prog()}});prog();
+let cur='';const hooks={};
+const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';if(h===cur)return;cur=h;
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
+ document.querySelectorAll('.side a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('jump').value=h;window.scrollTo(0,0);if(hooks[h])hooks[h]()};
+addEventListener('hashchange',go);
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const i=ids.indexOf(cur);if(e.key==='ArrowRight'&&i<ids.length-1)location.hash=ids[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=ids[i-1]});
+
+/* 1 basics */
+$('bConv').onclick=()=>{$('bFlow').classList.remove('rev');$('bTxt').textContent='Conventional current: + → −';press([$('bConv'),$('bElec')],$('bConv'))};
+$('bElec').onclick=()=>{$('bFlow').classList.add('rev');$('bTxt').textContent='Electrons: − → + (opposite way)';press([$('bConv'),$('bElec')],$('bElec'))};
+const PX=[['T',12],['G',9],['M',6],['k',3],['',0],['m',-3],['µ',-6],['n',-9],['p',-12]];
+$('pxP').innerHTML=PX.map(p=>`<option value="${p[1]}" ${p[0]==='k'?'selected':''}>${p[0]||'(none)'}  ×10^${p[1]}</option>`).join('');
+inp(['pxV','pxP'],()=>{const v=n($('pxV').value),e=+$('pxP').value;$('pxO').innerHTML=`${v} ${PX.find(p=>p[1]===e)[0]}Ω = <b>${fx(v*10**e,6)} Ω</b> = ${v}×10<sup>${e}</sup>`});
+const MU=[['Resistance · المقاومة','Ω'],['Capacitance · السعة','F'],['Inductance · المحاثة','H'],['Current · التيار','A'],['Voltage · الجهد','V'],['Charge · الشحنة','C'],['Power · القدرة','W'],['Frequency · التردد','Hz']];
+let mSel=null;
+const mDeal=()=>{mSel=null;$('mM').textContent='';
+ $('mL').innerHTML=shuf(MU).map(m=>`<button data-q="${m[1]}">${m[0]}</button>`).join('');
+ $('mR').innerHTML=shuf(MU).map(m=>`<button data-u="${m[1]}">${m[1]}</button>`).join('')};
+$('mL').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;mSel=b;$('mL').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('mR').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||!mSel)return;const ok=b.dataset.u===mSel.dataset.q;
+ if(ok){[b,mSel].forEach(x=>{x.classList.add('ok');x.disabled=true;x.removeAttribute('aria-pressed')});mSel=null;
+  const left=$('mR').querySelectorAll('button:not([disabled])').length;msg('mM',1,left?'✓ Correct! · صحيح':'⚡ All matched! · أحسنت، طابقت الكل');}
+ else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');msg('mM',0,'✗ Try again · حاول مجدداً')}score('m',ok)};
+$('mN').onclick=mDeal;mDeal();showSc('m');
+
+/* 2 ohm */
+inp(['oV','oR'],()=>{const v=+$('oV').value,r=+$('oR').value,i=v/r,p=v*i;
+ $('oVL').textContent=$('oVT').textContent=v+' V';$('oRL').textContent=r+' Ω';$('oRT').textContent='R = '+r+' Ω';$('oI').textContent=i.toFixed(2)+' A';$('oP').textContent=p.toFixed(1)+' W';
+ const g=Math.min(1,.1+p/60);$('oBulb').setAttribute('opacity',g.toFixed(2));$('oGlow').setAttribute('opacity',(g*.8).toFixed(2));$('oFl').style.setProperty('--sp',(1.6/Math.min(8,Math.max(.15,i))).toFixed(2)+'s')});
+inp(['cV','cI','cR'],()=>{const V=n($('cV').value),I=n($('cI').value),r=n($('cR').value);let o;
+ if(isFinite(V)&&isFinite(r)&&!isFinite(I))o=`I = ${V}/${r} = <b>${fx(V/r)} A</b> · P = ${fx(V*V/r)} W`;
+ else if(isFinite(V)&&isFinite(I)&&!isFinite(r))o=`R = ${V}/${I} = <b>${fx(V/I)} Ω</b> · P = ${fx(V*I)} W`;
+ else if(isFinite(I)&&isFinite(r)&&!isFinite(V))o=`V = ${I}×${r} = <b>${fx(I*r)} V</b> · P = ${fx(I*I*r)} W`;
+ else o='Leave exactly one box empty · اترك خانة واحدة فارغة';$('cO').innerHTML=o});
+let tg={};const tNew=()=>{tg={V:pick([6,9,12,18,24]),I:pick([.5,1,1.5,2,3])};$('tQ').innerHTML=`Battery <b>${tg.V} V</b>. Make the current <b>${tg.I} A</b>. · اجعل التيار ${tg.I} أمبير`;$('tM').textContent=''};
+$('tR').oninput=()=>$('tRL').textContent=$('tR').value+' Ω';
+$('tGo').onclick=()=>{const r=+$('tR').value,i=tg.V/r,ok=Math.abs(i-tg.I)/tg.I<.03;msg('tM',ok,ok?`⚡ ${fx(i)} A, spot on! R = V/I = ${tg.V}/${tg.I} = ${fx(tg.V/tg.I)} Ω`:`You got ${fx(i)} A. ${i>tg.I?'Too much current → raise R':'Too little → lower R'} · ${i>tg.I?'زد المقاومة':'قلل المقاومة'}`);score('t',ok);if(ok)setTimeout(tNew,1800)};
+$('tNew').onclick=tNew;tNew();showSc('t');
+
+/* 3 series */
+let spM='s';
+const spDraw=()=>{const E=n($('sE').value),r=[n($('s1').value),n($('s2').value),n($('s3').value)];
+ const Req=spM==='s'?r[0]+r[1]+r[2]:1/(1/r[0]+1/r[1]+1/r[2]),I=E/Req;let g=VS(50,100,E+'V');
+ if(spM==='s'){g+=L(50,83,50,30)+R(50,30,150,30)+R(150,30,250,30)+R(250,30,370,30)+L(370,30,370,170)+L(370,170,50,170)+L(50,170,50,117);
+  g+=T(110,18,'R₁ '+fx(r[0]),'fs')+T(200,18,'R₂ '+fx(r[1]),'fs')+T(310,18,'R₃ '+fx(r[2]),'fs');
+  g+=`<path d="M50 83V30H370V170H50V117" fill="none" class="se flow glow" stroke-width="3" style="--sp:${(1.4/Math.min(5,Math.max(.2,I))).toFixed(2)}s"/>`;
+  g+=r.map((x,i)=>T([100,200,310][i],60,fx(I*x,2)+' V','fi','middle',12)).join('')}
+ else{g+=L(50,83,50,30)+L(50,30,350,30)+L(50,170,350,170)+L(50,170,50,117);
+  [150,250,350].forEach((x,i)=>{g+=R(x,30,x,170)+T(x+14,96,'R'+'₁₂₃'[i],'fs','start')+T(x+14,114,fx(E/r[i],2)+' A','fi','start',12)+`<path d="M${x} 30V170" fill="none" class="se flow" stroke-width="3" style="--sp:${(1.4/Math.min(5,Math.max(.2,E/r[i]))).toFixed(2)}s"/>`});
+  g+=dot(150,30)+dot(250,30)+dot(150,170)+dot(250,170)}
+ $('spS').innerHTML=g;$('spT').innerHTML=`R<sub>eq</sub> = <b style="color:#ffd966">${fx(Req)} Ω</b> · I<sub>total</sub> = <b style="color:#ffd966">${fx(I)} A</b>`;
+ $('sO').innerHTML=spM==='s'?`Series: R<sub>eq</sub> = ${fx(Req)} Ω, same I = ${fx(I)} A<br>`+r.map((x,i)=>`V${i+1} = ${fx(I*x)} V`).join(' · '):`Parallel: R<sub>eq</sub> = ${fx(Req)} Ω, same V = ${fx(E)} V<br>`+r.map((x,i)=>`I${i+1} = ${fx(E/x)} A`).join(' · ')};
+$('spSer').onclick=()=>{spM='s';press([$('spSer'),$('spPar')],$('spSer'));spDraw()};$('spPar').onclick=()=>{spM='p';press([$('spSer'),$('spPar')],$('spPar'));spDraw()};
+inp(['sE','s1','s2','s3'],spDraw);
+const GR=[2,3,4,6,12,20];let gq={},gSel=[],gMode='s';
+const gNew=()=>{const a=pick(GR),b=pick(GR.filter(x=>x!==a)),m=pick(['s','p']);gq={t:m==='s'?a+b:a*b/(a+b)};gSel=[];
+ $('gQ').innerHTML=`Target · المطلوب: <b style="color:var(--spark);font-size:24px">${fx(gq.t,2)} Ω</b>`;$('gC').innerHTML=GR.map((x,i)=>`<button data-i="${i}" aria-pressed="false">${x} Ω</button>`).join('');$('gM').textContent=''};
+$('gC').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(gSel.includes(i))gSel=gSel.filter(x=>x!==i);else{gSel.push(i);if(gSel.length>2)gSel.shift()}$('gC').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',gSel.includes(+x.dataset.i)))};
+$('gSer').onclick=()=>{gMode='s';press([$('gSer'),$('gPar')],$('gSer'))};$('gPar').onclick=()=>{gMode='p';press([$('gSer'),$('gPar')],$('gPar'))};
+$('gGo').onclick=()=>{if(gSel.length<2){msg('gM',0,'Pick two resistors · اختر مقاومتين');return}const[a,b]=gSel.map(i=>GR[i]),v=gMode==='s'?a+b:a*b/(a+b),ok=Math.abs(v-gq.t)<.01;
+ msg('gM',ok,ok?`⚡ ${a} ${gMode==='s'?'+':'∥'} ${b} = ${fx(v,2)} Ω. Nailed it!`:`${a} ${gMode==='s'?'+':'∥'} ${b} = ${fx(v,2)} Ω. Not quite · ليس تماماً`);score('g',ok);if(ok)setTimeout(gNew,1800)};
+$('gNew').onclick=gNew;gNew();showSc('g');
+
+/* 4 dividers */
+const dv=()=>{const E=n($('dE').value),a=n($('d1').value),b=n($('d2').value),v1=E*a/(a+b),v2=E*b/(a+b);
+ $('dO').innerHTML=`V₁ = <b>${fx(v1)} V</b> · V₂ = <b>${fx(v2)} V</b>`;
+ $('dvBar').innerHTML=`<div style="width:${a/(a+b)*100}%;background:#58beff;color:#0a0e13;display:grid;place-items:center;transition:width .3s">V₁ ${fx(v1,2)}V</div><div style="width:${b/(a+b)*100}%;background:#ffd966;color:#0a0e13;display:grid;place-items:center;transition:width .3s">V₂ ${fx(v2,2)}V</div>`};
+const cdv=()=>{const I=n($('qI').value),a=n($('q1').value),b=n($('q2').value),i1=I*b/(a+b),i2=I*a/(a+b);
+ $('qO').innerHTML=`I₁ = <b>${fx(i1)} A</b> · I₂ = <b>${fx(i2)} A</b> · ${fx(i1)} + ${fx(i2)} = ${fx(I)} ✓`;
+ const w1=2+14*i1/I,w2=2+14*i2/I;
+ $('cdS').innerHTML=`<path d="M10 65H120" class="se" stroke-width="16" fill="none" opacity=".9"/><path d="M120 65C160 65 160 25 200 25H410" class="se" stroke-width="${w1}" fill="none"/><path d="M120 65C160 65 160 105 200 105H410" stroke="#ffd966" stroke-width="${w2}" fill="none"/>`+T(60,52,'I = '+fx(I)+' A','fi')+T(300,15,'R₁ = '+fx(a)+' Ω → '+fx(i1,2)+' A','fi')+T(300,128,'R₂ = '+fx(b)+' Ω → '+fx(i2,2)+' A','fi')};
+inp(['dE','d1','d2'],dv);inp(['qI','q1','q2'],cdv);
+let wq={};const wNew=()=>{const a=pick([2,4,6,10,15,20]),b=pick([2,4,6,10,15,20]),k=pick(['vs','cp']);wq={a,b,k};
+ $('wQ').innerHTML=k==='vs'?`R₁ = ${a} Ω and R₂ = ${b} Ω in <b>series</b>. Which gets more <b>voltage</b>? · أيهما يأخذ جهداً أكبر؟`:`R₁ = ${a} Ω and R₂ = ${b} Ω in <b>parallel</b>. Which carries more <b>current</b>? · أيهما يمر به تيار أكبر؟`;$('wM').textContent=''};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const{a,b:bb,k}=wq,ans=a===bb?0:(k==='vs'?(a>bb?1:2):(a<bb?1:2)),ok=+b.dataset.w===ans;
+ msg('wM',ok,(ok?'⚡ Right! ':'✗ ')+(k==='vs'?'In series, bigger R → bigger voltage. · في التوالي المقاومة الأكبر تأخذ جهداً أكبر':'In parallel, smaller R → more current. · في التوازي المقاومة الأصغر يمر بها تيار أكبر'));score('w',ok);if(ok)setTimeout(wNew,1600)});
+wNew();showSc('w');
+
+/* 5 kirchhoff */
+inp(['kv'],()=>{const v1=+$('kv').value,v2=12-v1;$('kvL').textContent=v1+' V';$('kvB').innerHTML=`<div style="width:${v1/12*100}%;background:var(--e);color:#fff;display:grid;place-items:center">${v1||''}${v1?' V':''}</div><div style="width:${v2/12*100}%;background:var(--spark);color:#0a0e13;display:grid;place-items:center">V₂ = ${v2} V</div>`});
+let kq={};const kNew=()=>{const ins=[rnd(2,9),rnd(1,8)],nIn=rnd(1,2),i=ins.slice(0,nIn+0),known=rnd(1,Math.max(1,i.reduce((a,b)=>a+b,0)-1));kq={ins:i,out:[known],ans:i.reduce((a,b)=>a+b,0)-known};
+ const arms=[];i.forEach((v,j)=>arms.push({a:[200,140][j]||200,v,in:1}));
+ const cx=210,cy=110,all=[...i.map(v=>({v,in:1})),{v:known,in:0},{v:'?',in:0}],ang=all.map((_,j)=>-Math.PI/2+j*2*Math.PI/all.length+.4);
+ let g=`<circle cx="${cx}" cy="${cy}" r="10" fill="#58beff" class="glow"/>`;
+ all.forEach((o,j)=>{const ex=cx+Math.cos(ang[j])*150,ey=cy+Math.sin(ang[j])*85,mx=cx+Math.cos(ang[j])*55,my=cy+Math.sin(ang[j])*32,col=o.in?'#58beff':'#ffd966';
+  const [tx,ty,hx,hy]=o.in?[ex,ey,mx,my]:[mx,my,ex,ey],an=Math.atan2(hy-ty,hx-tx);
+  g+=`<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="#2a3a4c" stroke-width="4"/><line x1="${tx}" y1="${ty}" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="4"/><path d="M${hx} ${hy}l${(-12*Math.cos(an-.45)).toFixed(1)} ${(-12*Math.sin(an-.45)).toFixed(1)}M${hx} ${hy}l${(-12*Math.cos(an+.45)).toFixed(1)} ${(-12*Math.sin(an+.45)).toFixed(1)}" stroke="${col}" stroke-width="4"/>`;
+  g+=`<text x="${ex+Math.cos(ang[j])*8}" y="${ey+Math.sin(ang[j])*8+5}" fill="${col}" font-size="17" font-weight="800" text-anchor="${Math.cos(ang[j])>.2?'start':Math.cos(ang[j])<-.2?'end':'middle'}">${o.v}${o.v==='?'?'':' A'} ${o.in?'in':'out'}</text>`});
+ $('kSvg').innerHTML=g;$('kA').value='';$('kM').textContent=''};
+$('kGo').onclick=()=>{const v=n($('kA').value),ok=Math.abs(v-kq.ans)<1e-6;msg('kM',ok,ok?`⚡ In ${kq.ins.join(' + ')} = out ${kq.out[0]} + ${kq.ans}. Balanced!`:`✗ Add what goes in, subtract what goes out · اجمع الداخل واطرح الخارج`);score('k',ok);if(ok)setTimeout(kNew,1800)};
+$('kA').onkeydown=e=>{if(e.key==='Enter')$('kGo').click()};$('kNew').onclick=kNew;kNew();showSc('k');
+
+/* 6 transform */
+inp(['tE','tRr'],()=>{const E=n($('tE').value),r=n($('tRr').value),I=E/r;
+ let g=VS(40,90,'')+L(40,73,40,30)+R(40,30,150,30,'R = '+fx(r)+' Ω')+L(150,30,170,30)+L(40,107,40,150)+L(40,150,170,150)+dot(170,30)+dot(170,150)+T(40,180,'E = '+fx(E)+' V','fs');
+ g+=T(210,96,'⇄','fe','middle',34,800);
+ g+=L(250,30,400,30)+L(250,150,400,150)+L(290,30,290,73)+IS(290,90,'')+L(290,107,290,150)+R(360,30,360,150,'')+T(374,95,fx(r)+' Ω','fs','start')+dot(400,30)+dot(400,150)+T(290,180,'I = '+fx(I)+' A','fs');
+ $('stS').innerHTML=g});
+let yStar=true;
+const yDraw=()=>{const ab=n($('yA').value),bc=n($('yB').value),ca=n($('yC').value),s=ab+bc+ca,Ra=ab*ca/s,Rb=ab*bc/s,Rc=bc*ca/s;
+ const A=[210,22],B=[60,200],C=[360,200],O=[210,141];
+ let g=R(A[0],A[1],B[0],B[1])+R(B[0],B[1],C[0],C[1])+R(C[0],C[1],A[0],A[1]);
+ g+=T(110,100,'Rab '+fx(ab),'fi','end')+T(210,224,'Rbc '+fx(bc),'fi')+T(310,100,'Rca '+fx(ca),'fi','start');
+ if(yStar){g+=R(O[0],O[1],A[0],A[1],'','se')+R(O[0],O[1],B[0],B[1],'','se')+R(O[0],O[1],C[0],C[1],'','se')+dot(O[0],O[1]);
+  g+=T(222,88,'Ra '+fx(Ra,2),'fs','start',14,800)+T(122,178,'Rb '+fx(Rb,2),'fs','middle',14,800)+T(298,178,'Rc '+fx(Rc,2),'fs','middle',14,800)}
+ g+=[A,B,C].map((p,i)=>dot(p[0],p[1])+T(p[0]+(i===1?-12:i===2?12:0),p[1]+(i?4:-6),'abc'[i],'fe',i===1?'end':i===2?'start':'middle',15,800)).join('');
+ $('ySvg').innerHTML=g};
+$('yT').onclick=()=>{yStar=!yStar;$('yT').setAttribute('aria-pressed',yStar);yDraw()};inp(['yA','yB','yC'],yDraw);
+
+/* 7 superposition */
+let suM=2;
+const suDraw=()=>{let g='';const vOff=suM===1,iOff=suM===0;
+ g+=L(40,180,380,180)+L(40,40,90,40)+R(90,40,190,40,'2 Ω')+L(190,40,330,40)+R(200,40,200,180,'')+T(214,115,'2 Ω','fs','start')+dot(200,40)+T(200,28,'A','fe','middle',15,800);
+ if(vOff)g+=L(40,40,40,180,'se',3)+T(28,115,'short','fe','end',12,700);else g+=L(40,40,40,93)+VS(40,110,'10V')+L(40,127,40,180);
+ g+=`<g opacity="${iOff?.25:1}">`+L(330,40,330,93)+IS(330,110,'2 A')+L(330,127,330,180)+`</g>`;if(iOff)g+=L(310,100,350,120,'ss',3)+T(352,150,'open','fs','start',12,700);
+ const V=[5,2,7][suM];g+=`<rect x="140" y="62" width="40" height="26" rx="6" fill="#58beff"/>`+T(160,80,V+' V','','middle',14,800).replace('class=""','fill="#0a0e13"');
+ $('suS').innerHTML=g;$('suT').innerHTML=['① 10 V alone → V<sub>A</sub> = <b>5 V</b> (2 A source opened · مفتوح)','② 2 A alone → V<sub>A</sub> = <b>2 V</b> (10 V source shorted · قصر)','③ Total → V<sub>A</sub> = 5 + 2 = <b style="color:#ffd966">7 V</b>'][suM];
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===suM))};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{suM=+b.dataset.m;suDraw()});suDraw();
+let soq;const SO=[['an ideal voltage source','s'],['an ideal current source','o'],['a battery with no internal resistance','s'],['a 3 A current source','o'],['a 12 V supply','s'],['a constant-current generator','o']];
+const soNew=()=>{soq=pick(SO);$('soQ').innerHTML=`To turn off <b>${soq[0]}</b>, replace it with…`;$('soM').textContent=''};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const ok=b.dataset.a===soq[1];msg('soM',ok,(ok?'⚡ Yes! ':'✗ ')+(soq[1]==='s'?'Voltage source → short (0 V across it).':'Current source → open (0 A through it).'));score('so',ok);if(ok)setTimeout(soNew,1400)});
+soNew();showSc('so');
+
+/* 8 thevenin */
+const thDraw=()=>{const V=n($('hV').value),r=n($('hR').value);
+ let g=`<rect x="20" y="30" width="120" height="110" rx="10" fill="#111821" stroke="#2a3a4c" stroke-width="2"/>`;
+ for(let i=0;i<6;i++)g+=zz(35+(i%2)*55,48+Math.floor(i/2)*32,80+(i%2)*55,48+Math.floor(i/2)*32,'sm');
+ g+=T(80,160,'any circuit','fm')+L(140,55,160,55)+L(140,115,160,115)+dot(160,55)+dot(160,115);
+ g+=`<path d="M178 85h40" stroke="#58beff" stroke-width="3" class="glow"/><path d="M210 77l10 8-10 8" fill="none" stroke="#58beff" stroke-width="3"/>`;
+ g+=L(260,30,260,68)+VS(260,85,'')+L(260,102,260,140)+R(260,30,360,30,'R<tspan>th</tspan>')+L(360,30,390,30)+L(260,140,390,140)+dot(390,30)+dot(390,140);
+ g+=T(236,90,fx(V)+'V','fs','end',14,800)+T(310,58,fx(r)+' Ω','fs','middle',14,800)+T(320,165,'Thevenin equivalent','fm');
+ $('thS').innerHTML=g;$('hO').innerHTML=`I<sub>N</sub> = V<sub>th</sub>/R<sub>th</sub> = <b>${fx(V/r)} A</b><br>Best load R<sub>L</sub> = <b>${fx(r)} Ω</b> → P<sub>max</sub> = <b>${fx(V*V/(4*r))} W</b>`};
+inp(['hV','hR'],thDraw);
+let mp={},seen=new Set();
+const mpNew=()=>{mp={V:pick([6,8,10,12,20]),R:pick([1,2,3,4,5,6,8])};seen=new Set();$('mpR').value=pick([0.5,15,20]);$('mpM').innerHTML=`New circuit: V<sub>th</sub> = ${mp.V} V, R<sub>th</sub> = hidden 🔒`;mpUp()};
+const mpUp=()=>{const x=+$('mpR').value,P=r=>mp.V*mp.V*r/((mp.R+r)**2),pm=mp.V*mp.V/(4*mp.R);seen.add(x);$('mpL').textContent=x;$('mpP').textContent=fx(P(x))+' W';
+ let h='';for(let r=.5;r<=20.01;r+=.5){const s=seen.has(+r.toFixed(1));h+=`<div style="flex:1;height:${s?Math.max(3,P(r)/pm*100):3}%;background:${Math.abs(r-x)<.01?'var(--spark)':s?'var(--e)':'var(--line)'};border-radius:2px 2px 0 0;transition:height .2s"></div>`}$('mpB').innerHTML=h};
+$('mpR').oninput=mpUp;
+$('mpGo').onclick=()=>{const x=+$('mpR').value,ok=x===mp.R;msg('mpM',ok,ok?`⚡ Max power! R<sub>L</sub> = R<sub>th</sub> = ${mp.R} Ω, P = ${fx(mp.V**2/(4*mp.R))} W`:`✗ Not the peak yet. Keep sliding and watch the bars · ليست القمة بعد`);score('mp',ok)};
+$('mpNew').onclick=mpNew;mpNew();showSc('mp');
+
+/* 9 ac */
+let acT=0,acRaf=0,acLast=0;
+const acDraw=()=>{const V=+$('acV').value,f=+$('acF').value,ph=+$('acP').value*Math.PI/180,A=V/400*62,cx=70,cy=88;
+ $('acVL').textContent=V+' V';$('acFL').textContent=f+' Hz';$('acPL').textContent=$('acP').value+'°';
+ const th=acT+ph,px=cx+A*Math.cos(th),py=cy-A*Math.sin(th),k=2*Math.PI/130*(f/50);let d='';
+ for(let x=150;x<=410;x+=3){const y=cy-A*Math.sin(th-(x-150)*k);d+=(x===150?'M':'L')+x+','+y.toFixed(1)}
+ $('acS').innerHTML=`<circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="#2a3a4c" stroke-width="2" stroke-dasharray="3 4"/><line x1="0" y1="${cy}" x2="420" y2="${cy}" stroke="#2a3a4c"/><line x1="150" y1="${cy-A/Math.SQRT2}" x2="420" y2="${cy-A/Math.SQRT2}" stroke="#58beff" stroke-dasharray="6 5" opacity=".7"/><text x="414" y="${cy-A/Math.SQRT2-5}" fill="#58beff" font-size="11" text-anchor="end">rms</text><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#ffd966" stroke-width="4" class="glow"/><circle cx="${px}" cy="${py}" r="5" fill="#ffd966"/><line x1="${px}" y1="${py}" x2="150" y2="${py}" stroke="#ffd966" stroke-dasharray="3 3" opacity=".6"/><path d="${d}" fill="none" stroke="#58beff" stroke-width="3" class="glow"/><text x="${cx}" y="172" fill="#8fa0b2" font-size="12" text-anchor="middle">phasor · الطور</text>`;
+ $('acO').innerHTML=`T = <b>${fx(1000/f)} ms</b> · ω = ${fx(2*Math.PI*f,1)} rad/s · V<sub>rms</sub> = <b style="color:#ffd966">${fx(V/Math.SQRT2,1)} V</b> · V<sub>p-p</sub> = ${2*V} V`};
+const acLoop=ts=>{if(cur!=='ac'){acRaf=0;return}const dt=acLast?Math.min(.05,(ts-acLast)/1000):0;acLast=ts;acT+=dt*2*Math.PI*(+$('acF').value/50)*.6;acDraw();acRaf=requestAnimationFrame(acLoop)};
+['acV','acF','acP'].forEach(id=>$(id).addEventListener('input',acDraw));acDraw();
+hooks.ac=()=>{if(!RM&&!acRaf){acLast=0;acRaf=requestAnimationFrame(acLoop)}};
+let rw;const rwNew=()=>{const cyc=pick([1,2,3,4]),Vm=pick([50,100,150,200]),ask=pick(['f','vm','rms']);rw={cyc,Vm,ask};
+ let d='';for(let x=20;x<=400;x+=2){const y=75-55*Math.sin((x-20)/380*cyc*2*Math.PI);d+=(x===20?'M':'L')+x+','+y.toFixed(1)}
+ $('rwSvg').innerHTML=`<line x1="20" y1="75" x2="400" y2="75" stroke="#2a3a4c"/><line x1="20" y1="10" x2="20" y2="140" stroke="#2a3a4c"/><line x1="400" y1="10" x2="400" y2="140" stroke="#2a3a4c" stroke-dasharray="4 4"/><text x="16" y="24" fill="#ffd966" font-size="12" text-anchor="end">${Vm}</text><text x="400" y="146" fill="#8fa0b2" font-size="12" text-anchor="end">1 s</text><text x="24" y="146" fill="#8fa0b2" font-size="12">0</text><path d="${d}" fill="none" stroke="#58beff" stroke-width="3" class="glow"/>`;
+ const fo=[cyc,...shuf([...new Set([cyc*2,cyc+1,cyc+2,cyc-1,cyc+3])].filter(v=>v>=1&&v!==cyc)).slice(0,3)];const opts=ask==='f'?shuf(fo).map(v=>[v+' Hz',v===cyc]):ask==='vm'?shuf([Vm,Vm*2,Vm/2,Vm+25]).map(v=>[v+' V',v===Vm]):shuf([Vm/Math.SQRT2,Vm,Vm*Math.SQRT2,Vm/2]).map(v=>[fx(v,1)+' V',v===Vm/Math.SQRT2]);
+ rw.opts=opts;$('rwQ').innerHTML=ask==='f'?'The window is 1 second long. What is the frequency? · ما التردد؟':ask==='vm'?'What is the peak value V<sub>m</sub>? · ما القيمة العظمى؟':'What is the rms value? · ما القيمة الفعالة؟';
+ $('rwC').innerHTML=opts.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('');$('rwM').textContent=''};
+$('rwC').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=rw.opts[+b.dataset.i][1];
+ msg('rwM',ok,(ok?'⚡ Correct! ':'✗ ')+(rw.ask==='f'?`Count the full cycles in 1 s: ${rw.cyc} → ${rw.cyc} Hz`:rw.ask==='vm'?`The top of the wave = ${rw.Vm} V`:`V<sub>rms</sub> = ${rw.Vm}/√2 ≈ ${fx(rw.Vm/Math.SQRT2,1)} V`));score('rw',ok);if(ok)setTimeout(rwNew,1800)};
+rwNew();showSc('rw');
+
+/* 10 rlc */
+let rpK='R';const rpDraw=()=>{const sh={R:0,L:-Math.PI/2,C:Math.PI/2}[rpK];let dv='',di='';
+ for(let x=20;x<=400;x+=3){const t=(x-20)/380*4*Math.PI;dv+=(x===20?'M':'L')+x+','+(80-55*Math.sin(t)).toFixed(1);di+=(x===20?'M':'L')+x+','+(80-32*Math.sin(t+sh)).toFixed(1)}
+ $('rpS').innerHTML=`<line x1="20" y1="80" x2="400" y2="80" stroke="#2a3a4c"/><path d="${dv}" fill="none" stroke="#58beff" stroke-width="3" class="glow"/><path d="${di}" fill="none" stroke="#ffd966" stroke-width="3"/><text x="24" y="20" fill="#58beff" font-size="13" font-weight="700">v voltage · الجهد</text><text x="24" y="160" fill="#ffd966" font-size="13" font-weight="700">i current · التيار</text>`;
+ $('rpT').innerHTML={R:'Resistor: current and voltage peak together (in phase) · متطابقان',L:'Coil: current peaks 90° <b>after</b> voltage (lags) · التيار متأخر',C:'Capacitor: current peaks 90° <b>before</b> voltage (leads) · التيار متقدم'}[rpK];
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===rpK))};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{rpK=b.dataset.k;rpDraw()});rpDraw();
+inp(['zU','zR','zL','zC'],()=>{const U=n($('zU').value),r=n($('zR').value),xl=n($('zL').value),xc=n($('zC').value),X=xl-xc,Z=Math.hypot(r,X),I=U/Z,ph=Math.atan2(X,r)*180/Math.PI;
+ const k=Math.min(200/Math.max(r,1e-9),140/Math.max(Math.abs(X),1e-9),12),x0=40,y0=X>=0?165:25,w=r*k,h=-X*k;
+ $('zS').innerHTML=L(x0,y0,x0+w,y0,'si',4)+L(x0+w,y0,x0+w,y0+h,'se',4)+L(x0,y0,x0+w,y0+h,'ss',5)+T(x0+w/2,y0+(X>=0?20:-8),'R = '+fx(r))+T(Math.min(x0+w+6,250),y0+h/2,'X = '+fx(X),'fe','start')+T(x0+w/2-12,y0+h/2-6,'Z = '+fx(Z),'fi','end',13,800)+T(x0+28,y0+(X>=0?-6:16),'φ','fi','start');
+ $('zO').innerHTML=`Z = <b>${fx(Z)} Ω</b> · I = <b>${fx(I)} A</b> · cos φ = <b>${fx(r/Z)}</b> · φ = ${fx(ph,2)}°<br>U<sub>R</sub> = ${fx(I*r)} V · U<sub>L</sub> = ${fx(I*xl)} V · U<sub>C</sub> = ${fx(I*xc)} V<br>${X>0?'Inductive, current lags · حثّية':X<0?'Capacitive, current leads · سعوية':'Resonance · رنين'}`});
+let icq;const icNew=()=>{const xl=rnd(2,15),xc=Math.random()<.18?xl:rnd(2,15),par=Math.random()<.3;icq={xl,xc,par};
+ $('icQ').innerHTML=par?`<b>Parallel</b>: I<sub>L</sub> = ${xl} A, I<sub>C</sub> = ${xc} A. Type? · توازي`:`<b>Series</b>: X<sub>L</sub> = ${xl} Ω, X<sub>C</sub> = ${xc} Ω. Type? · توالي`;$('icM').textContent=''};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const{xl,xc,par}=icq,ans=xl===xc?'R':xl>xc?'L':'C',ok=b.dataset.t===ans;
+ msg('icM',ok,(ok?'⚡ Right! ':'✗ ')+(ans==='R'?'Equal → resonance, acts like pure R.':ans==='L'?(par?'I<sub>L</sub> bigger → inductive.':'X<sub>L</sub> bigger → inductive.'):(par?'I<sub>C</sub> bigger → capacitive.':'X<sub>C</sub> bigger → capacitive.')));score('ic',ok);if(ok)setTimeout(icNew,1500)});
+icNew();showSc('ic');
+
+/* 11 flashcards */
+const FC=[['Ohm · أوم','V = I R'],['Power · القدرة','P = VI = I²R = V²/R'],['Series · توالي','R = R₁ + R₂ + …'],['Parallel · توازي','1/R = 1/R₁ + 1/R₂ + …'],['Two in parallel','R₁R₂ / (R₁+R₂)'],['Voltage divider · مقسّم الجهد','Vₓ = E·Rₓ / R_T'],['Current divider · مقسّم التيار','I₁ = I·R₂ / (R₁+R₂)'],['KCL','Σ I_in = Σ I_out'],['KVL','Σ V around loop = 0'],['Source transform','I = E/R · E = I·R'],['Δ → Y','R_a = R_ab·R_ca / ΣR'],['Thevenin load','I_L = V_th / (R_th + R_L)'],['Norton','I_N = V_th / R_th'],['Max power · أقصى قدرة','R_L = R_th, P = V_th²/4R_th'],['Frequency · التردد','f = 1/T, ω = 2πf'],['rms · الفعالة','V_rms = V_m/√2 ≈ 0.707 V_m'],['Coil reactance','X_L = 2πfL'],['Capacitor reactance','X_C = 1/(2πfC)'],['Impedance · الممانعة','Z = √(R² + (X_L−X_C)²)'],['Power factor · معامل القدرة','cos φ = R / Z']];
+let fcO=FC.map((_,i)=>i);const fcDraw=()=>{$('fcs').innerHTML=fcO.map(i=>`<button data-i="${i}" aria-pressed="false"><b>${FC[i][0]}</b><span>?</span></button>`).join('')};
+$('fcs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on'),i=+b.dataset.i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?FC[i][1]:'?'};
+$('fShuf').onclick=()=>{fcO=shuf(fcO);fcDraw()};$('fAll').onclick=()=>{const all=[...$('fcs').children],on=!all.every(b=>b.classList.contains('on'));all.forEach(b=>{b.classList.toggle('on',on);b.querySelector('span').textContent=on?FC[+b.dataset.i][1]:'?'})};fcDraw();
+
+/* 12 quiz */
+const Q=[['12 Ω, 12 Ω and 6 Ω in parallel. R<sub>eq</sub>? · ثلاث مقاومات على التوازي',['30 Ω','3 Ω','6 Ω','4 Ω'],1,'1/12 + 1/12 + 1/6 = 4/12 → 3 Ω. Smaller than the smallest ✓'],
+['12 V across 2 kΩ and 4 kΩ in series. Voltage on the 4 kΩ? · الجهد على 4 كيلو أوم',['4 V','6 V','8 V','12 V'],2,'12 × 4/6 = 8 V'],
+['A 1150 W heater on 230 V. Current? · التيار',['5 A','0.2 A','46 A','10 A'],0,'I = P/V = 1150/230 = 5 A'],
+['5 A enters a node; 2 A and I leave. I? · قانون التيار',['7 A','3 A','2.5 A','10 A'],1,'5 = 2 + I → 3 A'],
+['In superposition, a voltage source you turn off becomes… · مصدر الجهد يصبح',['Open circuit','Short circuit','1 Ω','Unchanged'],1,'Voltage → short, current → open'],
+['V<sub>th</sub> = 10 V, R<sub>th</sub> = 5 Ω. Which R<sub>L</sub> gets max power? · أقصى قدرة',['1 Ω','5 Ω','10 Ω','∞'],1,'R<sub>L</sub> = R<sub>th</sub> = 5 Ω → P = 100/20 = 5 W'],
+['A delta of three 30 Ω becomes a star of… · تحويل دلتا',['90 Ω','10 Ω','15 Ω','30 Ω'],1,'Equal: R<sub>Y</sub> = 30/3 = 10 Ω'],
+['60 Hz. Period? · الزمن الدوري',['60 s','16.7 ms','6 ms','0.6 s'],1,'T = 1/60 ≈ 16.7 ms'],
+['V<sub>m</sub> = 100 V. rms? · القيمة الفعالة',['141 V','70.7 V','50 V','200 V'],1,'100/√2 ≈ 70.7 V'],
+['Series RLC: R = 3, X<sub>L</sub> = 8, X<sub>C</sub> = 4 (Ω). Z and type?',['5 Ω inductive','15 Ω inductive','5 Ω capacitive','7 Ω capacitive'],0,'√(9 + 16) = 5 Ω; X<sub>L</sub> > X<sub>C</sub> → inductive, cos φ = 0.6'],
+['In a pure capacitor the current… · في المتسعة التيار',['Lags 90°','Leads 90°','Is in phase','Is zero'],1,'ICE: I before E'],
+['V<sub>th</sub> = 6 V, R<sub>th</sub> = 13.2 Ω. I<sub>N</sub>? · تيار نورتن',['0.45 A','79 A','2.2 A','6 A'],0,'6/13.2 ≈ 0.45 A']];
+S.q=S.q||{};
+const qDraw=()=>{$('qt').textContent=Q.length;$('qsc').textContent=Object.values(S.q).filter(x=>x.first).length;
+ $('qs').innerHTML=Q.map((q,i)=>{const s=S.q[i];return`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${s&&s.tried.includes(j)?(j===q[2]?'ok':'no'):''}">${o}</button>`).join('')}</div>${s&&s.tried.includes(q[2])?`<div class="why">⚡ ${q[3]}</div>`:''}</div>`}).join('')};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o,s=S.q[i]||(S.q[i]={tried:[],first:false});
+ if(s.tried.includes(Q[i][2])||s.tried.includes(j))return;if(!s.tried.length&&j===Q[i][2])s.first=true;s.tried.push(j);save();qDraw()};
+$('qr').onclick=()=>{S.q={};save();qDraw()};qDraw();
+
+go();
+}
+</script>
+</body>
+</html>
