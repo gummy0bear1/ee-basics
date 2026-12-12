@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="both">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0e13">
+<meta name="theme-color" content="#0f1115">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Electrical Engineering Basics</title>
-<meta name="claude:search" content="An interactive bilingual (English and Arabic) study site for first-year electrical engineering, with one page per topic and a menu to move between them. Each page has animated circuit diagrams, calculators and a small learning game, plus flashcards, a quiz, lesson checks with shareable scores, XP levels and streaks, a daily challenge, a timed mock exam, a mistake notebook and a circuit sandbox for building circuits. Dark graphite with soft electric-blue glow and circuit-trace patterns, like a lab bench at night.">
+<title>Study Guide</title>
+<meta name="claude:search" content="A minimalist study guide site for first-year university subjects, starting with Electrical Engineering, in English or Arabic. Students pick a subject, then a topic, and learn with interactive circuit diagrams, calculators, worked problems, lesson checks, a mock exam and a circuit sandbox. Includes accounts with profile photos, friends, streaks and leaderboards. Calm dark design with a faint circuit pattern.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:light-dark(#f2f5f9,#0a0e13);--ink:light-dark(#0e1620,#e6edf5);--mute:light-dark(#55616e,#8fa0b2);--card:light-dark(#fff,#111821);--line:light-dark(#d6dfe8,#1e2a37);--e:light-dark(#0a66f0,#58beff);--soft:light-dark(#e3eeff,#0f2236);--spark:light-dark(#a86e00,#ffd966);--ok:light-dark(#0b7a43,#4fd68a);--bad:light-dark(#c4001d,#ff6b7d)}
-:root[data-theme]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0f1115;--ink:#e7e9ee;--mute:#9aa3ae;--card:#161a20;--line:#262c35;--e:#7cb4ff;--soft:#1a212c;--spark:#e8c872;--ok:#6fcf97;--bad:#f08a8a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2358beff' stroke-opacity='.09' stroke-width='1.5'%3E%3Cpath d='M0 40h50l20 20h40l20-20h30M40 160v-40l20-20v-30M120 0v30l-20 20M0 120h30l20 20h60'/%3E%3Ccircle cx='70' cy='60' r='3'/%3E%3Ccircle cx='60' cy='100' r='3'/%3E%3Ccircle cx='100' cy='50' r='3'/%3E%3C/svg%3E");color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-.ar{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;direction:rtl;text-align:right;color:var(--mute)}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' fill='none' stroke='%237cb4ff' stroke-opacity='.045' stroke-width='1.2'%3E%3Cpath d='M0 50h60l25 25h50l25-25h40M50 200v-50l25-25v-40M150 0v40l-25 25M0 150h40l25 25h75'/%3E%3Ccircle cx='85' cy='75' r='3'/%3E%3Ccircle cx='75' cy='125' r='3'/%3E%3Ccircle cx='125' cy='65' r='3'/%3E%3C/svg%3E");color:var(--ink);font:17px/1.7 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.ar,.ba{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}.ar{direction:rtl;text-align:right;color:var(--mute)}
 [data-lang=en] .ar,[data-lang=ar] .en{display:none!important}[data-lang=ar] .ar{color:inherit}
-h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.08;margin:0 0 .35em}h3{font-size:19px;margin-top:1.3em}
-input,select,button{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+[data-lang=en] .bs,[data-lang=en] .ba,[data-lang=ar] .be,[data-lang=ar] .bs{display:none}.ba{color:var(--mute)}[data-lang=ar] .ba{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.25;margin:0 0 .4em;letter-spacing:-.01em}h1{font-size:30px}h3{font-size:18px;margin-top:1.6em}
+a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{outline:2px solid var(--e);outline-offset:2px}
 .si{stroke:var(--ink)}.se{stroke:var(--e)}.ss{stroke:var(--spark)}.sm{stroke:var(--line)}.fi{fill:var(--ink)}.fe{fill:var(--e)}.fs{fill:var(--spark)}.fm{fill:var(--mute)}.fc{fill:var(--card)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -25,41 +25,38 @@ input,select,button{font:inherit;font-size:16px}button{cursor:pointer}:focus-vis
 <body>
 
 <style>
-.top{background:#0a0e13 radial-gradient(600px 160px at 18% 0,#123a5c,transparent);color:#e6edf5;border-bottom:1px solid #1e2a37;position:sticky;top:0;z-index:20}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:10px 18px}
-.brand{font-weight:800;font-stretch:115%;display:flex;gap:10px;align-items:center;color:#e6edf5;text-decoration:none}
-.brand svg{filter:drop-shadow(0 0 6px #58beff)}
-.seg{display:flex;border:1px solid #2b3b4d;border-radius:999px;overflow:hidden}
-.seg button{background:none;border:0;padding:6px 14px;min-height:44px;color:#b9c6d4;font-weight:600}
-.seg button[aria-pressed=true]{background:#58beff;color:#0a0e13}
-@media(max-width:900px){.top{position:static}}
-.hx{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.xpc{display:grid;font-size:12px;color:#b9c6d4;min-width:150px}.xpc .xpLv{color:#ffd966;font-weight:800;font-size:13px}.xpc i{display:block;height:5px;background:#1e2a37;border-radius:4px;overflow:hidden;margin-top:3px}.xpc b{display:block;height:100%;width:0;background:#ffd966;box-shadow:0 0 8px #ffd966;transition:width .5s}
-.lsn{background:#132233;color:#e6edf5;border:1px solid #2b3b4d;border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:#0a0e13;color:#ffd966;border:1px solid #ffd966;border-radius:999px;padding:10px 20px;font-weight:800;z-index:50;transition:.3s;box-shadow:0 0 22px #ffd96655;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+.top{background:rgba(15,17,21,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.bar{display:flex;gap:8px;align-items:center;max-width:960px;margin:0 auto;padding:8px 16px}
+.brand{display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-weight:700;flex:none;min-height:44px}
+.crumbs{display:flex;gap:4px;align-items:center;flex:1;overflow:hidden}
+.dd{background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:8px;min-height:44px;font-weight:500;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dd[hidden],.sl[hidden]{display:none}.dd .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dd .cv{flex:none}
+.dd:hover,.dd[aria-expanded=true]{background:var(--soft)}.dd .cv{color:var(--mute);font-size:12px}.sl{color:var(--line)}
+.right{display:flex;gap:6px;align-items:center;flex:none}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:4px 10px;min-height:36px;color:var(--mute);font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.avs{display:block;width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;text-decoration:none}
+.av{width:100%;height:100%;object-fit:cover;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--e);font-weight:700}
+.menu{position:absolute;left:0;right:0;top:100%;max-width:960px;margin:0 auto;padding:0 16px}
+.menu>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;max-height:70vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:420px}
+.mi{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;min-height:44px}
+.mi:hover,.mi.cur{background:var(--soft)}.mi.off{color:var(--mute)}.mi small{margin-inline-start:auto;font-size:12px;color:var(--mute)}
+.mn{width:22px;color:var(--mute);font-size:14px;flex:none}.ck{margin-inline-start:auto;color:var(--ok)}
+.mh{font-size:12px;color:var(--mute);padding:10px 12px 4px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:600;z-index:50;transition:.3s;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.4)}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.brand span{display:none}.seg button{padding:4px 8px}.seg button[data-l=both]{display:none}.top.inee #subjB,.top.inee .sl{display:none}.mi.allS{display:flex}}
+.mi.allS{display:none;color:var(--mute)}
 </style>
 <header class="top"><div class="bar">
- <a class="brand" href="#home"><svg width="22" height="26" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#58beff"/></svg><span>EE Basics <span style="color:#8fa0b2;font-weight:600">· أسس الهندسة الكهربائية</span></span></a>
- <div class="hx"><div class="xpc"><span class="xpLv"></span><span><span class="xpN"></span> · <span class="xpSt"></span></span><i><b class="xpBar"></b></i></div><a href="#friends" id="accB" class="lsn" style="text-decoration:none;display:inline-flex;align-items:center">👤 Sign in · دخول</a><button id="lsn" class="lsn" hidden>🔊 Listen · استمع</button></div>
- <div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="false">English</button><button data-l="both" aria-pressed="true">Both</button><button data-l="ar" aria-pressed="false">عربي</button></div>
-</div></header>
+ <a class="brand" href="#home" aria-label="Home"><svg width="18" height="22" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#7cb4ff"/></svg><span>Study Guide</span></a>
+ <nav class="crumbs"><button class="dd" id="subjB" aria-expanded="false"></button><span class="sl" id="tSl" hidden>/</span><button class="dd" id="topB" aria-expanded="false" hidden></button></nav>
+ <div class="right"><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span><button id="lsn" hidden></button></div>
+</div><div class="menu" id="menu" hidden></div></header>
 
-<style>
-.app{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1280px;margin:0 auto;padding:22px 18px 60px}
-.side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
-.side a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;min-height:42px}
-.side a:hover{background:var(--soft)}.side a[aria-current=page]{background:var(--e);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--e) 45%,transparent)}
-.side .d{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;font-weight:800}
-.side a.done .d{background:var(--ok);border-color:var(--ok);color:#fff}
-.side a[aria-current=page] .d{border-color:#fff}.side a[aria-current=page] .ar{color:#e8f4ff}
-.meter{height:6px;background:var(--line);border-radius:6px;margin:6px 10px 14px;overflow:hidden}.meter i{display:block;height:100%;background:var(--e);box-shadow:0 0 10px var(--e);transition:width .4s}
-.jump{display:none;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;margin-bottom:16px}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.jump{display:block}}
-</style>
+<style>.app{max-width:760px;margin:0 auto;padding:28px 18px 80px}</style>
 <div class="app">
-<nav class="side" aria-label="Pages"><div style="font-size:13px;color:var(--mute);padding:0 10px">Progress · التقدم <b id="pc">0</b>/12</div><div class="meter"><i id="pm" style="width:0"></i></div><div id="sideL"></div></nav>
 <main>
-<select class="jump" id="jump" aria-label="Go to page"></select>
 
 <style>
 .page{display:none;animation:in .35s ease}.page.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
@@ -68,8 +65,8 @@ input,select,button{font:inherit;font-size:16px}button{cursor:pointer}:focus-vis
 .ph h2{font-size:clamp(28px,4.4vw,44px)}.ph p{margin:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.stage{background:#0a0e13;border:1px solid #1e2a37;border-radius:16px;padding:16px;color:#e6edf5;margin-bottom:22px;box-shadow:inset 0 0 60px #0f2236}
-.stage{--ink:#e6edf5;--mute:#8fa0b2;--line:#2a3a4c;--e:#58beff;--card:#111821;--spark:#ffd966}
+.stage{background:#0f1115;border:1px solid #262c35;border-radius:16px;padding:16px;color:#e7e9ee;margin-bottom:22px;box-shadow:inset 0 0 60px #161a20}
+.stage{--ink:#e7e9ee;--mute:#9aa3ae;--line:#2c343f;--e:#7cb4ff;--card:#161a20;--spark:#e8c872}
 .stage svg{width:100%;height:auto;display:block;max-height:340px}
 .f{display:inline-block;background:var(--soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--e) 40%,transparent);font-weight:800;padding:4px 12px;border-radius:8px;font-size:18px;margin:4px 6px 4px 0;font-stretch:105%}
 .calc h3,.game h3{margin-top:0}.calc label,.game label{display:block;font-size:14px;color:var(--mute);margin:8px 0 2px}
@@ -93,66 +90,60 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .pn{display:flex;gap:10px}.pn a{text-decoration:none}
 .flow{stroke-dasharray:4 14;animation:fl var(--sp,1s) linear infinite}@keyframes fl{to{stroke-dashoffset:-36}}
 .rev{animation-direction:reverse}
-.glow{filter:drop-shadow(0 0 5px #58beff)}
+.glow{filter:drop-shadow(0 0 5px #7cb4ff)}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.ph .n{font-size:52px}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}
 </style>
 
-<!-- HOME -->
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero h1{font-size:clamp(36px,5.5vw,58px);font-stretch:118%}
-.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:20px}
-.course{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none}
-.course.open{border-color:var(--e);box-shadow:0 0 22px color-mix(in srgb,var(--e) 25%,transparent)}
-.course small{display:block;color:var(--mute)}
-@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:var(--mute);margin:0 0 4px}.muted{color:var(--mute)}
+.list{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.li{display:flex;gap:14px;align-items:center;padding:14px 16px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);min-height:56px}
+.li:first-child{border-top:0}a.li:hover{background:var(--soft)}.li .nn{width:26px;color:var(--mute);font-size:15px;flex:none;text-align:center}
+.li .tt{flex:1}.li .tt small{display:block;color:var(--mute);font-size:13px;line-height:1.4}.li .rt{color:var(--mute);font-size:14px;white-space:nowrap}.li.off{color:var(--mute)}
+.li .rt.ok{color:var(--ok)}
+.pbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--e);border-radius:6px;transition:width .4s}
+.hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.hs div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.hs b{display:block;font-size:22px;font-weight:700}.hs span{font-size:13px;color:var(--mute)}
+.cont{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);margin:22px 0 8px}
+.cont b{display:block;font-size:18px}.cont span{color:var(--mute);font-size:14px}.cont .go{color:var(--e);font-weight:600;white-space:nowrap}
+.lts{display:grid;gap:0}.lt{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}.lt:first-child{border-top:0}.lt b{color:var(--spark);font-weight:600;white-space:nowrap}
+.pf{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.pf .avx{width:96px;height:96px;border-radius:50%;overflow:hidden;border:0;padding:0;background:none;position:relative;flex:none}
+.pf .avx .av{font-size:38px}.pf .avx::after{content:"✎";position:absolute;right:2px;bottom:2px;width:28px;height:28px;border-radius:50%;background:var(--e);color:#0f1115;display:grid;place-items:center;font-size:14px}
 </style>
+<!-- HOME -->
 <section class="page" id="p-home">
- <div class="hero">
-  <div>
-   <h1 class="en">Electricity, one spark at a time</h1>
-   <h1 class="ar">الكهرباء، شرارة بعد شرارة</h1>
-   <p class="en">A first-year Fundamentals of Electrical Engineering guide in 12 short pages. Each page has a moving diagram, a calculator and a mini-game.</p>
-   <p class="ar">دليل مادة أسس الهندسة الكهربائية للمرحلة الأولى في 12 صفحة قصيرة. كل صفحة فيها رسم متحرك وحاسبة ولعبة صغيرة.</p>
-   <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#basics" style="text-decoration:none">Start · ابدأ →</a><a class="btn g" href="#quiz" style="text-decoration:none">Jump to quiz · الاختبار</a></p>
-  </div>
-  <div class="stage" style="margin:0">
-   <svg viewBox="0 0 420 240" aria-hidden="true">
-    <path d="M30 200V60h120l20-20h80l20 20h120v140z" fill="none" stroke="#2a3a4c" stroke-width="4"/>
-    <path d="M30 200V60h120l20-20h80l20 20h120v140z" fill="none" stroke="#58beff" stroke-width="4" class="flow glow" style="--sp:1.4s"/>
-    <circle cx="210" cy="130" r="46" fill="#111821" stroke="#2a3a4c" stroke-width="3"/>
-    <path d="M216 92 190 136h18l-6 32 28-46h-18z" fill="#ffd966" class="glow"/>
-    <g fill="#58beff"><circle cx="30" cy="60" r="5"/><circle cx="390" cy="60" r="5"/><circle cx="30" cy="200" r="5"/><circle cx="390" cy="200" r="5"/></g>
-    <text x="210" y="222" fill="#8fa0b2" font-size="13" text-anchor="middle">V = I × R</text>
-   </svg>
-  </div>
- </div>
- <style>.hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px}.hs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.hs b{display:block;font-size:26px;font-weight:800;font-stretch:115%;color:var(--e)}.hs span{font-size:13px;color:var(--mute)}
- .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}.feat a{display:block;background:#0a0e13;color:#e6edf5;border:1px solid #1e2a37;border-radius:14px;padding:16px;text-decoration:none;box-shadow:inset 0 0 40px #0f2236}.feat a b{display:block;font-size:18px;color:#58beff}.feat a span{font-size:14px;color:#8fa0b2}
- .lts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.lt{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}.lt b{color:var(--spark);white-space:nowrap}</style>
+ <p class="kick" id="hHi">Welcome</p>
+ <h1 class="en">What are you studying today?</h1><h1 class="ar">ماذا ستدرس اليوم؟</h1>
+ <div id="cont"></div>
+ <h3>Subjects · المواد</h3>
+ <div class="list" id="subjL"></div>
+ <h3>Your progress · تقدمك</h3>
  <div class="hs" id="hs"></div>
- <div class="feat">
-  <a href="#friends"><b>👥 Friends &amp; leaderboard</b><span>Make an account, add classmates, compete · نافس أصدقاءك</span></a>
-  <a href="#daily"><b>⚡ Daily challenge</b><span>One problem a day, same for everyone · تحدي اليوم</span></a>
-  <a href="#exam"><b>✎ Mock exam</b><span>12 questions, 15 minutes, a real grade · امتحان تجريبي</span></a>
-  <a href="#sandbox"><b>⚒ Circuit sandbox</b><span>Build circuits, light bulbs, complete missions · مختبر الدوائر</span></a>
-  <a href="#mistakes"><b>✗ Mistake notebook</b><span>Retry everything you got wrong · دفتر الأخطاء</span></a>
- </div>
- <h3 style="margin-top:30px">Your lesson scores · نتائج الدروس</h3>
- <p class="en" style="margin:0 0 8px;font-size:15px;color:var(--mute)">Every lesson ends with a 5-question check worth 100 points. Share your scoreboard in the class group and see who tops it.</p>
- <p class="ar" style="margin:0 0 8px;font-size:15px">كل درس ينتهي باختبار من 5 أسئلة بـ100 نقطة. شارك نتائجك في مجموعة الصف ونافس زملاءك.</p>
- <div class="lts" id="hsT"></div>
- <button class="btn" id="shareAll" style="margin-top:12px">Share my scoreboard · شارك نتائجي</button>
- <h3 style="margin-top:34px">Your courses · موادك</h3>
- <div class="courses">
-  <a class="course open" href="#basics"><b>Electrical Engineering</b><small>أسس الهندسة الكهربائية · open ⚡</small></a>
-  <div class="course"><b>Math 1</b><small>الرياضيات 1 · coming soon</small></div>
-  <div class="course"><b>Programming (C++)</b><small>أساسيات البرمجة · coming soon</small></div>
-  <div class="course"><b>Information Systems</b><small>مقدمة في نظم المعلومات · coming soon</small></div>
-  <div class="course"><b>Engineering Drawing</b><small>الرسم الهندسي · coming soon</small></div>
-  <div class="course"><b>Democracy &amp; Human Rights</b><small>الديمقراطية وحقوق الإنسان · coming soon</small></div>
- </div>
+</section>
+
+<!-- SUBJECT EE -->
+<section class="page" id="p-ee">
+ <p class="kick">Subject · المادة</p>
+ <h1 class="en">Electrical Engineering</h1><h1 class="ar">أسس الهندسة الكهربائية</h1>
+ <div class="pbar" style="margin-top:14px"><i id="eeBar" style="width:0"></i></div>
+ <p class="muted" id="eeProg" style="font-size:14px;margin:6px 0 0"></p>
+ <h3>Topics · المواضيع</h3><div class="list" id="eeTop"></div>
+ <h3>Practice · التدريب</h3><div class="list" id="eeTools"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="p-profile">
+ <div class="pf"><button class="avx" id="avBtn" aria-label="Change profile photo"></button><div><h1 id="pfName" style="margin:0">Guest</h1><p class="muted" id="pfSub" style="margin:0"></p></div></div>
+ <input type="file" id="avFile" accept="image/*" hidden>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn g" id="avChange">Change photo · تغيير الصورة</button><button class="btn g" id="avDel">Remove photo · حذف الصورة</button></div>
+ <h3>Level · المستوى</h3>
+ <p style="margin:0 0 6px"><b class="xpLv"></b> <span class="muted">· <span class="xpN"></span></span></p>
+ <div class="pbar"><i class="xpBar" style="width:0"></i></div>
+ <p class="muted" id="pfNext" style="font-size:14px;margin:6px 0 0"></p>
+ <h3>Stats · الإحصائيات</h3><div class="hs" id="pfStats"></div>
+ <h3>Lesson scores · نتائج الدروس</h3><div class="list lts" id="hsT"></div>
+ <button class="btn" id="shareAll" style="margin-top:14px">Share my scoreboard · شارك نتائجي</button>
+ <h3>Account · الحساب</h3><div id="pfAcc"></div>
 </section>
 
 <!-- 1 BASICS -->
@@ -160,11 +151,11 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  <div class="ph"><div class="n">1</div><div><h2>Charge, current, voltage</h2><p class="ar"><b>الشحنة، التيار، الجهد</b></p></div></div>
  <div class="stage">
   <svg viewBox="0 0 420 170" aria-label="A loop with moving current">
-   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#2a3a4c" stroke-width="5"/>
-   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#58beff" stroke-width="5" class="flow glow" id="bFlow" style="--sp:1.2s"/>
-   <rect x="20" y="55" width="40" height="50" fill="#0a0e13"/><line x1="24" y1="68" x2="56" y2="68" stroke="#e6edf5" stroke-width="4"/><line x1="31" y1="80" x2="49" y2="80" stroke="#e6edf5" stroke-width="4"/><line x1="24" y1="92" x2="56" y2="92" stroke="#e6edf5" stroke-width="4"/>
-   <text x="68" y="64" fill="#ffd966" font-size="16" font-weight="800">+</text><text x="68" y="104" fill="#ffd966" font-size="18" font-weight="800">−</text>
-   <text x="210" y="162" fill="#8fa0b2" font-size="13" text-anchor="middle" id="bTxt">Conventional current: + → −</text>
+   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#2c343f" stroke-width="5"/>
+   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#7cb4ff" stroke-width="5" class="flow glow" id="bFlow" style="--sp:1.2s"/>
+   <rect x="20" y="55" width="40" height="50" fill="#0f1115"/><line x1="24" y1="68" x2="56" y2="68" stroke="#e7e9ee" stroke-width="4"/><line x1="31" y1="80" x2="49" y2="80" stroke="#e7e9ee" stroke-width="4"/><line x1="24" y1="92" x2="56" y2="92" stroke="#e7e9ee" stroke-width="4"/>
+   <text x="68" y="64" fill="#e8c872" font-size="16" font-weight="800">+</text><text x="68" y="104" fill="#e8c872" font-size="18" font-weight="800">−</text>
+   <text x="210" y="162" fill="#9aa3ae" font-size="13" text-anchor="middle" id="bTxt">Conventional current: + → −</text>
   </svg>
   <div class="chips" style="justify-content:center"><button id="bConv" aria-pressed="true">Conventional current · الاتجاه الاصطلاحي</button><button id="bElec" aria-pressed="false">Electron flow · حركة الإلكترونات</button></div>
  </div>
@@ -200,19 +191,19 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  <div class="ph"><div class="n">2</div><div><h2>Ohm's law and power</h2><p class="ar"><b>قانون أوم والقدرة</b></p></div></div>
  <div class="stage">
   <svg viewBox="0 0 420 200" aria-label="Battery, resistor and bulb">
-   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#2a3a4c" stroke-width="5"/>
-   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#58beff" stroke-width="5" class="flow glow" id="oFl"/>
-   <rect x="18" y="75" width="44" height="50" fill="#0a0e13"/><line x1="22" y1="88" x2="58" y2="88" stroke="#e6edf5" stroke-width="5"/><line x1="30" y1="100" x2="50" y2="100" stroke="#e6edf5" stroke-width="5"/><line x1="22" y1="112" x2="58" y2="112" stroke="#e6edf5" stroke-width="5"/>
-   <text x="70" y="105" fill="#e6edf5" font-size="15" font-weight="700" id="oVT">12 V</text>
-   <rect x="150" y="18" width="110" height="24" fill="#0a0e13"/><polyline points="150,30 160,18 175,42 190,18 205,42 220,18 235,42 250,18 260,30" fill="none" stroke="#e6edf5" stroke-width="4"/>
-   <text x="205" y="66" fill="#e6edf5" font-size="15" font-weight="700" text-anchor="middle" id="oRT">R = 4 Ω</text>
-   <circle cx="380" cy="100" r="34" fill="#ffd966" id="oGlow" opacity=".3" style="filter:blur(6px)"/>
-   <circle cx="380" cy="100" r="26" fill="#0a0e13" stroke="#e6edf5" stroke-width="2"/><circle cx="380" cy="100" r="22" fill="#ffd966" id="oBulb" opacity=".5"/>
-   <path d="M370 112q10-26 20 0" fill="none" stroke="#0a0e13" stroke-width="3"/>
+   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#2c343f" stroke-width="5"/>
+   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#7cb4ff" stroke-width="5" class="flow glow" id="oFl"/>
+   <rect x="18" y="75" width="44" height="50" fill="#0f1115"/><line x1="22" y1="88" x2="58" y2="88" stroke="#e7e9ee" stroke-width="5"/><line x1="30" y1="100" x2="50" y2="100" stroke="#e7e9ee" stroke-width="5"/><line x1="22" y1="112" x2="58" y2="112" stroke="#e7e9ee" stroke-width="5"/>
+   <text x="70" y="105" fill="#e7e9ee" font-size="15" font-weight="700" id="oVT">12 V</text>
+   <rect x="150" y="18" width="110" height="24" fill="#0f1115"/><polyline points="150,30 160,18 175,42 190,18 205,42 220,18 235,42 250,18 260,30" fill="none" stroke="#e7e9ee" stroke-width="4"/>
+   <text x="205" y="66" fill="#e7e9ee" font-size="15" font-weight="700" text-anchor="middle" id="oRT">R = 4 Ω</text>
+   <circle cx="380" cy="100" r="34" fill="#e8c872" id="oGlow" opacity=".3" style="filter:blur(6px)"/>
+   <circle cx="380" cy="100" r="26" fill="#0f1115" stroke="#e7e9ee" stroke-width="2"/><circle cx="380" cy="100" r="22" fill="#e8c872" id="oBulb" opacity=".5"/>
+   <path d="M370 112q10-26 20 0" fill="none" stroke="#0f1115" stroke-width="3"/>
   </svg>
-  <div class="row"><label style="color:#b9c6d4">Voltage · الجهد <b id="oVL" style="color:#ffd966">12 V</b><input type="range" id="oV" min="1" max="24" value="12" style="width:100%;accent-color:#58beff;min-height:36px"></label>
-  <label style="color:#b9c6d4">Resistance · المقاومة <b id="oRL" style="color:#ffd966">4 Ω</b><input type="range" id="oR" min="1" max="50" value="4" style="width:100%;accent-color:#58beff;min-height:36px"></label></div>
-  <p style="display:flex;gap:26px;flex-wrap:wrap;margin:8px 0 0;color:#8fa0b2;font-size:14px"><span>I = V / R <b id="oI" style="display:block;font-size:28px;color:#e6edf5">3.00 A</b></span><span>P = V × I <b id="oP" style="display:block;font-size:28px;color:#e6edf5">36.0 W</b></span></p>
+  <div class="row"><label style="color:#b7bec8">Voltage · الجهد <b id="oVL" style="color:#e8c872">12 V</b><input type="range" id="oV" min="1" max="24" value="12" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label>
+  <label style="color:#b7bec8">Resistance · المقاومة <b id="oRL" style="color:#e8c872">4 Ω</b><input type="range" id="oR" min="1" max="50" value="4" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label></div>
+  <p style="display:flex;gap:26px;flex-wrap:wrap;margin:8px 0 0;color:#9aa3ae;font-size:14px"><span>I = V / R <b id="oI" style="display:block;font-size:28px;color:#e7e9ee">3.00 A</b></span><span>P = V × I <b id="oP" style="display:block;font-size:28px;color:#e7e9ee">36.0 W</b></span></p>
  </div>
  <div class="two"><div>
   <span class="f">V = I × R</span><span class="f">P = V × I</span><span class="f">P = I²R</span><span class="f">P = V²/R</span>
@@ -239,7 +230,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  <div class="stage">
   <svg viewBox="0 0 420 200" id="spS" aria-label="Resistor network"></svg>
   <div class="chips" style="justify-content:center"><button id="spSer" aria-pressed="true">Series · توالي</button><button id="spPar" aria-pressed="false">Parallel · توازي</button></div>
-  <p id="spT" style="text-align:center;margin:4px 0 0;color:#b9c6d4"></p>
+  <p id="spT" style="text-align:center;margin:4px 0 0;color:#b7bec8"></p>
  </div>
  <div class="two"><div>
   <h3 style="margin-top:0">Series · التوالي</h3><span class="f">R = R₁ + R₂ + R₃</span>
@@ -271,9 +262,9 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 <section class="page" id="p-divider">
  <div class="ph"><div class="n">4</div><div><h2>Voltage and current dividers</h2><p class="ar"><b>مقسّم الجهد ومقسّم التيار</b></p></div></div>
  <div class="stage">
-  <p style="margin:0 0 6px;color:#b9c6d4">Voltage share in series · توزيع الجهد في التوالي</p>
+  <p style="margin:0 0 6px;color:#b7bec8">Voltage share in series · توزيع الجهد في التوالي</p>
   <div id="dvBar" style="display:flex;height:54px;border-radius:10px;overflow:hidden;font-weight:800"></div>
-  <p style="margin:16px 0 6px;color:#b9c6d4">Current share in parallel · توزيع التيار في التوازي</p>
+  <p style="margin:16px 0 6px;color:#b7bec8">Current share in parallel · توزيع التيار في التوازي</p>
   <svg viewBox="0 0 420 130" id="cdS" aria-label="Current splitting into two branches"></svg>
  </div>
  <div class="two"><div>
@@ -348,7 +339,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  <div class="stage">
   <svg viewBox="0 0 420 210" id="suS" aria-label="Circuit with two sources"></svg>
   <div class="chips" style="justify-content:center"><button data-m="0" aria-pressed="false">① 10 V only</button><button data-m="1" aria-pressed="false">② 2 A only</button><button data-m="2" aria-pressed="true">③ Both · المجموع</button></div>
-  <p id="suT" style="text-align:center;margin:4px 0 0;color:#b9c6d4;font-size:17px"></p>
+  <p id="suT" style="text-align:center;margin:4px 0 0;color:#b7bec8;font-size:17px"></p>
  </div>
  <div class="two"><div>
   <p class="en">With <b>more than one source</b>: let each work <b>alone</b>, find its effect, then <b>add</b> them (watch the signs). Tap ①, ② and ③ above.</p>
@@ -402,10 +393,10 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  <div class="ph"><div class="n">9</div><div><h2>AC: the sine wave</h2><p class="ar"><b>التيار المتناوب: الموجة الجيبية</b></p></div></div>
  <div class="stage">
   <svg viewBox="0 0 420 180" id="acS" aria-label="Rotating phasor drawing a sine wave"></svg>
-  <div class="row"><label style="color:#b9c6d4">V<sub>m</sub> <b id="acVL" style="color:#ffd966">311 V</b><input type="range" id="acV" min="10" max="400" value="311" style="width:100%;accent-color:#58beff;min-height:36px"></label>
-  <label style="color:#b9c6d4">f <b id="acFL" style="color:#ffd966">50 Hz</b><input type="range" id="acF" min="10" max="120" value="50" style="width:100%;accent-color:#58beff;min-height:36px"></label>
-  <label style="color:#b9c6d4">φ <b id="acPL" style="color:#ffd966">0°</b><input type="range" id="acP" min="-180" max="180" step="15" value="0" style="width:100%;accent-color:#58beff;min-height:36px"></label></div>
-  <p id="acO" style="margin:6px 0 0;color:#e6edf5"></p>
+  <div class="row"><label style="color:#b7bec8">V<sub>m</sub> <b id="acVL" style="color:#e8c872">311 V</b><input type="range" id="acV" min="10" max="400" value="311" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label>
+  <label style="color:#b7bec8">f <b id="acFL" style="color:#e8c872">50 Hz</b><input type="range" id="acF" min="10" max="120" value="50" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label>
+  <label style="color:#b7bec8">φ <b id="acPL" style="color:#e8c872">0°</b><input type="range" id="acP" min="-180" max="180" step="15" value="0" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label></div>
+  <p id="acO" style="margin:6px 0 0;color:#e7e9ee"></p>
  </div>
  <div class="two"><div>
   <span class="f">v(t) = V<sub>m</sub> sin(ωt + φ)</span><span class="f">f = 1/T</span><span class="f">ω = 2πf</span><span class="f">V<sub>rms</sub> = V<sub>m</sub>/√2</span>
@@ -433,7 +424,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  <div class="ph"><div class="n">10</div><div><h2>R, L and C in AC</h2><p class="ar"><b>المقاومة والملف والمتسعة في المتناوب</b></p></div></div>
  <div class="stage"><svg viewBox="0 0 420 170" id="rpS" aria-label="Voltage and current waves for R, L and C"></svg>
   <div class="chips" style="justify-content:center"><button data-k="R" aria-pressed="true">R</button><button data-k="L" aria-pressed="false">L</button><button data-k="C" aria-pressed="false">C</button></div>
-  <p id="rpT" style="text-align:center;margin:4px 0 0;color:#b9c6d4"></p></div>
+  <p id="rpT" style="text-align:center;margin:4px 0 0;color:#b7bec8"></p></div>
  <div class="two"><div>
   <table class="stack"><thead><tr><th>Part</th><th>Opposition</th><th>I vs V</th></tr></thead><tbody>
    <tr><td>R · مقاومة</td><td>R</td><td>In phase · متطابقان</td></tr>
@@ -464,7 +455,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .fcs button{min-height:110px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:14px;text-align:start;transition:transform .25s,background .25s}
 .fcs button b{display:block;font-size:13px;color:var(--mute);font-weight:600}.fcs button span{font-size:18px;font-weight:700}
-.fcs button.on{background:#0a0e13;color:#e6edf5;border-color:#58beff;box-shadow:0 0 18px #58beff44}.fcs button.on span{color:#58beff;font-size:20px}
+.fcs button.on{background:#0f1115;color:#e7e9ee;border-color:#7cb4ff;box-shadow:0 0 18px #7cb4ff44}.fcs button.on span{color:#7cb4ff;font-size:20px}
 .fcs button:active{transform:scale(.97)}
 </style>
 <section class="page" id="p-cheat">
@@ -526,7 +517,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 
 <!-- SANDBOX -->
 <style>
-.sb svg .slot{cursor:pointer}.sb svg .slot rect{fill:transparent;stroke:#58beff;stroke-opacity:0;stroke-dasharray:4 4;stroke-width:2}
+.sb svg .slot{cursor:pointer}.sb svg .slot rect{fill:transparent;stroke:#7cb4ff;stroke-opacity:0;stroke-dasharray:4 4;stroke-width:2}
 .sb.placing svg .slot rect{stroke-opacity:.7}.sb svg .slot:hover rect{stroke-opacity:1}
 .goals{list-style:none;padding:0;margin:0}.goals li{padding:8px 0;border-bottom:1px solid var(--line)}.goals li.ok{color:var(--ok)}
 </style>
@@ -537,8 +528,8 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
  <div class="stage sb" id="sbBox">
   <svg viewBox="0 0 440 270" id="sbS" aria-label="Circuit sandbox"></svg>
   <div class="chips" id="sbPal" style="justify-content:center"></div>
-  <label style="color:#b9c6d4;display:block;max-width:420px;margin:6px auto 0">Battery · البطارية <b id="sbVL" style="color:#ffd966">12 V</b><input type="range" id="sbV" min="1" max="24" value="12" style="width:100%;accent-color:#58beff;min-height:36px"></label>
-  <div id="sbO" style="text-align:center;margin-top:6px;color:#e6edf5"></div>
+  <label style="color:#b7bec8;display:block;max-width:420px;margin:6px auto 0">Battery · البطارية <b id="sbVL" style="color:#e8c872">12 V</b><input type="range" id="sbV" min="1" max="24" value="12" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label>
+  <div id="sbO" style="text-align:center;margin-top:6px;color:#e7e9ee"></div>
  </div>
  <div class="two"><div class="card">
   <h3 style="margin-top:0">Missions · المهمات (+20 XP)</h3>
@@ -565,6 +556,26 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 </main>
 </div>
 
+<style>
+.page{animation:in .25s ease}@keyframes in{from{opacity:0}}
+.ph{display:block;margin-bottom:20px}.ph .n{font-size:14px;font-weight:500;color:var(--mute);-webkit-text-stroke:0;text-shadow:none;line-height:1.4;margin:0 0 2px}.ph .n:empty{display:none}.ph h2{font-size:30px}.ph p{margin:0}
+.two{grid-template-columns:minmax(0,1fr);gap:8px}
+.stage{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:14px;--ink:#e7e9ee;--mute:#9aa3ae;--line:#2c343f;--e:#7cb4ff;--card:#161a20;--spark:#e8c872}
+.glow{filter:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.f{background:none;border:1px solid var(--line);font-weight:600;font-size:16px;padding:3px 10px}
+.game{border:1px solid var(--line);background:var(--card);border-radius:14px;margin-top:28px}.game h3::before{content:none}
+.btn{border-radius:10px;font-weight:600;padding:10px 16px}.btn.g{border-color:var(--line)}
+.out{background:var(--soft);border-inline-start:3px solid var(--e);border-radius:8px}
+.ex{border-inline-start:3px solid var(--line);color:var(--ink)}
+.chips button{border-width:1px;font-weight:500}.opts button{border-width:1px}
+.opts button.ok{box-shadow:none}.big{text-shadow:none!important}
+.got{border-top:1px solid var(--line);margin-top:36px}
+.wp{margin-top:28px}
+table{font-size:15px}
+p{margin:.6em 0}
+.score{color:var(--spark);font-weight:600}
+</style>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -595,27 +606,48 @@ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" class="fe"/>`;
 
 /* language */
 const setL=l=>{document.documentElement.dataset.lang=l;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));S.lang=l;save()};
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));if(S.lang)setL(S.lang);
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));setL(S.lang||'en');
 
 /* pages & routing */
-const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC'],['cheat','Flashcards','البطاقات'],['quiz','Quiz','الاختبار'],['friends','Friends & ranks','الأصدقاء والترتيب','👥'],['daily','Daily challenge','تحدي اليوم','⚡'],['exam','Mock exam','امتحان تجريبي','✎'],['sandbox','Circuit sandbox','مختبر الدوائر','⚒'],['mistakes','Mistake notebook','دفتر الأخطاء','✗']];
-const ids=P.map(p=>p[0]);
-$('sideL').innerHTML=P.map((p,i)=>`<a href="#${p[0]}" data-p="${p[0]}"><span class="d">${p[3]||i||'⌂'}</span><span><span class="en">${p[1]}</span><span class="ar" style="display:block;font-size:13px">${p[2]}</span></span></a>`).join('');
-$('jump').innerHTML=P.map((p,i)=>`<option value="${p[0]}">${p[3]?p[3]+' ':i?i+'. ':''}${p[1]} · ${p[2]}</option>`).join('');
-$('jump').onchange=e=>location.hash=e.target.value;
+const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['profile','Profile','الملف الشخصي']];
+const ids=P.map(p=>p[0]),PN=id=>P.find(p=>p[0]===id)||['','',''];
+const TOP=['basics','ohm','series','divider','kirchhoff','transform','super','thevenin','ac','rlc'],PRA=['cheat','quiz','exam','daily','sandbox','mistakes'],SEQ=[...TOP,'cheat','quiz'];
+const PRD={cheat:'Flip cards to memorise every formula',quiz:'12 questions across all topics',exam:'12 random questions in 15 minutes',daily:'One new problem every day',sandbox:'Build circuits and complete missions',mistakes:'Retry questions you got wrong'};
+const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['','Math 1','الرياضيات 1'],['','Programming (C++)','أساسيات البرمجة'],['','Information Systems','نظم المعلومات'],['','Engineering Drawing','الرسم الهندسي'],['','Democracy & Human Rights','الديمقراطية وحقوق الإنسان']];
+const bi=(en,ar)=>`<span class="be">${en}</span><span class="bs"> · </span><span class="ba">${ar}</span>`;
+const inEE=h=>h==='ee'||TOP.includes(h)||PRA.includes(h);
+/* page labels */
+TOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`Topic ${i+1} of ${TOP.length}`,`الموضوع ${i+1} من ${TOP.length}`)});
+PRA.concat(['friends']).forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=t==='friends'?'':bi('Practice','تدريب')});
 /* bottom bars */
-P.slice(1).forEach((p,k)=>{const i=k+1,pg=$('p-'+p[0]),pr=P[i-1],nx=P[i+1];
- pg.insertAdjacentHTML('beforeend',`<div class="got">${i<=12?`<label><input type="checkbox" data-s="${p[0]}"> <span class="en">I understand this page</span><span class="ar">فهمت هذه الصفحة</span></label>`:'<span></span>'}<div class="pn"><a class="btn g" href="#${pr[0]}">← <span class="en">Back</span><span class="ar">السابق</span></a>${nx?`<a class="btn" href="#${nx[0]}"><span class="en">Next</span><span class="ar">التالي</span> →</a>`:''}</div></div>`)});
+SEQ.forEach((p,k)=>{const pg=$('p-'+p),pr=SEQ[k-1],nx=SEQ[k+1];
+ pg.insertAdjacentHTML('beforeend',`<div class="got"><label><input type="checkbox" data-s="${p}"> ${bi('I understand this topic','فهمت هذا الموضوع')}</label><div class="pn">${pr?`<a class="btn g" href="#${pr}">← ${bi('Back','السابق')}</a>`:`<a class="btn g" href="#ee">← ${bi('Topics','المواضيع')}</a>`}${nx?`<a class="btn" href="#${nx}">${bi('Next','التالي')} →</a>`:`<a class="btn" href="#ee">${bi('Done','انتهى')} ✓</a>`}</div></div>`)});
+['exam','daily','sandbox','mistakes'].forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#ee">← ${bi('Back to Electrical Engineering','العودة للمادة')}</a></div>`));
 const boxes=[...document.querySelectorAll('[data-s]')];
-const prog=()=>{const c=boxes.filter(b=>b.checked).length;$('pc').textContent=c;$('pm').style.width=c/12*100+'%';document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('done',!!S.done[a.dataset.p]))};
-boxes.forEach(b=>{b.checked=!!S.done[b.dataset.s];b.onchange=()=>{S.done[b.dataset.s]=b.checked;save();prog()}});prog();
 let cur='';const hooks={};
-const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';if(h===cur)return;cur=h;
+const eeDraw=()=>{const done=SEQ.filter(t=>S.done[t]).length;$('eeBar').style.width=done/SEQ.length*100+'%';$('eeProg').innerHTML=bi(`${done} of ${SEQ.length} understood`,`${done} من ${SEQ.length} مفهومة`);
+ $('eeTop').innerHTML=TOP.map((t,i)=>{const b=S.best&&S.best[t];return`<a class="li" href="#${t}"><span class="nn">${S.done[t]?'<span style="color:var(--ok)">✓</span>':i+1}</span><span class="tt">${bi(PN(t)[1],PN(t)[2])}</span><span class="rt">${b!=null?b+'/100':''}</span></a>`}).join('');
+ $('eeTools').innerHTML=PRA.map(t=>`<a class="li" href="#${t}"><span class="tt">${bi(PN(t)[1],PN(t)[2])}<small>${PRD[t]}</small></span><span class="rt">→</span></a>`).join('')};
+const prog=()=>{eeDraw()};
+boxes.forEach(b=>{b.checked=!!S.done[b.dataset.s];b.onchange=()=>{S.done[b.dataset.s]=b.checked;save();prog()}});
+/* menus */
+const menu=$('menu');let mOpen='';
+const closeMenu=()=>{menu.hidden=true;mOpen='';$('subjB').setAttribute('aria-expanded','false');$('topB').setAttribute('aria-expanded','false')};
+const openMenu=k=>{if(mOpen===k){closeMenu();return}closeMenu();mOpen=k;let h='';
+ if(k==='s')h=`<div class="mh">${bi('Subjects','المواد')}</div>`+SUBJ.map(x=>x[3]?`<a class="mi ${inEE(cur)?'cur':''}" href="#${x[0]}">${bi(x[1],x[2])}</a>`:`<span class="mi off">${bi(x[1],x[2])}<small>${bi('Soon','قريباً')}</small></span>`).join('');
+ else h=`<a class="mi allS" href="#home">← ${bi('All subjects','كل المواد')}</a><a class="mi ${cur==='ee'?'cur':''}" href="#ee">${bi('Electrical Engineering overview','نظرة عامة على المادة')}</a><div class="mh">${bi('Topics','المواضيع')}</div>`+TOP.map((t,i)=>`<a class="mi ${t===cur?'cur':''}" href="#${t}"><span class="mn">${i+1}</span>${bi(PN(t)[1],PN(t)[2])}${S.done[t]?'<span class="ck">✓</span>':''}</a>`).join('')+`<div class="mh">${bi('Practice','التدريب')}</div>`+PRA.map(t=>`<a class="mi ${t===cur?'cur':''}" href="#${t}">${bi(PN(t)[1],PN(t)[2])}</a>`).join('');
+ menu.innerHTML=`<div ${k==='t'?'style="margin-inline-start:auto;margin-inline-end:0"':''}>${h}</div>`;menu.hidden=false;$(k==='s'?'subjB':'topB').setAttribute('aria-expanded','true')};
+$('subjB').onclick=e=>{e.stopPropagation();openMenu('s')};$('topB').onclick=e=>{e.stopPropagation();openMenu('t')};
+document.addEventListener('click',e=>{if(!menu.hidden&&(!e.target.closest('#menu')||e.target.closest('a')))closeMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+const hdr=h=>{const ee=inEE(h);$('subjB').innerHTML='<span class="lb">'+(ee?bi('Electrical Eng.','الهندسة الكهربائية'):bi('Subjects','المواد'))+'</span><span class="cv">▾</span>';document.querySelector('.top').classList.toggle('inee',ee);
+ $('topB').hidden=$('tSl').hidden=!ee;if(ee)$('topB').innerHTML='<span class="lb">'+(h==='ee'?bi('Electrical Engineering','الهندسة الكهربائية'):bi(PN(h)[1],PN(h)[2]))+'</span><span class="cv">▾</span>'};
+const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';closeMenu();if(h===cur)return;cur=h;
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
- document.querySelectorAll('.side a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('jump').value=h;window.scrollTo(0,0);if(hooks._any)hooks._any();if(hooks[h])hooks[h]();if(window.EEB&&EEB.onPage)EEB.onPage(h)};
+ hdr(h);if(TOP.includes(h)||PRA.includes(h)){S.lastT=h;save()}
+ window.scrollTo(0,0);if(hooks._any)hooks._any();if(hooks[h])hooks[h]();if(window.EEB&&EEB.onPage)EEB.onPage(h)};
 addEventListener('hashchange',go);
-addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const i=ids.indexOf(cur);if(e.key==='ArrowRight'&&i<ids.length-1)location.hash=ids[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=ids[i-1]});
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;const i=SEQ.indexOf(cur);if(i<0)return;if(e.key==='ArrowRight'&&i<SEQ.length-1)location.hash=SEQ[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=SEQ[i-1]});
 
 /* 1 basics */
 $('bConv').onclick=()=>{$('bFlow').classList.remove('rev');$('bTxt').textContent='Conventional current: + → −';press([$('bConv'),$('bElec')],$('bConv'))};
@@ -660,7 +692,7 @@ const spDraw=()=>{const E=n($('sE').value),r=[n($('s1').value),n($('s2').value),
  else{g+=L(50,83,50,30)+L(50,30,350,30)+L(50,170,350,170)+L(50,170,50,117);
   [150,250,350].forEach((x,i)=>{g+=R(x,30,x,170)+T(x+14,96,'R'+'₁₂₃'[i],'fs','start')+T(x+14,114,fx(E/r[i],2)+' A','fi','start',12)+`<path d="M${x} 30V170" fill="none" class="se flow" stroke-width="3" style="--sp:${(1.4/Math.min(5,Math.max(.2,E/r[i]))).toFixed(2)}s"/>`});
   g+=dot(150,30)+dot(250,30)+dot(150,170)+dot(250,170)}
- $('spS').innerHTML=g;$('spT').innerHTML=`R<sub>eq</sub> = <b style="color:#ffd966">${fx(Req)} Ω</b> · I<sub>total</sub> = <b style="color:#ffd966">${fx(I)} A</b>`;
+ $('spS').innerHTML=g;$('spT').innerHTML=`R<sub>eq</sub> = <b style="color:#e8c872">${fx(Req)} Ω</b> · I<sub>total</sub> = <b style="color:#e8c872">${fx(I)} A</b>`;
  $('sO').innerHTML=spM==='s'?`Series: R<sub>eq</sub> = ${fx(Req)} Ω, same I = ${fx(I)} A<br>`+r.map((x,i)=>`V${i+1} = ${fx(I*x)} V`).join(' · '):`Parallel: R<sub>eq</sub> = ${fx(Req)} Ω, same V = ${fx(E)} V<br>`+r.map((x,i)=>`I${i+1} = ${fx(E/x)} A`).join(' · ')};
 $('spSer').onclick=()=>{spM='s';press([$('spSer'),$('spPar')],$('spSer'));spDraw()};$('spPar').onclick=()=>{spM='p';press([$('spSer'),$('spPar')],$('spPar'));spDraw()};
 inp(['sE','s1','s2','s3'],spDraw);
@@ -676,11 +708,11 @@ $('gNew').onclick=gNew;gNew();showSc('g');
 /* 4 dividers */
 const dv=()=>{const E=n($('dE').value),a=n($('d1').value),b=n($('d2').value),v1=E*a/(a+b),v2=E*b/(a+b);
  $('dO').innerHTML=`V₁ = <b>${fx(v1)} V</b> · V₂ = <b>${fx(v2)} V</b>`;
- $('dvBar').innerHTML=`<div style="width:${a/(a+b)*100}%;background:#58beff;color:#0a0e13;display:grid;place-items:center;transition:width .3s">V₁ ${fx(v1,2)}V</div><div style="width:${b/(a+b)*100}%;background:#ffd966;color:#0a0e13;display:grid;place-items:center;transition:width .3s">V₂ ${fx(v2,2)}V</div>`};
+ $('dvBar').innerHTML=`<div style="width:${a/(a+b)*100}%;background:#7cb4ff;color:#0f1115;display:grid;place-items:center;transition:width .3s">V₁ ${fx(v1,2)}V</div><div style="width:${b/(a+b)*100}%;background:#e8c872;color:#0f1115;display:grid;place-items:center;transition:width .3s">V₂ ${fx(v2,2)}V</div>`};
 const cdv=()=>{const I=n($('qI').value),a=n($('q1').value),b=n($('q2').value),i1=I*b/(a+b),i2=I*a/(a+b);
  $('qO').innerHTML=`I₁ = <b>${fx(i1)} A</b> · I₂ = <b>${fx(i2)} A</b> · ${fx(i1)} + ${fx(i2)} = ${fx(I)} ✓`;
  const w1=2+14*i1/I,w2=2+14*i2/I;
- $('cdS').innerHTML=`<path d="M10 65H120" class="se" stroke-width="16" fill="none" opacity=".9"/><path d="M120 65C160 65 160 25 200 25H410" class="se" stroke-width="${w1}" fill="none"/><path d="M120 65C160 65 160 105 200 105H410" stroke="#ffd966" stroke-width="${w2}" fill="none"/>`+T(60,52,'I = '+fx(I)+' A','fi')+T(300,15,'R₁ = '+fx(a)+' Ω → '+fx(i1,2)+' A','fi')+T(300,128,'R₂ = '+fx(b)+' Ω → '+fx(i2,2)+' A','fi')};
+ $('cdS').innerHTML=`<path d="M10 65H120" class="se" stroke-width="16" fill="none" opacity=".9"/><path d="M120 65C160 65 160 25 200 25H410" class="se" stroke-width="${w1}" fill="none"/><path d="M120 65C160 65 160 105 200 105H410" stroke="#e8c872" stroke-width="${w2}" fill="none"/>`+T(60,52,'I = '+fx(I)+' A','fi')+T(300,15,'R₁ = '+fx(a)+' Ω → '+fx(i1,2)+' A','fi')+T(300,128,'R₂ = '+fx(b)+' Ω → '+fx(i2,2)+' A','fi')};
 inp(['dE','d1','d2'],dv);inp(['qI','q1','q2'],cdv);
 let wq={};const wNew=()=>{const a=pick([2,4,6,10,15,20]),b=pick([2,4,6,10,15,20]),k=pick(['vs','cp']);wq={a,b,k};
  $('wQ').innerHTML=k==='vs'?`R₁ = ${a} Ω and R₂ = ${b} Ω in <b>series</b>. Which gets more <b>voltage</b>? · أيهما يأخذ جهداً أكبر؟`:`R₁ = ${a} Ω and R₂ = ${b} Ω in <b>parallel</b>. Which carries more <b>current</b>? · أيهما يمر به تيار أكبر؟`;$('wM').textContent=''};
@@ -689,14 +721,14 @@ document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const{a,b:bb,k}=
 wNew();showSc('w');
 
 /* 5 kirchhoff */
-inp(['kv'],()=>{const v1=+$('kv').value,v2=12-v1;$('kvL').textContent=v1+' V';$('kvB').innerHTML=`<div style="width:${v1/12*100}%;background:var(--e);color:#fff;display:grid;place-items:center">${v1||''}${v1?' V':''}</div><div style="width:${v2/12*100}%;background:var(--spark);color:#0a0e13;display:grid;place-items:center">V₂ = ${v2} V</div>`});
+inp(['kv'],()=>{const v1=+$('kv').value,v2=12-v1;$('kvL').textContent=v1+' V';$('kvB').innerHTML=`<div style="width:${v1/12*100}%;background:var(--e);color:#fff;display:grid;place-items:center">${v1||''}${v1?' V':''}</div><div style="width:${v2/12*100}%;background:var(--spark);color:#0f1115;display:grid;place-items:center">V₂ = ${v2} V</div>`});
 let kq={};const kNew=()=>{const ins=[rnd(2,9),rnd(1,8)],nIn=rnd(1,2),i=ins.slice(0,nIn+0),known=rnd(1,Math.max(1,i.reduce((a,b)=>a+b,0)-1));kq={ins:i,out:[known],ans:i.reduce((a,b)=>a+b,0)-known};
  const arms=[];i.forEach((v,j)=>arms.push({a:[200,140][j]||200,v,in:1}));
  const cx=210,cy=110,all=[...i.map(v=>({v,in:1})),{v:known,in:0},{v:'?',in:0}],ang=all.map((_,j)=>-Math.PI/2+j*2*Math.PI/all.length+.4);
- let g=`<circle cx="${cx}" cy="${cy}" r="10" fill="#58beff" class="glow"/>`;
- all.forEach((o,j)=>{const ex=cx+Math.cos(ang[j])*150,ey=cy+Math.sin(ang[j])*85,mx=cx+Math.cos(ang[j])*55,my=cy+Math.sin(ang[j])*32,col=o.in?'#58beff':'#ffd966';
+ let g=`<circle cx="${cx}" cy="${cy}" r="10" fill="#7cb4ff" class="glow"/>`;
+ all.forEach((o,j)=>{const ex=cx+Math.cos(ang[j])*150,ey=cy+Math.sin(ang[j])*85,mx=cx+Math.cos(ang[j])*55,my=cy+Math.sin(ang[j])*32,col=o.in?'#7cb4ff':'#e8c872';
   const [tx,ty,hx,hy]=o.in?[ex,ey,mx,my]:[mx,my,ex,ey],an=Math.atan2(hy-ty,hx-tx);
-  g+=`<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="#2a3a4c" stroke-width="4"/><line x1="${tx}" y1="${ty}" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="4"/><path d="M${hx} ${hy}l${(-12*Math.cos(an-.45)).toFixed(1)} ${(-12*Math.sin(an-.45)).toFixed(1)}M${hx} ${hy}l${(-12*Math.cos(an+.45)).toFixed(1)} ${(-12*Math.sin(an+.45)).toFixed(1)}" stroke="${col}" stroke-width="4"/>`;
+  g+=`<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="#2c343f" stroke-width="4"/><line x1="${tx}" y1="${ty}" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="4"/><path d="M${hx} ${hy}l${(-12*Math.cos(an-.45)).toFixed(1)} ${(-12*Math.sin(an-.45)).toFixed(1)}M${hx} ${hy}l${(-12*Math.cos(an+.45)).toFixed(1)} ${(-12*Math.sin(an+.45)).toFixed(1)}" stroke="${col}" stroke-width="4"/>`;
   g+=`<text x="${ex+Math.cos(ang[j])*8}" y="${ey+Math.sin(ang[j])*8+5}" fill="${col}" font-size="17" font-weight="800" text-anchor="${Math.cos(ang[j])>.2?'start':Math.cos(ang[j])<-.2?'end':'middle'}">${o.v}${o.v==='?'?'':' A'} ${o.in?'in':'out'}</text>`});
  $('kSvg').innerHTML=g;$('kA').value='';$('kM').textContent=''};
 $('kGo').onclick=()=>{const v=n($('kA').value),ok=Math.abs(v-kq.ans)<1e-6;msg('kM',ok,ok?`⚡ In ${kq.ins.join(' + ')} = out ${kq.out[0]} + ${kq.ans}. Balanced!`:`✗ Add what goes in, subtract what goes out · اجمع الداخل واطرح الخارج`);score('k',ok);if(ok)setTimeout(kNew,1800)};
@@ -725,8 +757,8 @@ const suDraw=()=>{let g='';const vOff=suM===1,iOff=suM===0;
  g+=L(40,180,380,180)+L(40,40,90,40)+R(90,40,190,40,'2 Ω')+L(190,40,330,40)+R(200,40,200,180,'')+T(214,115,'2 Ω','fs','start')+dot(200,40)+T(200,28,'A','fe','middle',15,800);
  if(vOff)g+=L(40,40,40,180,'se',3)+T(28,115,'short','fe','end',12,700);else g+=L(40,40,40,93)+VS(40,110,'10V')+L(40,127,40,180);
  g+=`<g opacity="${iOff?.25:1}">`+L(330,40,330,93)+IS(330,110,'2 A')+L(330,127,330,180)+`</g>`;if(iOff)g+=L(310,100,350,120,'ss',3)+T(352,150,'open','fs','start',12,700);
- const V=[5,2,7][suM];g+=`<rect x="140" y="62" width="40" height="26" rx="6" fill="#58beff"/>`+T(160,80,V+' V','','middle',14,800).replace('class=""','fill="#0a0e13"');
- $('suS').innerHTML=g;$('suT').innerHTML=['① 10 V alone → V<sub>A</sub> = <b>5 V</b> (2 A source opened · مفتوح)','② 2 A alone → V<sub>A</sub> = <b>2 V</b> (10 V source shorted · قصر)','③ Total → V<sub>A</sub> = 5 + 2 = <b style="color:#ffd966">7 V</b>'][suM];
+ const V=[5,2,7][suM];g+=`<rect x="140" y="62" width="40" height="26" rx="6" fill="#7cb4ff"/>`+T(160,80,V+' V','','middle',14,800).replace('class=""','fill="#0f1115"');
+ $('suS').innerHTML=g;$('suT').innerHTML=['① 10 V alone → V<sub>A</sub> = <b>5 V</b> (2 A source opened · مفتوح)','② 2 A alone → V<sub>A</sub> = <b>2 V</b> (10 V source shorted · قصر)','③ Total → V<sub>A</sub> = 5 + 2 = <b style="color:#e8c872">7 V</b>'][suM];
  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===suM))};
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{suM=+b.dataset.m;suDraw()});suDraw();
 let soq;const SO=[['an ideal voltage source','s'],['an ideal current source','o'],['a battery with no internal resistance','s'],['a 3 A current source','o'],['a 12 V supply','s'],['a constant-current generator','o']];
@@ -736,10 +768,10 @@ soNew();showSc('so');
 
 /* 8 thevenin */
 const thDraw=()=>{const V=n($('hV').value),r=n($('hR').value);
- let g=`<rect x="20" y="30" width="120" height="110" rx="10" fill="#111821" stroke="#2a3a4c" stroke-width="2"/>`;
+ let g=`<rect x="20" y="30" width="120" height="110" rx="10" fill="#161a20" stroke="#2c343f" stroke-width="2"/>`;
  for(let i=0;i<6;i++)g+=zz(35+(i%2)*55,48+Math.floor(i/2)*32,80+(i%2)*55,48+Math.floor(i/2)*32,'sm');
  g+=T(80,160,'any circuit','fm')+L(140,55,160,55)+L(140,115,160,115)+dot(160,55)+dot(160,115);
- g+=`<path d="M178 85h40" stroke="#58beff" stroke-width="3" class="glow"/><path d="M210 77l10 8-10 8" fill="none" stroke="#58beff" stroke-width="3"/>`;
+ g+=`<path d="M178 85h40" stroke="#7cb4ff" stroke-width="3" class="glow"/><path d="M210 77l10 8-10 8" fill="none" stroke="#7cb4ff" stroke-width="3"/>`;
  g+=L(260,30,260,68)+VS(260,85,'')+L(260,102,260,140)+R(260,30,360,30,'R<tspan>th</tspan>')+L(360,30,390,30)+L(260,140,390,140)+dot(390,30)+dot(390,140);
  g+=T(236,90,fx(V)+'V','fs','end',14,800)+T(310,58,fx(r)+' Ω','fs','middle',14,800)+T(320,165,'Thevenin equivalent','fm');
  $('thS').innerHTML=g;$('hO').innerHTML=`I<sub>N</sub> = V<sub>th</sub>/R<sub>th</sub> = <b>${fx(V/r)} A</b><br>Best load R<sub>L</sub> = <b>${fx(r)} Ω</b> → P<sub>max</sub> = <b>${fx(V*V/(4*r))} W</b>`};
@@ -758,14 +790,14 @@ const acDraw=()=>{const V=+$('acV').value,f=+$('acF').value,ph=+$('acP').value*M
  $('acVL').textContent=V+' V';$('acFL').textContent=f+' Hz';$('acPL').textContent=$('acP').value+'°';
  const th=acT+ph,px=cx+A*Math.cos(th),py=cy-A*Math.sin(th),k=2*Math.PI/130*(f/50);let d='';
  for(let x=150;x<=410;x+=3){const y=cy-A*Math.sin(th-(x-150)*k);d+=(x===150?'M':'L')+x+','+y.toFixed(1)}
- $('acS').innerHTML=`<circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="#2a3a4c" stroke-width="2" stroke-dasharray="3 4"/><line x1="0" y1="${cy}" x2="420" y2="${cy}" stroke="#2a3a4c"/><line x1="150" y1="${cy-A/Math.SQRT2}" x2="420" y2="${cy-A/Math.SQRT2}" stroke="#58beff" stroke-dasharray="6 5" opacity=".7"/><text x="414" y="${cy-A/Math.SQRT2-5}" fill="#58beff" font-size="11" text-anchor="end">rms</text><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#ffd966" stroke-width="4" class="glow"/><circle cx="${px}" cy="${py}" r="5" fill="#ffd966"/><line x1="${px}" y1="${py}" x2="150" y2="${py}" stroke="#ffd966" stroke-dasharray="3 3" opacity=".6"/><path d="${d}" fill="none" stroke="#58beff" stroke-width="3" class="glow"/><text x="${cx}" y="172" fill="#8fa0b2" font-size="12" text-anchor="middle">phasor · الطور</text>`;
- $('acO').innerHTML=`T = <b>${fx(1000/f)} ms</b> · ω = ${fx(2*Math.PI*f,1)} rad/s · V<sub>rms</sub> = <b style="color:#ffd966">${fx(V/Math.SQRT2,1)} V</b> · V<sub>p-p</sub> = ${2*V} V`};
+ $('acS').innerHTML=`<circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="#2c343f" stroke-width="2" stroke-dasharray="3 4"/><line x1="0" y1="${cy}" x2="420" y2="${cy}" stroke="#2c343f"/><line x1="150" y1="${cy-A/Math.SQRT2}" x2="420" y2="${cy-A/Math.SQRT2}" stroke="#7cb4ff" stroke-dasharray="6 5" opacity=".7"/><text x="414" y="${cy-A/Math.SQRT2-5}" fill="#7cb4ff" font-size="11" text-anchor="end">rms</text><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#e8c872" stroke-width="4" class="glow"/><circle cx="${px}" cy="${py}" r="5" fill="#e8c872"/><line x1="${px}" y1="${py}" x2="150" y2="${py}" stroke="#e8c872" stroke-dasharray="3 3" opacity=".6"/><path d="${d}" fill="none" stroke="#7cb4ff" stroke-width="3" class="glow"/><text x="${cx}" y="172" fill="#9aa3ae" font-size="12" text-anchor="middle">phasor · الطور</text>`;
+ $('acO').innerHTML=`T = <b>${fx(1000/f)} ms</b> · ω = ${fx(2*Math.PI*f,1)} rad/s · V<sub>rms</sub> = <b style="color:#e8c872">${fx(V/Math.SQRT2,1)} V</b> · V<sub>p-p</sub> = ${2*V} V`};
 const acLoop=ts=>{if(cur!=='ac'){acRaf=0;return}const dt=acLast?Math.min(.05,(ts-acLast)/1000):0;acLast=ts;acT+=dt*2*Math.PI*(+$('acF').value/50)*.6;acDraw();acRaf=requestAnimationFrame(acLoop)};
 ['acV','acF','acP'].forEach(id=>$(id).addEventListener('input',acDraw));acDraw();
 hooks.ac=()=>{if(!RM&&!acRaf){acLast=0;acRaf=requestAnimationFrame(acLoop)}};
 let rw;const rwNew=()=>{const cyc=pick([1,2,3,4]),Vm=pick([50,100,150,200]),ask=pick(['f','vm','rms']);rw={cyc,Vm,ask};
  let d='';for(let x=20;x<=400;x+=2){const y=75-55*Math.sin((x-20)/380*cyc*2*Math.PI);d+=(x===20?'M':'L')+x+','+y.toFixed(1)}
- $('rwSvg').innerHTML=`<line x1="20" y1="75" x2="400" y2="75" stroke="#2a3a4c"/><line x1="20" y1="10" x2="20" y2="140" stroke="#2a3a4c"/><line x1="400" y1="10" x2="400" y2="140" stroke="#2a3a4c" stroke-dasharray="4 4"/><text x="16" y="24" fill="#ffd966" font-size="12" text-anchor="end">${Vm}</text><text x="400" y="146" fill="#8fa0b2" font-size="12" text-anchor="end">1 s</text><text x="24" y="146" fill="#8fa0b2" font-size="12">0</text><path d="${d}" fill="none" stroke="#58beff" stroke-width="3" class="glow"/>`;
+ $('rwSvg').innerHTML=`<line x1="20" y1="75" x2="400" y2="75" stroke="#2c343f"/><line x1="20" y1="10" x2="20" y2="140" stroke="#2c343f"/><line x1="400" y1="10" x2="400" y2="140" stroke="#2c343f" stroke-dasharray="4 4"/><text x="16" y="24" fill="#e8c872" font-size="12" text-anchor="end">${Vm}</text><text x="400" y="146" fill="#9aa3ae" font-size="12" text-anchor="end">1 s</text><text x="24" y="146" fill="#9aa3ae" font-size="12">0</text><path d="${d}" fill="none" stroke="#7cb4ff" stroke-width="3" class="glow"/>`;
  const fo=[cyc,...shuf([...new Set([cyc*2,cyc+1,cyc+2,cyc-1,cyc+3])].filter(v=>v>=1&&v!==cyc)).slice(0,3)];const opts=ask==='f'?shuf(fo).map(v=>[v+' Hz',v===cyc]):ask==='vm'?shuf([Vm,Vm*2,Vm/2,Vm+25]).map(v=>[v+' V',v===Vm]):shuf([Vm/Math.SQRT2,Vm,Vm*Math.SQRT2,Vm/2]).map(v=>[fx(v,1)+' V',v===Vm/Math.SQRT2]);
  rw.opts=opts;$('rwQ').innerHTML=ask==='f'?'The window is 1 second long. What is the frequency? · ما التردد؟':ask==='vm'?'What is the peak value V<sub>m</sub>? · ما القيمة العظمى؟':'What is the rms value? · ما القيمة الفعالة؟';
  $('rwC').innerHTML=opts.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('');$('rwM').textContent=''};
@@ -776,7 +808,7 @@ rwNew();showSc('rw');
 /* 10 rlc */
 let rpK='R';const rpDraw=()=>{const sh={R:0,L:-Math.PI/2,C:Math.PI/2}[rpK];let dv='',di='';
  for(let x=20;x<=400;x+=3){const t=(x-20)/380*4*Math.PI;dv+=(x===20?'M':'L')+x+','+(80-55*Math.sin(t)).toFixed(1);di+=(x===20?'M':'L')+x+','+(80-32*Math.sin(t+sh)).toFixed(1)}
- $('rpS').innerHTML=`<line x1="20" y1="80" x2="400" y2="80" stroke="#2a3a4c"/><path d="${dv}" fill="none" stroke="#58beff" stroke-width="3" class="glow"/><path d="${di}" fill="none" stroke="#ffd966" stroke-width="3"/><text x="24" y="20" fill="#58beff" font-size="13" font-weight="700">v voltage · الجهد</text><text x="24" y="160" fill="#ffd966" font-size="13" font-weight="700">i current · التيار</text>`;
+ $('rpS').innerHTML=`<line x1="20" y1="80" x2="400" y2="80" stroke="#2c343f"/><path d="${dv}" fill="none" stroke="#7cb4ff" stroke-width="3" class="glow"/><path d="${di}" fill="none" stroke="#e8c872" stroke-width="3"/><text x="24" y="20" fill="#7cb4ff" font-size="13" font-weight="700">v voltage · الجهد</text><text x="24" y="160" fill="#e8c872" font-size="13" font-weight="700">i current · التيار</text>`;
  $('rpT').innerHTML={R:'Resistor: current and voltage peak together (in phase) · متطابقان',L:'Coil: current peaks 90° <b>after</b> voltage (lags) · التيار متأخر',C:'Capacitor: current peaks 90° <b>before</b> voltage (leads) · التيار متقدم'}[rpK];
  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===rpK))};
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{rpK=b.dataset.k;rpDraw()});rpDraw();
@@ -981,15 +1013,15 @@ $('exm').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 exDraw();
 
 /* ===== sandbox ===== */
-const PV={w:0,r2:2,r5:5,r10:10,bulb:6,e:Infinity},PN={w:'Wire · سلك',r2:'2 Ω',r5:'5 Ω',r10:'10 Ω',bulb:'💡 Bulb 6 Ω',e:'✕ Remove · إزالة'};
+const PV={w:0,r2:2,r5:5,r10:10,bulb:6,e:Infinity},PNM={w:'Wire · سلك',r2:'2 Ω',r5:'5 Ω',r10:'10 Ω',bulb:'💡 Bulb 6 Ω',e:'✕ Remove · إزالة'};
 const sbInit=()=>({m:'w',b:[['bulb','w'],['e','e'],['e','e']],sel:null});let sb=sbInit();
-$('sbPal').innerHTML=Object.keys(PN).map(k=>`<button data-p="${k}" aria-pressed="false">${PN[k]}</button>`).join('');
+$('sbPal').innerHTML=Object.keys(PNM).map(k=>`<button data-p="${k}" aria-pressed="false">${PNM[k]}</button>`).join('');
 const GO=[['bulb','Light a bulb · أضئ مصباحاً'],['two','Light 2 bulbs in parallel · أضئ مصباحين على التوازي'],['amp','Total current exactly 1.2 A at 12 V · تيار 1.2 أمبير على 12 فولت'],['r25','Total resistance exactly 2.5 Ω · مقاومة كلية 2.5 أوم'],['dim','Light 2 bulbs in series in one branch · مصباحان على التوالي'],['short','Make a short circuit (see what happens) · اعمل قصراً']];
 const comp=(t,x1,y1,x2,y2,P,key)=>{const v=x1===x2,mx=(x1+x2)/2,my=(y1+y2)/2;let g='';
  if(t==='w')g=L(x1,y1,x2,y2);
- else if(t==='e')g=`<line x1="${x1}" y1="${y1}" x2="${v?x1:mx-10}" y2="${v?my-10:y1}" class="si" stroke-width="2.5"/><line x1="${v?x1:mx+10}" y1="${v?my+10:y1}" x2="${x2}" y2="${y2}" class="si" stroke-width="2.5"/><circle cx="${mx}" cy="${my}" r="9" fill="none" stroke="#58beff" stroke-dasharray="3 3"/><text x="${mx}" y="${my+4}" fill="#58beff" font-size="13" text-anchor="middle">+</text>`;
- else if(t==='bulb'){const br=Math.min(1,P/24);g=L(x1,y1,v?x1:mx-15,v?my-15:y1)+L(v?x1:mx+15,v?my+15:y1,x2,y2)+`<circle cx="${mx}" cy="${my}" r="${16+br*14}" fill="#ffd966" opacity="${(br*.55).toFixed(2)}" style="filter:blur(6px)"/><circle cx="${mx}" cy="${my}" r="15" fill="${br>.02?'#ffd966':'#111821'}" fill-opacity="${(.15+br*.85).toFixed(2)}" stroke="#e6edf5" stroke-width="2"/><path d="M${mx-6} ${my+5}q6 -16 12 0" fill="none" stroke="${br>.4?'#0a0e13':'#8fa0b2'}" stroke-width="2"/>`}
- else g=R(x1,y1,x2,y2)+`<text x="${v?x1+12:mx}" y="${v?my+4:my-12}" fill="#ffd966" font-size="12" font-weight="700" text-anchor="${v?'start':'middle'}">${PV[t]}Ω</text>`;
+ else if(t==='e')g=`<line x1="${x1}" y1="${y1}" x2="${v?x1:mx-10}" y2="${v?my-10:y1}" class="si" stroke-width="2.5"/><line x1="${v?x1:mx+10}" y1="${v?my+10:y1}" x2="${x2}" y2="${y2}" class="si" stroke-width="2.5"/><circle cx="${mx}" cy="${my}" r="9" fill="none" stroke="#7cb4ff" stroke-dasharray="3 3"/><text x="${mx}" y="${my+4}" fill="#7cb4ff" font-size="13" text-anchor="middle">+</text>`;
+ else if(t==='bulb'){const br=Math.min(1,P/24);g=L(x1,y1,v?x1:mx-15,v?my-15:y1)+L(v?x1:mx+15,v?my+15:y1,x2,y2)+`<circle cx="${mx}" cy="${my}" r="${16+br*14}" fill="#e8c872" opacity="${(br*.55).toFixed(2)}" style="filter:blur(6px)"/><circle cx="${mx}" cy="${my}" r="15" fill="${br>.02?'#e8c872':'#161a20'}" fill-opacity="${(.15+br*.85).toFixed(2)}" stroke="#e7e9ee" stroke-width="2"/><path d="M${mx-6} ${my+5}q6 -16 12 0" fill="none" stroke="${br>.4?'#0f1115':'#9aa3ae'}" stroke-width="2"/>`}
+ else g=R(x1,y1,x2,y2)+`<text x="${v?x1+12:mx}" y="${v?my+4:my-12}" fill="#e8c872" font-size="12" font-weight="700" text-anchor="${v?'start':'middle'}">${PV[t]}Ω</text>`;
  return g+`<g class="slot" data-k="${key}"><rect x="${v?x1-22:x1}" y="${v?y1:y1-20}" width="${v?44:x2-x1}" height="${v?y2-y1:40}" rx="8"/></g>`};
 const sbCalc=()=>{const V=+$('sbV').value,Rm=PV[sb.m],Rb=sb.b.map(br=>br.reduce((s,t)=>s+PV[t],0));
  const fin=Rb.map((r,i)=>[r,i]).filter(x=>isFinite(x[0]));let Rp=!fin.length?Infinity:fin.some(x=>x[0]===0)?0:1/fin.reduce((s,x)=>s+1/x[0],0);
@@ -1000,13 +1032,13 @@ const sbDraw=()=>{const c=sbCalc(),X=[230,310,390];let g='';const Pb=(i)=>c.Ib[i
  g+=L(40,118,40,40)+L(170,40,390,40)+L(40,152,40,240)+L(40,240,390,240)+L(40,40,90,40)+VS(40,135,'');
  g+=comp(sb.m,90,40,170,40,c.short?0:c.I**2*6,'m');
  X.forEach((x,i)=>{g+=L(x,40,x,70)+L(x,130,x,150)+L(x,210,x,240)+comp(sb.b[i][0],x,70,x,130,Pb(i),i+'-0')+comp(sb.b[i][1],x,150,x,210,Pb(i),i+'-1')});
- g+=dot(230,40)+dot(310,40)+dot(230,240)+dot(310,240)+`<text x="64" y="140" fill="#ffd966" font-size="14" font-weight="800">${c.V}V</text>`;
- const col=c.short?'#ff6b7d':'#58beff',sp=I=>(1.4/Math.min(8,Math.max(.12,I))).toFixed(2)+'s';
+ g+=dot(230,40)+dot(310,40)+dot(230,240)+dot(310,240)+`<text x="64" y="140" fill="#e8c872" font-size="14" font-weight="800">${c.V}V</text>`;
+ const col=c.short?'#ff6b7d':'#7cb4ff',sp=I=>(1.4/Math.min(8,Math.max(.12,I))).toFixed(2)+'s';
  if(c.I>0||c.short){let li=0;c.Ib.forEach((v,i)=>{if(v>1e-9||(c.short&&c.Rb[i]===0))li=i});const last=X[li];
   g+=`<path d="M40 118V40H${last}" fill="none" stroke="${col}" stroke-width="3" class="flow glow" style="--sp:${c.short?'.15s':sp(c.I)}" pointer-events="none"/><path d="M${last} 240H40V152" fill="none" stroke="${col}" stroke-width="3" class="flow" style="--sp:${c.short?'.15s':sp(c.I)}" pointer-events="none"/>`;
   X.forEach((x,i)=>{if(c.Ib[i]>1e-9||(c.short&&c.Rb[i]===0))g+=`<path d="M${x} 40V240" fill="none" stroke="${col}" stroke-width="3" class="flow" style="--sp:${c.short?'.15s':sp(c.Ib[i])}" pointer-events="none"/>`})}
  $('sbS').innerHTML=g;$('sbVL').textContent=c.V+' V';
- $('sbO').innerHTML=c.short?'<b style="color:#ff6b7d;font-size:18px">⚠️ SHORT CIRCUIT! R = 0 → huge current. A real battery would overheat. · قصر! تيار هائل</b>':c.open?'<b style="color:#ffd966">Open circuit: no complete path, so I = 0 · دائرة مفتوحة</b>':`R<sub>total</sub> = <b style="color:#ffd966">${fx(c.Rt)} Ω</b> · I = <b style="color:#ffd966">${fx(c.I)} A</b> · `+c.Ib.map((v,i)=>`I<sub>${i+1}</sub> = ${fx(v)} A`).join(' · ');
+ $('sbO').innerHTML=c.short?'<b style="color:#ff6b7d;font-size:18px">⚠️ SHORT CIRCUIT! R = 0 → huge current. A real battery would overheat. · قصر! تيار هائل</b>':c.open?'<b style="color:#e8c872">Open circuit: no complete path, so I = 0 · دائرة مفتوحة</b>':`R<sub>total</sub> = <b style="color:#e8c872">${fx(c.Rt)} Ω</b> · I = <b style="color:#e8c872">${fx(c.I)} A</b> · `+c.Ib.map((v,i)=>`I<sub>${i+1}</sub> = ${fx(v)} A`).join(' · ');
  const lit=c.Ib.map((v,i)=>sb.b[i].includes('bulb')&&v**2*6>.3);
  const done={bulb:lit.some(x=>x)||(sb.m==='bulb'&&c.I**2*6>.3),two:lit.filter(x=>x).length>=2,amp:c.V===12&&!c.short&&Math.abs(c.I-1.2)<1e-6,r25:!c.short&&!c.open&&Math.abs(c.Rt-2.5)<1e-9,dim:sb.b.some((br,i)=>br[0]==='bulb'&&br[1]==='bulb'&&c.Ib[i]>0),short:c.short};
  GO.forEach(([k])=>{if(done[k]&&!S.goals[k]){S.goals[k]=1;save();addXP(20,'mission')}});
@@ -1035,14 +1067,41 @@ $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  if(s.tried.length===1&&!s.x){s.x=1;save();if(s.first)addXP(10,'quiz');else addMis('quiz',{q:Q[i][0],o:Q[i][1],a:Q[i][2],why:Q[i][3]})}});
 
 /* ===== home stats ===== */
-const homeStats=()=>{const done=LIDS.filter(l=>S.best[l]!=null),tot=done.reduce((s,l)=>s+S.best[l],0);
- $('hs').innerHTML=[[`Lv ${lvl()+1}`,`${LV[lvl()][0]} · ${LV[lvl()][1]}`],[S.xp,'XP'],['🔥 '+streakNow(),'day streak · أيام متتالية'],[`${tot}`,`lesson points · نقاط الدروس (/1000)`],[S.best.exam!=null?S.best.exam+'%':'—','best exam · أفضل امتحان']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
- $('hsT').innerHTML=LIDS.map(l=>`<a href="#${l}" class="lt"><span>${LN[l]}</span><b>${S.best[l]!=null?S.best[l]+' '+stars(S.best[l]):'—'}</b></a>`).join('')};
+let USER=null;const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okPhoto=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p)&&p.length<120000;
+const avatar=(photo,name)=>okPhoto(photo)?`<img class="av" src="${photo}" alt="">`:`<span class="av">${escH((name||'?').trim()[0]||'?').toUpperCase()}</span>`;
+const homeStats=()=>{const done=LIDS.filter(l=>S.best[l]!=null),tot=done.reduce((s,l)=>s+S.best[l],0),nm=USER&&USER.name;
+ $('hHi').innerHTML=nm?bi('Welcome back, '+escH(nm),'أهلاً بعودتك، '+escH(nm)):bi('Welcome','أهلاً بك');
+ const lt=S.lastT;$('cont').innerHTML=lt?`<a class="cont" href="#${lt}"><span><span>${bi('Continue where you left off','تابع من حيث توقفت')}</span><b>${bi(PN(lt)[1],PN(lt)[2])}</b></span><span class="go">${bi('Continue','تابع')} →</span></a>`:`<a class="cont" href="#basics"><span><span>${bi('Start here','ابدأ من هنا')}</span><b>${bi('Electrical Engineering · Topic 1','الموضوع الأول')}</b></span><span class="go">${bi('Start','ابدأ')} →</span></a>`;
+ const ed=SEQ.filter(t=>S.done[t]).length;
+ $('subjL').innerHTML=SUBJ.map(x=>x[3]?`<a class="li" href="#${x[0]}"><span class="tt">${bi(x[1],x[2])}<small>${bi(`${ed}/${SEQ.length} topics understood`,`${ed}/${SEQ.length} مفهومة`)}</small><span class="pbar" style="display:block;margin-top:6px;max-width:240px"><i style="width:${ed/SEQ.length*100}%"></i></span></span><span class="rt">→</span></a>`:`<div class="li off"><span class="tt">${bi(x[1],x[2])}</span><span class="rt">${bi('Coming soon','قريباً')}</span></div>`).join('');
+ const st=[[bi(LV[lvl()][0],LV[lvl()][1]),bi(`Level ${lvl()+1}`,`المستوى ${lvl()+1}`)],[S.xp,'XP'],['🔥 '+streakNow(),bi('Day streak','أيام متتالية')],[tot,bi('Lesson points /1000','نقاط الدروس')]];
+ $('hs').innerHTML=st.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('pfStats').innerHTML=st.concat([[S.best.exam!=null?S.best.exam+'%':'—',bi('Best mock exam','أفضل امتحان')],[Object.values(S.daily||{}).filter(d=>d.ok).length,bi('Daily challenges solved','تحديات محلولة')]]).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('hsT').innerHTML=LIDS.map(l=>`<a href="#${l}" class="lt"><span>${bi(LN[l].split(' · ')[0],LN[l].split(' · ')[1]||'')}</span><b>${S.best[l]!=null?S.best[l]+'/100 '+stars(S.best[l]):'—'}</b></a>`).join('');
+ const i=lvl();$('pfNext').innerHTML=LV[i+1]?bi(`${LV[i+1][2]-S.xp} XP to ${LV[i+1][0]}`,`${LV[i+1][2]-S.xp} XP للمستوى التالي`):bi('Max level reached','وصلت لأعلى مستوى');
+ renderMe();eeDraw()};
+const renderMe=()=>{const nm=USER&&USER.name;$('avB').innerHTML=avatar(S.photo,nm||'G');$('avBtn').innerHTML=avatar(S.photo,nm||'G');
+ $('pfName').textContent=nm?'@'+nm:'Guest';$('pfSub').innerHTML=nm?bi('Signed in · progress synced','مسجّل · التقدم متزامن'):bi('Not signed in · progress saved on this device','غير مسجّل · التقدم محفوظ على هذا الجهاز');
+ $('avDel').hidden=!S.photo;
+ $('pfAcc').innerHTML=nm?`<div class="list"><a class="li" href="#friends"><span class="tt">${bi('Friends & leaderboard','الأصدقاء والترتيب')}</span><span class="rt">→</span></a><button class="li" id="pfOut" style="width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:start;font:inherit;color:var(--bad)">${bi('Sign out','تسجيل الخروج')}</button></div>`:`<div class="list"><a class="li" href="#friends"><span class="tt">${bi('Sign in or create an account','سجّل الدخول أو أنشئ حساباً')}<small>${bi('Sync progress, add friends, join the leaderboard','زامن تقدمك وأضف أصدقاءك')}</small></span><span class="rt">→</span></a></div>`;
+ const o=$('pfOut');if(o)o.onclick=()=>window.EEB&&EEB.signOut&&EEB.signOut()};
+const pickPhoto=()=>$('avFile').click();$('avBtn').onclick=pickPhoto;$('avChange').onclick=pickPhoto;
+$('avDel').onclick=()=>{delete S.photo;save();renderMe();toast('Photo removed')};
+$('avFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();
+ const c=document.createElement('canvas'),z=192;c.width=c.height=z;const m=Math.min(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);
+ let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>90000&&q>.4){q-=.15;d=c.toDataURL('image/jpeg',q)}S.photo=d;save();renderMe();toast('Photo updated ✓')}catch(er){toast('Could not read that image')}};
 $('shareAll').onclick=e=>{const tot=LIDS.reduce((s,l)=>s+(S.best[l]||0),0);copy(`⚡ My EE Basics scoreboard\n${LIDS.map(l=>`${LN[l].split(' · ')[0]}: ${S.best[l]!=null?S.best[l]+'/100 '+stars(S.best[l]):'—'}`).join('\n')}\nTotal: ${tot}/1000 · Exam best: ${S.best.exam!=null?S.best.exam+'%':'—'}\nLv ${lvl()+1} ${LV[lvl()][0]} · ${S.xp} XP · 🔥 ${streakNow()}\nCan you beat me? 👉 ${URL0}`,e.target)};
-hooks.home=homeStats;homeStats();
+hooks.home=homeStats;hooks.profile=homeStats;hooks.ee=eeDraw;homeStats();
 
+const AR=/[؀-ۿ]/;
+const splitBi=root=>{if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,option,.bi,.ba,.be'))return 2;const t=n.nodeValue;return t.indexOf(' · ')>=0&&AR.test(t)?1:2}});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{const t=n.nodeValue,i=t.lastIndexOf(' · ');const a=t.slice(0,i),b=t.slice(i+3);if(!AR.test(b)||AR.test(a))return;const sp=document.createElement('span');sp.className='bi';sp.innerHTML='<span class="be"></span><span class="bs"> · </span><span class="ba"></span>';sp.children[0].textContent=a;sp.children[2].textContent=b.trimEnd();const tr=b.slice(b.trimEnd().length);n.replaceWith(sp);if(tr)sp.after(document.createTextNode(tr))});
+ root.querySelectorAll('[placeholder]').forEach(x=>{const o=x.dataset.ph||x.getAttribute('placeholder');if(o.indexOf(' · ')<0||!AR.test(o))return;x.dataset.ph=o;const k=o.lastIndexOf(' · '),l=document.documentElement.dataset.lang;x.placeholder=l==='ar'?o.slice(k+3):l==='en'?o.slice(0,k):o})};
+let spT=0;new MutationObserver(ms=>{if(spT)return;spT=requestAnimationFrame(()=>{spT=0;splitBi(document.body)})}).observe(document.body,{childList:true,subtree:true});
+splitBi(document.body);document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>splitBi(document.body)));
 hooks._any=stopSpeak;
-window.EEB={S:()=>S,saveLocal:save,lvl,LV,LIDS,LN,streakNow,toast,copy,push:null,onPage:null,refresh:()=>{xpUI();boxes.forEach(b=>b.checked=!!S.done[b.dataset.s]);prog();homeStats();qDraw();if(cur==='mistakes')misDraw();if(cur==='daily')dlyDraw();if(cur==='sandbox')sbDraw()}};
+window.EEB={S:()=>S,saveLocal:save,lvl,LV,LIDS,LN,streakNow,toast,copy,push:null,onPage:null,setUser:u=>{USER=u;homeStats()},signOut:null,refresh:()=>{xpUI();boxes.forEach(b=>b.checked=!!S.done[b.dataset.s]);prog();homeStats();qDraw();if(cur==='mistakes')misDraw();if(cur==='daily')dlyDraw();if(cur==='sandbox')sbDraw()}};
 go();
 }
 </script>
@@ -1053,7 +1112,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const B='https://www.gstatic.com/firebasejs/10.12.2/';
 let A,F;
 try{[,A,F]=await Promise.all([import(B+'firebase-app.js').then(m=>{window.__fbApp=m.initializeApp(cfg);return m}),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')])}
-catch(e){box.innerHTML='<div class="card">Accounts are offline right now. Your progress is still saved on this device. · الحسابات غير متاحة حالياً</div>';$('accB').textContent='👤 Offline';throw e}
+catch(e){box.innerHTML='<div class="card">Accounts are offline right now. Your progress is still saved on this device. · الحسابات غير متاحة حالياً</div>';throw e}
 const auth=A.getAuth(window.__fbApp),db=F.getFirestore(window.__fbApp);
 const {doc,getDoc,setDoc,updateDoc,collection,query,orderBy,limit,getDocs,serverTimestamp,arrayUnion,arrayRemove}=F;
 let me=null,prof=null,mode='signin',board='xp',busy=false;
@@ -1065,12 +1124,14 @@ const ERR={'auth/invalid-credential':'Wrong email or password · البريد أ
 const emsg=e=>ERR[e&&e.code]||(e&&e.code==='permission-denied'?'Permission denied: check the Firestore rules · تحقق من القواعد':(e&&e.message)||'Something went wrong');
 
 /* ---- sync ---- */
+const okP=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p)&&p.length<120000;
 const pubData=()=>{const S=E.S(),best={};E.LIDS.forEach(l=>{if(S.best[l]!=null)best[l]=S.best[l]|0});const total=Object.values(best).reduce((a,b)=>a+b,0);
- return{name:prof.name,xp:Math.round(S.xp||0),lvl:E.lvl()+1,streak:S.streak|0,last:S.last||'',best,total,exam:S.best.exam!=null?S.best.exam|0:-1,friends:prof.friends||[],updated:serverTimestamp()}};
+ return{name:prof.name,xp:Math.round(S.xp||0),lvl:E.lvl()+1,streak:S.streak|0,last:S.last||'',best,total,exam:S.best.exam!=null?S.best.exam|0:-1,friends:prof.friends||[],photo:okP(S.photo)?S.photo:'',updated:serverTimestamp()}};
 const privData=()=>{const S=E.S();return{done:S.done||{},q:S.q||{},mis:(S.mis||[]).slice(0,60),daily:S.daily||{},goals:S.goals||{},sc:S.sc||{},updated:serverTimestamp()}};
 let pushT=0;const pushNow=async()=>{if(!me||!prof||!prof.name)return;try{await Promise.all([setDoc(doc(db,'users',me.uid),pubData()),setDoc(doc(db,'users',me.uid,'private','data'),privData())])}catch(e){console.warn('sync',e)}};
 E.push=()=>{if(!me||!prof||!prof.name)return;clearTimeout(pushT);pushT=setTimeout(pushNow,4000)};
 const merge=(pub,priv)=>{const S=E.S();
+ if(pub&&!S.photo&&okP(pub.photo))S.photo=pub.photo;
  if(pub){S.xp=Math.max(S.xp||0,pub.xp||0);Object.entries(pub.best||{}).forEach(([k,v])=>{if(S.best[k]==null||v>S.best[k])S.best[k]=v});if(pub.exam>=0&&(S.best.exam==null||pub.exam>S.best.exam))S.best.exam=pub.exam;
   if((pub.last||'')>(S.last||'')){S.last=pub.last;S.streak=pub.streak}else if(pub.last===S.last)S.streak=Math.max(S.streak|0,pub.streak|0)}
  if(priv){Object.keys(priv.done||{}).forEach(k=>{if(priv.done[k])S.done[k]=true});S.daily=Object.assign({},priv.daily||{},S.daily);S.goals=Object.assign({},priv.goals||{},S.goals);
@@ -1091,7 +1152,7 @@ const vSignin=(err='')=>{box.innerHTML=head(`<div class="two"><div>
  <p style="font-size:13px;color:var(--mute);margin:6px 0 0">If Google sign-in won't open, use email above · إذا لم يعمل Google استخدم البريد</p>
  <p class="err" id="aErr">${esc(err)}</p>
  <p style="font-size:14px;margin:6px 0 0">${mode==='signin'?'New here? <a href="#" id="tog" style="color:var(--e)">Create an account · أنشئ حساباً</a> · <a href="#" id="rst" style="color:var(--e)">Forgot password?</a>':'Already have one? <a href="#" id="tog" style="color:var(--e)">Sign in · سجّل الدخول</a>'}</p>
- </div><div class="stage" style="margin:0;display:grid;place-items:center;text-align:center"><div><div style="font-size:54px">👥⚡</div><p style="font-size:18px;font-weight:800;margin:6px 0">Study together, compete together</p><p style="color:#8fa0b2;margin:0">ادرسوا معاً وتنافسوا معاً</p></div></div></div>`);
+ </div><div class="stage" style="margin:0;display:grid;place-items:center;text-align:center"><div><div style="font-size:54px">👥⚡</div><p style="font-size:18px;font-weight:800;margin:6px 0">Study together, compete together</p><p style="color:#9aa3ae;margin:0">ادرسوا معاً وتنافسوا معاً</p></div></div></div>`);
  $('gIn').onclick=async()=>{const p=new A.GoogleAuthProvider();try{await A.signInWithPopup(auth,p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await A.signInWithRedirect(auth,p)}catch(e2){vSignin(emsg(e2))}}else vSignin(emsg(e))}};
  $('eF').onsubmit=async ev=>{ev.preventDefault();const m=$('eM').value.trim(),pw=$('eP').value;$('aErr').textContent='…';try{mode==='signin'?await A.signInWithEmailAndPassword(auth,m,pw):await A.createUserWithEmailAndPassword(auth,m,pw)}catch(e){$('aErr').textContent=emsg(e)}};
  $('tog').onclick=e=>{e.preventDefault();mode=mode==='signin'?'signup':'signin';vSignin()};
@@ -1106,9 +1167,9 @@ const vName=(err='')=>{box.innerHTML=head(`<h3 style="margin-top:0">Pick a usern
  $('out2').onclick=()=>A.signOut(auth);
  $('nF').onsubmit=async ev=>{ev.preventDefault();const n=$('nI').value;if(!/^[a-z0-9_]{3,20}$/.test(n)){$('nErr').textContent='3–20 characters: a-z, 0-9, _';return}
   $('nErr').textContent='…';try{await setDoc(doc(db,'usernames',n),{uid:me.uid})}catch(e){let mine=false;try{const x=await getDoc(doc(db,'usernames',n));mine=x.exists()&&x.data().uid===me.uid}catch(_){}if(!mine){$('nErr').textContent=e.code==='permission-denied'?'That name is taken, try another · الاسم مأخوذ':emsg(e);return}}
-  prof={name:n,friends:[]};try{await pushNow();E.toast('⚡ Welcome, '+esc(n)+'!');vMain()}catch(e){$('nErr').textContent=emsg(e)}}};
+  prof={name:n,friends:[]};try{await pushNow();E.setUser({name:n});E.toast('⚡ Welcome, '+esc(n)+'!');vMain()}catch(e){$('nErr').textContent=emsg(e)}}};
 
-const row=(u,i,mine)=>{const st=liveStreak(u.streak,u.last);return`<tr class="${u.id===me.uid?'me':''}"><td class="rk">${i+1}</td><td><span class="nm">${esc(u.name)}</span><br><span style="font-size:12px;color:var(--mute)">Lv ${u.lvl|0} ${esc((E.LV[(u.lvl|0)-1]||E.LV[0])[0])}</span></td><td>${u.xp|0}</td><td>🔥 ${st}</td><td>${u.total|0}</td><td>${u.exam>=0?u.exam+'%':'—'}</td>${mine?`<td>${u.id!==me.uid?`<button class="x" data-rm="${esc(u.id)}" aria-label="Remove friend">✕</button>`:''}</td>`:''}</tr>`};
+const row=(u,i,mine)=>{const st=liveStreak(u.streak,u.last);return`<tr class="${u.id===me.uid?'me':''}"><td class="rk">${i+1}</td><td style="display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;flex:none;border-radius:50%;overflow:hidden">${okP(u.photo)?`<img class="av" src="${u.photo}" alt="">`:`<span class="av" style="font-size:14px">${esc((u.name||'?')[0].toUpperCase())}</span>`}</span><span><span class="nm">${esc(u.name)}</span><br><span style="font-size:12px;color:var(--mute)">Lv ${u.lvl|0} ${esc((E.LV[(u.lvl|0)-1]||E.LV[0])[0])}</span></span></td><td>${u.xp|0}</td><td>🔥 ${st}</td><td>${u.total|0}</td><td>${u.exam>=0?u.exam+'%':'—'}</td>${mine?`<td>${u.id!==me.uid?`<button class="x" data-rm="${esc(u.id)}" aria-label="Remove friend">✕</button>`:''}</td>`:''}</tr>`};
 const table=(rows,mine)=>`<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Name · الاسم</th><th>XP</th><th>Streak</th><th>Lessons /1000</th><th>Exam</th>${mine?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>`;
 
 const vMain=async()=>{const S=E.S();
@@ -1137,11 +1198,12 @@ const loadGlobal=async()=>{const el=$('gL');if(!el)return;el.textContent='Loadin
 /* ---- auth state ---- */
 A.getRedirectResult(auth).catch(e=>vSignin(emsg(e)));
 A.onAuthStateChanged(auth,async u=>{me=u;prof=null;
- if(!u){$('accB').textContent='👤 Sign in · دخول';vSignin();return}
+ if(!u){E.setUser(null);vSignin();return}
  box.innerHTML=head('Loading your account… · جارٍ تحميل حسابك');
  try{const[p,q]=await Promise.all([getDoc(doc(db,'users',u.uid)),getDoc(doc(db,'users',u.uid,'private','data'))]);
-  if(p.exists()){prof=p.data();merge(prof,q.exists()?q.data():null);$('accB').textContent='👤 @'+prof.name;await pushNow();vMain()}
-  else{$('accB').textContent='👤 Account';vName()}}catch(e){box.innerHTML=head('<p class="err">'+esc(emsg(e))+'</p>')}});
+  if(p.exists()){prof=p.data();merge(prof,q.exists()?q.data():null);E.setUser({name:prof.name});await pushNow();vMain()}
+  else{E.setUser(null);vName()}}catch(e){box.innerHTML=head('<p class="err">'+esc(emsg(e))+'</p>')}});
+E.signOut=async()=>{await pushNow();await A.signOut(auth);location.hash='friends'};
 E.onPage=h=>{if(h==='friends'&&me&&prof&&prof.name)vMain()};
 </script>
 </body>
