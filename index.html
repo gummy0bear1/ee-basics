@@ -23,7 +23,7 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="glossy">
 <script>try{if(localStorage.getItem('sgDark')==='1')document.body.classList.add('dark')}catch(e){}</script>
 
 <style>
@@ -53,7 +53,7 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 <header class="top"><div class="bar">
  <a class="brand" href="#home" aria-label="Home"><svg width="18" height="22" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#ff9a3c"/></svg><span>Study Guide</span></a>
  <nav class="crumbs"><button class="dd" id="subjB" aria-expanded="false"></button><span class="sl" id="tSl" hidden>/</span><button class="dd" id="topB" aria-expanded="false" hidden></button></nav>
- <div class="right"><button class="dkb" id="srB" aria-label="Search" title="Search">🔍</button><button class="dkb" id="dkB" aria-label="Dark mode" aria-pressed="false" title="Dark mode">🌙</button><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span></div>
+ <div class="right"><button class="dkb" id="srB" aria-label="Search" title="Search">🔍</button><button class="tgl" id="dkB" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><span class="ti s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="ti m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="th"><svg class="orb" viewBox="0 0 24 24"><defs><mask id="tglM"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="bite" cx="16.5" cy="8" r="5.2" fill="#000"/></mask></defs><circle class="core" cx="12" cy="12" r="4.6" mask="url(#tglM)"/><g class="rays"><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(0 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(45 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(90 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(135 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(180 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(225 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(270 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(315 12 12)"/></g></svg></span></button><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span></div>
 </div><div class="menu" id="menu" hidden></div></header>
 
 <style>.app{max-width:760px;margin:0 auto;padding:28px 18px 80px}</style>
@@ -4126,8 +4126,14 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  B.onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;if(r.outcome==='accepted')toast('📲 Installed ✓');dp=null;return}
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);toast(ios?(document.documentElement.dataset.lang==='ar'?'في Safari: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»':'In Safari: tap Share, then “Add to Home Screen”'):(document.documentElement.dataset.lang==='ar'?'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»':'Open the browser menu ⋮ and choose “Install app” or “Add to Home screen”'))}}
 /* dark mode */
-{const b=$('dkB'),set=d=>{document.body.classList.toggle('dark',d);b.textContent=d?'☀️':'🌙';b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Light mode':'Dark mode');try{localStorage.setItem('sgDark',d?'1':'0')}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(d&&!document.body.classList.contains('th-is'))m.content='#1b1410';else if(!d)hdr(location.hash.slice(1)||'home')};
- set(document.body.classList.contains('dark'));b.onclick=()=>set(!document.body.classList.contains('dark'))}
+{const b=$('dkB'),apply=d=>{document.body.classList.toggle('dark',d);b.classList.toggle('on',d);b.setAttribute('aria-checked',d);b.setAttribute('aria-label',d?'Light mode':'Dark mode');try{localStorage.setItem('sgDark',d?'1':'0')}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(d&&!document.body.classList.contains('th-is'))m.content='#1b1410';else if(!d)hdr(location.hash.slice(1)||'home')};
+ apply(document.body.classList.contains('dark'));let busy=0;
+ b.onclick=()=>{if(busy)return;busy=1;const d=!document.body.classList.contains('dark');
+  b.classList.remove('go');void b.offsetWidth;b.classList.add('go','mid');b.classList.toggle('on',d);
+  setTimeout(()=>{b.classList.remove('mid')},300);setTimeout(()=>{b.classList.remove('go');busy=0},650);
+  const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  if(document.startViewTransition&&!RM){setTimeout(()=>{const vt=document.startViewTransition(()=>apply(d));vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.45,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})},160)}
+  else setTimeout(()=>apply(d),160)}}
 const AR=/[؀-ۿ]/;
 const splitBi=root=>{if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,option,.bi,.ba,.be'))return 2;const t=n.nodeValue;return t.indexOf(' · ')>=0&&AR.test(t)?1:2}});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const t=n.nodeValue,i=t.lastIndexOf(' · ');const a=t.slice(0,i),b=t.slice(i+3);if(!AR.test(b)||AR.test(a))return;const sp=document.createElement('span');sp.className='bi';sp.innerHTML='<span class="be"></span><span class="bs"> · </span><span class="ba"></span>';sp.children[0].textContent=a;sp.children[2].textContent=b.trimEnd();const tr=b.slice(b.trimEnd().length);n.replaceWith(sp);if(tr)sp.after(document.createTextNode(tr))});
@@ -4295,6 +4301,63 @@ body.dark .dhtip{background:var(--card);border-color:#8a4a20}body.dark .dhd{back
 body.dark .hm-s,body.dark .hm-quick a,body.dark.th-home .cont{background:var(--card);border-color:var(--line)}body.dark .hm-s.off{background:var(--bg)}body.dark .hm-quick a:hover{background:var(--soft)}
 body.dark .hm-ic{background:color-mix(in srgb,var(--c) 22%,#261c16)}body.dark .hm-ring circle:first-child{stroke:#3a2c22}
 body.dark .hm-hero{box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+</style>
+<style>
+/* ===== glossy look ===== */
+body.glossy{background-attachment:fixed}
+body.glossy::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:
+ radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--e) 55%,transparent),transparent 34%),
+ radial-gradient(circle at 88% 30%,rgba(255,196,110,.8),transparent 36%),
+ radial-gradient(circle at 30% 62%,rgba(255,140,150,.45),transparent 34%),
+ radial-gradient(circle at 80% 88%,color-mix(in srgb,var(--spark) 45%,transparent),transparent 40%);filter:blur(20px)}
+body.glossy :is(.hm-course,.cont,.hm-s,.hm-quick a,.list,.card,.dhg button,.isg button,.game,.pf-go,.pf-sj a,.pf-bd div,.hs div,.sc-sub,.dhq,.dhtip,.dhd,table.stack,.fcs button,.opts button,.chips button,.tr-ctl button){
+ background:linear-gradient(160deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.24) 55%,rgba(255,255,255,.12) 100%)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+ border:1px solid rgba(255,255,255,.65)!important;
+ box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -3px 10px rgba(255,255,255,.45),0 20px 40px -18px rgba(110,45,10,.6)!important;position:relative}
+body.glossy :is(.hm-course,.cont,.hm-s,.card,.game,.pf-go,.list,.sc-sub,.hm-quick a,.dhg button,.isg button,.pf-sj a)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(172deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.4) 26%,rgba(255,255,255,.06) 44%,rgba(255,255,255,0) 50%),radial-gradient(120% 60% at 85% 100%,rgba(255,255,255,.28),transparent 60%);z-index:0}
+body.glossy .top{-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);background:color-mix(in srgb,var(--bg) 55%,transparent)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.6),0 6px 20px -12px rgba(110,45,10,.35)}
+body.glossy :is(.btn:not(.g),.cont .go,.dkb,.seg){background-image:linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.2) 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.1) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 18px -8px color-mix(in srgb,var(--e) 70%,transparent)!important}
+body.glossy .btn:not(.g){border:1px solid color-mix(in srgb,var(--e) 70%,#fff)}
+body.glossy .pbar i,body.glossy .hm-course .pb i{background-image:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 60%)!important;background-color:var(--e)}
+body.glossy .stage{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 36px -18px rgba(0,0,0,.5)!important}
+body.glossy .hm-ic,body.glossy .hm-course .ics span{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 10px -4px rgba(0,0,0,.2)}
+body.glossy.dark :is(.hm-course,.cont,.hm-s,.hm-quick a,.list,.card,.dhg button,.isg button,.game,.pf-go,.pf-sj a,.pf-bd div,.hs div,.sc-sub,.dhq,.dhtip,.dhd,table.stack,.fcs button,.opts button,.chips button){background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02))!important;border-color:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px -16px rgba(0,0,0,.7)!important}
+body.glossy.dark :is(.hm-course,.cont,.hm-s,.card,.game,.pf-go,.list,.sc-sub)::after{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%)}
+body.glossy :is(.hm-course,.hm-s,.pf-go,.cont,.hm-quick a,.dhg button,.isg button,.pf-sj a)>*{position:relative;z-index:1}
+body.glossy .dhq{border-inline-start:4px solid var(--e)!important}
+body.glossy .hm-course::before{z-index:2}
+body.glossy .hm-ic,body.glossy .hm-course .ics span{background-image:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 55%)!important}
+body.glossy h1,body.glossy .hm-course h2{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+</style>
+<style>
+/* ===== liquid-glass theme switch ===== */
+.tgl{position:relative;width:78px;height:40px;flex:none;border-radius:999px;padding:0;cursor:pointer;border:1px solid rgba(255,255,255,.7);
+ background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.22));-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 6px rgba(120,60,20,.12),0 6px 16px -8px rgba(90,40,10,.45);color:#3a2414;transition:background .5s,border-color .5s,box-shadow .5s}
+.tgl .ti{position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;opacity:.55;transition:opacity .35s}
+.tgl .ti.s{left:12px}.tgl .ti.m{right:12px}.tgl:not(.on) .ti.s,.tgl.on .ti.m{opacity:0}
+.tgl .th{position:absolute;top:3px;left:3px;width:44px;height:32px;border-radius:16px;display:grid;place-items:center;
+ background:radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.95),rgba(255,255,255,.35) 45%,rgba(255,255,255,.12) 70%),radial-gradient(80% 60% at 70% 110%,rgba(255,255,255,.55),transparent 70%);
+ -webkit-backdrop-filter:blur(3px) saturate(180%) brightness(1.08);backdrop-filter:blur(3px) saturate(180%) brightness(1.08);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 2px 3px rgba(255,255,255,1),inset 0 -3px 6px rgba(90,40,10,.22),inset 3px 0 6px rgba(255,255,255,.4),0 4px 10px -2px rgba(60,25,5,.4);
+ transition:transform .62s cubic-bezier(.45,1.45,.45,1)}
+.tgl.on .th{transform:translateX(28px)}
+.tgl.go .th{animation:tglSq .62s cubic-bezier(.45,0,.3,1)}
+@keyframes tglSq{0%{scale:1 1}35%{scale:1.28 .86}70%{scale:.94 1.05}100%{scale:1 1}}
+.tgl .orb{width:20px;height:20px;overflow:visible}
+.tgl .core{fill:currentColor;stroke:currentColor;stroke-width:0;transform-origin:12px 12px;transition:fill .18s,stroke-width .18s,transform .4s cubic-bezier(.4,1.6,.5,1)}
+.tgl .bite{transform:translate(14px,-14px);transition:transform .38s cubic-bezier(.5,0,.3,1)}
+.tgl .rays{transform-origin:12px 12px;transition:transform .42s cubic-bezier(.4,1.7,.5,1) .08s,opacity .3s}
+.tgl .rays line{stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tgl.on .core{transform:scale(1.55)}.tgl.on .bite{transform:translate(0,0)}.tgl.on .rays{transform:scale(0) rotate(-60deg);opacity:0}
+.tgl.mid .core{fill:transparent;stroke-width:1.5;transform:scale(1.25)}.tgl.mid .bite{transform:translate(14px,-14px)}.tgl.mid .rays{transform:scale(0) rotate(-60deg);opacity:0;transition-delay:0s}
+body.dark .tgl{color:#fff6ea;border-color:rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 6px rgba(0,0,0,.4),0 6px 16px -8px rgba(0,0,0,.8)}
+body.dark .tgl .th{background:radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.35),rgba(255,255,255,.08) 45%,rgba(255,255,255,.02) 70%),radial-gradient(80% 60% at 70% 110%,rgba(255,220,180,.25),transparent 70%);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.45),0 4px 12px -2px rgba(0,0,0,.7)}
+.tgl:focus-visible{outline:2px solid var(--e);outline-offset:3px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (max-width:420px){.tgl{width:70px;height:38px}.tgl .th{width:38px;height:30px}.tgl.on .th{transform:translateX(26px)}.tgl .ti.s{left:10px}.tgl .ti.m{right:10px}}
 </style>
 </body>
 </html>
