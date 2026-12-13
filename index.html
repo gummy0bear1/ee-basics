@@ -226,7 +226,7 @@ body.th-home{color-scheme:light;--bg:#f9cfae;--card:#fff1e6;--soft:#fcdcc4;--ink
  <h3>Your subjects · موادك</h3><div class="pf-sj" id="pfSubj"></div>
  <h3>Last 4 weeks · آخر 4 أسابيع</h3><div class="pf-cal" id="pfCal"></div><p class="hint" id="pfCalN"></p>
  <h3>Badges · الأوسمة</h3><div class="pf-bd" id="pfBadges"></div>
- <button class="pf-go" id="lsVopen" style="width:100%;border:1px solid var(--line);font:inherit;font-weight:700;text-align:start;cursor:pointer"><span class="em">🗣</span><span>Reading voice · صوت القراءة<small>Choose the voice Listen uses · اختر صوت الاستماع</small></span><span class="ar" aria-hidden="true">→</span></button>
+ <button class="pf-go" id="lsVopen" hidden style="display:none;width:100%;border:1px solid var(--line);font:inherit;font-weight:700;text-align:start;cursor:pointer"><span class="em">🗣</span><span>Reading voice · صوت القراءة<small>Choose the voice Listen uses · اختر صوت الاستماع</small></span><span class="ar" aria-hidden="true">→</span></button>
  <button class="pf-go" id="instB" style="width:100%;border:1px solid var(--line);font:inherit;font-weight:700;text-align:start;cursor:pointer"><span class="em">📲</span><span>Install as an app · ثبّت كتطبيق<small id="instN">Opens from your home screen and works offline · يفتح من الشاشة الرئيسية ويعمل بدون إنترنت</small></span><span class="ar" aria-hidden="true">→</span></button>
  <a class="pf-go" href="#scores"><span class="em">📊</span><span>Lesson scores · نتائج الدروس<small id="pfScN"></small></span><span class="ar" aria-hidden="true">→</span></a>
  <h3>Account · الحساب</h3><div id="pfAcc"></div>
@@ -3085,7 +3085,8 @@ $('sbPal').onclick=e=>{const b=e.target.closest('button');if(!b)return;sb.sel=sb
 $('sbS').onclick=e=>{const s=e.target.closest('.slot');if(!s)return;if(!sb.sel){toast('Pick a part first · اختر قطعة أولاً');return}const k=s.dataset.k;if(k==='m')sb.m=sb.sel;else{const[i,j]=k.split('-').map(Number);sb.b[i][j]=sb.sel}sbDraw()};
 $('sbV').oninput=sbDraw;$('sbReset').onclick=()=>{sb=sbInit();$('sbPal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));sbDraw()};sbDraw();
 
-/* ===== listen player ===== */
+/* ===== listen player (switched off for now: set LISTEN_ON=true to bring it back) ===== */
+const LISTEN_ON=false;
 const SY=window.speechSynthesis;
 {const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
  let pos={};try{pos=JSON.parse(LS('sgLsnPos')||'{}')}catch(e){}
@@ -3135,7 +3136,7 @@ const SY=window.speechSynthesis;
   else{LS('sgVoice-'+l,b.dataset.n);vp();toast(lg()==='ar'?'تم اختيار الصوت ✓':'Voice saved ✓')}};
  if(SY&&SY.onvoiceschanged!==undefined)SY.onvoiceschanged=()=>{if(!$('lsVP').hidden)vp()};
  /* show the Listen button only on lesson pages; stop when leaving */
- const vis=()=>{const p=pageOn(),ok=!!(SY&&p&&p.querySelector('.ph'));$('lsF').hidden=!ok;if(state!=='idle'&&p&&p.id!==pg)stop();
+ const vis=()=>{const p=pageOn(),ok=!!(LISTEN_ON&&SY&&p&&p.querySelector('.ph'));$('lsF').hidden=!ok;if(state!=='idle'&&p&&p.id!==pg)stop();
   if(ok&&state==='idle'){const has=pos[p.id+':'+lg()]>0;$('lsF').innerHTML=has?bi('🔊 Resume','🔊 تابع الاستماع'):bi('🔊 Listen','🔊 استمع')}};
  window.addEventListener('hashchange',()=>setTimeout(vis,60));document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')pause()});setTimeout(vis,300);
  const _ui=ui;window.__lsVis=vis}
