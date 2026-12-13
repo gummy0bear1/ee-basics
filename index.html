@@ -62,6 +62,10 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 
 <style>
 .page{display:none;animation:in .35s ease}.page.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:0 0 20px}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000}
+.vid .vh{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font-weight:600;font-size:15px}.vid .vh .ar{color:inherit;direction:ltr}
+.vid .vt{display:flex;gap:6px;margin-inline-start:auto}.vid .vt button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 12px;font:600 13px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer;min-height:30px}.vid .vt button[aria-pressed=true]{background:var(--e);border-color:var(--e);color:#1d1510}
 .ph{display:flex;gap:18px;align-items:flex-end;margin-bottom:18px}
 .ph .n{font-size:72px;font-weight:800;font-stretch:125%;line-height:.85;color:transparent;-webkit-text-stroke:2px var(--e);text-shadow:0 0 22px color-mix(in srgb,var(--e) 40%,transparent)}
 .ph h2{font-size:clamp(28px,4.4vw,44px)}.ph p{margin:0}
@@ -2042,6 +2046,20 @@ body:has(#lsP:not([hidden])) #toast{bottom:86px}body:has(#lsP:not([hidden])) mai
  <p class="tips ar"><b>تريد أصواتاً أفضل؟</b> آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات (نزّل صوتاً «محسّناً»). أندرويد: الإعدادات ← تحويل النص إلى كلام من Google ← تثبيت بيانات الصوت. ويندوز: افتح الموقع في <b>Microsoft Edge</b> لأصوات «Natural» المجانية.</p>
 </div></div>
 <div id="toast" role="status"></div>
+<script>
+/* Topic videos. Add an English version later as en:'videos/ee-<topic>-en.mp4' */
+(()=>{const V={basics:{ar:'videos/ee-basics-ar.mp4'},rlc:{ar:'videos/ee-rlc-ar.mp4'},kirchhoff:{ar:'videos/ee-kirchhoff-ar.mp4'},ohm:{ar:'videos/ee-ohm-ar.mp4'},series:{ar:'videos/ee-series-ar.mp4'},transform:{ar:'videos/ee-transform-ar.mp4'},cheat:{ar:'videos/ee-cheat-ar.mp4'}};
+const N={ar:'العربية',en:'English'};
+for(const[id,src]of Object.entries(V)){const pg=document.getElementById('p-'+id);if(!pg)continue;const ph=pg.querySelector('.ph');const box=document.createElement('div');box.className='vid';
+ const langs=Object.keys(src);
+ box.innerHTML='<div class="vh"><span class="en">▶ Watch the video</span><span class="ar">▶ شاهد الفيديو</span>'+(langs.length>1?'<div class="vt">'+langs.map(l=>'<button data-v="'+l+'">'+N[l]+'</button>').join('')+'</div>':'<div class="vt"><button aria-pressed="true" tabindex="-1">'+N[langs[0]]+'</button></div>')+'</div><video controls playsinline preload="none" poster="videos/ee-'+id+'.jpg"></video>';
+ const v=box.querySelector('video');const pick=l=>{if(!src[l])l=langs[0];if(v.dataset.l===l)return;v.dataset.l=l;v.src=src[l];box.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===l))};
+ box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>pick(b.dataset.v));
+ pick(document.documentElement.dataset.lang==='ar'?'ar':'en');
+ ph?ph.after(box):pg.prepend(box)}
+/* pause videos when leaving a page */
+addEventListener('hashchange',()=>document.querySelectorAll('.vid video').forEach(v=>v.pause()))})();
+</script>
 <script>window.__gcN=0</script>
 <script data-goatcounter="https://gummybear.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
