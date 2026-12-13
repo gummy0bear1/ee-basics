@@ -3990,14 +3990,14 @@ function submit(v0){const v=v0.trim(),V=v.toUpperCase().replace(/\s+/g,'');log((
  const m=C.mode();if(m==='text'){C.txt(v);ui();return}if(!v){C.enter?C.enter():end();ui();return}
  const p=parseP(V);if(p&&m==='pt'){C.pt(p);ui();return}
  if(/^-?\d*\.?\d+$/.test(V)){const n=+V;if(C.num&&C.num(n)){ui();return}const b=C.base&&C.base();
-  if(m==='pt'&&b){const dir=curS?nrm(sub(resolve(curS).p,b)):[1,0];C.pt(ad(b,mul(len(dir)?dir:[1,0],n)));ui();return}}
+  if(m==='pt'&&b){const dir=curS?nrm(sub(resolve(S2W(...curS)).p,b)):[1,0];C.pt(ad(b,mul(len(dir)?dir:[1,0],n)));ui();return}}
  if(C.val&&C.val(V)){ui();return}if(AL[V]&&V.length>1){start(AL[V]);return}log('Invalid input.');ui()}
 /* ---------- view ---------- */
 function home(){s=Math.max(.5,Math.min((cw-60)/220,(chh-60)/140));ox=30;oy=chh-30;draw()}
 function zext(){if(!sh.length){home();return}const B=sh.map(bbox),x0=Math.min(...B.map(b=>b[0])),y0=Math.min(...B.map(b=>b[1])),x1=Math.max(...B.map(b=>b[2])),y1=Math.max(...B.map(b=>b[3]));
  s=Math.max(.05,Math.min(200,Math.min((cw-60)/Math.max(x1-x0,1),(chh-60)/Math.max(y1-y0,1))));ox=cw/2-(x0+x1)/2*s;oy=chh/2+(y0+y1)/2*s;draw()}
 function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(3,devicePixelRatio||1);const ow=cw,oh=chh;cw=r.width;chh=r.height;cv.width=Math.round(cw*dpr);cv.height=Math.round(chh*dpr);
- if(init){ox+=(cw-ow)/2;oy+=(chh-oh)/2}if(touch)curS=null;draw()}
+ if(init){ox+=(cw-ow)/2;oy+=(chh-oh)/2}else if(cw>100&&chh>=300){init=1;sh.length?zext():home()}if(touch)curS=null;draw()}
 /* ---------- render ---------- */
 const lc_=o=>{const L=LY[o.L||0];return paper?L.p:L.c};
 function stroke(o,col,wMul){const L=LY[o.L||0];cx.strokeStyle=col||lc_(o);cx.lineWidth=(L.w)*(wMul||1);const k=Math.max(.45,Math.min(3,s/3));cx.setLineDash(o.t==='hatch'||o.t.startsWith('dim')?[]:L.d.map(v=>v*k))}
@@ -4022,7 +4022,7 @@ function render(w,h){cx.fillStyle=paper?'#ffffff':'#1d1814';cx.fillRect(0,0,w,h)
 function draw(){if(!cw)return;cx.setTransform(dpr,0,0,dpr,0,0);render(cw,chh);
  /* UCS icon */cx.save();cx.translate(14,chh-14);cx.lineWidth=2;cx.strokeStyle='#ff6e5a';cx.beginPath();cx.moveTo(0,0);cx.lineTo(30,0);cx.stroke();cx.strokeStyle='#78dc78';cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-30);cx.stroke();
  cx.fillStyle='#d6c3ad';cx.font='600 10px Inter,sans-serif';cx.fillText('X',33,4);cx.fillText('Y',-3,-34);cx.restore();
- if(C&&curS&&C.ghost){const r=resolve(curS).p;cx.globalAlpha=.75;for(const o of C.ghost(r)){if(!o)continue;if(o.L==null)o.L=o.t&&o.t.startsWith('dim')?3:lay;drawO(o)}cx.globalAlpha=1;
+ if(C&&curS&&C.ghost){const r=resolve(S2W(...curS)).p;cx.globalAlpha=.75;for(const o of C.ghost(r)){if(!o)continue;if(o.L==null)o.L=o.t&&o.t.startsWith('dim')?3:lay;drawO(o)}cx.globalAlpha=1;
   const b=C.base&&C.base();if(b){const B=W2S(b),Q=W2S(r);cx.setLineDash([3,4]);cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=1;cx.beginPath();cx.moveTo(...B);cx.lineTo(...Q);cx.stroke();cx.setLineDash([])}
   const tp=C.tip?C.tip(r):b?fm(dst(b,r))+' < '+fm(N(Math.atan2(r[1]-b[1],r[0]-b[0]))/D2R)+'°':'';
   if(tp){const Q=W2S(r);cx.font='600 12px ui-monospace,Menlo,monospace';const tw=cx.measureText(tp).width;let X=Q[0]+16,Y=Q[1]+(touch?-60:22);if(X+tw+12>cw)X=Q[0]-tw-28;if(Y<4)Y=Q[1]+40;cx.fillStyle='rgba(20,14,11,.88)';cx.strokeStyle='#ff8a5c';cx.lineWidth=1;cx.beginPath();cx.roundRect?cx.roundRect(X,Y,tw+12,20,5):cx.rect(X,Y,tw+12,20);cx.fill();cx.stroke();cx.fillStyle='#ffe1c9';cx.fillText(tp,X+6,Y+14)}}
@@ -4031,7 +4031,7 @@ function draw(){if(!cw)return;cx.setTransform(dpr,0,0,dpr,0,0);render(cw,chh);
   else if(k==='cen')cx.arc(q[0],q[1],r,0,2*PI);else if(k==='qua'){cx.moveTo(q[0],q[1]-r);cx.lineTo(q[0]+r,q[1]);cx.lineTo(q[0],q[1]+r);cx.lineTo(q[0]-r,q[1]);cx.closePath()}else{cx.moveTo(q[0]-r,q[1]-r);cx.lineTo(q[0]+r,q[1]+r);cx.moveTo(q[0]+r,q[1]-r);cx.lineTo(q[0]-r,q[1]+r)}
   cx.stroke();cx.fillStyle='#ffd24a';cx.font='600 10px Inter,sans-serif';cx.fillText({end:'Endpoint',mid:'Midpoint',cen:'Center',qua:'Quadrant',int:'Intersection',ins:'Insert'}[k],q[0]+10,q[1]-10)}
  if(win){const x=Math.min(win.x0,win.x1),y=Math.min(win.y0,win.y1),w=Math.abs(win.x1-win.x0),h=Math.abs(win.y1-win.y0),cr=win.x1<win.x0;cx.fillStyle=cr?'rgba(90,220,120,.12)':'rgba(80,150,255,.14)';cx.fillRect(x,y,w,h);cx.strokeStyle=cr?'#5adc78':'#5096ff';cx.setLineDash(cr?[5,4]:[]);cx.strokeRect(x+.5,y+.5,w,h);cx.setLineDash([])}
- if(curS&&(hover||touch&&C&&C.mode()==='pt')&&!panMode){const[X,Y]=W2S(snapH&&C&&C.mode()==='pt'?snapH.p:resolve(curS).p);cx.strokeStyle='rgba(255,246,236,.55)';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,Math.round(Y)+.5);cx.lineTo(cw,Math.round(Y)+.5);cx.moveTo(Math.round(X)+.5,0);cx.lineTo(Math.round(X)+.5,chh);cx.stroke();if(!C||C.mode()!=='pt'){cx.strokeStyle='#fff';cx.strokeRect(Math.round(X)-4.5,Math.round(Y)-4.5,9,9)}}}
+ if(curS&&(hover||touch&&C&&C.mode()==='pt')&&!panMode){const[X,Y]=W2S(snapH&&C&&C.mode()==='pt'?snapH.p:resolve(S2W(...curS)).p);cx.strokeStyle='rgba(255,246,236,.55)';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,Math.round(Y)+.5);cx.lineTo(cw,Math.round(Y)+.5);cx.moveTo(Math.round(X)+.5,0);cx.lineTo(Math.round(X)+.5,chh);cx.stroke();if(!C||C.mode()!=='pt'){cx.strokeStyle='#fff';cx.strokeRect(Math.round(X)-4.5,Math.round(Y)-4.5,9,9)}}}
 /* ---------- UI ---------- */
 function ui(){PRe.textContent=C?C.pr():'Command:';const o=C&&C.opts?C.opts():[];OPe.innerHTML=o.map(x=>`<button data-o="${x}">${x}</button>`).join('');
  const NM={LINE:'L',PLINE:'PL',RECTANG:'REC',CIRCLE:'C',ARC:'A',POLYGON:'POL',TEXT:'T',MOVE:'M',COPY:'CO',OFFSET:'O',ERASE:'E',TRIM:'TR',MIRROR:'MI',ROTATE:'RO',SCALE:'SC',HATCH:'H',DIMLINEAR:'DLI',DIMALIGNED:'DAL',DIMDIAMETER:'DDI',DIMRADIUS:'DRA',PAN:'P'};W.querySelectorAll('.cb[data-c]').forEach(b=>b.classList.toggle('on',!!C&&NM[C.n]===b.dataset.c));
@@ -4128,7 +4128,7 @@ function chk(){let n=0;TK.forEach((t,i)=>{let ok=false;try{ok=!!t[4]()}catch(e){
  el.classList.toggle('done',!!tDone[i]);el.classList.toggle('now',ok);if(tDone[i])n++});$('cadTN').textContent=n+' / '+TK.length}
 /* ---------- boot ---------- */
 W._d=()=>({s,ox,oy,sh,done:Object.keys(tDone).length});new ResizeObserver(()=>fit()).observe(cv);rb();lyUI();ui();chk();log('Welcome! Type a command (e.g. L for LINE) or tap a tool.');
-hooks.ecad=()=>requestAnimationFrame(()=>{fit();if(!init){init=1;sh.length?zext():home()}});
+hooks.ecad=()=>requestAnimationFrame(()=>requestAnimationFrame(fit));
 const _go=hooks._any;hooks._any=()=>{if(_go)_go();if(W.classList.contains('fs')&&location.hash!=='#ecad'){W.classList.remove('fs');document.documentElement.classList.remove('cadfs')}};
 }}
 
