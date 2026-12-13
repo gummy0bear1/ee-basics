@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#1d1510">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Study Guide</title>
 <meta name="claude:search" content="A minimalist study guide site for first-year university subjects, starting with Electrical Engineering, in English or Arabic. Students pick a subject, then a topic, and learn with interactive circuit diagrams, calculators, worked problems, lesson checks, a mock exam and a circuit sandbox. Includes accounts with profile photos, friends, streaks and leaderboards. Calm dark design with a faint circuit pattern.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lexend:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Space+Grotesk:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f1115;--ink:#e7e9ee;--mute:#9aa3ae;--card:#161a20;--line:#262c35;--e:#7cb4ff;--soft:#1a212c;--spark:#e8c872;--ok:#6fcf97;--bad:#f08a8a}
+:root{color-scheme:dark;--bg:#1d1510;--ink:#f6ecdf;--mute:#c2ae98;--card:#2a1f17;--line:#3d2e22;--e:#ff9a3c;--soft:#2e2219;--spark:#e8c872;--ok:#6fcf97;--bad:#f08a8a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' fill='none' stroke='%237cb4ff' stroke-opacity='.045' stroke-width='1.2'%3E%3Cpath d='M0 50h60l25 25h50l25-25h40M50 200v-50l25-25v-40M150 0v40l-25 25M0 150h40l25 25h75'/%3E%3Ccircle cx='85' cy='75' r='3'/%3E%3Ccircle cx='75' cy='125' r='3'/%3E%3Ccircle cx='125' cy='65' r='3'/%3E%3C/svg%3E");color:var(--ink);font:17px/1.7 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .ar,.ba{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}.ar{direction:rtl;text-align:right;color:var(--mute)}
@@ -23,6 +23,7 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 </style>
 </head>
 <body>
+<script>try{if(localStorage.getItem('sgDark')==='1')document.body.classList.add('dark')}catch(e){}</script>
 
 <style>
 .top{background:rgba(15,17,21,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
@@ -49,9 +50,9 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 .mi.allS{display:none;color:var(--mute)}
 </style>
 <header class="top"><div class="bar">
- <a class="brand" href="#home" aria-label="Home"><svg width="18" height="22" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#7cb4ff"/></svg><span>Study Guide</span></a>
+ <a class="brand" href="#home" aria-label="Home"><svg width="18" height="22" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#ff9a3c"/></svg><span>Study Guide</span></a>
  <nav class="crumbs"><button class="dd" id="subjB" aria-expanded="false"></button><span class="sl" id="tSl" hidden>/</span><button class="dd" id="topB" aria-expanded="false" hidden></button></nav>
- <div class="right"><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span><button id="lsn" hidden></button></div>
+ <div class="right"><button class="dkb" id="dkB" aria-label="Dark mode" aria-pressed="false" title="Dark mode">🌙</button><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span><button id="lsn" hidden></button></div>
 </div><div class="menu" id="menu" hidden></div></header>
 
 <style>.app{max-width:760px;margin:0 auto;padding:28px 18px 80px}</style>
@@ -65,8 +66,8 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 .ph h2{font-size:clamp(28px,4.4vw,44px)}.ph p{margin:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.stage{background:#0f1115;border:1px solid #262c35;border-radius:16px;padding:16px;color:#e7e9ee;margin-bottom:22px;box-shadow:inset 0 0 60px #161a20}
-.stage{--ink:#e7e9ee;--mute:#9aa3ae;--line:#2c343f;--e:#7cb4ff;--card:#161a20;--spark:#e8c872}
+.stage{background:#1d1510;border:1px solid #3d2e22;border-radius:16px;padding:16px;color:#f6ecdf;margin-bottom:22px;box-shadow:inset 0 0 60px #2a1f17}
+.stage{--ink:#f6ecdf;--mute:#c2ae98;--line:#47362a;--e:#ff9a3c;--card:#2a1f17;--spark:#e8c872}
 .stage svg{width:100%;height:auto;display:block;max-height:340px}
 .f{display:inline-block;background:var(--soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--e) 40%,transparent);font-weight:800;padding:4px 12px;border-radius:8px;font-size:18px;margin:4px 6px 4px 0;font-stretch:105%}
 .calc h3,.game h3{margin-top:0}.calc label,.game label{display:block;font-size:14px;color:var(--mute);margin:8px 0 2px}
@@ -90,7 +91,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .pn{display:flex;gap:10px}.pn a{text-decoration:none}
 .flow{stroke-dasharray:4 14;animation:fl var(--sp,1s) linear infinite}@keyframes fl{to{stroke-dashoffset:-36}}
 .rev{animation-direction:reverse}
-.glow{filter:drop-shadow(0 0 5px #7cb4ff)}
+.glow{filter:drop-shadow(0 0 5px #ff9a3c)}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.ph .n{font-size:52px}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}
 </style>
@@ -108,7 +109,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .cont b{display:block;font-size:18px}.cont span{color:var(--mute);font-size:14px}.cont .go{color:var(--e);font-weight:600;white-space:nowrap}
 .lts{display:grid;gap:0}.lt{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}.lt:first-child{border-top:0}.lt b{color:var(--spark);font-weight:600;white-space:nowrap}
 .pf{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.pf .avx{width:96px;height:96px;border-radius:50%;overflow:hidden;border:0;padding:0;background:none;position:relative;flex:none}
-.pf .avx .av{font-size:38px}.pf .avx::after{content:"✎";position:absolute;right:2px;bottom:2px;width:28px;height:28px;border-radius:50%;background:var(--e);color:#0f1115;display:grid;place-items:center;font-size:14px}
+.pf .avx .av{font-size:38px}.pf .avx::after{content:"✎";position:absolute;right:2px;bottom:2px;width:28px;height:28px;border-radius:50%;background:var(--e);color:#1d1510;display:grid;place-items:center;font-size:14px}
 </style>
 <!-- HOME -->
 <style>
@@ -191,11 +192,11 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
  <div class="ph"><div class="n">1</div><div><h2>Charge, current, voltage</h2><p class="ar"><b>الشحنة، التيار، الجهد</b></p></div></div>
  <div class="stage">
   <svg viewBox="0 0 420 170" aria-label="A loop with moving current">
-   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#2c343f" stroke-width="5"/>
-   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#7cb4ff" stroke-width="5" class="flow glow" id="bFlow" style="--sp:1.2s"/>
-   <rect x="20" y="55" width="40" height="50" fill="#0f1115"/><line x1="24" y1="68" x2="56" y2="68" stroke="#e7e9ee" stroke-width="4"/><line x1="31" y1="80" x2="49" y2="80" stroke="#e7e9ee" stroke-width="4"/><line x1="24" y1="92" x2="56" y2="92" stroke="#e7e9ee" stroke-width="4"/>
+   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#47362a" stroke-width="5"/>
+   <rect x="40" y="25" width="340" height="110" rx="8" fill="none" stroke="#ff9a3c" stroke-width="5" class="flow glow" id="bFlow" style="--sp:1.2s"/>
+   <rect x="20" y="55" width="40" height="50" fill="#1d1510"/><line x1="24" y1="68" x2="56" y2="68" stroke="#f6ecdf" stroke-width="4"/><line x1="31" y1="80" x2="49" y2="80" stroke="#f6ecdf" stroke-width="4"/><line x1="24" y1="92" x2="56" y2="92" stroke="#f6ecdf" stroke-width="4"/>
    <text x="68" y="64" fill="#e8c872" font-size="16" font-weight="800">+</text><text x="68" y="104" fill="#e8c872" font-size="18" font-weight="800">−</text>
-   <text x="210" y="162" fill="#9aa3ae" font-size="13" text-anchor="middle" id="bTxt">Conventional current: + → −</text>
+   <text x="210" y="162" fill="#c2ae98" font-size="13" text-anchor="middle" id="bTxt">Conventional current: + → −</text>
   </svg>
   <div class="chips" style="justify-content:center"><button id="bConv" aria-pressed="true">Conventional current · الاتجاه الاصطلاحي</button><button id="bElec" aria-pressed="false">Electron flow · حركة الإلكترونات</button></div>
  </div>
@@ -231,19 +232,19 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
  <div class="ph"><div class="n">2</div><div><h2>Ohm's law and power</h2><p class="ar"><b>قانون أوم والقدرة</b></p></div></div>
  <div class="stage">
   <svg viewBox="0 0 420 200" aria-label="Battery, resistor and bulb">
-   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#2c343f" stroke-width="5"/>
-   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#7cb4ff" stroke-width="5" class="flow glow" id="oFl"/>
-   <rect x="18" y="75" width="44" height="50" fill="#0f1115"/><line x1="22" y1="88" x2="58" y2="88" stroke="#e7e9ee" stroke-width="5"/><line x1="30" y1="100" x2="50" y2="100" stroke="#e7e9ee" stroke-width="5"/><line x1="22" y1="112" x2="58" y2="112" stroke="#e7e9ee" stroke-width="5"/>
-   <text x="70" y="105" fill="#e7e9ee" font-size="15" font-weight="700" id="oVT">12 V</text>
-   <rect x="150" y="18" width="110" height="24" fill="#0f1115"/><polyline points="150,30 160,18 175,42 190,18 205,42 220,18 235,42 250,18 260,30" fill="none" stroke="#e7e9ee" stroke-width="4"/>
-   <text x="205" y="66" fill="#e7e9ee" font-size="15" font-weight="700" text-anchor="middle" id="oRT">R = 4 Ω</text>
+   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#47362a" stroke-width="5"/>
+   <rect x="40" y="30" width="340" height="140" rx="6" fill="none" stroke="#ff9a3c" stroke-width="5" class="flow glow" id="oFl"/>
+   <rect x="18" y="75" width="44" height="50" fill="#1d1510"/><line x1="22" y1="88" x2="58" y2="88" stroke="#f6ecdf" stroke-width="5"/><line x1="30" y1="100" x2="50" y2="100" stroke="#f6ecdf" stroke-width="5"/><line x1="22" y1="112" x2="58" y2="112" stroke="#f6ecdf" stroke-width="5"/>
+   <text x="70" y="105" fill="#f6ecdf" font-size="15" font-weight="700" id="oVT">12 V</text>
+   <rect x="150" y="18" width="110" height="24" fill="#1d1510"/><polyline points="150,30 160,18 175,42 190,18 205,42 220,18 235,42 250,18 260,30" fill="none" stroke="#f6ecdf" stroke-width="4"/>
+   <text x="205" y="66" fill="#f6ecdf" font-size="15" font-weight="700" text-anchor="middle" id="oRT">R = 4 Ω</text>
    <circle cx="380" cy="100" r="34" fill="#e8c872" id="oGlow" opacity=".3" style="filter:blur(6px)"/>
-   <circle cx="380" cy="100" r="26" fill="#0f1115" stroke="#e7e9ee" stroke-width="2"/><circle cx="380" cy="100" r="22" fill="#e8c872" id="oBulb" opacity=".5"/>
-   <path d="M370 112q10-26 20 0" fill="none" stroke="#0f1115" stroke-width="3"/>
+   <circle cx="380" cy="100" r="26" fill="#1d1510" stroke="#f6ecdf" stroke-width="2"/><circle cx="380" cy="100" r="22" fill="#e8c872" id="oBulb" opacity=".5"/>
+   <path d="M370 112q10-26 20 0" fill="none" stroke="#1d1510" stroke-width="3"/>
   </svg>
-  <div class="row"><label style="color:#b7bec8">Voltage · الجهد <b id="oVL" style="color:#e8c872">12 V</b><input type="range" id="oV" min="1" max="24" value="12" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label>
-  <label style="color:#b7bec8">Resistance · المقاومة <b id="oRL" style="color:#e8c872">4 Ω</b><input type="range" id="oR" min="1" max="50" value="4" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label></div>
-  <p style="display:flex;gap:26px;flex-wrap:wrap;margin:8px 0 0;color:#9aa3ae;font-size:14px"><span>I = V / R <b id="oI" style="display:block;font-size:28px;color:#e7e9ee">3.00 A</b></span><span>P = V × I <b id="oP" style="display:block;font-size:28px;color:#e7e9ee">36.0 W</b></span></p>
+  <div class="row"><label style="color:#d6c3ad">Voltage · الجهد <b id="oVL" style="color:#e8c872">12 V</b><input type="range" id="oV" min="1" max="24" value="12" style="width:100%;accent-color:#ff9a3c;min-height:36px"></label>
+  <label style="color:#d6c3ad">Resistance · المقاومة <b id="oRL" style="color:#e8c872">4 Ω</b><input type="range" id="oR" min="1" max="50" value="4" style="width:100%;accent-color:#ff9a3c;min-height:36px"></label></div>
+  <p style="display:flex;gap:26px;flex-wrap:wrap;margin:8px 0 0;color:#c2ae98;font-size:14px"><span>I = V / R <b id="oI" style="display:block;font-size:28px;color:#f6ecdf">3.00 A</b></span><span>P = V × I <b id="oP" style="display:block;font-size:28px;color:#f6ecdf">36.0 W</b></span></p>
  </div>
  <div class="two"><div>
   <span class="f">V = I × R</span><span class="f">P = V × I</span><span class="f">P = I²R</span><span class="f">P = V²/R</span>
@@ -270,7 +271,7 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
  <div class="stage">
   <svg viewBox="0 0 420 200" id="spS" aria-label="Resistor network"></svg>
   <div class="chips" style="justify-content:center"><button id="spSer" aria-pressed="true">Series · توالي</button><button id="spPar" aria-pressed="false">Parallel · توازي</button></div>
-  <p id="spT" style="text-align:center;margin:4px 0 0;color:#b7bec8"></p>
+  <p id="spT" style="text-align:center;margin:4px 0 0;color:#d6c3ad"></p>
  </div>
  <div class="two"><div>
   <h3 style="margin-top:0">Series · التوالي</h3><span class="f">R = R₁ + R₂ + R₃</span>
@@ -302,9 +303,9 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
 <section class="page" id="p-divider">
  <div class="ph"><div class="n">4</div><div><h2>Voltage and current dividers</h2><p class="ar"><b>مقسّم الجهد ومقسّم التيار</b></p></div></div>
  <div class="stage">
-  <p style="margin:0 0 6px;color:#b7bec8">Voltage share in series · توزيع الجهد في التوالي</p>
+  <p style="margin:0 0 6px;color:#d6c3ad">Voltage share in series · توزيع الجهد في التوالي</p>
   <div id="dvBar" style="display:flex;height:54px;border-radius:10px;overflow:hidden;font-weight:800"></div>
-  <p style="margin:16px 0 6px;color:#b7bec8">Current share in parallel · توزيع التيار في التوازي</p>
+  <p style="margin:16px 0 6px;color:#d6c3ad">Current share in parallel · توزيع التيار في التوازي</p>
   <svg viewBox="0 0 420 130" id="cdS" aria-label="Current splitting into two branches"></svg>
  </div>
  <div class="two"><div>
@@ -379,7 +380,7 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
  <div class="stage">
   <svg viewBox="0 0 420 210" id="suS" aria-label="Circuit with two sources"></svg>
   <div class="chips" style="justify-content:center"><button data-m="0" aria-pressed="false">① 10 V only</button><button data-m="1" aria-pressed="false">② 2 A only</button><button data-m="2" aria-pressed="true">③ Both · المجموع</button></div>
-  <p id="suT" style="text-align:center;margin:4px 0 0;color:#b7bec8;font-size:17px"></p>
+  <p id="suT" style="text-align:center;margin:4px 0 0;color:#d6c3ad;font-size:17px"></p>
  </div>
  <div class="two"><div>
   <p class="en">With <b>more than one source</b>: let each work <b>alone</b>, find its effect, then <b>add</b> them (watch the signs). Tap ①, ② and ③ above.</p>
@@ -433,10 +434,10 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
  <div class="ph"><div class="n">9</div><div><h2>AC: the sine wave</h2><p class="ar"><b>التيار المتناوب: الموجة الجيبية</b></p></div></div>
  <div class="stage">
   <svg viewBox="0 0 420 180" id="acS" aria-label="Rotating phasor drawing a sine wave"></svg>
-  <div class="row"><label style="color:#b7bec8">V<sub>m</sub> <b id="acVL" style="color:#e8c872">311 V</b><input type="range" id="acV" min="10" max="400" value="311" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label>
-  <label style="color:#b7bec8">f <b id="acFL" style="color:#e8c872">50 Hz</b><input type="range" id="acF" min="10" max="120" value="50" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label>
-  <label style="color:#b7bec8">φ <b id="acPL" style="color:#e8c872">0°</b><input type="range" id="acP" min="-180" max="180" step="15" value="0" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label></div>
-  <p id="acO" style="margin:6px 0 0;color:#e7e9ee"></p>
+  <div class="row"><label style="color:#d6c3ad">V<sub>m</sub> <b id="acVL" style="color:#e8c872">311 V</b><input type="range" id="acV" min="10" max="400" value="311" style="width:100%;accent-color:#ff9a3c;min-height:36px"></label>
+  <label style="color:#d6c3ad">f <b id="acFL" style="color:#e8c872">50 Hz</b><input type="range" id="acF" min="10" max="120" value="50" style="width:100%;accent-color:#ff9a3c;min-height:36px"></label>
+  <label style="color:#d6c3ad">φ <b id="acPL" style="color:#e8c872">0°</b><input type="range" id="acP" min="-180" max="180" step="15" value="0" style="width:100%;accent-color:#ff9a3c;min-height:36px"></label></div>
+  <p id="acO" style="margin:6px 0 0;color:#f6ecdf"></p>
  </div>
  <div class="two"><div>
   <span class="f">v(t) = V<sub>m</sub> sin(ωt + φ)</span><span class="f">f = 1/T</span><span class="f">ω = 2πf</span><span class="f">V<sub>rms</sub> = V<sub>m</sub>/√2</span>
@@ -445,12 +446,12 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
   <div class="ex"><p class="en">Home power: 220 V rms, 50 Hz → peak ≈ 311 V, T = 20 ms.</p><p class="ar">كهرباء البيت: 220 فولت فعّال، 50 هرتز ← القمة تقريباً 311 فولت، والزمن الدوري 20 ملي ثانية.</p></div>
  </div><div>
   <table class="stack"><tbody>
-   <tr><td><b>Peak V<sub>m</sub></b> · القيمة العظمى</td><td>Highest value from zero</td></tr>
+   <tr><td><b>Peak V<sub>m</sub></b> · القيمة العظمى</td><td>Highest value from zero · أعلى قيمة بدءاً من الصفر</td></tr>
    <tr><td><b>Peak-to-peak</b> · من القمة للقمة</td><td>Top to bottom = 2V<sub>m</sub></td></tr>
-   <tr><td><b>Period T</b> · الزمن الدوري</td><td>Time for one cycle (s)</td></tr>
+   <tr><td><b>Period T</b> · الزمن الدوري</td><td>Time for one cycle (s) · زمن دورة واحدة (ثانية)</td></tr>
    <tr><td><b>Frequency f</b> · التردد</td><td>Cycles per second (Hz)</td></tr>
-   <tr><td><b>Phase φ</b> · زاوية الطور</td><td>Shift of the wave left/right</td></tr>
-   <tr><td><b>rms</b> · القيمة الفعالة</td><td>DC value that gives the same heat</td></tr>
+   <tr><td><b>Phase φ</b> · زاوية الطور</td><td>Shift of the wave left/right · إزاحة الموجة يساراً أو يميناً</td></tr>
+   <tr><td><b>rms</b> · القيمة الفعالة</td><td>DC value that gives the same heat · قيمة التيار المستمر التي تعطي نفس الحرارة</td></tr>
   </tbody></table>
  </div></div>
  <div class="game"><h3>Read the wave · اقرأ الموجة</h3><span class="score" id="rwS"></span>
@@ -464,7 +465,7 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
  <div class="ph"><div class="n">10</div><div><h2>R, L and C in AC</h2><p class="ar"><b>المقاومة والملف والمتسعة في المتناوب</b></p></div></div>
  <div class="stage"><svg viewBox="0 0 420 170" id="rpS" aria-label="Voltage and current waves for R, L and C"></svg>
   <div class="chips" style="justify-content:center"><button data-k="R" aria-pressed="true">R</button><button data-k="L" aria-pressed="false">L</button><button data-k="C" aria-pressed="false">C</button></div>
-  <p id="rpT" style="text-align:center;margin:4px 0 0;color:#b7bec8"></p></div>
+  <p id="rpT" style="text-align:center;margin:4px 0 0;color:#d6c3ad"></p></div>
  <div class="two"><div>
   <table class="stack"><thead><tr><th>Part</th><th>Opposition</th><th>I vs V</th></tr></thead><tbody>
    <tr><td>R · مقاومة</td><td>R</td><td>In phase · متطابقان</td></tr>
@@ -495,7 +496,7 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
 .fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .fcs button{min-height:110px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:14px;text-align:start;transition:transform .25s,background .25s}
 .fcs button b{display:block;font-size:13px;color:var(--mute);font-weight:600}.fcs button span{font-size:18px;font-weight:700}
-.fcs button.on{background:#0f1115;color:#e7e9ee;border-color:#7cb4ff;box-shadow:0 0 18px #7cb4ff44}.fcs button.on span{color:#7cb4ff;font-size:20px}
+.fcs button.on{background:#1d1510;color:#f6ecdf;border-color:#ff9a3c;box-shadow:0 0 18px #ff9a3c44}.fcs button.on span{color:#ff9a3c;font-size:20px}
 .fcs button:active{transform:scale(.97)}
 </style>
 <section class="page" id="p-cheat">
@@ -557,7 +558,7 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
 
 <!-- SANDBOX -->
 <style>
-.sb svg .slot{cursor:pointer}.sb svg .slot rect{fill:transparent;stroke:#7cb4ff;stroke-opacity:0;stroke-dasharray:4 4;stroke-width:2}
+.sb svg .slot{cursor:pointer}.sb svg .slot rect{fill:transparent;stroke:#ff9a3c;stroke-opacity:0;stroke-dasharray:4 4;stroke-width:2}
 .sb.placing svg .slot rect{stroke-opacity:.7}.sb svg .slot:hover rect{stroke-opacity:1}
 .goals{list-style:none;padding:0;margin:0}.goals li{padding:8px 0;border-bottom:1px solid var(--line)}.goals li.ok{color:var(--ok)}
 </style>
@@ -568,8 +569,8 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
  <div class="stage sb" id="sbBox">
   <svg viewBox="0 0 440 270" id="sbS" aria-label="Circuit sandbox"></svg>
   <div class="chips" id="sbPal" style="justify-content:center"></div>
-  <label style="color:#b7bec8;display:block;max-width:420px;margin:6px auto 0">Battery · البطارية <b id="sbVL" style="color:#e8c872">12 V</b><input type="range" id="sbV" min="1" max="24" value="12" style="width:100%;accent-color:#7cb4ff;min-height:36px"></label>
-  <div id="sbO" style="text-align:center;margin-top:6px;color:#e7e9ee"></div>
+  <label style="color:#d6c3ad;display:block;max-width:420px;margin:6px auto 0">Battery · البطارية <b id="sbVL" style="color:#e8c872">12 V</b><input type="range" id="sbV" min="1" max="24" value="12" style="width:100%;accent-color:#ff9a3c;min-height:36px"></label>
+  <div id="sbO" style="text-align:center;margin-top:6px;color:#f6ecdf"></div>
  </div>
  <div class="two"><div class="card">
   <h3 style="margin-top:0">Missions · المهمات (+20 XP)</h3>
@@ -595,33 +596,33 @@ body.th-home{color-scheme:light;--bg:#fbf0e3;--card:#fffaf3;--soft:#fde9d4;--ink
 body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' font-family='monospace' font-size='14' fill='%237ee787' fill-opacity='.05'%3E%3Ctext x='10' y='30'%3E01101%3C/text%3E%3Ctext x='120' y='70'%3E%7B %7D%3C/text%3E%3Ctext x='40' y='120'%3E%26lt;/%26gt;%3C/text%3E%3Ctext x='140' y='160'%3E1001%3C/text%3E%3Ctext x='20' y='200'%3E;%3C/text%3E%3Ctext x='90' y='205'%3E++%3C/text%3E%3C/svg%3E")}
 .th-cpp h1,.th-cpp .ph h2,.th-cpp h3,.th-cpp .brand span{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:-.02em}
 .th-cpp .ph .n{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--e)}.th-cpp .ph .n::before{content:"~/cpp $ ";color:var(--mute)}
-.th-cpp .stage{background:#0d1117;border-color:#30363d;--e:#7ee787;--spark:#ffa657;--line:#30363d;--card:#0d1117}
-.th-cpp .btn:not(.g){background:var(--e);color:#0d1117}.th-cpp .pbar i{background:var(--e)}
+.th-cpp .stage{background:#1f1712;border-color:#4a3a2f;--e:#7ee787;--spark:#ffa657;--line:#4a3a2f;--card:#1f1712}
+.th-cpp .btn:not(.g){background:var(--e);color:#1f1712}.th-cpp .pbar i{background:var(--e)}
 .mono,.code,.con,.bitb{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-.code{background:#0d1117;border:1px solid #30363d;border-radius:12px;font-size:14px;line-height:1.65;overflow-x:auto;padding:10px 0;margin:12px 0;color:#e6edf3}
+.code{background:#1f1712;border:1px solid #4a3a2f;border-radius:12px;font-size:14px;line-height:1.65;overflow-x:auto;padding:10px 0;margin:12px 0;color:#e6edf3}
 .code .ln{display:flex;padding:0 14px 0 0;white-space:pre;min-height:1.65em;transition:background .2s}.code .no{width:34px;flex:none;text-align:right;padding-right:12px;color:#6e7681;user-select:none}
-.code .ln.cur{background:#1f3a2a;box-shadow:inset 3px 0 0 #7ee787}.code .ln.tap{cursor:pointer}.code .ln.tap:hover{background:#161b22}.code .ln.sel{background:#1c2a3f;box-shadow:inset 3px 0 0 #79c0ff}
+.code .ln.cur{background:#1f3a2a;box-shadow:inset 3px 0 0 #7ee787}.code .ln.tap{cursor:pointer}.code .ln.tap:hover{background:#2b2019}.code .ln.sel{background:#1c2a3f;box-shadow:inset 3px 0 0 #79c0ff}
 .code i{font-style:normal}.code .hk{color:#ff7b72}.code .hs{color:#a5d6ff}.code .hc{color:#8b949e;font-style:italic}.code .hp{color:#d2a8ff}.code .hf{color:#ffa657}.code .hn{color:#79c0ff}a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
-.con{background:#010409;border:1px solid #30363d;border-radius:10px;padding:10px 12px;min-height:70px;margin:0;white-space:pre-wrap;color:#e6edf3;font-size:14px;line-height:1.5;overflow-x:auto}
+.con{background:#150f0c;border:1px solid #4a3a2f;border-radius:10px;padding:10px 12px;min-height:70px;margin:0;white-space:pre-wrap;color:#e6edf3;font-size:14px;line-height:1.5;overflow-x:auto}
 .con .cur::after{content:"▋";color:#7ee787;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
 .trc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}@media(max-width:640px){.trc{grid-template-columns:minmax(0,1fr)}}
 .trc .code{margin:0}.tr-h{font-size:12px;color:#8b949e;margin:0 0 6px;font-weight:600}
 .mem{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;min-height:56px}
-.box{border:1px solid #30363d;border-radius:10px;padding:6px 10px;min-width:64px;background:#161b22;transition:.3s}.box b{display:block;font-size:12px;color:#8b949e;font-weight:500}.box span{font:700 20px "JetBrains Mono",monospace;color:#e6edf3}.box small{display:block;font-size:11px;color:#6e7681}
+.box{border:1px solid #4a3a2f;border-radius:10px;padding:6px 10px;min-width:64px;background:#2b2019;transition:.3s}.box b{display:block;font-size:12px;color:#8b949e;font-weight:500}.box span{font:700 20px "JetBrains Mono",monospace;color:#e6edf3}.box small{display:block;font-size:11px;color:#6e7681}
 .box.chg{border-color:#7ee787;background:#13201a;transform:scale(1.06)}
-.tr-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tr-ctl button{min-height:44px;min-width:48px;border-radius:10px;border:1px solid #30363d;background:#161b22;color:#e6edf3;font-weight:600;padding:0 14px}.tr-ctl .btn{background:#7ee787;color:#0d1117;border:0}
+.tr-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tr-ctl button{min-height:44px;min-width:48px;border-radius:10px;border:1px solid #4a3a2f;background:#2b2019;color:#e6edf3;font-weight:600;padding:0 14px}.tr-ctl .btn{background:#7ee787;color:#1f1712;border:0}
 .tr-note{font-size:14px;color:#c9d1d9;margin:8px 0 0;min-height:1.5em}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;margin:3px}
 .tf{font:700 13px "JetBrains Mono",monospace;padding:2px 8px;border-radius:6px}.tf.t{background:#13201a;color:#7ee787}.tf.f{background:#2a1515;color:#ff7b72}
-.bitb{display:inline-grid;place-items:center;width:38px;height:46px;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#8b949e;font-size:20px;font-weight:700;cursor:pointer;transition:.15s}
+.bitb{display:inline-grid;place-items:center;width:38px;height:46px;border-radius:8px;border:1px solid #4a3a2f;background:#2b2019;color:#8b949e;font-size:20px;font-weight:700;cursor:pointer;transition:.15s}
 .bitb.on{background:#13201a;border-color:#7ee787;color:#7ee787;box-shadow:0 0 0 1px #7ee78755}
 .bitrow{display:flex;gap:5px;justify-content:center;flex-wrap:nowrap}.pv{display:flex;gap:5px;justify-content:center}.pv span{width:38px;text-align:center;font:11px "JetBrains Mono",monospace;color:#6e7681}
 @media(max-width:400px){.bitb,.pv span{width:32px}.bitb{height:40px;font-size:17px}}
 .flowc .nd{transition:.25s}.flowc .nd.on rect,.flowc .nd.on path,.flowc .nd.on ellipse,.flowc .nd.on polygon{stroke:#7ee787;stroke-width:3;fill:#13201a}
-.steps{display:flex;gap:6px;flex-wrap:wrap}.steps span{flex:1;min-width:90px;border:1px solid #30363d;border-radius:10px;padding:8px;text-align:center;font-size:13px;color:#8b949e;transition:.25s}.steps span b{display:block;color:#e6edf3;font-size:14px}.steps span.on{border-color:#7ee787;background:#13201a;color:#c9d1d9}
+.steps{display:flex;gap:6px;flex-wrap:wrap}.steps span{flex:1;min-width:90px;border:1px solid #4a3a2f;border-radius:10px;padding:8px;text-align:center;font-size:13px;color:#8b949e;transition:.25s}.steps span b{display:block;color:#e6edf3;font-size:14px}.steps span.on{border-color:#7ee787;background:#13201a;color:#c9d1d9}
 .cpu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.ram div{display:flex;justify-content:space-between;border:1px solid #30363d;border-radius:8px;padding:6px 10px;margin-bottom:5px;font:14px "JetBrains Mono",monospace;color:#c9d1d9;transition:.25s}.ram div small{color:#6e7681}.ram div.on{border-color:#7ee787;background:#13201a}
-.reg{display:grid;gap:6px}.reg div{border:1px solid #30363d;border-radius:8px;padding:6px 10px;font:14px "JetBrains Mono",monospace;display:flex;justify-content:space-between;transition:.25s}.reg div.on{border-color:#ffa657;background:#2a1d10}
+.ram div{display:flex;justify-content:space-between;border:1px solid #4a3a2f;border-radius:8px;padding:6px 10px;margin-bottom:5px;font:14px "JetBrains Mono",monospace;color:#c9d1d9;transition:.25s}.ram div small{color:#6e7681}.ram div.on{border-color:#7ee787;background:#13201a}
+.reg{display:grid;gap:6px}.reg div{border:1px solid #4a3a2f;border-radius:8px;padding:6px 10px;font:14px "JetBrains Mono",monospace;display:flex;justify-content:space-between;transition:.25s}.reg div.on{border-color:#ffa657;background:#2a1d10}
 .hier div{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.hier i{height:22px;border-radius:6px;background:linear-gradient(90deg,#7ee787,#3fb950);display:block}
 .tl{border-inline-start:2px solid var(--line);margin:10px 0 0 6px;padding-inline-start:16px}.tl div{position:relative;margin-bottom:12px}.tl div::before{content:"";position:absolute;inset-inline-start:-23px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--e)}.tl b{font-family:"JetBrains Mono",monospace;color:var(--e)}
 </style>
@@ -651,16 +652,16 @@ body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("dat
  </div>
  <p class="en">That is the <b>machine cycle</b>: <b>fetch</b> the next instruction from RAM, <b>decode</b> it, <b>execute</b> it in the ALU, and <b>store</b> the result. A program must be loaded into RAM first. The CPU can't run it straight from the disk.</p>
  <p class="ar">هذه هي <b>دورة الآلة</b>: <b>جلب</b> التعليمة من الذاكرة، <b>فك ترميزها</b>، <b>تنفيذها</b> في وحدة الحساب والمنطق، ثم <b>تخزين</b> النتيجة. يجب تحميل البرنامج إلى الذاكرة RAM أولاً، فالمعالج لا ينفذ مباشرة من القرص.</p>
- <h3>Input → Process → Store → Output</h3>
+ <h3>Input → Process → Store → Output · إدخال ← معالجة ← تخزين ← إخراج</h3>
  <div class="steps"><span class="on"><b>Input</b>keyboard, file, sensor</span><span class="on"><b>Process</b>CPU calculates</span><span class="on"><b>Store</b>memory / disk</span><span class="on"><b>Output</b>screen, printer</span></div>
  <p class="en">Almost every program in this course follows this pattern: read input, compute, print output.</p><p class="ar">تقريباً كل برنامج في هذه المادة يتبع هذا النمط: اقرأ المدخلات، احسب، اطبع النتيجة.</p>
  <h3>Hardware · المكونات المادية</h3>
  <table class="stack"><tbody>
-  <tr><td><b>CPU</b> · المعالج</td><td>Runs instructions. The <b>ALU</b> does maths and logic; the <b>control unit</b> directs the work.</td></tr>
-  <tr><td><b>RAM</b> · الذاكرة الرئيسية</td><td>Holds running programs and their data. <b>Volatile</b>: erased when power goes off.</td></tr>
-  <tr><td><b>Storage</b> · التخزين الثانوي</td><td>SSD / hard disk keep files permanently.</td></tr>
+  <tr><td><b>CPU</b> · المعالج</td><td><span class="be">Runs instructions. The <b>ALU</b> does maths and logic; the <b>control unit</b> directs the work.</span><span class="bs"> · </span><span class="ba">ينفذ التعليمات: <b>وحدة الحساب والمنطق</b> تحسب، و<b>وحدة التحكم</b> توجه العمل.</span></td></tr>
+  <tr><td><b>RAM</b> · الذاكرة الرئيسية</td><td><span class="be">Holds running programs and their data. <b>Volatile</b>: erased when power goes off.</span><span class="bs"> · </span><span class="ba">تحمل البرامج العاملة وبياناتها، وهي <b>متطايرة</b> تُمسح عند انقطاع الكهرباء.</span></td></tr>
+  <tr><td><b>Storage</b> · التخزين الثانوي</td><td>SSD / hard disk keep files permanently. · SSD أو القرص الصلب يحفظ الملفات دائماً.</td></tr>
   <tr><td><b>Input / Output</b> · الإدخال والإخراج</td><td>Keyboard, mouse, camera / monitor, printer, speakers.</td></tr>
-  <tr><td><b>Buses</b> · النواقل</td><td>Carry data, addresses and control signals between parts.</td></tr>
+  <tr><td><b>Buses</b> · النواقل</td><td>Carry data, addresses and control signals between parts. · تنقل البيانات والعناوين وإشارات التحكم بين الأجزاء.</td></tr>
  </tbody></table>
  <h3>The memory hierarchy · هرمية الذاكرة</h3>
  <div class="hier" id="hier"></div>
@@ -668,8 +669,8 @@ body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("dat
  <p class="ar" style="font-size:15px">كلما صعدنا: أسرع لكن أصغر وأغلى. المسجلات والكاش وRAM تفقد البيانات عند انقطاع الكهرباء، أما SSD وROM فتحتفظ بها.</p>
  <h3>Application vs system software · برامج التطبيقات وبرامج النظام</h3>
  <table class="stack"><thead><tr><th>Application · تطبيقات</th><th>System · نظام</th></tr></thead><tbody>
-  <tr><td>Solves the user's task: Word, browsers, games, banking apps</td><td>Runs the computer: Windows, Linux, Android, drivers, antivirus, compilers</td></tr>
-  <tr><td>Runs on top of the operating system</td><td>Manages hardware and provides services. Often written in C/C++</td></tr></tbody></table>
+  <tr><td>Solves the user's task: Word, browsers, games, banking apps · ينجز مهمة المستخدم: Word والمتصفحات والألعاب وتطبيقات البنوك</td><td>Runs the computer: Windows, Linux, Android, drivers, antivirus, compilers</td></tr>
+  <tr><td>Runs on top of the operating system · يعمل فوق نظام التشغيل</td><td>Manages hardware and provides services. Often written in C/C++ · يدير المكونات ويقدم الخدمات، ويكتب غالباً بلغة C/C++</td></tr></tbody></table>
  <h3>A short history · لمحة تاريخية</h3>
  <div class="tl">
   <div><b>1944</b> Mark I (IBM + Harvard, Howard Aiken): 52 ft long, 50 tons, fed by punched cards.</div>
@@ -735,13 +736,13 @@ body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("dat
  </div>
  <table class="stack"><thead><tr><th>File</th><th>Contains</th><th>Made by</th></tr></thead><tbody>
   <tr><td>main.cpp (source)</td><td>Your C++ code</td><td>Editor (you)</td></tr><tr><td>iostream (header)</td><td>Library declarations</td><td>Library</td></tr>
-  <tr><td>main.o / main.obj (object)</td><td>Machine code, not runnable yet</td><td>Compiler</td></tr><tr><td>main.exe (executable)</td><td>Complete program, ready to run</td><td>Linker</td></tr></tbody></table>
+  <tr><td>main.o / main.obj (object)</td><td>Machine code, not runnable yet · شيفرة آلة غير قابلة للتشغيل بعد</td><td>Compiler</td></tr><tr><td>main.exe (executable)</td><td>Complete program, ready to run · برنامج كامل جاهز للتشغيل</td><td>Linker</td></tr></tbody></table>
  <h3>Compiler vs interpreter · المترجم والمفسر</h3>
  <table class="stack"><thead><tr><th>Compiler (C, C++, Go, Rust)</th><th>Interpreter (Python, JavaScript, MATLAB)</th></tr></thead><tbody>
-  <tr><td>Translates the <b>whole</b> program before running</td><td>Translates and runs <b>one statement</b> at a time</td></tr>
-  <tr><td>Reports errors after checking all the code</td><td>Stops at the first error it meets</td></tr>
-  <tr><td>Makes a stand-alone executable</td><td>No separate executable file</td></tr>
-  <tr><td>Fast to run; recompile after changes</td><td>Slower; easy to test small changes</td></tr></tbody></table>
+  <tr><td><span class="be">Translates the <b>whole</b> program before running</span><span class="bs"> · </span><span class="ba">يترجم البرنامج <b>كله</b> قبل التشغيل</span></td><td><span class="be">Translates and runs <b>one statement</b> at a time</span><span class="bs"> · </span><span class="ba">يترجم وينفذ <b>تعليمة واحدة</b> في كل مرة</span></td></tr>
+  <tr><td>Reports errors after checking all the code · يعرض الأخطاء بعد فحص الشيفرة كلها</td><td>Stops at the first error it meets · يتوقف عند أول خطأ يصادفه</td></tr>
+  <tr><td>Makes a stand-alone executable</td><td>No separate executable file · لا يوجد ملف تنفيذي منفصل</td></tr>
+  <tr><td>Fast to run; recompile after changes · سريع التشغيل، ويُعاد ترجمته بعد التعديل</td><td>Slower; easy to test small changes · أبطأ، لكن يسهل تجربة التعديلات الصغيرة</td></tr></tbody></table>
  <p class="en" style="font-size:15px">An <b>assembler</b> translates assembly language into machine code.</p><p class="ar" style="font-size:15px"><b>المجمّع</b> يترجم لغة التجميع إلى لغة الآلة.</p>
  <div class="game"><h3>Who does this? · من يفعل هذا؟ <span class="score" id="cpTrS"></span></h3>
   <p id="cpTrQ" style="font-size:18px;font-weight:600;margin:6px 0"></p>
@@ -754,10 +755,10 @@ body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("dat
  <h3 style="margin-top:0">Bug hunt: tap each line · ابحث عن الأخطاء: اضغط على كل سطر</h3>
  <div class="stage"><div class="code" id="bhC"></div><p class="tr-note" id="bhN">This program has 3 bugs. Tap the lines to find them. · في البرنامج 3 أخطاء</p></div>
  <table class="stack"><thead><tr><th>Error type</th><th>What happens</th><th>Example</th></tr></thead><tbody>
-  <tr><td><b>Syntax</b> (compile-time) · نحوي</td><td>Breaks the language rules. The compiler refuses to build.</td><td>missing <code>;</code>, <code>Cout</code></td></tr>
-  <tr><td><b>Linker</b> · ربط</td><td>Something can't be found when joining the pieces.</td><td><code>mian()</code> instead of <code>main()</code></td></tr>
-  <tr><td><b>Run-time</b> · تشغيل</td><td>Builds fine, then fails while running.</td><td>dividing by zero</td></tr>
-  <tr><td><b>Logic</b> · منطقي</td><td>Runs, but the answer is wrong. The compiler can't catch it.</td><td><code>a + b / 2</code> for an average</td></tr></tbody></table>
+  <tr><td><b>Syntax</b> (compile-time) · نحوي</td><td>Breaks the language rules. The compiler refuses to build. · يخالف قواعد اللغة فيرفض المترجم بناء البرنامج.</td><td>missing <code>;</code>, <code>Cout</code></td></tr>
+  <tr><td><b>Linker</b> · ربط</td><td>Something can't be found when joining the pieces. · شيء ما لا يوجد عند ربط الأجزاء.</td><td><code>mian()</code> instead of <code>main()</code></td></tr>
+  <tr><td><b>Run-time</b> · تشغيل</td><td>Builds fine, then fails while running. · يُبنى بنجاح ثم يفشل أثناء التشغيل.</td><td>dividing by zero</td></tr>
+  <tr><td><b>Logic</b> · منطقي</td><td>Runs, but the answer is wrong. The compiler can't catch it. · يعمل لكن الناتج خاطئ، ولا يكتشفه المترجم.</td><td><code>a + b / 2</code> for an average</td></tr></tbody></table>
  <p class="en"><b>Logic errors are the hardest</b>: only careful testing finds them.</p><p class="ar"><b>الأخطاء المنطقية هي الأصعب</b>: لا يكتشفها إلا الاختبار الدقيق.</p>
  <h3>The program development life cycle · دورة حياة تطوير البرنامج</h3>
  <div class="steps"><span class="on"><b>1 Analyse</b>inputs, outputs, rules</span><span class="on"><b>2 Design</b>flowchart / pseudocode</span><span class="on"><b>3 Code</b>write C++</span><span class="on"><b>4 Test</b>&amp; debug</span><span class="on"><b>5 Document</b>comments, notes</span><span class="on"><b>6 Maintain</b>fix &amp; improve</span></div>
@@ -778,7 +779,7 @@ body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("dat
  <div class="chips"><span class="chip">📥 Input: zero or more</span><span class="chip">📤 Output: at least one</span><span class="chip">🎯 Definite: one meaning</span><span class="chip">⏹ Finite: it stops</span><span class="chip">⚙️ Effective: doable</span></div>
  <h3>Run the flowchart · شغّل المخطط</h3>
  <div class="stage">
-  <div class="row" style="max-width:360px;margin:0 auto"><label style="color:#b7bec8">N = <b id="fcNL" style="color:#ffa657">4</b><input type="range" id="fcN" min="1" max="8" value="4" style="width:100%;accent-color:#7ee787;min-height:36px"></label></div>
+  <div class="row" style="max-width:360px;margin:0 auto"><label style="color:#d6c3ad">N = <b id="fcNL" style="color:#ffa657">4</b><input type="range" id="fcN" min="1" max="8" value="4" style="width:100%;accent-color:#7ee787;min-height:36px"></label></div>
   <div class="trc"><svg viewBox="0 0 440 400" class="flowc" id="fcS" aria-label="Flowchart for sum of 1 to N"></svg>
    <div><div class="tr-h">Trace table · جدول التتبع</div><div class="scroll"><table class="mono" style="font-size:13px"><thead><tr><th>i</th><th>i ≤ N?</th><th>Sum</th></tr></thead><tbody id="fcT"></tbody></table></div><div class="tr-h" style="margin-top:10px">Output</div><pre class="con" id="fcO" style="min-height:40px"></pre></div></div>
   <p class="tr-note" id="fcNote"></p>
@@ -804,7 +805,7 @@ END"></div>
  <div class="steps"><span class="on"><b>Sequence</b>one step after another</span><span class="on"><b>Selection</b>if / switch: choose a path</span><span class="on"><b>Repetition</b>for / while: loop</span></div>
  <p class="en">Any algorithm can be built from just these three.</p><p class="ar">أي خوارزمية يمكن بناؤها من هذه الثلاث فقط.</p>
  <h3>Common mistakes · أخطاء شائعة</h3>
- <table class="stack"><tbody><tr><td>Decision with one exit</td><td>Label both exits Yes and No</td></tr><tr><td>Input inside a process box</td><td>Use the parallelogram for input/output</td></tr><tr><td>No End symbol</td><td>Every path must reach End</td></tr><tr><td>Loop that never ends</td><td>Update the loop variable inside the loop</td></tr><tr><td>Vague step ("calculate")</td><td>Write the exact formula</td></tr></tbody></table>
+ <table class="stack"><tbody><tr><td>Decision with one exit · قرار بمخرج واحد</td><td>Label both exits Yes and No · اكتب نعم ولا على المخرجين</td></tr><tr><td>Input inside a process box · إدخال داخل صندوق معالجة</td><td>Use the parallelogram for input/output · استخدم متوازي الأضلاع للإدخال والإخراج</td></tr><tr><td>No End symbol</td><td>Every path must reach End · كل مسار يجب أن يصل إلى النهاية</td></tr><tr><td>Loop that never ends · حلقة لا تنتهي</td><td>Update the loop variable inside the loop · حدّث متغير الحلقة داخلها</td></tr><tr><td>Vague step ("calculate")</td><td>Write the exact formula · اكتب الصيغة الدقيقة</td></tr></tbody></table>
  <div class="game"><h3>Name the symbol · ما هذا الرمز؟ <span class="score" id="cpSymS"></span></h3>
   <div class="stage" style="margin:8px 0"><svg viewBox="0 0 200 90" id="syQ" style="max-height:120px"></svg></div>
   <div class="chips" id="syC"></div><div class="msg" id="syM"></div></div>
@@ -817,12 +818,12 @@ END"></div>
  <div class="stage"><div class="code" id="anC"></div><p class="tr-note" id="anN"></p><div class="tr-h">Output</div><pre class="con">Hello, World!</pre></div>
  <ul class="en"><li>C++ is <b>case-sensitive</b>: <code>cout</code> works, <code>Cout</code> doesn't.</li><li>Every statement ends with a <b>semicolon</b> <code>;</code></li><li>Save the file with the <b>.cpp</b> extension.</li></ul>
  <ul class="ar"><li>لغة C++ <b>تفرق بين الحروف الكبيرة والصغيرة</b>.</li><li>كل جملة تنتهي بـ<b>فاصلة منقوطة</b> <code>;</code></li><li>احفظ الملف بامتداد <b>.cpp</b></li></ul>
- <h3>Edit → Compile → Link → Run → Fix</h3>
+ <h3>Edit → Compile → Link → Run → Fix · تحرير ← ترجمة ← ربط ← تشغيل ← إصلاح</h3>
  <div class="steps"><span class="on"><b>Edit</b>type &amp; save main.cpp</span><span class="on"><b>Compile</b>check &amp; translate</span><span class="on"><b>Link</b>join library code</span><span class="on"><b>Run</b>see the output</span><span class="on"><b>Fix</b>read errors, repeat</span></div>
  <p class="en" style="font-size:15px">In most IDEs, <b>Build and run</b> does all of it at once (Code::Blocks: <b>F9</b>). Tools: Code::Blocks (with MinGW), VS Code + g++, Visual Studio, or an online compiler. On the command line: <code>g++ main.cpp -o main</code> then <code>./main</code>.</p>
  <p class="ar" style="font-size:15px">في معظم البيئات، زر <b>Build and run</b> ينفذ كل الخطوات (في Code::Blocks اضغط <b>F9</b>).</p>
  <h3>Common header files · ملفات الترويسة الشائعة</h3>
- <table class="stack"><tbody><tr><td><code>&lt;iostream&gt;</code></td><td>cin, cout, endl: console input/output</td></tr><tr><td><code>&lt;iomanip&gt;</code></td><td>setw, setprecision, fixed: formatting</td></tr><tr><td><code>&lt;cmath&gt;</code></td><td>sqrt, pow, fabs: maths</td></tr><tr><td><code>&lt;string&gt;</code></td><td>the string type</td></tr><tr><td><code>&lt;fstream&gt;</code></td><td>reading and writing files</td></tr></tbody></table>
+ <table class="stack"><tbody><tr><td><code>&lt;iostream&gt;</code></td><td>cin, cout, endl: console input/output</td></tr><tr><td><code>&lt;iomanip&gt;</code></td><td>setw, setprecision, fixed: formatting</td></tr><tr><td><code>&lt;cmath&gt;</code></td><td>sqrt, pow, fabs: maths</td></tr><tr><td><code>&lt;string&gt;</code></td><td>the string type</td></tr><tr><td><code>&lt;fstream&gt;</code></td><td>reading and writing files · قراءة الملفات وكتابتها</td></tr></tbody></table>
  <p class="en" style="font-size:15px">Modern C++ uses <code>&lt;iostream&gt;</code>, not <code>&lt;iostream.h&gt;</code>.</p>
  <div class="game"><h3>Fix the build · أصلح البرنامج <span class="score" id="cpFixS"></span></h3>
   <div class="code" id="fxC"></div><pre class="con" id="fxE" style="color:#ff7b72;min-height:0"></pre>
@@ -835,7 +836,7 @@ END"></div>
  <h3 style="margin-top:0">cout playground · ملعب cout</h3>
  <div class="stage">
   <div class="tr-h">Edit the text inside the quotes · عدّل النص داخل علامات التنصيص</div>
-  <div class="mono" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#e6edf3;font-size:15px"><span><i style="font-style:normal;color:#ffa657">cout</i> &lt;&lt; "</span><input id="esI" class="mono" value="Name:\tSara\nAge:\t19" style="flex:1;min-width:160px;padding:8px;border-radius:8px;border:1px solid #30363d;background:#010409;color:#a5d6ff;min-height:40px"><span>" &lt;&lt; <i style="font-style:normal;color:#ffa657">endl</i>;</span></div>
+  <div class="mono" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#e6edf3;font-size:15px"><span><i style="font-style:normal;color:#ffa657">cout</i> &lt;&lt; "</span><input id="esI" class="mono" value="Name:\tSara\nAge:\t19" style="flex:1;min-width:160px;padding:8px;border-radius:8px;border:1px solid #4a3a2f;background:#150f0c;color:#a5d6ff;min-height:40px"><span>" &lt;&lt; <i style="font-style:normal;color:#ffa657">endl</i>;</span></div>
   <div class="chips"><button data-ins="\n">\n</button><button data-ins="\t">\t</button><button data-ins="\\">\\</button><button data-ins='\"'>\"</button></div>
   <div class="tr-h">Output · المخرجات</div><pre class="con" id="esO"></pre>
  </div>
@@ -852,7 +853,7 @@ END"></div>
 cout << "Enter your age: ";
 cin >> age;
 cout << "Next year you will be " << age + 1 << endl;'></div>
-  <div class="mono" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#c9d1d9"><span>Type an age · اكتب عمراً:</span><input id="ciI" inputmode="numeric" value="19" style="width:90px;padding:8px;border-radius:8px;border:1px solid #30363d;background:#010409;color:#e6edf3;min-height:40px"><button class="btn" id="ciGo" style="background:#7ee787;color:#0d1117">Run ▶</button></div>
+  <div class="mono" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#c9d1d9"><span>Type an age · اكتب عمراً:</span><input id="ciI" inputmode="numeric" value="19" style="width:90px;padding:8px;border-radius:8px;border:1px solid #4a3a2f;background:#150f0c;color:#e6edf3;min-height:40px"><button class="btn" id="ciGo" style="background:#7ee787;color:#1f1712">Run ▶</button></div>
   <pre class="con" id="ciO" style="margin-top:10px"></pre></div>
  <p class="en"><code>&gt;&gt;</code> is the <b>extraction operator</b>: it reads from the keyboard into a variable. Declare the variable first, and always print a prompt so the user knows what to type.</p>
  <p class="ar"><code>&gt;&gt;</code> هو <b>عامل الاستخراج</b> ويقرأ من لوحة المفاتيح إلى متغير. عرّف المتغير أولاً واطبع رسالة توضح للمستخدم ماذا يكتب.</p>
@@ -868,7 +869,7 @@ int main() {
 }"></div>
  <p class="en"><code>//</code> comments to the end of the line; <code>/* … */</code> can cover many lines. The compiler ignores both. Explain <b>why</b>, not just what.</p><p class="ar"><code>//</code> تعليق حتى نهاية السطر، و<code>/* … */</code> لعدة أسطر. المترجم يتجاهلهما.</p>
  <h3>Common beginner errors · أخطاء المبتدئين</h3>
- <table class="stack"><tbody><tr><td>Missing semicolon</td><td><code>expected ';' before …</code></td></tr><tr><td><code>Cout</code> instead of <code>cout</code></td><td><code>'Cout' was not declared</code></td></tr><tr><td>Missing <code>#include &lt;iostream&gt;</code></td><td><code>'cout' was not declared</code></td></tr><tr><td>Unclosed string <code>"Hello</code></td><td><code>missing terminating " character</code></td></tr><tr><td>Missing <code>}</code></td><td><code>expected '}' at end of input</code></td></tr></tbody></table>
+ <table class="stack"><tbody><tr><td>Missing semicolon</td><td><code>expected ';' before …</code></td></tr><tr><td><span class="be"><code>Cout</code> instead of <code>cout</code></span><span class="bs"> · </span><span class="ba"><code>Cout</code> بدل <code>cout</code></span></td><td><code>'Cout' was not declared</code></td></tr><tr><td>Missing <code>#include &lt;iostream&gt;</code></td><td><code>'cout' was not declared</code></td></tr><tr><td>Unclosed string <code>"Hello</code></td><td><code>missing terminating " character</code></td></tr><tr><td>Missing <code>}</code></td><td><code>expected '}' at end of input · خطأ: متوقع } في نهاية الملف</code></td></tr></tbody></table>
  <p class="en" style="font-size:15px">Read the <b>first</b> error message first. Later messages are often caused by it.</p>
  <div class="game"><h3>What does it print? · ماذا يطبع؟ <span class="score" id="cpOutS"></span></h3>
   <div class="code" id="poC"></div><div class="opts" id="poO"></div><div class="msg" id="poM"></div></div>
@@ -882,13 +883,13 @@ int main() {
  <h3>Step through it · نفّذ خطوة بخطوة</h3>
  <div class="stage" id="trV"></div>
  <h3>Data types · أنواع البيانات</h3>
- <table class="stack"><thead><tr><th>Type</th><th>Holds</th><th>Example</th><th>Usual size</th></tr></thead><tbody>
-  <tr><td><code>int</code></td><td>whole numbers</td><td><code>int age = 19;</code></td><td>4 bytes</td></tr>
-  <tr><td><code>double</code></td><td>decimals (precise)</td><td><code>double gpa = 3.75;</code></td><td>8 bytes</td></tr>
-  <tr><td><code>float</code></td><td>decimals (less precise)</td><td><code>float t = 36.6f;</code></td><td>4 bytes</td></tr>
-  <tr><td><code>char</code></td><td>one character</td><td><code>char g = 'A';</code></td><td>1 byte</td></tr>
-  <tr><td><code>bool</code></td><td>true / false</td><td><code>bool ok = true;</code></td><td>1 byte</td></tr>
-  <tr><td><code>short</code> / <code>long</code></td><td>smaller / bigger whole numbers</td><td><code>long big = 900000;</code></td><td>2 / 4–8 bytes</td></tr></tbody></table>
+ <table class="stack"><thead><tr><th>Type · النوع</th><th>Holds · يخزن</th><th>Example · مثال</th><th>Usual size · الحجم المعتاد</th></tr></thead><tbody>
+  <tr><td><code>int</code></td><td>whole numbers · أعداد صحيحة</td><td><code>int age = 19;</code></td><td>4 bytes</td></tr>
+  <tr><td><code>double</code></td><td>decimals (precise) · أعداد عشرية (دقيقة)</td><td><code>double gpa = 3.75;</code></td><td>8 bytes</td></tr>
+  <tr><td><code>float</code></td><td>decimals (less precise) · أعداد عشرية (أقل دقة)</td><td><code>float t = 36.6f;</code></td><td>4 bytes</td></tr>
+  <tr><td><code>char</code></td><td>one character · حرف واحد</td><td><code>char g = 'A';</code></td><td>1 byte</td></tr>
+  <tr><td><code>bool</code></td><td>true / false · صح / خطأ</td><td><code>bool ok = true;</code></td><td>1 byte</td></tr>
+  <tr><td><code>short</code> / <code>long</code></td><td>smaller / bigger whole numbers · أعداد صحيحة أصغر أو أكبر</td><td><code>long big = 900000;</code></td><td>2 / 4–8 bytes</td></tr></tbody></table>
  <p class="en">Declare several at once: <code>int a, b, result;</code>. Integer types can be <b>signed</b> (negative and positive, the default) or <b>unsigned</b> (zero and positive only). A <code>signed char</code> holds −128 … 127; an <code>unsigned char</code> holds 0 … 255.</p>
  <p class="ar">يمكن تعريف عدة متغيرات معاً. الأنواع الصحيحة إما <b>signed</b> (موجبة وسالبة، وهو الافتراضي) أو <b>unsigned</b> (صفر وموجبة فقط).</p>
  <h3>Arithmetic playground · ملعب العمليات</h3>
@@ -905,8 +906,8 @@ int main() {
  <p class="en"><code>++</code> adds 1 and <code>--</code> subtracts 1. <b>Where</b> you put it matters when the value is used in the same statement:</p>
  <p class="ar"><code>++</code> يضيف 1 و<code>--</code> يطرح 1. <b>مكان</b> العامل مهم عند استخدام القيمة في نفس الجملة:</p>
  <table class="stack"><thead><tr><th>Form</th><th>Name</th><th>What happens</th></tr></thead><tbody>
-  <tr><td><code>++x</code> / <code>--x</code></td><td>Pre · قبلي</td><td><b>Change first</b>, then use the new value</td></tr>
-  <tr><td><code>x++</code> / <code>x--</code></td><td>Post · بعدي</td><td><b>Use the old value first</b>, then change</td></tr></tbody></table>
+  <tr><td><code>++x</code> / <code>--x</code></td><td>Pre · قبلي</td><td><span class="be"><b>Change first</b>, then use the new value</span><span class="bs"> · </span><span class="ba"><b>غيّر أولاً</b> ثم استخدم القيمة الجديدة</span></td></tr>
+  <tr><td><code>x++</code> / <code>x--</code></td><td>Post · بعدي</td><td><span class="be"><b>Use the old value first</b>, then change</span><span class="bs"> · </span><span class="ba"><b>استخدم القيمة القديمة أولاً</b> ثم غيّر</span></td></tr></tbody></table>
  <p class="en">Memory trick: read it left to right. In <code>x++</code> you meet <b>x</b> first, so you use x, then ++.</p><p class="ar">طريقة للحفظ: اقرأ من اليسار لليمين، في <code>x++</code> تقابل <b>x</b> أولاً فتستخدمها ثم تزيد.</p>
  <div class="stage" id="trI"></div>
  <div class="game"><h3>Before or after? · قبل أم بعد؟ <span class="score" id="cpIdS"></span></h3>
@@ -919,7 +920,7 @@ int main() {
  <p class="en"><b>Relational</b> operators compare two values and give <b>true</b> or <b>false</b>. <b>Logical</b> operators combine conditions. You'll use both in if statements and loops.</p>
  <p class="ar">العوامل <b>العلائقية</b> تقارن قيمتين وتعطي <b>صح</b> أو <b>خطأ</b>. العوامل <b>المنطقية</b> تجمع الشروط.</p>
  <div class="stage">
-  <label style="color:#b7bec8;display:block;max-width:420px;margin:0 auto">int x = <b id="lgXL" class="mono" style="color:#ffa657;font-size:20px">8</b><input type="range" id="lgX" min="0" max="15" value="8" style="width:100%;accent-color:#7ee787;min-height:36px"></label>
+  <label style="color:#d6c3ad;display:block;max-width:420px;margin:0 auto">int x = <b id="lgXL" class="mono" style="color:#ffa657;font-size:20px">8</b><input type="range" id="lgX" min="0" max="15" value="8" style="width:100%;accent-color:#7ee787;min-height:36px"></label>
   <svg viewBox="0 0 420 70" id="lgS" aria-label="Number line"></svg>
   <div id="lgL" class="mono" style="font-size:15px"></div>
  </div>
@@ -929,7 +930,7 @@ int main() {
   <tr><td><code>&gt;=</code></td><td>greater or equal</td><td><code>a &gt;= b</code> → false</td></tr><tr><td><code>&lt;=</code></td><td>less or equal</td><td><code>a &lt;= b</code> → true</td></tr></tbody></table>
  <p class="en">⚠️ <code>=</code> assigns, <code>==</code> compares. And <code>cout &lt;&lt; (a == b)</code> prints <b>1</b> for true and <b>0</b> for false.</p><p class="ar">⚠️ <code>=</code> للإسناد و<code>==</code> للمقارنة. والطباعة تُظهر 1 للصح و0 للخطأ.</p>
  <h3>Logical operators · العوامل المنطقية</h3>
- <table class="stack"><thead><tr><th>Op</th><th>Name</th><th>True when…</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code></td><td>AND · و</td><td><b>both</b> sides are true</td></tr><tr><td><code>||</code></td><td>OR · أو</td><td><b>at least one</b> side is true</td></tr><tr><td><code>!</code></td><td>NOT · نفي</td><td>the condition is <b>false</b></td></tr></tbody></table>
+ <table class="stack"><thead><tr><th>Op</th><th>Name</th><th>True when…</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code></td><td>AND · و</td><td><span class="be"><b>both</b> sides are true</span><span class="bs"> · </span><span class="ba">الطرفان <b>كلاهما</b> صحيحان</span></td></tr><tr><td><code>||</code></td><td>OR · أو</td><td><span class="be"><b>at least one</b> side is true</span><span class="bs"> · </span><span class="ba"><b>طرف واحد على الأقل</b> صحيح</span></td></tr><tr><td><code>!</code></td><td>NOT · نفي</td><td><span class="be">the condition is <b>false</b></span><span class="bs"> · </span><span class="ba">الشرط <b>خاطئ</b></span></td></tr></tbody></table>
  <div class="scroll"><table class="mono" style="text-align:center;margin-top:10px"><thead><tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th><th>!A</th></tr></thead><tbody id="ttB"></tbody></table></div>
  <div class="game"><h3>True or false? 30-second rush · صح أم خطأ؟ <span class="score" id="cpTfS"></span></h3>
   <p class="mono" id="tfV" style="color:var(--mute);margin:0"></p><p class="mono" id="tfQ" style="font-size:24px;font-weight:700;margin:6px 0;min-height:1.4em"></p>
@@ -950,16 +951,16 @@ int main() {
   <p class="tr-note" id="bwN" style="text-align:center"></p>
  </div>
  <table class="stack"><thead><tr><th>Op</th><th>Rule per bit</th><th>Example</th></tr></thead><tbody>
-  <tr><td><code>&amp;</code> AND</td><td>1 only if <b>both</b> are 1</td><td>5 &amp; 3 → 0101 &amp; 0011 = 0001 = <b>1</b></td></tr>
+  <tr><td><code>&amp;</code> AND</td><td><span class="be">1 only if <b>both</b> are 1</span><span class="bs"> · </span><span class="ba">1 فقط إذا كان <b>كلاهما</b> 1</span></td><td>5 &amp; 3 → 0101 &amp; 0011 = 0001 = <b>1</b></td></tr>
   <tr><td><code>|</code> OR</td><td>1 if <b>either</b> is 1</td><td>5 | 3 → 0111 = <b>7</b></td></tr>
-  <tr><td><code>^</code> XOR</td><td>1 if they are <b>different</b></td><td>5 ^ 3 → 0110 = <b>6</b></td></tr>
-  <tr><td><code>~</code> NOT</td><td>flips every bit (one number only)</td><td>~5 = <b>−6</b> for an int (two's complement)</td></tr>
-  <tr><td><code>&lt;&lt;</code> left shift</td><td>moves bits left = <b>× 2</b> per step</td><td>5 &lt;&lt; 1 → 1010 = <b>10</b></td></tr>
-  <tr><td><code>&gt;&gt;</code> right shift</td><td>moves bits right = <b>÷ 2</b> per step</td><td>5 &gt;&gt; 1 → 0010 = <b>2</b></td></tr></tbody></table>
+  <tr><td><code>^</code> XOR</td><td><span class="be">1 if they are <b>different</b></span><span class="bs"> · </span><span class="ba">1 إذا كانا <b>مختلفين</b></span></td><td>5 ^ 3 → 0110 = <b>6</b></td></tr>
+  <tr><td><code>~</code> NOT</td><td>flips every bit (one number only) · يقلب كل البتات (لعدد واحد)</td><td>~5 = <b>−6</b> for an int (two's complement)</td></tr>
+  <tr><td><code>&lt;&lt;</code> left shift</td><td><span class="be">moves bits left = <b>× 2</b> per step</span><span class="bs"> · </span><span class="ba">يزيح البتات يساراً = <b>× 2</b> لكل خطوة</span></td><td>5 &lt;&lt; 1 → 1010 = <b>10</b></td></tr>
+  <tr><td><code>&gt;&gt;</code> right shift</td><td><span class="be">moves bits right = <b>÷ 2</b> per step</span><span class="bs"> · </span><span class="ba">يزيح البتات يميناً = <b>÷ 2</b> لكل خطوة</span></td><td>5 &gt;&gt; 1 → 0010 = <b>2</b></td></tr></tbody></table>
  <p class="en" style="font-size:15px">Careful: <code>&amp;&amp;</code> and <code>||</code> are logical (true/false), while <code>&amp;</code> and <code>|</code> work bit by bit. <code>~</code> takes only one operand, so <code>~x</code> is valid but <code>x ~ y</code> is not.</p>
  <p class="ar" style="font-size:15px">انتبه: <code>&amp;&amp;</code> و<code>||</code> منطقية، بينما <code>&amp;</code> و<code>|</code> تعمل على البتات. والعامل <code>~</code> يأخذ عدداً واحداً فقط.</p>
  <h3>🔐 XOR cipher: a taste of cybersecurity · تشفير XOR</h3>
- <div class="stage"><div class="row"><div><label style="color:#b7bec8">Message · الرسالة</label><input id="xoM" value="Esraa" maxlength="10" class="mono" style="width:100%;padding:8px;border-radius:8px;border:1px solid #30363d;background:#010409;color:#e6edf3;min-height:40px"></div><div><label style="color:#b7bec8">Key (0–255) · المفتاح</label><input id="xoK" inputmode="numeric" value="42" class="mono" style="width:100%;padding:8px;border-radius:8px;border:1px solid #30363d;background:#010409;color:#e6edf3;min-height:40px"></div></div>
+ <div class="stage"><div class="row"><div><label style="color:#d6c3ad">Message · الرسالة</label><input id="xoM" value="Esraa" maxlength="10" class="mono" style="width:100%;padding:8px;border-radius:8px;border:1px solid #4a3a2f;background:#150f0c;color:#e6edf3;min-height:40px"></div><div><label style="color:#d6c3ad">Key (0–255) · المفتاح</label><input id="xoK" inputmode="numeric" value="42" class="mono" style="width:100%;padding:8px;border-radius:8px;border:1px solid #4a3a2f;background:#150f0c;color:#e6edf3;min-height:40px"></div></div>
   <div id="xoO" class="mono" style="font-size:13px;margin-top:10px;color:#c9d1d9"></div></div>
  <p class="en">XOR the message with a key to scramble it; XOR again with the <b>same key</b> and you get the original back, because <code>(m ^ k) ^ k = m</code>. Real ciphers are far stronger, but many use XOR inside.</p>
  <p class="ar">نطبق XOR بين الرسالة والمفتاح لتشفيرها، ونطبقه مرة أخرى بنفس المفتاح لاسترجاعها لأن <code>(m ^ k) ^ k = m</code>.</p>
@@ -1029,7 +1030,7 @@ body.th-math{color-scheme:light;--bg:#d9cab3;--card:#e8ddcb;--soft:#dfd0b8;--ink
  <h1 class="en">Math 1</h1><h1 class="ar">الرياضيات 1</h1>
  <div class="pbar" style="margin-top:14px"><i id="mtBar" style="width:0"></i></div>
  <p class="muted" id="mtProg" style="font-size:14px;margin:6px 0 0"></p>
- <div class="eq" style="margin-top:18px">y = mx + b &nbsp;·&nbsp; (x − h)² + (y − k)² = a² &nbsp;·&nbsp; y = f(x)<small>Lines, circles and functions. Drag, slide and play with every graph.</small></div>
+ <div class="eq" style="margin-top:18px">y = mx + b &nbsp;·&nbsp; (x − h)² + (y − k)² = a² &nbsp;·&nbsp; y = f(x)<small>Lines, circles and functions. Drag, slide and play with every graph. · الخطوط والدوائر والدوال، اسحب وحرّك وجرّب كل رسم بياني.</small></div>
  <h3>Topics · المواضيع</h3><div class="list" id="mtTop"></div>
  <h3>Practice · التدريب</h3><div class="list" id="mtTools"></div>
 </section>
@@ -1139,7 +1140,7 @@ body.th-math{color-scheme:light;--bg:#d9cab3;--card:#e8ddcb;--soft:#dfd0b8;--ink
  <p class="ar"><b>المجال</b> هو مجموعة كل المدخلات المسموحة، و<b>المدى</b> مجموعة كل المخرجات. قاعدتان تحددان معظم المجالات:</p>
  <ul class="en"><li><b>No division by zero</b>: the denominator ≠ 0.</li><li><b>No even root of a negative</b>: what's under √ must be ≥ 0.</li></ul><ul class="ar"><li><b>لا قسمة على صفر</b>.</li><li><b>لا جذر زوجي لعدد سالب</b>.</li></ul>
  <h3>Domain &amp; range explorer · مستكشف المجال والمدى</h3>
- <div class="stage"><div class="chips" id="drC" style="justify-content:center"></div><svg class="gsv" id="drS"></svg><p class="mval" id="drV"></p><p class="hint">Teal band on the x-axis = domain · terracotta band on the y-axis = range</p></div>
+ <div class="stage"><div class="chips" id="drC" style="justify-content:center"></div><svg class="gsv" id="drS"></svg><p class="mval" id="drV"></p><p class="hint">Teal band on the x-axis = domain · terracotta band on the y-axis = range · الشريط على محور x هو المجال، والشريط على محور y هو المدى</p></div>
  <p class="en" style="font-size:15px">Interval notation: <b>[ ]</b> includes the endpoint, <b>( )</b> excludes it, ∞ always gets ( ), and ∪ joins pieces.</p><p class="ar" style="font-size:15px">القوس [ ] يشمل الطرف، والقوس ( ) لا يشمله، واللانهاية دائماً بقوس ( ).</p>
  <div class="ex"><p class="en"><b>With a quadratic inside the root:</b> y = √(x² − x − 6) needs x² − x − 6 ≥ 0 → (x − 3)(x + 2) ≥ 0. Test each interval: domain is <b>(−∞, −2] ∪ [3, ∞)</b>, range <b>[0, ∞)</b>.</p><p class="ar">عندما يكون تحت الجذر تعبير تربيعي: حلّل واختبر كل فترة.</p></div>
  <div class="game"><h3>Domain detective · محقق المجال <span class="score" id="mDoS"></span></h3>
@@ -1166,7 +1167,7 @@ body.th-math{color-scheme:light;--bg:#d9cab3;--card:#e8ddcb;--soft:#dfd0b8;--ink
  <div class="ph"><div class="n"></div><div><h2>Piecewise functions &amp; increasing/decreasing</h2><p class="ar"><b>الدوال متعددة القواعد والتزايد والتناقص</b></p></div></div>
  <p class="en">A <b>piecewise</b> function uses different formulas on different parts of its domain. The best-known one is the absolute value:</p>
  <p class="ar">الدالة <b>متعددة القواعد</b> تستخدم صيغاً مختلفة على أجزاء مختلفة من مجالها. أشهرها القيمة المطلقة:</p>
- <div class="eq">|x| = x if x ≥ 0 &nbsp;·&nbsp; −x if x &lt; 0<small>domain (−∞, ∞), range [0, ∞): it is never negative</small></div>
+ <div class="eq">|x| = x if x ≥ 0 &nbsp;·&nbsp; −x if x &lt; 0<small>domain (−∞, ∞), range [0, ∞): it is never negative · المجال (−∞, ∞) والمدى [0, ∞): لا تكون سالبة أبداً</small></div>
  <div class="stage"><svg class="gsv" id="pwS"></svg>
   <div class="pw" id="pwF" style="max-width:340px;margin:8px auto 0"><div>f(x) = −x &nbsp;&nbsp; if x &lt; 0</div><div>f(x) = x² &nbsp;&nbsp; if 0 ≤ x ≤ 1</div><div>f(x) = 1 &nbsp;&nbsp;&nbsp; if x &gt; 1</div></div>
   <label style="display:block;max-width:420px;margin:8px auto 0">x = <b id="pwXL">−1.5</b><input type="range" id="pwX" min="-2.5" max="2.5" step="0.25" value="-1.5" style="width:100%;min-height:36px"></label><p class="mval" id="pwV"></p></div>
@@ -1180,7 +1181,7 @@ body.th-math{color-scheme:light;--bg:#d9cab3;--card:#e8ddcb;--soft:#dfd0b8;--ink
 <!-- M10 SYMMETRY -->
 <section class="page" id="p-sym">
  <div class="ph"><div class="n"></div><div><h2>Even &amp; odd functions</h2><p class="ar"><b>الدوال الزوجية والفردية</b></p></div></div>
- <div class="eq">even: f(−x) = f(x) &nbsp;&nbsp;·&nbsp;&nbsp; odd: f(−x) = −f(x)<small>even = mirror image across the y-axis · odd = same after a half-turn about the origin</small></div>
+ <div class="eq">even: f(−x) = f(x) &nbsp;&nbsp;·&nbsp;&nbsp; odd: f(−x) = −f(x)<small>even = mirror image across the y-axis · odd = same after a half-turn about the origin · الزوجية = انعكاس حول محور y، والفردية = نفسها بعد نصف دورة حول نقطة الأصل</small></div>
  <div class="stage"><div class="chips" id="syC2" style="justify-content:center"></div><svg class="gsv" id="syS2"></svg>
   <label style="display:block;max-width:420px;margin:8px auto 0">x = <b id="syXL">1.5</b><input type="range" id="syX" min="0.25" max="3" step="0.25" value="1.5" style="width:100%;min-height:36px"></label><p class="mval" id="syV"></p></div>
  <p class="en"><b>How to test:</b> replace x with −x and simplify. Same as f(x)? Even. Exactly −f(x)? Odd. Neither? Then it's neither, like x + 1.</p>
@@ -1199,7 +1200,7 @@ body.th-math{color-scheme:light;--bg:#d9cab3;--card:#e8ddcb;--soft:#dfd0b8;--ink
  <table class="stack"><tbody>
   <tr><td><b>Linear</b> · خطية</td><td>f(x) = mx + b</td></tr><tr><td><b>Power</b> · أسية القوة</td><td>f(x) = xᵃ (a constant)</td></tr>
   <tr><td><b>Polynomial</b> · كثيرة حدود</td><td>aₙxⁿ + … + a₁x + a₀, domain (−∞, ∞)</td></tr><tr><td><b>Rational</b> · نسبية</td><td>p(x)/q(x), q(x) ≠ 0. Graphs approach <b>asymptotes</b></td></tr>
-  <tr><td><b>Algebraic</b> · جبرية</td><td>built from polynomials with + − × ÷ and roots</td></tr><tr><td><b>Trigonometric</b> · مثلثية</td><td>sin, cos, tan, cot, sec, csc</td></tr>
+  <tr><td><b>Algebraic</b> · جبرية</td><td>built from polynomials with + − × ÷ and roots · مبنية من كثيرات الحدود بالجمع والطرح والضرب والقسمة والجذور</td></tr><tr><td><b>Trigonometric</b> · مثلثية</td><td>sin, cos, tan, cot, sec, csc</td></tr>
   <tr><td><b>Exponential</b> · أُسّية</td><td>f(x) = aˣ, a &gt; 0, a ≠ 1</td></tr><tr><td><b>Logarithmic</b> · لوغاريتمية</td><td>f(x) = logₐ x, the inverse of aˣ</td></tr></tbody></table>
  <h3>Adding, multiplying, dividing functions · العمليات على الدوال</h3>
  <p class="en">f + g, f − g, f·g and f/g only exist where <b>both</b> f and g exist: the intersection D(f) ∩ D(g). For a quotient, also remove the x's where the denominator is 0.</p>
@@ -1277,13 +1278,13 @@ body.th-ed{color-scheme:light;--bg:#d8bbb0;--card:#e9d4cb;--soft:#e0c6bb;--ink:#
  <div class="ph"><div class="n"></div><div><h2>What is engineering drawing?</h2><p class="ar"><b>ما هو الرسم الهندسي؟</b></p></div></div>
  <p class="en">Drawing is a way of conveying ideas with systematic lines on paper. An <b>engineering drawing</b> is a technical drawing that fully and clearly defines an engineered item. It's a <b>graphical language</b>: it carries every detail from the engineer who designs a part to the workers who make it.</p>
  <p class="ar">الرسم وسيلة لنقل الأفكار بخطوط منتظمة على الورق. <b>الرسم الهندسي</b> رسم تقني يحدد المنتج الهندسي بشكل كامل وواضح، وهو <b>لغة بيانية</b> تنقل كل التفاصيل من المهندس المصمم إلى العمال المنفذين.</p>
- <table class="stack"><thead><tr><th>Artistic drawing · الرسم الفني</th><th>Engineering drawing · الرسم الهندسي</th></tr></thead><tbody><tr><td>Expresses feelings; free style</td><td>Gives exact information; follows standards</td></tr><tr><td>Anyone can interpret it differently</td><td>Must have only one meaning</td></tr></tbody></table>
+ <table class="stack"><thead><tr><th>Artistic drawing · الرسم الفني</th><th>Engineering drawing · الرسم الهندسي</th></tr></thead><tbody><tr><td>Expresses feelings; free style</td><td>Gives exact information; follows standards · يعطي معلومات دقيقة ويتبع المعايير</td></tr><tr><td>Anyone can interpret it differently · كل شخص قد يفسره بشكل مختلف</td><td>Must have only one meaning · يجب أن يكون له معنى واحد فقط</td></tr></tbody></table>
  <h3>Plane vs solid geometry · الهندسة المستوية والمجسمة</h3>
  <div class="stage"><svg class="dsv" viewBox="0 0 400 170" id="psS"></svg><div class="chips" style="justify-content:center"><button id="psP" aria-pressed="true">Plane (2D) · مستوي</button><button id="psD" aria-pressed="false">Solid (3D) · مجسم</button></div><p class="hint" id="psN" style="text-align:center"></p></div>
  <h3>Types of engineering drawing · أنواع الرسم الهندسي</h3>
  <table class="stack"><tbody>
   <tr><td><b>1. Geometrical</b> · هندسي</td><td>Plane (2D: length × breadth, e.g. square, triangle) and solid (3D: + thickness, e.g. cube, prism, cone, cylinder)</td></tr>
-  <tr><td><b>2. Mechanical / machine</b> · ميكانيكي</td><td>Machines and machine parts</td></tr>
+  <tr><td><b>2. Mechanical / machine</b> · ميكانيكي</td><td>Machines and machine parts · الآلات وأجزاؤها</td></tr>
   <tr><td><b>3. Civil</b> · مدني</td><td>Roads, buildings, bridges, dams</td></tr>
   <tr><td><b>4. Electrical &amp; electronics</b> · كهربائي</td><td>Transformers, wiring diagrams</td></tr></tbody></table>
  <p class="en">You'll find engineering drawings behind <b>ships</b>, <b>cars</b> and every <b>building</b> under construction.</p><p class="ar">تجد الرسم الهندسي خلف صناعة <b>السفن</b> و<b>السيارات</b> وكل <b>مبنى</b>.</p>
@@ -1328,7 +1329,7 @@ body.th-ed{color-scheme:light;--bg:#d8bbb0;--card:#e9d4cb;--soft:#e0c6bb;--ink:#
  <p class="ar"><b>جدول البيانات</b> في الزاوية السفلى اليمنى ومقاسه <b>185 × 65 مم</b> لكل المقاسات. املأ الحقول لتصمم جدولك.</p>
  <div class="stage"><svg class="dsv" viewBox="0 0 400 165" id="tbS2"></svg>
   <div class="row tb" style="margin-top:10px"><div><label>Firm / university</label><input id="tbF" value="Al-Esraa University"></div><div><label>Title</label><input id="tbT2" value="Line types"></div><div><label>Drawn by</label><input id="tbD" value="Student"></div><div><label>Scale</label><input id="tbSc" value="1 : 1"></div><div><label>Drawing no.</label><input id="tbN" value="ED-01"></div></div></div>
- <table class="stack"><tbody><tr><td>Name of the firm</td><td>Who the drawing belongs to</td></tr><tr><td>Designed / drawn / checked / standard / approved</td><td>Names and dates of each person who worked on it</td></tr><tr><td>Scale + projection symbol</td><td>Drawing size vs real size, and the projection method</td></tr><tr><td>Title</td><td>What the object is</td></tr><tr><td>Drawing no. / sheet x of y</td><td>Unique number and its place in the set</td></tr></tbody></table>
+ <table class="stack"><tbody><tr><td>Name of the firm · اسم الشركة</td><td>Who the drawing belongs to · لمن يعود الرسم</td></tr><tr><td>Designed / drawn / checked / standard / approved · صمّم / رسم / دقّق / المعيار / اعتمد</td><td>Names and dates of each person who worked on it · أسماء وتواريخ كل من عمل عليه</td></tr><tr><td>Scale + projection symbol</td><td>Drawing size vs real size, and the projection method · حجم الرسم مقارنة بالحجم الحقيقي وطريقة الإسقاط</td></tr><tr><td>Title</td><td>What the object is · ما هو الجسم</td></tr><tr><td>Drawing no. / sheet x of y</td><td>Unique number and its place in the set · رقم فريد وموقعه في المجموعة</td></tr></tbody></table>
  <h3>List of parts (bill of materials) · قائمة الأجزاء</h3>
  <p class="en">When several parts of an object are drawn on one sheet, list them in a table <b>above or beside the title block</b>: part number, name, material, quantity.</p>
  <p class="ar">عند رسم عدة أجزاء على لوحة واحدة، توضع قائمة بها في جدول <b>فوق جدول البيانات أو بجانبه</b>.</p>
@@ -1380,7 +1381,7 @@ body.th-ed{color-scheme:light;--bg:#d8bbb0;--card:#e9d4cb;--soft:#e0c6bb;--ink:#
  <div class="stage"><svg class="dsv" viewBox="0 0 400 230" id="dmS"></svg>
   <div class="chips" id="dmT" style="justify-content:center"></div>
   <div class="chips" id="dmA" style="justify-content:center"></div><p class="tr-note" id="dmN" style="color:#2b1a21"></p></div>
- <table class="stack"><tbody><tr><td><b>Dimension line</b></td><td>Thin continuous line ending in arrowheads that touch outlines, extension or centre lines</td></tr><tr><td><b>Extension line</b></td><td>Thin continuous line extending the outline, about 3 mm past the dimension line</td></tr><tr><td><b>Arrowhead</b></td><td>At each end of a dimension line. Length about 3 × its width</td></tr><tr><td><b>Leader</b></td><td>Thin line joining a note or dimension to the feature it describes</td></tr><tr><td><b>Note</b></td><td>Information about a specific operation, e.g. "Ø10 drill, 2 holes"</td></tr></tbody></table>
+ <table class="stack"><tbody><tr><td><b>Dimension line</b></td><td>Thin continuous line ending in arrowheads that touch outlines, extension or centre lines · خط رفيع متصل ينتهي برؤوس أسهم تلامس الحدود أو خطوط الامتداد أو خطوط المحور</td></tr><tr><td><b>Extension line</b></td><td>Thin continuous line extending the outline, about 3 mm past the dimension line · خط رفيع متصل يمتد من الحدود، نحو 3 مم بعد خط البعد</td></tr><tr><td><b>Arrowhead</b></td><td>At each end of a dimension line. Length about 3 × its width · عند طرفي خط البعد، طوله نحو 3 أضعاف عرضه</td></tr><tr><td><b>Leader</b></td><td>Thin line joining a note or dimension to the feature it describes · خط رفيع يربط ملاحظة أو بعداً بالجزء الذي يصفه</td></tr><tr><td><b>Note</b></td><td>Information about a specific operation, e.g. "Ø10 drill, 2 holes"</td></tr></tbody></table>
  <h3>Types of dimension · أنواع الأبعاد</h3>
  <ul class="en"><li><b>Size / functional (F)</b>: sizes that matter for the part to work.</li><li><b>Location / datum (L)</b>: positions of features, such as a hole's distance from an edge.</li><li><b>Non-functional (NF)</b>: sizes that don't affect how it works.</li></ul>
  <ul class="ar"><li><b>أبعاد الحجم/الوظيفية (F)</b>: مهمة لعمل القطعة.</li><li><b>أبعاد الموقع (L)</b>: مواقع العناصر كبعد الثقب عن الحافة.</li><li><b>أبعاد غير وظيفية (NF)</b>: لا تؤثر على عمل القطعة.</li></ul>
@@ -1923,7 +1924,7 @@ body.th-is{color-scheme:dark;--bg:#22160f;--card:#2e1f15;--soft:#3a281b;--ink:#f
 .page{animation:in .25s ease}@keyframes in{from{opacity:0}}
 .ph{display:block;margin-bottom:20px}.ph .n{font-size:14px;font-weight:500;color:var(--mute);-webkit-text-stroke:0;text-shadow:none;line-height:1.4;margin:0 0 2px}.ph .n:empty{display:none}.ph h2{font-size:30px}.ph p{margin:0}
 .two{grid-template-columns:minmax(0,1fr);gap:8px}
-.stage{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:14px;--ink:#e7e9ee;--mute:#9aa3ae;--line:#2c343f;--e:#7cb4ff;--card:#161a20;--spark:#e8c872}
+.stage{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:14px;--ink:#f6ecdf;--mute:#c2ae98;--line:#47362a;--e:#ff9a3c;--card:#2a1f17;--spark:#e8c872}
 .glow{filter:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px}
 .f{background:none;border:1px solid var(--line);font-weight:600;font-size:16px;padding:3px 10px}
@@ -1987,7 +1988,7 @@ const MTOP=['plane','slope','lineq','perp','dist','circle','func','graphs','piec
 const DTOP=['edintro','tools','sheet','title','lines','drawlines','materials','dims','shapes2d','shapes3d'],DPRA=['eflash','earc','eexam'],DSEQ=[...DTOP];
 const HTOP=['hrmean','hrgen','hrhist','hrislam','dmean','dforms','dmerits','hrdem','govsys','liberty','freedoms'],HPRA=['hflash','harc','hexam'],HSEQ=[...HTOP];
 const ITOP=['iscomp','ishw','ismobo','ismem','iscards','isstore','isports','isio','issw','iswin'],IPRA=['isflash','isrush','isexam'],ISEQ=[...ITOP];
-const PRD={cheat:'Flip cards to memorise every formula',quiz:'12 questions across all topics',exam:'12 random questions in 15 minutes',daily:'One new problem every day',sandbox:'Build circuits and complete missions',mistakes:'Retry questions you got wrong',cflash:'Flip cards for every key term and operator',cpredict:'Read code, predict the output, beat the clock',cexam:'12 random C++ questions in 15 minutes',mflash:'Flip cards for every formula and rule',marc:'Match equations to graphs against the clock',mexam:'12 random math questions in 15 minutes',eflash:'Flip cards for sizes, lines and rules',earc:'Identify lines and hatchings against the clock',eexam:'12 random drawing questions in 15 minutes',hflash:'Flip cards for every date, number and list',harc:'Sort rights, laws and systems against the clock',hexam:'12 random questions in 15 minutes',isflash:'Flip cards for every part, port and acronym',isrush:'Sort parts, ports and software against the clock',isexam:'12 random questions in 15 minutes'};
+const PRD={cheat:'Flip cards to memorise every formula · بطاقات لحفظ كل القوانين',quiz:'12 questions across all topics · 12 سؤالاً من كل المواضيع',exam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',daily:'One new problem every day · مسألة جديدة كل يوم',sandbox:'Build circuits and complete missions · ابنِ دوائر وأنجز المهام',mistakes:'Retry questions you got wrong · أعد الأسئلة التي أخطأت فيها',cflash:'Flip cards for every key term and operator · بطاقات لكل مصطلح ومعامل',cpredict:'Read code, predict the output, beat the clock · اقرأ الشيفرة وتوقع الناتج قبل انتهاء الوقت',cexam:'12 random C++ questions in 15 minutes · 12 سؤال C++ عشوائياً خلال 15 دقيقة',mflash:'Flip cards for every formula and rule · بطاقات لكل قانون وقاعدة',marc:'Match equations to graphs against the clock · طابق المعادلات مع الرسوم بسرعة',mexam:'12 random math questions in 15 minutes · 12 سؤال رياضيات عشوائياً خلال 15 دقيقة',eflash:'Flip cards for sizes, lines and rules · بطاقات للمقاسات والخطوط والقواعد',earc:'Identify lines and hatchings against the clock · تعرّف على الخطوط والتهشير بسرعة',eexam:'12 random drawing questions in 15 minutes · 12 سؤال رسم عشوائياً خلال 15 دقيقة',hflash:'Flip cards for every date, number and list · بطاقات لكل تاريخ ورقم وقائمة',harc:'Sort rights, laws and systems against the clock · صنّف الحقوق والقوانين والأنظمة بسرعة',hexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',isflash:'Flip cards for every part, port and acronym · بطاقات لكل قطعة ومنفذ واختصار',isrush:'Sort parts, ports and software against the clock · صنّف القطع والمنافذ والبرمجيات بسرعة',isexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة'};
 const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'},math:{n:'Math 1',a:'الرياضيات 1',s:'Math 1',sa:'الرياضيات',top:MTOP,pr:[...MPRA,...GL],seq:MSEQ,px:'mt'},draw:{n:'Engineering Drawing',a:'الرسم الهندسي',s:'Eng. Drawing',sa:'الرسم الهندسي',top:DTOP,pr:[...DPRA,...GL],seq:DSEQ,px:'eg'},hr:{n:'Democracy & Human Rights',a:'الديمقراطية وحقوق الإنسان',s:'Democracy & HR',sa:'الديمقراطية',top:HTOP,pr:[...HPRA,...GL],seq:HSEQ,px:'hr'},is:{n:'Information Systems',a:'نظم المعلومات',s:'Info Systems',sa:'نظم المعلومات',top:ITOP,pr:[...IPRA,...GL],seq:ISEQ,px:'is'}};
 const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['math','Math 1','الرياضيات 1',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['is','Information Systems','نظم المعلومات',1],['draw','Engineering Drawing','الرسم الهندسي',1],['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان',1]];
 const bi=(en,ar)=>`<span class="be">${en}</span><span class="bs"> · </span><span class="ba">${ar}</span>`;
@@ -2030,10 +2031,10 @@ const openMenu=k=>{if(mOpen===k){closeMenu();return}closeMenu();mOpen=k;let h=''
 $('subjB').onclick=e=>{e.stopPropagation();openMenu('s')};$('topB').onclick=e=>{e.stopPropagation();openMenu('t')};
 document.addEventListener('click',e=>{if(!menu.hidden&&(!e.target.closest('#menu')||e.target.closest('a')))closeMenu()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-const CHIP='<rect x="4" y="6" width="14" height="14" rx="2" fill="none" stroke="#f5a524" stroke-width="2.2"/><rect x="8" y="10" width="6" height="6" fill="#f5a524"/><path d="M8 2v4M14 2v4M8 20v4M14 20v4M0 10h4M0 16h4M18 10h4M18 16h4" stroke="#f5a524" stroke-width="2"/>',SUN='<circle cx="11" cy="13" r="5.5" fill="#e2572b"/><g stroke="#f59e4c" stroke-width="2.2" stroke-linecap="round"><path d="M11 2.5v3M11 20.5v3M.5 13h3M18.5 13h3M3.6 5.6l2.1 2.1M16.3 18.3l2.1 2.1M3.6 20.4l2.1-2.1M16.3 7.7l2.1-2.1"/></g>',SCALE='<path d="M11 4v19M5 24h12M2 8h18" stroke="#c2410c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M2 8-1 16h6zM20 8l-3 8h6z" fill="#c2410c"/><circle cx="11" cy="4" r="2.4" fill="#c2410c"/>',SQR='<path d="M3 23 L3 3 L21 23 Z M7 19 L7 13 L13 19 Z" fill="none" stroke="#8a2541" stroke-width="2.2" stroke-linejoin="round"/>',PI='<text x="11" y="21" text-anchor="middle" font-size="22" font-weight="700" fill="#b04a26" font-family="Lexend,serif">π</text>',BOLT='<path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#7cb4ff"/>',CODE='<path d="M7 6 1 13l6 7M15 6l6 7-6 7" fill="none" stroke="#7ee787" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+const CHIP='<rect x="4" y="6" width="14" height="14" rx="2" fill="none" stroke="#f5a524" stroke-width="2.2"/><rect x="8" y="10" width="6" height="6" fill="#f5a524"/><path d="M8 2v4M14 2v4M8 20v4M14 20v4M0 10h4M0 16h4M18 10h4M18 16h4" stroke="#f5a524" stroke-width="2"/>',SUN='<circle cx="11" cy="13" r="5.5" fill="#e2572b"/><g stroke="#f59e4c" stroke-width="2.2" stroke-linecap="round"><path d="M11 2.5v3M11 20.5v3M.5 13h3M18.5 13h3M3.6 5.6l2.1 2.1M16.3 18.3l2.1 2.1M3.6 20.4l2.1-2.1M16.3 7.7l2.1-2.1"/></g>',SCALE='<path d="M11 4v19M5 24h12M2 8h18" stroke="#c2410c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M2 8-1 16h6zM20 8l-3 8h6z" fill="#c2410c"/><circle cx="11" cy="4" r="2.4" fill="#c2410c"/>',SQR='<path d="M3 23 L3 3 L21 23 Z M7 19 L7 13 L13 19 Z" fill="none" stroke="#8a2541" stroke-width="2.2" stroke-linejoin="round"/>',PI='<text x="11" y="21" text-anchor="middle" font-size="22" font-weight="700" fill="#b04a26" font-family="Lexend,serif">π</text>',BOLT='<path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#ff9a3c"/>',CODE='<path d="M7 6 1 13l6 7M15 6l6 7-6 7" fill="none" stroke="#7ee787" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
 const hdr=h=>{const sid=subjOf(h),ee=!!sid;$('subjB').innerHTML='<span class="lb">'+(ee?bi(SJ[sid].s,SJ[sid].sa):bi('Subjects','المواد'))+'</span><span class="cv">▾</span>';document.querySelector('.top').classList.toggle('inee',ee);
  $('topB').hidden=$('tSl').hidden=!ee;if(ee)$('topB').innerHTML='<span class="lb">'+(h===sid?bi(SJ[sid].n,SJ[sid].a):bi(PN(h)[1],PN(h)[2]))+'</span><span class="cv">▾</span>';
- document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.body.classList.toggle('th-ed',sid==='draw');document.body.classList.toggle('th-hr',sid==='hr');document.body.classList.toggle('th-home',!sid);document.body.classList.toggle('th-is',sid==='is');document.querySelector('meta[name=theme-color]').content=sid==='math'?'#d9cab3':sid==='draw'?'#d8bbb0':sid==='hr'?'#f4c98c':sid==='is'?'#22160f':!sid?'#fbf0e3':'#0f1115';document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:sid==='math'?PI:sid==='draw'?SQR:sid==='hr'?SCALE:sid==='is'?CHIP:!sid?SUN:BOLT;
+ document.body.classList.toggle('th-ee',sid==='ee');document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.body.classList.toggle('th-ed',sid==='draw');document.body.classList.toggle('th-hr',sid==='hr');document.body.classList.toggle('th-home',!sid);document.body.classList.toggle('th-is',sid==='is');document.querySelector('meta[name=theme-color]').content=sid==='math'?'#d9cab3':sid==='draw'?'#d8bbb0':sid==='hr'?'#f4c98c':sid==='is'?'#22160f':!sid?'#fbf0e3':sid==='cpp'?'#f7cfbc':'#f6e3a3';if(document.body.classList.contains('dark')&&sid!=='is')document.querySelector('meta[name=theme-color]').content='#1b1410';document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:sid==='math'?PI:sid==='draw'?SQR:sid==='hr'?SCALE:sid==='is'?CHIP:!sid?SUN:BOLT;
  document.querySelectorAll('.backS').forEach(a=>{a.href='#'+curS;a.innerHTML='← '+bi('Back to '+SJ[curS].s,'العودة للمادة')})};
 const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';closeMenu();if(h===cur)return;cur=h;
  const sid=subjOf(h);if(sid&&!GL.includes(h)){curS=sid;S.lastS=sid}
@@ -2153,7 +2154,7 @@ slope:[
 lineq:[
  r=>{const m=rp(r,[-3,-2,-1,1,2,3]),x=rnd(-3,3),y=rnd(-4,4),b=y-m*x;return mk(r,`Line through (${x}, ${y}) with slope ${m}?`.replace(/-/g,'−'),lineS(m,b),[lineS(m,y+m*x),lineS(-m,b),lineS(m,-b)],`y = y₁ + m(x − x₁) → ${lineS(m,b)}`)},
  r=>{const m=rp(r,[-2,-1,1,2,3]),b=rnd(-4,4),x1=rnd(-3,0),x2=x1+rnd(1,3);return mk(r,`Line through (${x1}, ${m*x1+b}) and (${x2}, ${m*x2+b})?`.replace(/-/g,'−'),lineS(m,b),[lineS(-m,b),lineS(m,b+1),lineS(m,-b)],`m = ${m}, then use one point.`)},
- r=>{const p=rp(r,[[6,3,12,-2,4],[4,2,8,-2,4],[3,1,6,-3,6],[2,4,8,-0.5,2]]);return mk(r,`Slope and y-intercept of ${p[0]}x + ${p[1]}y = ${p[2]}?`,`m = ${String(p[3]).replace('-','−')}, b = ${p[4]}`,[`m = ${p[0]}, b = ${p[2]}`,`m = ${String(-p[3]).replace('-','−')}, b = ${p[4]}`,`m = ${String(p[3]).replace('-','−')}, b = ${p[2]}`],'Solve for y: y = mx + b.')},
+ r=>{const p=rp(r,[[6,3,12,-2,4],[4,2,8,-2,4],[3,1,6,-3,6],[2,4,8,-0.5,2]]);const N=v=>String(v).replace('-','−');return mk(r,`Slope and y-intercept of ${p[0]}x + ${p[1]===1?'':p[1]}y = ${p[2]}?`,`m = ${N(p[3])}, b = ${p[4]}`,[`m = ${p[0]}, b = ${p[2]}`,`m = ${N(-p[3])}, b = ${p[4]}`,`m = ${N(p[3])}, b = ${p[2]}`,`m = ${N(p[3])}, b = ${N(-p[4])}`,`m = ${N(-p[3])}, b = ${N(-p[4])}`],'Solve for y: y = mx + b.')},
  r=>mk(r,'y = 4x passes through…','the origin',['(0, 4)','(4, 0)','(1, 0)'],'b = 0, so the y-intercept is 0.'),
  r=>{const m=rnd(-3,3)||2,b=rnd(-5,5);return mk(r,`${lineS(m,b)}: y-intercept?`,`(0, ${b})`.replace('-','−'),[`(${b}, 0)`.replace('-','−'),`(0, ${m})`.replace('-','−'),`(${m}, ${b})`.replace(/-/g,'−')],'b is where the line crosses the y-axis.')}],
 perp:[
@@ -2161,10 +2162,10 @@ perp:[
  r=>{const m=rp(r,[2,-3,'1/2','-4/5']);return mk(r,`Parallel to slope ${String(m).replace('-','−')}?`,String(m).replace('-','−'),[String(m).startsWith('-')?String(m).slice(1):'−'+m,'0','1'],'Parallel = same slope.')},
  r=>mk(r,'m₁ · m₂ for perpendicular lines =','−1',['1','0','undefined'],'Negative reciprocals multiply to −1.'),
  r=>mk(r,'A line perpendicular to y = 3 (horizontal) is…','vertical',['horizontal','y = −3','y = x'],'Horizontal ⟂ vertical.'),
- r=>{const m=rp(r,[2,-1,3,-2]),x=rnd(1,3),y=rnd(-2,3),P=v=>String(v).replace(/-/g,'−'),pm=frac(-1,m);return mk(r,`Line through (${x}, ${P(y)}) perpendicular to y = ${m===-1?'−':P(m)}x + 1?`,`y = ${P(y)} + (${pm})(x − ${x})`,[`y = ${P(y)} + (${P(m)})(x − ${x})`,`y = ${P(y)} + (${frac(1,m)})(x − ${x})`,`y = ${x} + (${pm})(x − ${P(y)})`],`m⊥ = ${pm}, then y = y₁ + m(x − x₁).`)}],
+ r=>{const m=rp(r,[2,-1,3,-2]),x=rnd(1,3),y=rnd(-2,3),P=v=>String(v).replace(/-/g,'−'),pm=frac(-1,m);const S=(v,n)=>v===0?n:`${n} ${v<0?'+':'−'} ${Math.abs(v)}`,E=(s,a,b)=>{const c=s==='1'?'':s==='−1'?'−':s,i=S(b,'x');return `${S(a,'y')} = ${i==='x'?c+'x':c+'('+i+')'}`};return mk(r,`Line through (${x}, ${P(y)}) perpendicular to y = ${m===-1?'−':P(m)}x + 1?`,E(pm,y,x),[E(P(m),y,x),E(frac(1,m),y,x),E(pm,x,y),E(P(-m),y,x)],`m⊥ = ${pm}, then y − y₁ = m(x − x₁).`)}],
 dist:[
  r=>{const t=rp(r,[[3,4],[6,8],[5,12],[8,6]]),x=rnd(-3,1),y=rnd(-3,1);return mk(r,`Distance from (${x}, ${y}) to (${x+t[0]}, ${y+t[1]})?`.replace(/-/g,'−'),String(Math.hypot(t[0],t[1])),[String(t[0]+t[1]),String(Math.abs(t[1]-t[0])),surd(t[0]*t[0]+t[1]*t[1]+1)],'√(Δx² + Δy²), a Pythagorean triple.')},
- r=>{const dx=rnd(1,6),dy=rnd(1,6);return mk(r,`Distance when Δx = ${dx}, Δy = ${dy}?`,surd(dx*dx+dy*dy),[surd(dx+dy),String(dx+dy),surd(dx*dx+dy*dy+2)],`√(${dx*dx} + ${dy*dy}) = √${dx*dx+dy*dy}`)},
+ r=>{const dx=rnd(1,6),dy=rnd(1,6);return mk(r,`Distance when Δx = ${dx}, Δy = ${dy}?`,surd(dx*dx+dy*dy),[surd(dx+dy),String(dx+dy),surd(dx*dx+dy*dy+2),surd(dx*dx+dy*dy+1),String(dx*dy+1),surd(Math.abs(dx*dx-dy*dy)+3)],`√(${dx*dx} + ${dy*dy}) = √${dx*dx+dy*dy}`)},
  r=>mk(r,'√20 simplified =','2√5',['4√5','5√2','10'],'20 = 4 · 5 → √4 · √5.'),
  r=>mk(r,'The distance formula comes from…','the Pythagorean theorem',['the slope formula','completing the square','the vertical line test'],'Legs |Δx|, |Δy|, hypotenuse d.'),
  r=>mk(r,'Distance from the origin to (−6, 8)?','10',['14','2','√14'],'√(36 + 64) = √100 = 10.')],
@@ -2187,7 +2188,7 @@ graphs:[
  r=>mk(r,'Which is NOT a function?','x = y²',['y = x²','y = |x|','y = x³'],'x = y² gives two y-values for x > 0.'),
  r=>mk(r,'If (a, f(a)) is on the graph, f(a) is the…','height of the graph above x = a',['slope at a','distance to the origin','x-intercept'],'y = f(x) = height.')],
 piece:[
- r=>{const x=rp(r,[-2,-0.5,0.5,1,3]);const v=x<0?-x:x<=1?x*x:1;return mk(r,`f(x) = −x (x < 0), x² (0 ≤ x ≤ 1), 1 (x > 1). f(${x}) = ?`.replace(/\(-/g,'(−'),String(v),[String(-v||1),String(x*x===v?x:x*x),String(Math.abs(x)+1)],'Find which piece contains x first.')},
+ r=>{const x=rp(r,[-2,-0.5,0.5,1,3]);const v=x<0?-x:x<=1?x*x:1;return mk(r,`f(x) = −x (x < 0), x² (0 ≤ x ≤ 1), 1 (x > 1). f(${x}) = ?`.replace(/\(-/g,'(−'),String(v),[String(-v||1),String(x*x===v?x:x*x),String(Math.abs(x)+1),String(v+2)].map(s=>s.replace('-','−')),'Find which piece contains x first.')},
  r=>mk(r,'|−7| = ?','7',['−7','0','49'],'|x| = −x for x < 0 → −(−7) = 7.'),
  r=>mk(r,'Range of y = |x|?','[0, ∞)',['(0, ∞)','(−∞, ∞)','(−∞, 0]'],'|0| = 0 is included, so the bracket is [ .'),
  r=>mk(r,'If a graph falls from left to right, the function is…','decreasing',['increasing','constant','odd'],'Read left → right.'),
@@ -2253,7 +2254,7 @@ algo:[
  r=>mk(r,'Flowchart symbol for a decision?','diamond',['rectangle','oval','parallelogram'],'Diamond: yes/no with two exits.'),
  r=>{const n=rp(r,[3,5,6,10]);return mk(r,`Sum of 1 to N algorithm with N = ${n} prints?`,String(n*(n+1)/2),[String(n*n),String(n*(n-1)/2),String(n+1)],'N(N+1)/2')},
  r=>mk(r,'The three basic control structures are…','sequence, selection, repetition',['input, process, output','compile, link, run','if, else, end'],'Any algorithm can be built from these three.'),
- r=>mk(r,'A loop never ends because…','the counter is never updated',['it has a Start symbol','it uses a diamond','it prints the result'],'Update the loop variable inside the loop.')],
+ r=>mk(r,'A loop never ends because…','the counter is never updated',['it has a Start symbol','it uses a diamond','it prints the result'],'Update the loop variable inside the loop · حدّث متغير الحلقة داخلها.')],
 hello:[
  r=>mk(r,'Where does every C++ program start running?','int main()',['#include','using namespace std;','the first comment'],'Execution always starts in main().'),
  r=>mk(r,'What does #include <iostream> give you?','cin and cout',['main()','return 0','comments'],'iostream = input/output stream library.'),
@@ -2289,9 +2290,9 @@ logic:[
  r=>mk(r,'Which operator means "not equal"?','!=',['=!','<>','=='],'!= is not equal.'),
  r=>mk(r,'if (x = 5) is usually a bug because…','= assigns, == compares',['5 is not a bool','x must be const','it needs &&'],'Use == to compare.')],
 bits:[
- r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} & ${b} = ?`,String(a&b),[String(a|b),String(a^b),String(a+b)],`${bin(a,4)} & ${bin(b,4)} = ${bin(a&b,4)}`)},
- r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} | ${b} = ?`,String(a|b),[String(a&b),String(a^b),String(a+b+1)],`${bin(a,4)} | ${bin(b,4)} = ${bin(a|b,4)}`)},
- r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} ^ ${b} = ?`,String(a^b),[String(a|b),String(a&b),String(Math.abs(a-b)+1)],`${bin(a,4)} ^ ${bin(b,4)} = ${bin(a^b,4)}: 1 where bits differ`)},
+ r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} & ${b} = ?`,String(a&b),[String(a|b),String(a^b),String(a+b),String(Math.min(a,b)),String((a&b)+1),String(a)],`${bin(a,4)} & ${bin(b,4)} = ${bin(a&b,4)}`)},
+ r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} | ${b} = ?`,String(a|b),[String(a&b),String(a^b),String(a+b+1),String(Math.max(a,b)),String((a|b)-1)],`${bin(a,4)} | ${bin(b,4)} = ${bin(a|b,4)}`)},
+ r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} ^ ${b} = ?`,String(a^b),[String(a|b),String(a&b),String(Math.abs(a-b)+1),String(a+b+1),String((a^b)+2)],`${bin(a,4)} ^ ${bin(b,4)} = ${bin(a^b,4)}: 1 where bits differ`)},
  r=>{const a=rp(r,[3,5,6,7]),n=rp(r,[1,2]);return mk(r,`${a} << ${n} = ?`,String(a<<n),[String(a>>n),String(a*n),String(a+n)],`Each left shift × 2`)},
  r=>{const a=rp(r,[12,20,40,9]),n=rp(r,[1,2]);return mk(r,`${a} >> ${n} = ?`,String(a>>n),[String(a<<n),String(a/n),String(a-n)],`Each right shift ÷ 2 (decimals dropped)`)},
  r=>mk(r,'~5 for an int equals','-6',['-5','10','2'],"~ flips every bit; in two's complement ~x = −x − 1.")]};
@@ -2363,7 +2364,7 @@ $('gNew').onclick=gNew;gNew();showSc('g');
 /* 4 dividers */
 const dv=()=>{const E=n($('dE').value),a=n($('d1').value),b=n($('d2').value),v1=E*a/(a+b),v2=E*b/(a+b);
  $('dO').innerHTML=`V₁ = <b>${fx(v1)} V</b> · V₂ = <b>${fx(v2)} V</b>`;
- $('dvBar').innerHTML=`<div style="width:${a/(a+b)*100}%;background:#7cb4ff;color:#0f1115;display:grid;place-items:center;transition:width .3s">V₁ ${fx(v1,2)}V</div><div style="width:${b/(a+b)*100}%;background:#e8c872;color:#0f1115;display:grid;place-items:center;transition:width .3s">V₂ ${fx(v2,2)}V</div>`};
+ $('dvBar').innerHTML=`<div style="width:${a/(a+b)*100}%;background:#ff9a3c;color:#1d1510;display:grid;place-items:center;transition:width .3s">V₁ ${fx(v1,2)}V</div><div style="width:${b/(a+b)*100}%;background:#e8c872;color:#1d1510;display:grid;place-items:center;transition:width .3s">V₂ ${fx(v2,2)}V</div>`};
 const cdv=()=>{const I=n($('qI').value),a=n($('q1').value),b=n($('q2').value),i1=I*b/(a+b),i2=I*a/(a+b);
  $('qO').innerHTML=`I₁ = <b>${fx(i1)} A</b> · I₂ = <b>${fx(i2)} A</b> · ${fx(i1)} + ${fx(i2)} = ${fx(I)} ✓`;
  const w1=2+14*i1/I,w2=2+14*i2/I;
@@ -2376,14 +2377,14 @@ document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const{a,b:bb,k}=
 wNew();showSc('w');
 
 /* 5 kirchhoff */
-inp(['kv'],()=>{const v1=+$('kv').value,v2=12-v1;$('kvL').textContent=v1+' V';$('kvB').innerHTML=`<div style="width:${v1/12*100}%;background:var(--e);color:#fff;display:grid;place-items:center">${v1||''}${v1?' V':''}</div><div style="width:${v2/12*100}%;background:var(--spark);color:#0f1115;display:grid;place-items:center">V₂ = ${v2} V</div>`});
+inp(['kv'],()=>{const v1=+$('kv').value,v2=12-v1;$('kvL').textContent=v1+' V';$('kvB').innerHTML=`<div style="width:${v1/12*100}%;background:var(--e);color:#fff;display:grid;place-items:center">${v1||''}${v1?' V':''}</div><div style="width:${v2/12*100}%;background:var(--spark);color:#1d1510;display:grid;place-items:center">V₂ = ${v2} V</div>`});
 let kq={};const kNew=()=>{const ins=[rnd(2,9),rnd(1,8)],nIn=rnd(1,2),i=ins.slice(0,nIn+0),known=rnd(1,Math.max(1,i.reduce((a,b)=>a+b,0)-1));kq={ins:i,out:[known],ans:i.reduce((a,b)=>a+b,0)-known};
  const arms=[];i.forEach((v,j)=>arms.push({a:[200,140][j]||200,v,in:1}));
  const cx=210,cy=110,all=[...i.map(v=>({v,in:1})),{v:known,in:0},{v:'?',in:0}],ang=all.map((_,j)=>-Math.PI/2+j*2*Math.PI/all.length+.4);
- let g=`<circle cx="${cx}" cy="${cy}" r="10" fill="#7cb4ff" class="glow"/>`;
- all.forEach((o,j)=>{const ex=cx+Math.cos(ang[j])*150,ey=cy+Math.sin(ang[j])*85,mx=cx+Math.cos(ang[j])*55,my=cy+Math.sin(ang[j])*32,col=o.in?'#7cb4ff':'#e8c872';
+ let g=`<circle cx="${cx}" cy="${cy}" r="10" fill="#ff9a3c" class="glow"/>`;
+ all.forEach((o,j)=>{const ex=cx+Math.cos(ang[j])*150,ey=cy+Math.sin(ang[j])*85,mx=cx+Math.cos(ang[j])*55,my=cy+Math.sin(ang[j])*32,col=o.in?'#ff9a3c':'#e8c872';
   const [tx,ty,hx,hy]=o.in?[ex,ey,mx,my]:[mx,my,ex,ey],an=Math.atan2(hy-ty,hx-tx);
-  g+=`<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="#2c343f" stroke-width="4"/><line x1="${tx}" y1="${ty}" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="4"/><path d="M${hx} ${hy}l${(-12*Math.cos(an-.45)).toFixed(1)} ${(-12*Math.sin(an-.45)).toFixed(1)}M${hx} ${hy}l${(-12*Math.cos(an+.45)).toFixed(1)} ${(-12*Math.sin(an+.45)).toFixed(1)}" stroke="${col}" stroke-width="4"/>`;
+  g+=`<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="#47362a" stroke-width="4"/><line x1="${tx}" y1="${ty}" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="4"/><path d="M${hx} ${hy}l${(-12*Math.cos(an-.45)).toFixed(1)} ${(-12*Math.sin(an-.45)).toFixed(1)}M${hx} ${hy}l${(-12*Math.cos(an+.45)).toFixed(1)} ${(-12*Math.sin(an+.45)).toFixed(1)}" stroke="${col}" stroke-width="4"/>`;
   g+=`<text x="${ex+Math.cos(ang[j])*8}" y="${ey+Math.sin(ang[j])*8+5}" fill="${col}" font-size="17" font-weight="800" text-anchor="${Math.cos(ang[j])>.2?'start':Math.cos(ang[j])<-.2?'end':'middle'}">${o.v}${o.v==='?'?'':' A'} ${o.in?'in':'out'}</text>`});
  $('kSvg').innerHTML=g;$('kA').value='';$('kM').textContent=''};
 $('kGo').onclick=()=>{const v=n($('kA').value),ok=Math.abs(v-kq.ans)<1e-6;msg('kM',ok,ok?`⚡ In ${kq.ins.join(' + ')} = out ${kq.out[0]} + ${kq.ans}. Balanced!`:`✗ Add what goes in, subtract what goes out · اجمع الداخل واطرح الخارج`);score('k',ok);if(ok)setTimeout(kNew,1800)};
@@ -2412,7 +2413,7 @@ const suDraw=()=>{let g='';const vOff=suM===1,iOff=suM===0;
  g+=L(40,180,380,180)+L(40,40,90,40)+R(90,40,190,40,'2 Ω')+L(190,40,330,40)+R(200,40,200,180,'')+T(214,115,'2 Ω','fs','start')+dot(200,40)+T(200,28,'A','fe','middle',15,800);
  if(vOff)g+=L(40,40,40,180,'se',3)+T(28,115,'short','fe','end',12,700);else g+=L(40,40,40,93)+VS(40,110,'10V')+L(40,127,40,180);
  g+=`<g opacity="${iOff?.25:1}">`+L(330,40,330,93)+IS(330,110,'2 A')+L(330,127,330,180)+`</g>`;if(iOff)g+=L(310,100,350,120,'ss',3)+T(352,150,'open','fs','start',12,700);
- const V=[5,2,7][suM];g+=`<rect x="140" y="62" width="40" height="26" rx="6" fill="#7cb4ff"/>`+T(160,80,V+' V','','middle',14,800).replace('class=""','fill="#0f1115"');
+ const V=[5,2,7][suM];g+=`<rect x="140" y="62" width="40" height="26" rx="6" fill="#ff9a3c"/>`+T(160,80,V+' V','','middle',14,800).replace('class=""','fill="#1d1510"');
  $('suS').innerHTML=g;$('suT').innerHTML=['① 10 V alone → V<sub>A</sub> = <b>5 V</b> (2 A source opened · مفتوح)','② 2 A alone → V<sub>A</sub> = <b>2 V</b> (10 V source shorted · قصر)','③ Total → V<sub>A</sub> = 5 + 2 = <b style="color:#e8c872">7 V</b>'][suM];
  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===suM))};
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{suM=+b.dataset.m;suDraw()});suDraw();
@@ -2423,10 +2424,10 @@ soNew();showSc('so');
 
 /* 8 thevenin */
 const thDraw=()=>{const V=n($('hV').value),r=n($('hR').value);
- let g=`<rect x="20" y="30" width="120" height="110" rx="10" fill="#161a20" stroke="#2c343f" stroke-width="2"/>`;
+ let g=`<rect x="20" y="30" width="120" height="110" rx="10" fill="#2a1f17" stroke="#47362a" stroke-width="2"/>`;
  for(let i=0;i<6;i++)g+=zz(35+(i%2)*55,48+Math.floor(i/2)*32,80+(i%2)*55,48+Math.floor(i/2)*32,'sm');
  g+=T(80,160,'any circuit','fm')+L(140,55,160,55)+L(140,115,160,115)+dot(160,55)+dot(160,115);
- g+=`<path d="M178 85h40" stroke="#7cb4ff" stroke-width="3" class="glow"/><path d="M210 77l10 8-10 8" fill="none" stroke="#7cb4ff" stroke-width="3"/>`;
+ g+=`<path d="M178 85h40" stroke="#ff9a3c" stroke-width="3" class="glow"/><path d="M210 77l10 8-10 8" fill="none" stroke="#ff9a3c" stroke-width="3"/>`;
  g+=L(260,30,260,68)+VS(260,85,'')+L(260,102,260,140)+R(260,30,360,30,'R<tspan>th</tspan>')+L(360,30,390,30)+L(260,140,390,140)+dot(390,30)+dot(390,140);
  g+=T(236,90,fx(V)+'V','fs','end',14,800)+T(310,58,fx(r)+' Ω','fs','middle',14,800)+T(320,165,'Thevenin equivalent','fm');
  $('thS').innerHTML=g;$('hO').innerHTML=`I<sub>N</sub> = V<sub>th</sub>/R<sub>th</sub> = <b>${fx(V/r)} A</b><br>Best load R<sub>L</sub> = <b>${fx(r)} Ω</b> → P<sub>max</sub> = <b>${fx(V*V/(4*r))} W</b>`};
@@ -2445,14 +2446,14 @@ const acDraw=()=>{const V=+$('acV').value,f=+$('acF').value,ph=+$('acP').value*M
  $('acVL').textContent=V+' V';$('acFL').textContent=f+' Hz';$('acPL').textContent=$('acP').value+'°';
  const th=acT+ph,px=cx+A*Math.cos(th),py=cy-A*Math.sin(th),k=2*Math.PI/130*(f/50);let d='';
  for(let x=150;x<=410;x+=3){const y=cy-A*Math.sin(th-(x-150)*k);d+=(x===150?'M':'L')+x+','+y.toFixed(1)}
- $('acS').innerHTML=`<circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="#2c343f" stroke-width="2" stroke-dasharray="3 4"/><line x1="0" y1="${cy}" x2="420" y2="${cy}" stroke="#2c343f"/><line x1="150" y1="${cy-A/Math.SQRT2}" x2="420" y2="${cy-A/Math.SQRT2}" stroke="#7cb4ff" stroke-dasharray="6 5" opacity=".7"/><text x="414" y="${cy-A/Math.SQRT2-5}" fill="#7cb4ff" font-size="11" text-anchor="end">rms</text><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#e8c872" stroke-width="4" class="glow"/><circle cx="${px}" cy="${py}" r="5" fill="#e8c872"/><line x1="${px}" y1="${py}" x2="150" y2="${py}" stroke="#e8c872" stroke-dasharray="3 3" opacity=".6"/><path d="${d}" fill="none" stroke="#7cb4ff" stroke-width="3" class="glow"/><text x="${cx}" y="172" fill="#9aa3ae" font-size="12" text-anchor="middle">phasor · الطور</text>`;
+ $('acS').innerHTML=`<circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="#47362a" stroke-width="2" stroke-dasharray="3 4"/><line x1="0" y1="${cy}" x2="420" y2="${cy}" stroke="#47362a"/><line x1="150" y1="${cy-A/Math.SQRT2}" x2="420" y2="${cy-A/Math.SQRT2}" stroke="#ff9a3c" stroke-dasharray="6 5" opacity=".7"/><text x="414" y="${cy-A/Math.SQRT2-5}" fill="#ff9a3c" font-size="11" text-anchor="end">rms</text><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#e8c872" stroke-width="4" class="glow"/><circle cx="${px}" cy="${py}" r="5" fill="#e8c872"/><line x1="${px}" y1="${py}" x2="150" y2="${py}" stroke="#e8c872" stroke-dasharray="3 3" opacity=".6"/><path d="${d}" fill="none" stroke="#ff9a3c" stroke-width="3" class="glow"/><text x="${cx}" y="172" fill="#c2ae98" font-size="12" text-anchor="middle">phasor · الطور</text>`;
  $('acO').innerHTML=`T = <b>${fx(1000/f)} ms</b> · ω = ${fx(2*Math.PI*f,1)} rad/s · V<sub>rms</sub> = <b style="color:#e8c872">${fx(V/Math.SQRT2,1)} V</b> · V<sub>p-p</sub> = ${2*V} V`};
 const acLoop=ts=>{if(cur!=='ac'){acRaf=0;return}const dt=acLast?Math.min(.05,(ts-acLast)/1000):0;acLast=ts;acT+=dt*2*Math.PI*(+$('acF').value/50)*.6;acDraw();acRaf=requestAnimationFrame(acLoop)};
 ['acV','acF','acP'].forEach(id=>$(id).addEventListener('input',acDraw));acDraw();
 hooks.ac=()=>{if(!RM&&!acRaf){acLast=0;acRaf=requestAnimationFrame(acLoop)}};
 let rw;const rwNew=()=>{const cyc=pick([1,2,3,4]),Vm=pick([50,100,150,200]),ask=pick(['f','vm','rms']);rw={cyc,Vm,ask};
  let d='';for(let x=20;x<=400;x+=2){const y=75-55*Math.sin((x-20)/380*cyc*2*Math.PI);d+=(x===20?'M':'L')+x+','+y.toFixed(1)}
- $('rwSvg').innerHTML=`<line x1="20" y1="75" x2="400" y2="75" stroke="#2c343f"/><line x1="20" y1="10" x2="20" y2="140" stroke="#2c343f"/><line x1="400" y1="10" x2="400" y2="140" stroke="#2c343f" stroke-dasharray="4 4"/><text x="16" y="24" fill="#e8c872" font-size="12" text-anchor="end">${Vm}</text><text x="400" y="146" fill="#9aa3ae" font-size="12" text-anchor="end">1 s</text><text x="24" y="146" fill="#9aa3ae" font-size="12">0</text><path d="${d}" fill="none" stroke="#7cb4ff" stroke-width="3" class="glow"/>`;
+ $('rwSvg').innerHTML=`<line x1="20" y1="75" x2="400" y2="75" stroke="#47362a"/><line x1="20" y1="10" x2="20" y2="140" stroke="#47362a"/><line x1="400" y1="10" x2="400" y2="140" stroke="#47362a" stroke-dasharray="4 4"/><text x="16" y="24" fill="#e8c872" font-size="12" text-anchor="end">${Vm}</text><text x="400" y="146" fill="#c2ae98" font-size="12" text-anchor="end">1 s</text><text x="24" y="146" fill="#c2ae98" font-size="12">0</text><path d="${d}" fill="none" stroke="#ff9a3c" stroke-width="3" class="glow"/>`;
  const fo=[cyc,...shuf([...new Set([cyc*2,cyc+1,cyc+2,cyc-1,cyc+3])].filter(v=>v>=1&&v!==cyc)).slice(0,3)];const opts=ask==='f'?shuf(fo).map(v=>[v+' Hz',v===cyc]):ask==='vm'?shuf([Vm,Vm*2,Vm/2,Vm+25]).map(v=>[v+' V',v===Vm]):shuf([Vm/Math.SQRT2,Vm,Vm*Math.SQRT2,Vm/2]).map(v=>[fx(v,1)+' V',v===Vm/Math.SQRT2]);
  rw.opts=opts;$('rwQ').innerHTML=ask==='f'?'The window is 1 second long. What is the frequency? · ما التردد؟':ask==='vm'?'What is the peak value V<sub>m</sub>? · ما القيمة العظمى؟':'What is the rms value? · ما القيمة الفعالة؟';
  $('rwC').innerHTML=opts.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('');$('rwM').textContent=''};
@@ -2463,7 +2464,7 @@ rwNew();showSc('rw');
 /* 10 rlc */
 let rpK='R';const rpDraw=()=>{const sh={R:0,L:-Math.PI/2,C:Math.PI/2}[rpK];let dv='',di='';
  for(let x=20;x<=400;x+=3){const t=(x-20)/380*4*Math.PI;dv+=(x===20?'M':'L')+x+','+(80-55*Math.sin(t)).toFixed(1);di+=(x===20?'M':'L')+x+','+(80-32*Math.sin(t+sh)).toFixed(1)}
- $('rpS').innerHTML=`<line x1="20" y1="80" x2="400" y2="80" stroke="#2c343f"/><path d="${dv}" fill="none" stroke="#7cb4ff" stroke-width="3" class="glow"/><path d="${di}" fill="none" stroke="#e8c872" stroke-width="3"/><text x="24" y="20" fill="#7cb4ff" font-size="13" font-weight="700">v voltage · الجهد</text><text x="24" y="160" fill="#e8c872" font-size="13" font-weight="700">i current · التيار</text>`;
+ $('rpS').innerHTML=`<line x1="20" y1="80" x2="400" y2="80" stroke="#47362a"/><path d="${dv}" fill="none" stroke="#ff9a3c" stroke-width="3" class="glow"/><path d="${di}" fill="none" stroke="#e8c872" stroke-width="3"/><text x="24" y="20" fill="#ff9a3c" font-size="13" font-weight="700">v voltage · الجهد</text><text x="24" y="160" fill="#e8c872" font-size="13" font-weight="700">i current · التيار</text>`;
  $('rpT').innerHTML={R:'Resistor: current and voltage peak together (in phase) · متطابقان',L:'Coil: current peaks 90° <b>after</b> voltage (lags) · التيار متأخر',C:'Capacitor: current peaks 90° <b>before</b> voltage (leads) · التيار متقدم'}[rpK];
  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===rpK))};
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{rpK=b.dataset.k;rpDraw()});rpDraw();
@@ -2848,7 +2849,7 @@ hooks.daily=dlyDraw;
 /* ===== mock exam ===== */
 let EX=null,exT=0;
 const exDraw=()=>{const box=$('exm');
- if(!EX){const b=S.best.exam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(!EX){const b=S.best.exam;box.innerHTML=`<p style="margin:0">${bi('12 questions','12 سؤالاً')} · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:bi('No attempts yet','لا توجد محاولات بعد')}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
  if(EX.done){const c=EX.res.filter(x=>x).length,pct=Math.round(c/EX.qs.length*100),weak=[...new Set(EX.qs.map((q,i)=>EX.res[i]?null:q.l).filter(Boolean))];
   const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
   box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${EX.qs.length} · ${g}</p><p style="color:var(--mute)">${EX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${EX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
@@ -2865,7 +2866,7 @@ exDraw();
 /* ===== ED mock exam ===== */
 let DX=null,dxT=0;
 const dxDraw=()=>{const box=$('eexm');
- if(!DX){const b=S.best.eexam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(!DX){const b=S.best.eexam;box.innerHTML=`<p style="margin:0">${bi('12 questions','12 سؤالاً')} · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:bi('No attempts yet','لا توجد محاولات بعد')}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
  if(DX.done){const c=DX.res.filter(x=>x).length,pct=Math.round(c/DX.qs.length*100),weak=[...new Set(DX.qs.map((q,i)=>DX.res[i]?null:q.l).filter(Boolean))];
   const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
   box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${DX.qs.length} · ${g}</p><p style="color:var(--mute)">${DX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${DX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
@@ -2882,7 +2883,7 @@ dxDraw();
 /* ===== IS mock exam ===== */
 let IX=null,ixT=0;
 const ixDraw=()=>{const box=$('isexm');
- if(!IX){const b=S.best.isexam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(!IX){const b=S.best.isexam;box.innerHTML=`<p style="margin:0">${bi('12 questions','12 سؤالاً')} · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:bi('No attempts yet','لا توجد محاولات بعد')}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
  if(IX.done){const c=IX.res.filter(x=>x).length,pct=Math.round(c/IX.qs.length*100),weak=[...new Set(IX.qs.map((q,i)=>IX.res[i]?null:q.l).filter(Boolean))];
   const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
   box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${IX.qs.length} · ${g}</p><p style="color:var(--mute)">${IX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${IX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
@@ -2899,7 +2900,7 @@ ixDraw();
 /* ===== HR mock exam ===== */
 let HX=null,hxT=0;
 const hxDraw=()=>{const box=$('hexm');
- if(!HX){const b=S.best.hexam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(!HX){const b=S.best.hexam;box.innerHTML=`<p style="margin:0">${bi('12 questions','12 سؤالاً')} · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:bi('No attempts yet','لا توجد محاولات بعد')}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
  if(HX.done){const c=HX.res.filter(x=>x).length,pct=Math.round(c/HX.qs.length*100),weak=[...new Set(HX.qs.map((q,i)=>HX.res[i]?null:q.l).filter(Boolean))];
   const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
   box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${HX.qs.length} · ${g}</p><p style="color:var(--mute)">${HX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${HX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
@@ -2916,7 +2917,7 @@ hxDraw();
 /* ===== Math mock exam ===== */
 let MX=null,mxT=0;
 const mxDraw=()=>{const box=$('mexm');
- if(!MX){const b=S.best.mexam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(!MX){const b=S.best.mexam;box.innerHTML=`<p style="margin:0">${bi('12 questions','12 سؤالاً')} · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:bi('No attempts yet','لا توجد محاولات بعد')}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
  if(MX.done){const c=MX.res.filter(x=>x).length,pct=Math.round(c/MX.qs.length*100),weak=[...new Set(MX.qs.map((q,i)=>MX.res[i]?null:q.l).filter(Boolean))];
   const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
   box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${MX.qs.length} · ${g}</p><p style="color:var(--mute)">${MX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${MX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
@@ -2933,7 +2934,7 @@ mxDraw();
 /* ===== C++ mock exam ===== */
 let CX=null,cxT=0;
 const cxDraw=()=>{const box=$('cexm');
- if(!CX){const b=S.best.cexam;box.innerHTML=`<p style="margin:0">12 questions · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:'No attempts yet'}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
+ if(!CX){const b=S.best.cexam;box.innerHTML=`<p style="margin:0">${bi('12 questions','12 سؤالاً')} · 15:00 · ${b!=null?`Best · الأفضل: <b style="color:var(--spark)">${b}%</b>`:bi('No attempts yet','لا توجد محاولات بعد')}</p><button class="btn" style="margin-top:12px" data-go>Start exam · ابدأ الامتحان</button>`;return}
  if(CX.done){const c=CX.res.filter(x=>x).length,pct=Math.round(c/CX.qs.length*100),weak=[...new Set(CX.qs.map((q,i)=>CX.res[i]?null:q.l).filter(Boolean))];
   const g=pct>=90?'A · امتياز':pct>=80?'B · جيد جداً':pct>=70?'C · جيد':pct>=50?'D · مقبول':'F · راسب';
   box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:64px">${pct}%</div><p style="font-size:20px;font-weight:800;margin:0">${c}/${CX.qs.length} · ${g}</p><p style="color:var(--mute)">${CX.timeUp?'⏱ Time ran out · انتهى الوقت · ':''}${CX.newBest?'New best! · رقم قياسي · ':''}+${c*5} XP</p></div>${weak.length?`<h3>Review these · راجع هذه</h3><p>${weak.map(l=>`<a href="#${l}" style="color:var(--e)">${LN[l]}</a>`).join(' · ')}</p>`:'<p style="text-align:center;color:var(--ok);font-weight:800">Perfect, nothing to review! ⚡</p>'}<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-share>Share score · شارك</button><button class="btn g" data-go>New exam · امتحان جديد</button></div>`;return}
@@ -2954,8 +2955,8 @@ $('sbPal').innerHTML=Object.keys(PNM).map(k=>`<button data-p="${k}" aria-pressed
 const GO=[['bulb','Light a bulb · أضئ مصباحاً'],['two','Light 2 bulbs in parallel · أضئ مصباحين على التوازي'],['amp','Total current exactly 1.2 A at 12 V · تيار 1.2 أمبير على 12 فولت'],['r25','Total resistance exactly 2.5 Ω · مقاومة كلية 2.5 أوم'],['dim','Light 2 bulbs in series in one branch · مصباحان على التوالي'],['short','Make a short circuit (see what happens) · اعمل قصراً']];
 const comp=(t,x1,y1,x2,y2,P,key)=>{const v=x1===x2,mx=(x1+x2)/2,my=(y1+y2)/2;let g='';
  if(t==='w')g=L(x1,y1,x2,y2);
- else if(t==='e')g=`<line x1="${x1}" y1="${y1}" x2="${v?x1:mx-10}" y2="${v?my-10:y1}" class="si" stroke-width="2.5"/><line x1="${v?x1:mx+10}" y1="${v?my+10:y1}" x2="${x2}" y2="${y2}" class="si" stroke-width="2.5"/><circle cx="${mx}" cy="${my}" r="9" fill="none" stroke="#7cb4ff" stroke-dasharray="3 3"/><text x="${mx}" y="${my+4}" fill="#7cb4ff" font-size="13" text-anchor="middle">+</text>`;
- else if(t==='bulb'){const br=Math.min(1,P/24);g=L(x1,y1,v?x1:mx-15,v?my-15:y1)+L(v?x1:mx+15,v?my+15:y1,x2,y2)+`<circle cx="${mx}" cy="${my}" r="${16+br*14}" fill="#e8c872" opacity="${(br*.55).toFixed(2)}" style="filter:blur(6px)"/><circle cx="${mx}" cy="${my}" r="15" fill="${br>.02?'#e8c872':'#161a20'}" fill-opacity="${(.15+br*.85).toFixed(2)}" stroke="#e7e9ee" stroke-width="2"/><path d="M${mx-6} ${my+5}q6 -16 12 0" fill="none" stroke="${br>.4?'#0f1115':'#9aa3ae'}" stroke-width="2"/>`}
+ else if(t==='e')g=`<line x1="${x1}" y1="${y1}" x2="${v?x1:mx-10}" y2="${v?my-10:y1}" class="si" stroke-width="2.5"/><line x1="${v?x1:mx+10}" y1="${v?my+10:y1}" x2="${x2}" y2="${y2}" class="si" stroke-width="2.5"/><circle cx="${mx}" cy="${my}" r="9" fill="none" stroke="#ff9a3c" stroke-dasharray="3 3"/><text x="${mx}" y="${my+4}" fill="#ff9a3c" font-size="13" text-anchor="middle">+</text>`;
+ else if(t==='bulb'){const br=Math.min(1,P/24);g=L(x1,y1,v?x1:mx-15,v?my-15:y1)+L(v?x1:mx+15,v?my+15:y1,x2,y2)+`<circle cx="${mx}" cy="${my}" r="${16+br*14}" fill="#e8c872" opacity="${(br*.55).toFixed(2)}" style="filter:blur(6px)"/><circle cx="${mx}" cy="${my}" r="15" fill="${br>.02?'#e8c872':'#2a1f17'}" fill-opacity="${(.15+br*.85).toFixed(2)}" stroke="#f6ecdf" stroke-width="2"/><path d="M${mx-6} ${my+5}q6 -16 12 0" fill="none" stroke="${br>.4?'#1d1510':'#c2ae98'}" stroke-width="2"/>`}
  else g=R(x1,y1,x2,y2)+`<text x="${v?x1+12:mx}" y="${v?my+4:my-12}" fill="#e8c872" font-size="12" font-weight="700" text-anchor="${v?'start':'middle'}">${PV[t]}Ω</text>`;
  return g+`<g class="slot" data-k="${key}"><rect x="${v?x1-22:x1}" y="${v?y1:y1-20}" width="${v?44:x2-x1}" height="${v?y2-y1:40}" rx="8"/></g>`};
 const sbCalc=()=>{const V=+$('sbV').value,Rm=PV[sb.m],Rb=sb.b.map(br=>br.reduce((s,t)=>s+PV[t],0));
@@ -2968,7 +2969,7 @@ const sbDraw=()=>{const c=sbCalc(),X=[230,310,390];let g='';const Pb=(i)=>c.Ib[i
  g+=comp(sb.m,90,40,170,40,c.short?0:c.I**2*6,'m');
  X.forEach((x,i)=>{g+=L(x,40,x,70)+L(x,130,x,150)+L(x,210,x,240)+comp(sb.b[i][0],x,70,x,130,Pb(i),i+'-0')+comp(sb.b[i][1],x,150,x,210,Pb(i),i+'-1')});
  g+=dot(230,40)+dot(310,40)+dot(230,240)+dot(310,240)+`<text x="64" y="140" fill="#e8c872" font-size="14" font-weight="800">${c.V}V</text>`;
- const col=c.short?'#ff6b7d':'#7cb4ff',sp=I=>(1.4/Math.min(8,Math.max(.12,I))).toFixed(2)+'s';
+ const col=c.short?'#ff6b7d':'#ff9a3c',sp=I=>(1.4/Math.min(8,Math.max(.12,I))).toFixed(2)+'s';
  if(c.I>0||c.short){let li=0;c.Ib.forEach((v,i)=>{if(v>1e-9||(c.short&&c.Rb[i]===0))li=i});const last=X[li];
   g+=`<path d="M40 118V40H${last}" fill="none" stroke="${col}" stroke-width="3" class="flow glow" style="--sp:${c.short?'.15s':sp(c.I)}" pointer-events="none"/><path d="M${last} 240H40V152" fill="none" stroke="${col}" stroke-width="3" class="flow" style="--sp:${c.short?'.15s':sp(c.I)}" pointer-events="none"/>`;
   X.forEach((x,i)=>{if(c.Ib[i]>1e-9||(c.short&&c.Rb[i]===0))g+=`<path d="M${x} 40V240" fill="none" stroke="${col}" stroke-width="3" class="flow" style="--sp:${c.short?'.15s':sp(c.Ib[i])}" pointer-events="none"/>`})}
@@ -3008,7 +3009,7 @@ const avatar=(photo,name)=>okPhoto(photo)?`<img class="av" src="${photo}" alt=""
 const homeStats=()=>{const done=LIDS.filter(l=>S.best[l]!=null),tot=done.reduce((s,l)=>s+S.best[l],0),nm=USER&&USER.name;
  {const hr=new Date().getHours(),g=hr<12?['Good morning','صباح الخير']:hr<18?['Good afternoon','مساء الخير']:['Good evening','مساء الخير'];$('hHi').innerHTML=bi(g[0]+(nm?', '+escH(nm):'')+' ☀︎',g[1]+(nm?' يا '+escH(nm):'')+' ☀︎');const d=new Date();$('hmDate').innerHTML=bi(d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),d.toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'}))}
  const lt=S.lastT;$('cont').innerHTML=lt?`<a class="cont" href="#${lt}"><span><span>${bi('Continue where you left off','تابع من حيث توقفت')}</span><b>${bi(PN(lt)[1],PN(lt)[2])}</b></span><span class="go">${bi('Continue','تابع')} →</span></a>`:`<a class="cont" href="#basics"><span><span>${bi('Start here','ابدأ من هنا')}</span><b>${bi('Electrical Engineering · Topic 1','الموضوع الأول')}</b></span><span class="go">${bi('Start','ابدأ')} →</span></a>`;
- {const SC={ee:['#3d7be0',BOLT],math:['#b04a26',PI],cpp:['#2f9e57',CODE],draw:['#8a2541',SQR],hr:['#c2410c',SCALE],is:['#d98a0b',CHIP]};
+ {const SC={ee:['#e0a800',BOLT],math:['#b04a26',PI],cpp:['#d9343f',CODE],draw:['#8a2541',SQR],hr:['#c2410c',SCALE],is:['#d98a0b',CHIP]};
  $('subjL').innerHTML=SUBJ.map(x=>{if(!x[3])return`<div class="hm-s off" style="--c:#c9b29a"><span class="hm-ic">💻</span><span class="hm-t">${bi(x[1],x[2])}</span><span class="hm-p">${bi('Coming soon','قريباً')}</span></div>`;const sq=SJ[x[0]].seq,ed=sq.filter(t=>S.done[t]).length,pc=Math.round(ed/sq.length*100),c=SC[x[0]];return`<a class="hm-s" href="#${x[0]}" style="--c:${c[0]}"><span class="hm-ic"><svg viewBox="0 0 22 26">${c[1]}</svg></span><span class="hm-t">${bi(x[1],x[2])}</span><span class="hm-p">${bi(`${ed} of ${sq.length} topics`,`أنجزت ${ed} من ${sq.length}`)}</span><svg class="hm-ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="color-mix(in srgb,${c[0]} 18%,#fff)" stroke-width="5"/><circle cx="23" cy="23" r="18" fill="none" stroke="${c[0]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pc/100*113.1).toFixed(1)} 113.1" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle">${pc}%</text></svg></a>`}).join('')}
  const st=[[bi(LV[lvl()][0],LV[lvl()][1]),bi(`Level ${lvl()+1}`,`المستوى ${lvl()+1}`)],[S.xp,'XP'],['🔥 '+streakNow(),bi('Day streak','أيام متتالية')],[tot,bi('Lesson points /1000','نقاط الدروس')]];
  $('hs').innerHTML=st.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
@@ -3079,7 +3080,7 @@ const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div 
  const PP=['You write <b>main.cpp</b> in an editor. This is the <b>source file</b>.','The <b>preprocessor</b> handles lines starting with # — e.g. pastes in &lt;iostream&gt;.','The <b>compiler</b> checks syntax and translates to machine code in an <b>object file</b> (main.o). Syntax errors stop here.','The <b>linker</b> joins your object code with library code (like cout). Missing pieces cause linker errors.','You get <b>main.exe</b> (Windows) or <b>main</b> (Linux): the only file that actually runs.'];
  let pp=-1;const ppD=()=>{[...$('ppS').children].forEach((s,k)=>s.classList.toggle('on',k<=pp));$('ppN').innerHTML=pp<0?'Press Next ▶ to follow main.cpp through the build. · تابع رحلة الملف':PP[pp]};
  $('ppS').parentElement.querySelector('.tr-ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;pp=b.dataset.a==='r'?-1:Math.min(4,pp+1);ppD()};ppD();
- const TQ=[['Translates the whole program before it runs','c'],['Runs one statement at a time','i'],['Turns MOV and ADD into machine code','a'],['Produces a stand-alone .exe file','c'],['Stops at the first error it meets','i'],['Used by C++','c'],['Used by Python','i'],['Reports errors after checking all the code','c'],['No separate executable file','i'],['Used by JavaScript','i'],['Used by Go and Rust','c'],['Translates assembly language','a']];
+ const TQ=[['Translates the whole program before it runs','c'],['Runs one statement at a time','i'],['Turns MOV and ADD into machine code','a'],['Produces a stand-alone .exe file','c'],['Stops at the first error it meets · يتوقف عند أول خطأ يصادفه','i'],['Used by C++','c'],['Used by Python','i'],['Reports errors after checking all the code · يعرض الأخطاء بعد فحص الشيفرة كلها','c'],['No separate executable file · لا يوجد ملف تنفيذي منفصل','i'],['Used by JavaScript','i'],['Used by Go and Rust','c'],['Translates assembly language','a']];
  let tq;const tNew=()=>{tq=pick(TQ);$('cpTrQ').textContent=tq[0];$('cpTrM').textContent=''};
  document.querySelectorAll('#p-langs [data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===tq[1];msg('cpTrM',ok,(ok?'⚡ Right! ':'✗ It\'s the ')+({c:'compiler',i:'interpreter',a:'assembler'}[tq[1]])+'.');score('cpTr',ok);if(ok)setTimeout(tNew,1100)});tNew();showSc('cpTr')}
 
@@ -3095,7 +3096,7 @@ const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div 
  document.querySelectorAll('#p-errors [data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===eq[1];msg('erM',ok,(ok?'⚡ ':'✗ ')+eq[2]);score('cpErr',ok);if(ok)setTimeout(eNew,1500)});eNew();showSc('cpErr')}
 
 /* C5 flowchart */
-{const S0='fill="#161b22" stroke="#8b949e" stroke-width="2"',T=(x,y,t,sz=13)=>`<text x="${x}" y="${y}" fill="#e6edf3" font-size="${sz}" text-anchor="middle" font-family="JetBrains Mono,monospace">${t}</text>`;
+{const S0='fill="#2b2019" stroke="#8b949e" stroke-width="2"',T=(x,y,t,sz=13)=>`<text x="${x}" y="${y}" fill="#e6edf3" font-size="${sz}" text-anchor="middle" font-family="JetBrains Mono,monospace">${t}</text>`;
  const A=(d)=>`<path d="${d}" fill="none" stroke="#6e7681" stroke-width="2" marker-end="url(#ah)"/>`;
  $('fcS').innerHTML=`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6e7681"/></marker></defs>`+
  A('M180 42V62')+A('M180 98V118')+A('M180 154V172')+A('M180 238V262')+A('M180 298V318')+A('M120 336H60V205H118')+A('M242 205H330V262')+A('M330 298V330')+
@@ -3116,8 +3117,8 @@ const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div 
   $('fcNote').innerHTML=s?NOTE[s.n]+(s.n===3?` i = ${s.i}, N = ${$('fcN').value} → <b>${s.c?'Yes':'No'}</b>`:'')+(s.n===4?` Sum = ${s.sum}`:'')+(s.n===7?` Check: N(N+1)/2 = ${s.sum} ✓`:''):'Pick N, then press Step ▶. · اختر N ثم اضغط Step'};
  $('fcN').oninput=build;$('fcS').parentElement.parentElement.querySelector('.tr-ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearInterval(tm);const a=b.dataset.a;if(a==='r')i=-1;if(a==='s')i=Math.min(steps.length-1,i+1);if(a==='p'){if(i>=steps.length-1)i=-1;tm=setInterval(()=>{if(i>=steps.length-1)return clearInterval(tm);i++;draw()},RMc?40:550)}draw()};build();
  const SY=[['Terminal','Start / End','<ellipse cx="100" cy="45" rx="60" ry="22"'],['Input / Output','Read or print data','<polygon points="50,23 170,23 150,67 30,67"'],['Process','Calculation or assignment','<rect x="40" y="23" width="120" height="44" rx="2"'],['Decision','Yes/no question, two exits','<polygon points="100,10 160,45 100,80 40,45"'],['Connector','Joins flow lines','<circle cx="100" cy="45" r="22"']];
- $('symS').innerHTML=SY.map((s,k)=>{const x=(k%3)*140,y=Math.floor(k/3)*105;return`<g transform="translate(${x},${y}) scale(.7)">${s[2]} fill="#161b22" stroke="#7ee787" stroke-width="2.5"/></g><text x="${x+70}" y="${y+76}" fill="#e6edf3" font-size="13" text-anchor="middle" font-weight="600">${s[0]}</text><text x="${x+70}" y="${y+93}" fill="#8b949e" font-size="11" text-anchor="middle">${s[1]}</text>`}).join('');
- let sy;const syNew=()=>{sy=pick(SY);$('syQ').innerHTML=`${sy[2]} fill="#161b22" stroke="#7ee787" stroke-width="3"/>`;$('syC').innerHTML=shuf(SY).map(s=>`<button data-v="${s[0]}">${s[0]}</button>`).join('');$('syM').textContent=''};
+ $('symS').innerHTML=SY.map((s,k)=>{const x=(k%3)*140,y=Math.floor(k/3)*105;return`<g transform="translate(${x},${y}) scale(.7)">${s[2]} fill="#2b2019" stroke="#7ee787" stroke-width="2.5"/></g><text x="${x+70}" y="${y+76}" fill="#e6edf3" font-size="13" text-anchor="middle" font-weight="600">${s[0]}</text><text x="${x+70}" y="${y+93}" fill="#8b949e" font-size="11" text-anchor="middle">${s[1]}</text>`}).join('');
+ let sy;const syNew=()=>{sy=pick(SY);$('syQ').innerHTML=`${sy[2]} fill="#2b2019" stroke="#7ee787" stroke-width="3"/>`;$('syC').innerHTML=shuf(SY).map(s=>`<button data-v="${s[0]}">${s[0]}</button>`).join('');$('syM').textContent=''};
  $('syC').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===sy[0];msg('syM',ok,(ok?'⚡ Yes: ':'✗ It\'s the ')+sy[0]+' symbol — '+sy[1].toLowerCase()+'.');score('cpSym',ok);if(ok)setTimeout(syNew,1200)};syNew();showSc('cpSym')}
 
 /* C6 hello */
@@ -3128,7 +3129,7 @@ const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div 
   ['#include <iostream>\nusing namespace std;\nint main() {\n    Cout << "Hi";\n    return 0;\n}',"error: 'Cout' was not declared in this scope",'Write cout in lowercase',['Add a semicolon','Remove using namespace std']],
   ['using namespace std;\nint main() {\n    cout << "Hi";\n    return 0;\n}',"error: 'cout' was not declared in this scope",'Add #include <iostream> at the top',['Write Cout instead','Add return 1']],
   ['#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hello;\n    return 0;\n}','error: missing terminating " character','Close the string: "Hello"',['Add another ;','Use cin instead']],
-  ['#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hi";\n    return 0;',"error: expected '}' at end of input",'Add the closing } at the end',['Add #include <cmath>','Delete return 0']],
+  ['#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hi";\n    return 0;',"error: expected '}' at end of input · خطأ: متوقع } في نهاية الملف",'Add the closing } at the end',['Add #include <cmath>','Delete return 0']],
   ['#include <iostream.h>\nusing namespace std;\nint main() {\n    cout << "Hi";\n    return 0;\n}','fatal error: iostream.h: No such file or directory','Use #include <iostream> (no .h)',['Add another #include','Rename main to Main']]];
  let fq;const fNew=()=>{fq=pick(FX);$('fxC').innerHTML=codeHTML(fq[0]);$('fxE').textContent=fq[1];$('fxO').innerHTML=shuf([fq[2],...fq[3]]).map(o=>`<button data-v="${o.replace(/"/g,'&quot;')}" style="text-align:start" class="mono">${o.replace(/</g,'&lt;')}</button>`).join('');$('fxM').textContent=''};
  $('fxO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===fq[2];msg('fxM',ok,ok?'⚡ Build succeeded! 🟢':'✗ The compiler still complains. Read the message again.');score('cpFix',ok);if(ok)setTimeout(fNew,1400)};fNew();showSc('cpFix')}
@@ -3168,9 +3169,9 @@ const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div 
 
 /* C10 logic */
 {const C=[['x > 5',x=>x>5],['x < 10',x=>x<10],['x > 5 && x < 10',x=>x>5&&x<10],['x < 5 || x > 10',x=>x<5||x>10],['!(x == 10)',x=>!(x==10)],['x == 8',x=>x==8],['x != 8',x=>x!=8],['x >= 10',x=>x>=10]];
- const lg=()=>{const x=+$('lgX').value;$('lgXL').textContent=x;let s='';for(let k=0;k<=15;k++){const X=20+k*25;s+=`<rect x="${X-11}" y="14" width="22" height="18" rx="4" fill="${k>5&&k<10?'#13201a':k<5||k>10?'#2a1d10':'#161b22'}"/><text x="${X}" y="52" fill="${k===x?'#ffa657':'#8b949e'}" font-size="12" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="${k===x?700:400}">${k}</text>`}
+ const lg=()=>{const x=+$('lgX').value;$('lgXL').textContent=x;let s='';for(let k=0;k<=15;k++){const X=20+k*25;s+=`<rect x="${X-11}" y="14" width="22" height="18" rx="4" fill="${k>5&&k<10?'#13201a':k<5||k>10?'#2a1d10':'#2b2019'}"/><text x="${X}" y="52" fill="${k===x?'#ffa657':'#8b949e'}" font-size="12" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="${k===x?700:400}">${k}</text>`}
   s+=`<path d="M${20+x*25} 6l-6 -6h12z" fill="#ffa657" transform="translate(0,6)"/><text x="160" y="68" fill="#7ee787" font-size="10">green: 5 &lt; x &lt; 10</text><text x="300" y="68" fill="#ffa657" font-size="10">orange: x &lt; 5 or x &gt; 10</text>`;$('lgS').innerHTML=s;
-  $('lgL').innerHTML=C.map(c=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #30363d"><span>${c[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span><span class="tf ${c[1](x)?'t':'f'}">${c[1](x)}</span></div>`).join('')};
+  $('lgL').innerHTML=C.map(c=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #4a3a2f"><span>${c[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span><span class="tf ${c[1](x)?'t':'f'}">${c[1](x)}</span></div>`).join('')};
  $('lgX').oninput=lg;lg();
  $('ttB').innerHTML=[[1,1],[1,0],[0,1],[0,0]].map(([a,b])=>`<tr><td>${!!a}</td><td>${!!b}</td>${[a&&b,a||b,!a].map(v=>`<td><span class="tf ${v?'t':'f'}">${!!v}</span></td>`).join('')}</tr>`).join('');
  const TF=[(a,b)=>[`a > b`,a>b],(a,b)=>[`a == b`,a==b],(a,b)=>[`a != b`,a!=b],(a,b)=>[`a <= b`,a<=b],(a,b)=>[`a > 5 && b < 10`,a>5&&b<10],(a,b)=>[`a < 3 || b > 7`,a<3||b>7],(a,b)=>[`!(a == b)`,!(a==b)],(a,b)=>[`a % 2 == 0`,a%2==0],(a,b)=>[`!(a > b) && b > 0`,!(a>b)&&b>0],(a,b)=>[`a >= b || a == 0`,a>=b||a==0]];
@@ -3186,7 +3187,7 @@ const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div 
  const row=(id,n,click)=>{$(id).innerHTML=[7,6,5,4,3,2,1,0].map(k=>`<${click?'button':'span'} class="bitb ${n>>k&1?'on':''}" data-k="${k}">${n>>k&1}</${click?'button':'span'}>`).join('')};
  const bw=()=>{const un=op==='~'||op==='<<'||op==='>>';$('bwBw').style.display=un?'none':'';const R=(op==='&'?A&Bb:op==='|'?A|Bb:op==='^'?A^Bb:op==='~'?~A&255:op==='<<'?(A<<1)&255:A>>1);
   row('bwA',A,1);row('bwB',Bb,1);row('bwR',R,0);$('bwAd').textContent=A;$('bwBd').textContent=Bb;$('bwRl').textContent=`A ${op}${un?(op==='~'?'':' 1'):' B'} = ${R}`.replace('A ~','~A');
-  $('bwN').innerHTML={'&':'1 only where <b>both</b> bits are 1. Used as a <b>mask</b> to pick bits.','|':'1 where <b>either</b> bit is 1. Used to <b>turn bits on</b> (set flags).','^':'1 where the bits <b>differ</b>. Used to <b>toggle</b> bits and in encryption.','~':`Flips every bit. Shown as 8 bits (unsigned char); for a normal int, ~${A} = ${~A}.`,'<<':`Shift left by 1 = × 2. ${A} × 2 = ${A*2}${A*2>255?' (the top bit falls off in 8 bits)':''}.`,'>>':`Shift right by 1 = ÷ 2 (decimals dropped). ${A} ÷ 2 = ${A>>1}.`}[op]};
+  $('bwN').innerHTML={'&':'<span class="be">1 only where <b>both</b> bits are 1. Used as a <b>mask</b> to pick bits.</span><span class="bs"> · </span><span class="ba">1 فقط حيث يكون البتّان <b>كلاهما</b> 1، ويستخدم <b>قناعاً</b> لاختيار البتات.</span>','|':'1 where <b>either</b> bit is 1. Used to <b>turn bits on</b> (set flags).','^':'1 where the bits <b>differ</b>. Used to <b>toggle</b> bits and in encryption.','~':`Flips every bit. Shown as 8 bits (unsigned char); for a normal int, ~${A} = ${~A}.`,'<<':`Shift left by 1 = × 2. ${A} × 2 = ${A*2}${A*2>255?' (the top bit falls off in 8 bits)':''}.`,'>>':`Shift right by 1 = ÷ 2 (decimals dropped). ${A} ÷ 2 = ${A>>1}.`}[op]};
  $('bwA').onclick=e=>{const b=e.target.closest('.bitb');if(!b)return;A^=1<<+b.dataset.k;bw()};$('bwB').onclick=e=>{const b=e.target.closest('.bitb');if(!b)return;Bb^=1<<+b.dataset.k;bw()};
  $('bwOp').onclick=e=>{const b=e.target.closest('button');if(!b)return;op=b.dataset.o;$('bwOp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));bw()};bw();
  inp(['xoM','xoK'],()=>{const m=$('xoM').value,k=Math.max(0,Math.min(255,parseInt($('xoK').value,10)||0)),enc=[...m].map(c=>(c.charCodeAt(0)&255)^k);
@@ -3209,11 +3210,11 @@ const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div 
  ()=>{const x=rnd(0,15);return[`int x = ${x};\ncout << (x > 5 && x < 10);`,x>5&&x<10?'1':'0',[x>5&&x<10?'0':'1','true']]},()=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,4);return[`cout << ${a} + ${b} * ${c};`,String(a+b*c),[String((a+b)*c),String(a*b+c)]]},
  ()=>[`cout << "A\\nB";`,'A\nB',['A\\nB','AB']],()=>[`cout << "Hi" << "!";`,'Hi!',['Hi !','"Hi""!"']],()=>{const a=rnd(10,40);return[`double d = ${a} / 4;\ncout << d;`,String(Math.trunc(a/4)),[String(a/4),String(a%4)]]}];
  let st=null,tm=0;const box=$('arc');
- const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:20px 0"><div class="mono" style="font-size:40px;color:#7ee787">&gt;_</div><p style="font-size:18px;font-weight:700;margin:6px 0">Output arcade</p><p class="muted" style="margin:0 0 14px">Best: <b class="mono" style="color:#ffa657">${S.best.carc||0}</b></p><button class="btn" data-go style="background:#7ee787;color:#0d1117">Insert coin ▶</button></div>`};
+ const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:20px 0"><div class="mono" style="font-size:40px;color:#7ee787">&gt;_</div><p style="font-size:18px;font-weight:700;margin:6px 0">Output arcade</p><p class="muted" style="margin:0 0 14px">Best: <b class="mono" style="color:#ffa657">${S.best.carc||0}</b></p><button class="btn" data-go style="background:#7ee787;color:#1f1712">Insert coin ▶</button></div>`};
  const q=()=>{const g=pick(G)();st.q={c:g[0],a:g[1],o:shuf([g[1],...[...new Set(g[2])].filter(x=>x!==g[1])])};draw()};
  const draw=()=>{const left=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between" class="mono"><span>⏱ <b id="arcT" style="color:${left<10?'#ff7b72':'#ffa657'}">${left}</b>s</span><span>score <b style="color:#7ee787">${st.pts}</b></span><span>combo <b style="color:#ffa657">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><div class="code">${codeHTML(st.q.c)}</div><div class="opts">${st.q.o.map((o,i)=>`<button data-i="${i}" style="white-space:pre;font-family:'JetBrains Mono',monospace">${o.replace(/</g,'&lt;')}</button>`).join('')}</div><p class="tr-note" id="arF">${st.fb||''}</p>`};
  const over=()=>{clearInterval(tm);const best=S.best.carc||0,nb=st.pts>best;if(nb){S.best.carc=st.pts;save()}addXP(Math.round(st.pts/5),'arcade');
-  box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="mono" style="color:#8b949e;margin:0">GAME OVER</p><div class="mono big" style="font-size:56px;color:#7ee787">${st.pts}</div><p style="margin:0">${st.right} right · ${st.wrong} wrong${nb?' · <b style="color:#ffa657">new best!</b>':''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share style="background:#7ee787;color:#0d1117">Share score</button><button class="btn g" data-go>Play again</button></div></div>`;st.done=true};
+  box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="mono" style="color:#8b949e;margin:0">GAME OVER</p><div class="mono big" style="font-size:56px;color:#7ee787">${st.pts}</div><p style="margin:0">${st.right} right · ${st.wrong} wrong${nb?' · <b style="color:#ffa657">new best!</b>':''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share style="background:#7ee787;color:#1f1712">Share score</button><button class="btn g" data-go>Play again</button></div></div>`;st.done=true};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-go')){st={pts:0,combo:0,right:0,wrong:0,end:Date.now()+60000};q();clearInterval(tm);tm=setInterval(()=>{if(!st||st.done)return clearInterval(tm);if(Date.now()>=st.end)return over();const t=$('arcT');if(t){const l=Math.ceil((st.end-Date.now())/1000);t.textContent=l;if(l<10)t.style.color='#ff7b72'}},250);return}
   if(b.hasAttribute('data-share')){copy(`>_ C++ Output Arcade: ${st.pts} points (${st.right} right)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#cpredict`,b);return}
@@ -3350,7 +3351,7 @@ const quad=(x,y)=>x>0&&y>0?'Quadrant I (+, +)':x<0&&y>0?'Quadrant II (−, +)':x
  const kind=f=>{let e=true,o=true;for(const x of[.3,.7,1.1,1.9,2.6]){if(Math.abs(f(-x)-f(x))>1e-9)e=false;if(Math.abs(f(-x)+f(x))>1e-9)o=false}return e?'even':o?'odd':'neither'};
  const d=()=>{const[nm,f]=SF[si],x=+$('syX').value,k=kind(f);$('syXL').textContent=P2(x);
   $('syS2').innerHTML=g.grid()+g.path(f,'l1',-4,4)+(k==='even'?`<line x1="${g.X(x)}" y1="${g.Y(f(x))}" x2="${g.X(-x)}" y2="${g.Y(f(-x))}" stroke="#24706b" stroke-width="2.5" stroke-dasharray="6 4"/>`:k==='odd'?`<line x1="${g.X(x)}" y1="${g.Y(f(x))}" x2="${g.X(-x)}" y2="${g.Y(f(-x))}" stroke="#24706b" stroke-width="2.5" stroke-dasharray="6 4"/>`+g.pt(0,0,'hd3',5):'')+g.pt(x,f(x),'hd',8)+g.pt(-x,f(-x),'hd2',8)+g.lab(x,f(x),'(x, f(x))')+g.lab(-x,f(-x),'(−x, f(−x))',-10,-10,'end');
-  $('syV').innerHTML=`f(${P2(x)}) = ${P2(f(x))}, f(${P2(-x)}) = ${P2(f(-x))} → <b>${k==='even'?'even: same height, mirror across the y-axis':k==='odd'?'odd: opposite heights, half-turn about the origin':'neither: no matching pattern'}</b>`};
+  $('syV').innerHTML=`f(${P2(x)}) = ${P2(f(x))}, f(${P2(-x)}) = ${P2(f(-x))} → <b>${k==='even'?'even: same height, mirror across the y-axis · زوجية: نفس الارتفاع وانعكاس حول محور y':k==='odd'?'odd: opposite heights, half-turn about the origin':'neither: no matching pattern'}</b>`};
  $('syC2').onclick=e=>{const b=e.target.closest('button');if(!b)return;si=+b.dataset.i;$('syC2').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));d()};$('syX').oninput=d;d()}
 {const EO=[['x⁶','e'],['x⁵','o'],['x² − 7','e'],['3x','o'],['x³ + x','o'],['x² + 2x','n'],['5','e'],['x³ + 1','n'],['2x⁴ − x²','e'],['|x| + 3','e'],['x − 4','n'],['x⁷ − 3x³','o'],['x/(x² + 1)','o'],['(x + 1)²','n'],['cos x','e'],['sin x','o']];
  let q;const n=()=>{q=pick(EO);$('eoQ').textContent='f(x) = '+q[0];$('eoM').textContent=''};
@@ -3440,9 +3441,9 @@ const stepper=(svgId,txtId,ctlRoot,guides,chipsId)=>{let gi=0,k=0;const svg=$(sv
  document.querySelectorAll('#p-edintro .game [data-v]').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q[1];msg('tyM',ok,(ok?'⚡ Right: ':'✗ It\'s ')+{g:'geometrical',m:'mechanical / machine',c:'civil',e:'electrical & electronics'}[q[1]]+' drawing.');score('eTy',ok);if(ok)setTimeout(n,1000)});n();showSc('eTy')}
 
 /* E2 instruments */
-{const IN=[['Drawing board','Smooth flat board the paper is fixed to; its straight left edge guides the T-square','<rect x="20" y="10" width="110" height="65" rx="3" class="ik"/><line x1="24" y1="14" x2="24" y2="71" class="ith"/>'],['T-square','Slides along the board\'s edge to draw horizontal lines; supports set squares','<rect x="12" y="20" width="14" height="50" class="ik"/><rect x="26" y="38" width="112" height="10" class="ik"/>'],['Set squares','45° and 30°–60° triangles for vertical and angled lines','<polygon points="15,70 70,70 15,15" class="ik"/><polygon points="80,70 140,70 80,22" class="ik"/>'],['Compass','Draws circles and arcs; set the radius on the scale','<path d="M75 10 L50 72 M75 10 L100 72" class="ik"/><circle cx="75" cy="10" r="4" class="ik"/>'],['Scales','Measure and transfer lengths, full or reduced size','<rect x="10" y="30" width="130" height="20" class="ik"/>'+[...Array(13)].map((_,i)=>`<line x1="${15+i*10}" y1="30" x2="${15+i*10}" y2="${i%5?36:42}" class="ith"/>`).join('')],['Protractor','Measures and sets out angles','<path d="M20 65 A55 55 0 0 1 130 65 Z" class="ik"/>'+[30,60,90,120,150].map(a=>{const r=a*Math.PI/180;return`<line x1="${75+48*Math.cos(r)}" y1="${65-48*Math.sin(r)}" x2="${75+55*Math.cos(r)}" y2="${65-55*Math.sin(r)}" class="ith"/>`}).join('')],['French curves','Guide smooth curves that aren\'t circles','<path d="M20 60 C30 10 70 20 80 40 S120 70 135 25 C125 70 70 75 20 60Z" class="ik"/>'],['Drawing paper','Good-quality sheets cut to A-sizes','<path d="M30 8 H105 L125 28 V75 H30 Z M105 8 V28 H125" class="ik"/>'],['Pencils H, 2H, HB','Hard for light construction lines, HB for outlines and lettering','<polygon points="15,40 115,30 135,40 115,50" class="ik"/><line x1="115" y1="30" x2="115" y2="50" class="ith"/>']];
- $('inG').innerHTML=IN.map((x,i)=>`<button data-i="${i}"><svg viewBox="0 0 150 80">${x[2]}</svg><b>${x[0]}</b><span>Tap to see its use</span></button>`).join('');
- $('inG').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('span').textContent=on?IN[+b.dataset.i][1]:'Tap to see its use'};
+{const IN=[['Drawing board','Smooth flat board the paper is fixed to; its straight left edge guides the T-square','<rect x="20" y="10" width="110" height="65" rx="3" class="ik"/><line x1="24" y1="14" x2="24" y2="71" class="ith"/>'],['T-square','Slides along the board\'s edge to draw horizontal lines; supports set squares','<rect x="12" y="20" width="14" height="50" class="ik"/><rect x="26" y="38" width="112" height="10" class="ik"/>'],['Set squares','45° and 30°–60° triangles for vertical and angled lines','<polygon points="15,70 70,70 15,15" class="ik"/><polygon points="80,70 140,70 80,22" class="ik"/>'],['Compass','Draws circles and arcs; set the radius on the scale','<path d="M75 10 L50 72 M75 10 L100 72" class="ik"/><circle cx="75" cy="10" r="4" class="ik"/>'],['Scales','Measure and transfer lengths, full or reduced size','<rect x="10" y="30" width="130" height="20" class="ik"/>'+[...Array(13)].map((_,i)=>`<line x1="${15+i*10}" y1="30" x2="${15+i*10}" y2="${i%5?36:42}" class="ith"/>`).join('')],['Protractor','Measures and sets out angles · يقيس الزوايا ويرسمها','<path d="M20 65 A55 55 0 0 1 130 65 Z" class="ik"/>'+[30,60,90,120,150].map(a=>{const r=a*Math.PI/180;return`<line x1="${75+48*Math.cos(r)}" y1="${65-48*Math.sin(r)}" x2="${75+55*Math.cos(r)}" y2="${65-55*Math.sin(r)}" class="ith"/>`}).join('')],['French curves','Guide smooth curves that aren\'t circles','<path d="M20 60 C30 10 70 20 80 40 S120 70 135 25 C125 70 70 75 20 60Z" class="ik"/>'],['Drawing paper','Good-quality sheets cut to A-sizes','<path d="M30 8 H105 L125 28 V75 H30 Z M105 8 V28 H125" class="ik"/>'],['Pencils H, 2H, HB','Hard for light construction lines, HB for outlines and lettering','<polygon points="15,40 115,30 135,40 115,50" class="ik"/><line x1="115" y1="30" x2="115" y2="50" class="ith"/>']];
+ $('inG').innerHTML=IN.map((x,i)=>`<button data-i="${i}"><svg viewBox="0 0 150 80">${x[2]}</svg><b>${x[0]}</b><span>Tap to see its use · اضغط لترى استخدامه</span></button>`).join('');
+ $('inG').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('span').textContent=on?IN[+b.dataset.i][1]:'Tap to see its use · اضغط لترى استخدامه'};
  const GR=['6H','4H','3H','2H','H','HB','B','2B','3B','4B','6B'];const pn=()=>{const v=+$('pnR').value,g=GR[v],dark=.25+v*.075,w=.6+v*.32;$('pnL').textContent=g;
   $('pnS').innerHTML=`<rect x="6" y="6" width="388" height="78" rx="4" class="paper"/><path d="M30 45 C90 20 150 70 210 45 S330 25 370 45" fill="none" stroke="#2b1a21" stroke-opacity="${dark.toFixed(2)}" stroke-width="${w.toFixed(2)}" stroke-linecap="round"/><text x="30" y="76" class="itx">${v<5?'harder · lighter · stays sharp':v===5?'medium':'softer · darker · smudges more'}</text>`;
   $('pnN').textContent=v<=3?'Good for construction lines · مناسب للخطوط الإنشائية':v<=5?'Good for outlines and lettering · مناسب للخطوط الخارجية والكتابة':'Too soft for technical drawing; for sketching · لين جداً للرسم الهندسي'};$('pnR').oninput=pn;pn();
@@ -3470,7 +3471,7 @@ const stepper=(svgId,txtId,ctlRoot,guides,chipsId)=>{let gi=0,k=0;const svg=$(sv
   ['DESIGNED','DRAWN','CHECKED','STANDARD','APPROVED'].forEach((l,i)=>{g+=`<text x="${X(131)}" y="${Y(15+i*7)}" class="itx" style="font-size:7.5px">${l}</text>`;if(l==='DRAWN')g+=`<text x="${X(151)}" y="${Y(22)}" class="itm" style="font-size:8px">${D}</text><text x="${X(176)}" y="${Y(22)}" class="itm" style="font-size:7.5px">${dt}</text>`});
   g+=`<text x="${X(2)}" y="${Y(51)}" class="itx" style="font-size:8px">SCALE</text><text x="${X(3)}" y="${Y(61)}" class="itm" style="font-size:11px">${Sc}</text><text x="${X(27)}" y="${Y(51)}" class="itx" style="font-size:8px">TITLE</text><text x="${X(30)}" y="${Y(60)}" class="itm" style="font-size:15px">${T.toUpperCase()}</text><text x="${X(132)}" y="${Y(51)}" class="itx" style="font-size:8px">DRAWING NO.</text><text x="${X(134)}" y="${Y(60)}" class="itm" style="font-size:13px">${N}</text><text x="${X(160)}" y="${Y(64)}" class="itx" style="font-size:7px">SHEET 1 OF 1</text>`;
   g+=`<text x="${X(92)}" y="${Y(-1.5)}" class="itx" text-anchor="middle" style="font-size:9px">185 mm</text><text x="${X(187)}" y="${Y(33)}" class="itx" style="font-size:9px">65</text>`;$('tbS2').innerHTML=g};['tbF','tbT2','tbD','tbSc','tbN'].forEach(i=>$(i).oninput=d);d();
- const TQ=[['Which corner holds the title block?','Bottom right',['Top left','Bottom left','Top right']],['Size of the title block?','185 × 65 mm',['210 × 297 mm','150 × 50 mm','185 × 100 mm']],['Which box tells you drawing size vs real size?','Scale',['Title','Approved','Drawing no.']],['Where is the list of parts placed?','Above or beside the title block',['Top left corner','On the back','Inside the border margin']],['Who signs the "CHECKED" box?','The person who checked the drawing',['The worker','The customer','Nobody']],['Does the title block size change for A0 vs A4?','No, it is 185 × 65 mm for all',['Yes, it doubles','Only for A0','Only for A4']]];
+ const TQ=[['Which corner holds the title block?','Bottom right',['Top left','Bottom left','Top right']],['Size of the title block?','185 × 65 mm',['210 × 297 mm','150 × 50 mm','185 × 100 mm']],['Which box tells you drawing size vs real size?','Scale',['Title','Approved','Drawing no.']],['Where is the list of parts placed?','Above or beside the title block',['Top left corner','On the back','Inside the border margin']],['Who signs the "CHECKED" box?','The person who checked the drawing · الشخص الذي دقّق الرسم',['The worker','The customer','Nobody']],['Does the title block size change for A0 vs A4?','No, it is 185 × 65 mm for all',['Yes, it doubles','Only for A0','Only for A4']]];
  let q;const n=()=>{q=pick(TQ);$('tqQ').textContent=q[0];$('tqO').innerHTML=shuf([q[1],...q[2]]).map(o=>`<button data-v="${o}">${o}</button>`).join('');$('tqM').textContent=''};
  $('tqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q[1];b.classList.add(ok?'ok':'no');msg('tqM',ok,ok?'⚡ Correct!':`✗ ${q[1]}`);score('eTb',ok);setTimeout(n,ok?1000:2200)};n();showSc('eTb')}
 
@@ -3937,6 +3938,9 @@ isOrder('isPD','Program design order','ترتيب تصميم البرنامج',[
  idle();hooks.isrush=()=>{if(!st||st.done)idle()}}
 }
 
+/* dark mode */
+{const b=$('dkB'),set=d=>{document.body.classList.toggle('dark',d);b.textContent=d?'☀️':'🌙';b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Light mode':'Dark mode');try{localStorage.setItem('sgDark',d?'1':'0')}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(d&&!document.body.classList.contains('th-is'))m.content='#1b1410';else if(!d)hdr(location.hash.slice(1)||'home')};
+ set(document.body.classList.contains('dark'));b.onclick=()=>set(!document.body.classList.contains('dark'))}
 const AR=/[؀-ۿ]/;
 const splitBi=root=>{if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,option,.bi,.ba,.be'))return 2;const t=n.nodeValue;return t.indexOf(' · ')>=0&&AR.test(t)?1:2}});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const t=n.nodeValue,i=t.lastIndexOf(' · ');const a=t.slice(0,i),b=t.slice(i+3);if(!AR.test(b)||AR.test(a))return;const sp=document.createElement('span');sp.className='bi';sp.innerHTML='<span class="be"></span><span class="bs"> · </span><span class="ba"></span>';sp.children[0].textContent=a;sp.children[2].textContent=b.trimEnd();const tr=b.slice(b.trimEnd().length);n.replaceWith(sp);if(tr)sp.after(document.createTextNode(tr))});
@@ -3995,7 +3999,7 @@ const vSignin=(err='')=>{box.innerHTML=head(`<div class="two"><div>
  <p style="font-size:13px;color:var(--mute);margin:6px 0 0">If Google sign-in won't open, use email above · إذا لم يعمل Google استخدم البريد</p>
  <p class="err" id="aErr">${esc(err)}</p>
  <p style="font-size:14px;margin:6px 0 0">${mode==='signin'?'New here? <a href="#" id="tog" style="color:var(--e)">Create an account · أنشئ حساباً</a> · <a href="#" id="rst" style="color:var(--e)">Forgot password?</a>':'Already have one? <a href="#" id="tog" style="color:var(--e)">Sign in · سجّل الدخول</a>'}</p>
- </div><div class="stage" style="margin:0;display:grid;place-items:center;text-align:center"><div><div style="font-size:54px">👥⚡</div><p style="font-size:18px;font-weight:800;margin:6px 0">Study together, compete together</p><p style="color:#9aa3ae;margin:0">ادرسوا معاً وتنافسوا معاً</p></div></div></div>`);
+ </div><div class="stage" style="margin:0;display:grid;place-items:center;text-align:center"><div><div style="font-size:54px">👥⚡</div><p style="font-size:18px;font-weight:800;margin:6px 0">Study together, compete together</p><p style="color:#c2ae98;margin:0">ادرسوا معاً وتنافسوا معاً</p></div></div></div>`);
  $('gIn').onclick=async()=>{const p=new A.GoogleAuthProvider();try{await A.signInWithPopup(auth,p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await A.signInWithRedirect(auth,p)}catch(e2){vSignin(emsg(e2))}}else vSignin(emsg(e))}};
  $('eF').onsubmit=async ev=>{ev.preventDefault();const m=$('eM').value.trim(),pw=$('eP').value;$('aErr').textContent='…';try{mode==='signin'?await A.signInWithEmailAndPassword(auth,m,pw):await A.createUserWithEmailAndPassword(auth,m,pw)}catch(e){$('aErr').textContent=emsg(e)}};
  $('tog').onclick=e=>{e.preventDefault();mode=mode==='signin'?'signup':'signin';vSignin()};
@@ -4049,5 +4053,61 @@ A.onAuthStateChanged(auth,async u=>{me=u;prof=null;
 E.signOut=async()=>{await pushNow();await A.signOut(auth);location.hash='friends'};
 E.onPage=h=>{if(h==='friends'&&me&&prof&&prof.name)vMain()};
 </script>
+<style>
+/* ===== Electrical Engineering: lemon & copper ===== */
+body.th-ee{color-scheme:light;--bg:#f6e3a3;--card:#fcf0ca;--soft:#f2da92;--ink:#2a1d06;--mute:#6e5420;--line:#e0c26c;--e:#b4531a;--spark:#8a5a00;--ok:#3d7436;--bad:#b3261e;
+ background-color:#f6e3a3;background-image:radial-gradient(ellipse 80% 520px at 50% -60px,rgba(255,250,225,.9),rgba(255,250,225,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23b4531a' stroke-opacity='.09' stroke-width='1.6'%3E%3Cpath d='M0 40h50l10 10h40l10-10h50M40 160v-40l10-10V70M120 0v30l-10 10'/%3E%3Ccircle cx='60' cy='50' r='3'/%3E%3Ccircle cx='100' cy='50' r='3'/%3E%3Ccircle cx='50' cy='110' r='3'/%3E%3C/svg%3E");background-repeat:no-repeat,repeat}
+.th-ee .top{background:rgba(246,227,163,.93);border-color:#e0c26c}.th-ee .menu>div{box-shadow:0 12px 40px rgba(110,70,10,.25)}
+.th-ee .btn:not(.g){background:var(--e);color:#fff7e6}.th-ee .btn.g{color:var(--ink)}.th-ee .seg button[aria-pressed=true]{background:#fbe9b2}
+.th-ee .chips button[aria-pressed=true]{background:#fff6dc;border-color:var(--e);color:var(--e)}.th-ee .opts button.ok{background:#dde9c8}.th-ee .opts button.no{background:#f4d0c2}
+.th-ee .fcs button.on{background:#b4531a;color:#fff7e6;border-color:#b4531a;box-shadow:0 6px 18px rgba(180,83,26,.25)}.th-ee .fcs button.on span{color:#fff7e6}.th-ee .fcs button.on b{color:#fde3c0}
+.th-ee .out{background:#f0d890}.th-ee .ph .n{text-shadow:none}
+/* ===== C++: salmon & tomato (code panels stay dark) ===== */
+body.th-cpp{color-scheme:light;--bg:#f7cfbc;--card:#fde5d9;--soft:#f9d8c8;--ink:#2b140c;--mute:#7a4535;--line:#eaa991;--e:#b8322a;--spark:#8a4a00;--ok:#2f7a3d;--bad:#b3261e;
+ background-color:#f7cfbc;background-image:radial-gradient(ellipse 80% 520px at 50% -60px,rgba(255,238,228,.9),rgba(255,238,228,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' font-family='monospace' font-size='14' fill='%23b8322a' fill-opacity='.08'%3E%3Ctext x='10' y='30'%3E01101%3C/text%3E%3Ctext x='120' y='70'%3E%7B %7D%3C/text%3E%3Ctext x='30' y='130'%3E;%3C/text%3E%3Ctext x='140' y='180'%3E%26lt;%26lt;%3C/text%3E%3C/svg%3E");background-repeat:no-repeat,repeat}
+.th-cpp .top{background:rgba(247,207,188,.93);border-color:#eaa991}.th-cpp .menu>div{box-shadow:0 12px 40px rgba(110,40,20,.22)}
+.th-cpp .btn:not(.g){background:var(--e);color:#fff4ee}.th-cpp .btn.g{color:var(--ink)}.th-cpp .seg button[aria-pressed=true]{background:#fbe0d3}
+.th-cpp .chips button[aria-pressed=true]{background:#fff3ec;border-color:var(--e);color:var(--e)}.th-cpp .opts button.ok{background:#d9ecd0}.th-cpp .opts button.no{background:#f6cfc6}
+.th-cpp .fcs button.on{background:#2b2019;color:#f6ecdf;border-color:#b8322a;box-shadow:0 6px 18px rgba(184,50,42,.25)}.th-cpp .fcs button.on span{color:#7ee787}
+.th-cpp .out{background:#f6d2c1}.th-cpp .ph .n{text-shadow:none}.th-cpp .ph .n::before{color:var(--mute)}
+.th-cpp .tf.t{background:#d9ecd0;color:#2f7a3d}.th-cpp .tf.f{background:#f6cfc6;color:#b3261e}
+.th-cpp .stage .tf.t{background:#13201a;color:#7ee787}.th-cpp .stage .tf.f{background:#2a1515;color:#ff7b72}
+
+/* ===== dark mode toggle ===== */
+.dkb{min-width:40px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;line-height:1;display:grid;place-items:center;padding:0 8px;cursor:pointer}
+.dkb:hover{background:var(--soft)}
+
+/* ===== dark mode: warm night palettes ===== */
+body.dark{color-scheme:dark;--bg:#1b1410;--card:#261c16;--soft:#30241c;--ink:#f3e6d8;--mute:#bba48f;--line:#45352a;--ok:#8fd18a;--bad:#ff8a7a}
+body.dark.th-home{--e:#ff7a45;--spark:#f5b74e;background:#1b1410 radial-gradient(ellipse 90% 520px at 50% -80px,rgba(226,87,43,.25),rgba(226,87,43,0) 70%) no-repeat}
+body.dark.th-ee{--e:#ffa64d;--spark:#ffd479;background:#1b1610 radial-gradient(ellipse 80% 520px at 50% -60px,rgba(255,166,77,.16),rgba(255,166,77,0) 70%) no-repeat}
+body.dark.th-cpp{--e:#ff8a75;--spark:#7ee787;background:#1c1311 radial-gradient(ellipse 80% 520px at 50% -60px,rgba(255,138,117,.15),rgba(255,138,117,0) 70%) no-repeat}
+body.dark.th-math{--e:#e9875f;--spark:#d9b45a;--teal:#5fc0b8;background-color:#1a1611;background-image:linear-gradient(rgba(233,135,95,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(233,135,95,.05) 1px,transparent 1px);background-size:26px 26px}
+body.dark.th-ed{background-image:none}
+body.dark.th-ed{--e:#ec7d9a;--spark:#d9a54a;background:#1c1315}
+body.dark.th-hr{--e:#ff7a3d;--spark:#f2b33d;background:#1d140e radial-gradient(rgba(255,122,61,.08) 1.2px,transparent 1.5px);background-size:22px 22px}
+body.dark .top{background:rgba(27,20,16,.92)!important;border-color:var(--line)!important}
+body.dark .menu>div{box-shadow:0 12px 40px rgba(0,0,0,.6)}
+body.dark .btn:not(.g){background:var(--e);color:#1b1410}body.dark .btn.g{color:var(--ink)}
+body.dark .seg button[aria-pressed=true]{background:var(--soft)}
+body.dark .chips button{background:var(--card);color:var(--ink)}body.dark .chips button[aria-pressed=true]{background:var(--soft);border-color:var(--e);color:var(--e)}
+body.dark .opts button{background:var(--card);color:var(--ink)}body.dark .opts button.ok{background:#25361f}body.dark .opts button.no{background:#3d1f1a}
+body.dark .fcs button{background:var(--card);color:var(--ink)}body.dark .fcs button.on{background:var(--soft);color:var(--ink);border-color:var(--e);box-shadow:0 0 18px -4px var(--e)}body.dark .fcs button.on span{color:var(--e)}body.dark .fcs button.on b{color:var(--ink)}
+body.dark .tr-ctl button{background:var(--card);border-color:var(--line);color:var(--ink)}body.dark .tr-ctl .btn{background:var(--e);color:#1b1410}
+body.dark .out,body.dark .eq{background:var(--soft);border-color:var(--line)}
+body.dark .pw div.on,body.dark .fm .bx{background:var(--soft);color:var(--ink)}
+body.dark .game{background:var(--card);border-color:color-mix(in srgb,var(--e) 45%,var(--line))}
+/* light-paper panels become night panels */
+body.dark:is(.th-math,.th-ed,.th-hr) .stage{filter:invert(.9) hue-rotate(180deg);--soft:#f5e6d3;--bg:#fbf3e8;--ok:#3d7436;--bad:#b3261e}
+body.dark:is(.th-math,.th-ed,.th-hr) .stage img{filter:invert(1) hue-rotate(180deg)}
+/* Democracy & HR components */
+body.dark .dhq{background:var(--card)}body.dark .dhg button{background:var(--card);border-color:var(--line);color:var(--ink)}body.dark .dhg button.on{background:var(--e);border-color:var(--e);color:#1b1410}body.dark .dhg button.on small{color:#3a1d0c}
+body.dark .dhcol>div{color:var(--ink)}body.dark .dhcol>div:nth-child(1){background:#2e2118}body.dark .dhcol>div:nth-child(2){background:#3a2617}body.dark .dhcol>div:nth-child(3){background:#4a2a16}body.dark .dhcol .k{color:#ffb38a}
+body.dark .dhtip{background:var(--card);border-color:#8a4a20}body.dark .dhd{background:var(--card);border-color:var(--line)}
+/* home */
+body.dark .hm-s,body.dark .hm-quick a,body.dark.th-home .cont{background:var(--card);border-color:var(--line)}body.dark .hm-s.off{background:var(--bg)}body.dark .hm-quick a:hover{background:var(--soft)}
+body.dark .hm-ic{background:color-mix(in srgb,var(--c) 22%,#261c16)}body.dark .hm-ring circle:first-child{stroke:#3a2c22}
+body.dark .hm-hero{box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+</style>
 </body>
 </html>
