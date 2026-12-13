@@ -145,16 +145,23 @@ body.th-home{color-scheme:light;--bg:#f9cfae;--card:#fff1e6;--soft:#fcdcc4;--ink
 @media(max-width:360px){.hm-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="page" id="p-home">
- <div class="hm-hero">
-  <p class="kick" id="hHi">Welcome</p>
-  <h1 class="en">What are you studying today?</h1><h1 class="ar">ماذا ستدرس اليوم؟</h1>
-  <p class="hm-date" id="hmDate"></p>
-  <div class="hs" id="hs"></div>
- </div>
+ <style>
+ #p-home .cont{margin-top:4px}
+ .hm-course{position:relative;display:block;overflow:hidden;margin-top:4px;padding:22px 20px;border-radius:24px;background:#fff1e6;border:1px solid #efb48f;color:var(--ink);text-decoration:none;box-shadow:0 12px 30px -18px rgba(140,60,20,.5);transition:transform .2s,box-shadow .2s}
+ .hm-course:hover{transform:translateY(-3px);box-shadow:0 18px 34px -18px rgba(140,60,20,.6)}
+ .hm-course::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#e0a800,#b04a26,#d9343f,#d98a0b,#8a2541,#c2410c)}
+ .hm-course .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--e)}
+ .hm-course h2{font-family:Fraunces,Georgia,serif;font-size:28px;margin:4px 0 2px;font-weight:600}
+ .hm-course .sub{color:var(--mute);font-size:14px;margin:0}
+ .hm-course .ics{display:flex;gap:8px;margin:16px 0 14px;flex-wrap:wrap}.hm-course .ics span{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff)}.hm-course .ics svg{width:18px;height:22px}
+ .hm-course .pb{height:10px;border-radius:5px;background:#fbd9bf;overflow:hidden}.hm-course .pb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#f59e4c,#e2572b)}
+ .hm-course .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}.hm-course .ft b{color:var(--e);font-size:15px}
+ body.dark .hm-course{background:var(--card);border-color:var(--line)}body.dark .hm-course .pb{background:var(--soft)}body.dark .hm-course .ics span{background:color-mix(in srgb,var(--c) 22%,#261c16)}
+ </style>
  <div id="cont"></div>
- <h3>Your subjects · موادك</h3>
- <div class="hm-grid" id="subjL"></div>
- <h3>Keep your streak going · حافظ على سلسلتك</h3>
+ <h3>Your courses · كورساتك</h3>
+ <a class="hm-course" href="#course1" id="hmC1"></a>
+ <h3>Practice · تدرّب</h3>
  <div class="hm-quick">
   <a href="#daily"><span class="em">☀️</span><span>Daily challenge · تحدي اليوم<small class="en">One new question every day</small><small class="ar">سؤال جديد كل يوم</small></span></a>
   <a href="#mistakes"><span class="em">📒</span><span>Mistake notebook · دفتر الأخطاء<small class="en">Retry what you got wrong</small><small class="ar">أعد ما أخطأت فيه</small></span></a>
@@ -170,6 +177,14 @@ body.th-home{color-scheme:light;--bg:#f9cfae;--card:#fff1e6;--soft:#fcdcc4;--ink
  <p class="muted" id="eeProg" style="font-size:14px;margin:6px 0 0"></p>
  <h3>Topics · المواضيع</h3><div class="list" id="eeTop"></div>
  <h3>Practice · التدريب</h3><div class="list" id="eeTools"></div>
+</section>
+
+<section class="page" id="p-course1">
+ <p class="kick">First stage · المرحلة الأولى</p>
+ <h1 class="en">Course One</h1><h1 class="ar">الكورس الأول</h1>
+ <p class="muted" id="c1Sub" style="margin:4px 0 18px"></p>
+ <div class="hm-grid" id="subjL"></div>
+ <a class="btn g" href="#home" style="margin-top:18px">← Home · الرئيسية</a>
 </section>
 
 <!-- PROFILE -->
@@ -2008,7 +2023,7 @@ const setL=l=>{document.documentElement.dataset.lang=l;document.querySelectorAll
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));setL(S.lang||'en');
 
 /* pages & routing */
-const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['profile','Profile','الملف الشخصي'],['scores','Lesson scores','نتائج الدروس'],
+const P=[['home','Home','الرئيسية'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['course1','Course One','الكورس الأول'],['profile','Profile','الملف الشخصي'],['scores','Lesson scores','نتائج الدروس'],
  ['cpp','Programming (C++)','أساسيات البرمجة'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي'],
  ['math','Math 1','الرياضيات 1'],['plane','Coordinate plane & increments','المستوى الإحداثي'],['slope','Slope','الميل'],['lineq','Equations of a line','معادلة المستقيم'],['perp','Parallel & perpendicular','التوازي والتعامد'],['dist','Distance formula','قانون المسافة'],['circle','The circle','الدائرة'],['func','Functions, domain & range','الدوال والمجال والمدى'],['graphs','Graphs & vertical line test','الرسم واختبار الخط العمودي'],['piece','Piecewise & increasing','الدوال متعددة القواعد'],['sym','Even & odd functions','الدوال الزوجية والفردية'],['common','Common functions','الدوال الشائعة'],['mflash','Math flashcards','بطاقات الرياضيات'],['marc','Graph match','طابق المنحنى'],['mexam','Math mock exam','امتحان رياضيات تجريبي'],
  ['draw','Engineering Drawing','الرسم الهندسي'],['edintro','What is engineering drawing?','ما هو الرسم الهندسي؟'],['tools','Drawing instruments','أدوات الرسم'],['sheet','Sheet sizes & layout','مقاسات اللوحة وتخطيطها'],['title','Title block & parts list','جدول البيانات وقائمة الأجزاء'],['lines','Line types A–K','أنواع الخطوط'],['drawlines','How to draw each line','كيف ترسم كل خط'],['materials','Materials (hatching)','تمثيل المواد'],['dims','Dimensioning','وضع الأبعاد'],['shapes2d','How to draw plane shapes','رسم الأشكال المستوية'],['shapes3d','How to draw 3D (isometric)','الرسم الأيزومتري'],['eflash','Drawing flashcards','بطاقات الرسم'],['earc','Line & hatch rush','تحدي الخطوط'],['eexam','Drawing mock exam','امتحان رسم تجريبي'],
@@ -3040,12 +3055,14 @@ let USER=null;const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<
 const okPhoto=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p)&&p.length<120000;
 const avatar=(photo,name)=>okPhoto(photo)?`<img class="av" src="${photo}" alt="">`:`<span class="av">${escH((name||'?').trim()[0]||'?').toUpperCase()}</span>`;
 const homeStats=()=>{const done=LIDS.filter(l=>S.best[l]!=null),tot=done.reduce((s,l)=>s+S.best[l],0),nm=USER&&USER.name;
- {const hr=new Date().getHours(),g=hr<12?['Good morning','صباح الخير']:hr<18?['Good afternoon','مساء الخير']:['Good evening','مساء الخير'];$('hHi').innerHTML=bi(g[0]+(nm?', '+escH(nm):'')+' ☀︎',g[1]+(nm?' يا '+escH(nm):'')+' ☀︎');const d=new Date();$('hmDate').innerHTML=bi(d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),d.toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'}))}
  const lt=S.lastT;$('cont').innerHTML=lt?`<a class="cont" href="#${lt}"><span><span>${bi('Continue where you left off','تابع من حيث توقفت')}</span><b>${bi(PN(lt)[1],PN(lt)[2])}</b></span><span class="go">${bi('Continue','تابع')} →</span></a>`:`<a class="cont" href="#basics"><span><span>${bi('Start here','ابدأ من هنا')}</span><b>${bi('Electrical Engineering · Topic 1','الموضوع الأول')}</b></span><span class="go">${bi('Start','ابدأ')} →</span></a>`;
  {const SC={ee:['#e0a800',BOLT],math:['#b04a26',PI],cpp:['#d9343f',CODE],draw:['#8a2541',SQR],hr:['#c2410c',SCALE],is:['#d98a0b',CHIP]};
  $('subjL').innerHTML=SUBJ.map(x=>{if(!x[3])return`<div class="hm-s off" style="--c:#c9b29a"><span class="hm-ic">💻</span><span class="hm-t">${bi(x[1],x[2])}</span><span class="hm-p">${bi('Coming soon','قريباً')}</span></div>`;const sq=SJ[x[0]].seq,ed=sq.filter(t=>S.done[t]).length,pc=Math.round(ed/sq.length*100),c=SC[x[0]];return`<a class="hm-s" href="#${x[0]}" style="--c:${c[0]}"><span class="hm-ic"><svg viewBox="0 0 22 26">${c[1]}</svg></span><span class="hm-t">${bi(x[1],x[2])}</span><span class="hm-p">${bi(`${ed} of ${sq.length} topics`,`أنجزت ${ed} من ${sq.length}`)}</span><svg class="hm-ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="color-mix(in srgb,${c[0]} 18%,#fff)" stroke-width="5"/><circle cx="23" cy="23" r="18" fill="none" stroke="${c[0]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pc/100*113.1).toFixed(1)} 113.1" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle">${pc}%</text></svg></a>`}).join('')}
  const MAXP=LIDS.length*100,st=[[bi(LV[lvl()][0],LV[lvl()][1]),bi(`Level ${lvl()+1}`,`المستوى ${lvl()+1}`)],[S.xp,'XP'],['🔥 '+streakNow(),bi('Day streak','أيام متتالية')],[tot,bi(`Lesson points /${MAXP}`,`نقاط الدروس من ${MAXP}`)]];
- $('hs').innerHTML=st.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+
+ {const LV1=SUBJ.filter(x=>x[3]&&SJ[x[0]]),C={ee:['#e0a800',BOLT],math:['#b04a26',PI],cpp:['#d9343f',CODE],draw:['#8a2541',SQR],hr:['#c2410c',SCALE],is:['#d98a0b',CHIP]};let a=0,b=0;LV1.forEach(x=>{const sq=SJ[x[0]].seq;b+=sq.length;a+=sq.filter(t=>S.done[t]).length});const pc=b?Math.round(a/b*100):0;
+  $('hmC1').innerHTML=`<span class="k">${bi('First stage','المرحلة الأولى')}</span><h2>${bi('Course One','الكورس الأول')}</h2><p class="sub">${bi(`${LV1.length} subjects · ${b} topics`,`${LV1.length} مواد · ${b} موضوعاً`)}</p><div class="ics">${LV1.map(x=>`<span style="--c:${C[x[0]][0]}" title="${x[1]}"><svg viewBox="0 0 22 26">${C[x[0]][1]}</svg></span>`).join('')}</div><div class="pb"><i style="width:${Math.max(2,pc)}%"></i></div><div class="ft"><span>${bi(`${a} of ${b} topics done · ${pc}%`,`أنجزت ${a} من ${b} · ${pc}%`)}</span><b>${bi('Open','افتح')} →</b></div>`;
+  $('c1Sub').innerHTML=bi(`All ${LV1.length} subjects of your first course. ${a} of ${b} topics done.`,`كل مواد الكورس الأول (${LV1.length}). أنجزت ${a} من ${b} موضوعاً.`)}
  const EXK=['exam','cexam','mexam','eexam','hexam','isexam'],exB=Math.max(-1,...EXK.map(k=>S.best[k]!=null?S.best[k]:-1));
  $('pfStats').innerHTML=st.concat([[exB>=0?exB+'%':'—',bi('Best mock exam','أفضل امتحان')],[Object.values(S.daily||{}).filter(d=>d.ok).length,bi('Daily challenges solved','تحديات محلولة')]]).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  const SCOL={ee:['#e0a800',BOLT],math:['#b04a26',PI],cpp:['#d9343f',CODE],draw:['#8a2541',SQR],hr:['#c2410c',SCALE],is:['#d98a0b',CHIP]},LIVE=SUBJ.filter(x=>x[3]&&SJ[x[0]]);
@@ -3073,7 +3090,7 @@ $('avFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
  const c=document.createElement('canvas'),z=192;c.width=c.height=z;const m=Math.min(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);
  let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>90000&&q>.4){q-=.15;d=c.toDataURL('image/jpeg',q)}S.photo=d;save();renderMe();toast('Photo updated ✓')}catch(er){toast('Could not read that image')}};
 $('shareAll').onclick=e=>{const tot=LIDS.reduce((s,l)=>s+(S.best[l]||0),0);copy(`📊 My Study Guide scoreboard\n${LIDS.filter(l=>S.best[l]!=null).map(l=>`${LN[l].split(' · ')[0]}: ${S.best[l]}/100 ${stars(S.best[l])}`).join('\n')||'No lesson checks yet'}\nTotal: ${tot}/${LIDS.length*100}\nLv ${lvl()+1} ${LV[lvl()][0]} · ${S.xp} XP · 🔥 ${streakNow()}\nCan you beat me? 👉 ${URL0}`,e.target)};
-hooks.home=homeStats;hooks.profile=homeStats;hooks.scores=homeStats;hooks.ee=eeDraw;hooks.cpp=eeDraw;hooks.math=eeDraw;hooks.draw=eeDraw;homeStats();
+hooks.home=homeStats;hooks.profile=homeStats;hooks.scores=homeStats;hooks.course1=homeStats;hooks.ee=eeDraw;hooks.cpp=eeDraw;hooks.math=eeDraw;hooks.draw=eeDraw;homeStats();
 
 const n_=n;
 
