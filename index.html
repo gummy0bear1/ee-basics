@@ -52,7 +52,7 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 <header class="top"><div class="bar">
  <a class="brand" href="#home" aria-label="Home"><svg width="18" height="22" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#ff9a3c"/></svg><span>Study Guide</span></a>
  <nav class="crumbs"><button class="dd" id="subjB" aria-expanded="false"></button><span class="sl" id="tSl" hidden>/</span><button class="dd" id="topB" aria-expanded="false" hidden></button></nav>
- <div class="right"><button class="dkb" id="dkB" aria-label="Dark mode" aria-pressed="false" title="Dark mode">🌙</button><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span><button id="lsn" hidden></button></div>
+ <div class="right"><button class="dkb" id="dkB" aria-label="Dark mode" aria-pressed="false" title="Dark mode">🌙</button><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span></div>
 </div><div class="menu" id="menu" hidden></div></header>
 
 <style>.app{max-width:760px;margin:0 auto;padding:28px 18px 80px}</style>
@@ -225,6 +225,7 @@ body.th-home{color-scheme:light;--bg:#f9cfae;--card:#fff1e6;--soft:#fcdcc4;--ink
  <h3>Your subjects · موادك</h3><div class="pf-sj" id="pfSubj"></div>
  <h3>Last 4 weeks · آخر 4 أسابيع</h3><div class="pf-cal" id="pfCal"></div><p class="hint" id="pfCalN"></p>
  <h3>Badges · الأوسمة</h3><div class="pf-bd" id="pfBadges"></div>
+ <button class="pf-go" id="lsVopen" style="width:100%;border:1px solid var(--line);font:inherit;font-weight:700;text-align:start;cursor:pointer"><span class="em">🗣</span><span>Reading voice · صوت القراءة<small>Choose the voice Listen uses · اختر صوت الاستماع</small></span><span class="ar" aria-hidden="true">→</span></button>
  <a class="pf-go" href="#scores"><span class="em">📊</span><span>Lesson scores · نتائج الدروس<small id="pfScN"></small></span><span class="ar" aria-hidden="true">→</span></a>
  <h3>Account · الحساب</h3><div id="pfAcc"></div>
 </section>
@@ -1988,6 +1989,39 @@ table{font-size:15px}
 p{margin:.6em 0}
 .score{color:var(--spark);font-weight:600}
 </style>
+<style>
+.lsf{position:fixed;inset-inline-end:16px;bottom:18px;z-index:40;border:0;border-radius:999px;padding:12px 18px;min-height:48px;font-weight:700;font-size:15px;background:var(--e);color:var(--bg);box-shadow:0 10px 26px -8px color-mix(in srgb,var(--e) 70%,transparent);cursor:pointer}
+.lsf.on{display:none}.lsf[hidden]{display:none}
+.lsp{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:41;width:min(560px,calc(100% - 20px));display:flex;align-items:center;gap:6px;padding:8px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 40px -12px rgba(0,0,0,.45)}
+.lsp[hidden]{display:none}
+.lsp button{flex:none;min-width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.lsp #lsPP{background:var(--e);color:var(--bg);border-color:var(--e);min-width:48px;font-size:18px}
+.lsp .lsI{flex:1;min-width:0;padding:0 4px}.lsp .lsI b{display:block;font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsBar{height:5px;border-radius:3px;background:var(--soft);margin-top:5px;overflow:hidden}.lsBar i{display:block;height:100%;background:var(--e);transition:width .3s}
+@media(max-width:430px){.lsp{gap:4px;padding:6px}.lsp button{min-width:36px;height:40px;font-size:14px;border-radius:12px}.lsp #lsPP{min-width:44px}}
+.lsnow{background:color-mix(in srgb,var(--e) 16%,transparent)!important;border-radius:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--e) 16%,transparent);transition:background .3s}
+.lsvp{position:fixed;inset:0;z-index:60;background:rgba(20,10,5,.5);display:grid;place-items:end center}.lsvp[hidden]{display:none}
+.lsvp>div{width:min(560px,100%);max-height:82vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:18px 16px 24px;border:1px solid var(--line)}
+.lsvp h3{margin:0 0 4px}.lsvp h4{margin:16px 0 6px;font-size:15px;color:var(--e)}
+.lsvr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:6px}.lsvr.on{border-color:var(--e);box-shadow:0 0 0 1px var(--e)}
+.lsvr span{flex:1;min-width:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}.lsvr small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.lsvr button{min-height:40px;min-width:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;padding:0 10px}.lsvr.on .use{background:var(--e);color:var(--bg);border-color:var(--e)}
+body:has(#lsP:not([hidden])) #toast{bottom:86px}body:has(#lsP:not([hidden])) main,body:has(#lsP:not([hidden])) footer{padding-bottom:80px}body:has(#lsF:not([hidden])) footer{padding-bottom:70px}
+.lsvp .tips{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.5}
+</style>
+<button class="lsf" id="lsF" hidden>🔊 Listen · استمع</button>
+<div class="lsp" id="lsP" hidden role="region" aria-label="Listen player">
+ <button id="lsRe" title="Start over" aria-label="Start over">⏮</button><button id="lsBk" title="Back one sentence" aria-label="Back one sentence">⏪</button><button id="lsPP" aria-label="Pause">⏸</button><button id="lsFw" title="Next sentence" aria-label="Next sentence">⏩</button>
+ <div class="lsI"><b id="lsT"></b><div class="lsBar"><i id="lsBarI"></i></div></div>
+ <button id="lsSp" title="Speed" aria-label="Speed">1×</button><button id="lsV" title="Voice" aria-label="Choose voice">🗣</button><button id="lsX" title="Stop" aria-label="Stop">✕</button>
+</div>
+<div class="lsvp" id="lsVP" hidden><div role="dialog" aria-label="Choose a reading voice">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h3>🗣 Reading voice · صوت القراءة</h3><button class="btn g" id="lsVclose" style="min-height:40px">✕</button></div>
+ <p class="hint" style="margin:0">Tap ▶ to hear a voice, then “Use” to keep it. Saved on this device. · اضغط ▶ لسماع الصوت ثم «اختر» لحفظه على هذا الجهاز.</p>
+ <div id="lsVL"></div>
+ <p class="tips en"><b>Want better voices?</b> iPhone: Settings → Accessibility → Spoken Content → Voices (download an “Enhanced” or “Premium” voice). Android: Settings → Google Text-to-speech → install voice data. Windows: open the site in <b>Microsoft Edge</b> for free “Natural” voices.</p>
+ <p class="tips ar"><b>تريد أصواتاً أفضل؟</b> آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات (نزّل صوتاً «محسّناً»). أندرويد: الإعدادات ← تحويل النص إلى كلام من Google ← تثبيت بيانات الصوت. ويندوز: افتح الموقع في <b>Microsoft Edge</b> لأصوات «Natural» المجانية.</p>
+</div></div>
 <div id="toast" role="status"></div>
 <script>window.__gcN=0</script>
 <script data-goatcounter="https://gummybear.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -3032,18 +3066,60 @@ $('sbPal').onclick=e=>{const b=e.target.closest('button');if(!b)return;sb.sel=sb
 $('sbS').onclick=e=>{const s=e.target.closest('.slot');if(!s)return;if(!sb.sel){toast('Pick a part first · اختر قطعة أولاً');return}const k=s.dataset.k;if(k==='m')sb.m=sb.sel;else{const[i,j]=k.split('-').map(Number);sb.b[i][j]=sb.sel}sbDraw()};
 $('sbV').oninput=sbDraw;$('sbReset').onclick=()=>{sb=sbInit();$('sbPal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));sbDraw()};sbDraw();
 
-/* ===== listen mode ===== */
-const SY=window.speechSynthesis;let speaking=false;
-const stopSpeak=()=>{if(SY)SY.cancel();speaking=false;$('lsn').textContent='🔊 Listen · استمع'};
-if(!SY)$('lsn').style.display='none';
-$('lsn').onclick=()=>{if(!SY)return;if(speaking){stopSpeak();return}
- const ar=document.documentElement.dataset.lang==='ar',pg=$('p-'+cur);
- const els=[...pg.querySelectorAll('h2,h3,p,li,td')].filter(e=>!e.closest('.game,.calc,.stage,.wp,.got,.ph .n,table thead')&&(ar?e.closest('.ar')||e.classList.contains('ar'):!(e.closest('.ar')||e.classList.contains('ar')))&&e.offsetParent!==null);
- const txt=els.map(e=>e.textContent.replace(/[·→←⇄∥]/g,' ').replace(/Ω/g,' ohms ').replace(/\s+/g,' ').trim()).filter(t=>t.length>1);
- if(!txt.length){toast('Nothing to read on this page');return}
- SY.cancel();speaking=true;$('lsn').textContent='⏹ Stop · إيقاف';
- const vs=SY.getVoices(),voice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(ar?'ar':'en'));
- txt.forEach((t,i)=>{const ut=new SpeechSynthesisUtterance(t);ut.lang=ar?'ar-SA':'en-US';if(voice)ut.voice=voice;ut.rate=.98;if(i===txt.length-1)ut.onend=()=>{speaking=false;$('lsn').textContent='🔊 Listen · استمع'};SY.speak(ut)})};
+/* ===== listen player ===== */
+const SY=window.speechSynthesis;
+{const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+ let pos={};try{pos=JSON.parse(LS('sgLsnPos')||'{}')}catch(e){}
+ const savePos=()=>LS('sgLsnPos',JSON.stringify(pos));
+ let Q=[],i=0,pg=null,lang='en',state='idle',rate=+(LS('sgLsnRate')||1),cur=null;
+ const lg=()=>document.documentElement.dataset.lang==='ar'?'ar':'en';
+ const voices=l=>(SY?SY.getVoices():[]).filter(v=>(v.lang||'').toLowerCase().startsWith(l));
+ const pickVoice=l=>{const n=LS('sgVoice-'+l),vs=voices(l);return vs.find(v=>v.name===n)||vs.find(v=>/natural|premium|enhanced|neural/i.test(v.name))||vs[0]||null};
+ const pageOn=()=>document.querySelector('.page.on');
+ const build=(p,l)=>{const out=[],sel=[...p.querySelectorAll('h1,h2,h3,p,li,td,.dhq')].filter(e=>!e.closest('.game,.stage,.got,.lc,[id^=lc-],.fcs,.isd,.dhd,svg,.hint,.lsp')&&e.offsetParent!==null);
+  const picked=sel.filter(e=>!sel.some(o=>o!==e&&o.contains(e)));
+  picked.forEach(e=>{if(l==='en'&&(e.closest('.ar')))return;if(l==='ar'&&e.closest('.en'))return;
+   const c=e.cloneNode(true);c.querySelectorAll(l==='en'?'.ar,.ba,.bs':'.en,.be,.bs').forEach(x=>x.remove());
+   let t=c.textContent.replace(/[·→←⇄∥⚡✦💡]/g,' ').replace(/Ω/g,l==='ar'?' أوم ':' ohms ').replace(/\s+/g,' ').trim();
+   if(l==='ar'&&!/[؀-ۿ]/.test(t))return;if(t.length<2)return;
+   t.split(/(?<=[.!?؟])\s+/).forEach(s=>{if(s.trim().length>1)out.push([s.trim(),e])})});return out};
+ const ui=()=>{const P=$('lsP');P.hidden=state==='idle';$('lsF').classList.toggle('on',state!=='idle');
+  $('lsPP').innerHTML=state==='play'?'⏸':'▶';$('lsPP').setAttribute('aria-label',state==='play'?'Pause':'Resume');
+  $('lsT').innerHTML=state==='play'?bi('Reading…','يقرأ…'):state==='pause'?bi('Paused','متوقف مؤقتاً'):'';
+  $('lsBarI').style.width=Q.length?Math.round(i/Q.length*100)+'%':'0';$('lsSp').textContent=rate+'×'};
+ const mark=e=>{if(cur)cur.classList.remove('lsnow');cur=e;if(e){e.classList.add('lsnow');const r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-110)e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}};
+ let gen=0;
+ const speak=()=>{if(i>=Q.length){done();return}const my=++gen,[t,e]=Q[i];mark(e);
+  const u=new SpeechSynthesisUtterance(t);u.lang=lang==='ar'?'ar-SA':'en-US';const v=pickVoice(lang);if(v){u.voice=v;u.lang=v.lang}u.rate=rate;
+  u.onend=()=>{if(my!==gen||state!=='play')return;i++;pos[pg+':'+lang]=i;savePos();ui();speak()};u.onerror=u.onend;SY.speak(u);ui()};
+ const done=()=>{state='idle';mark(null);delete pos[pg+':'+lang];savePos();ui();toast(lg()==='ar'?'انتهت القراءة ✓':'Finished reading ✓')};
+ const start=(from)=>{if(!SY){toast('Your browser can’t read aloud');return}const p=pageOn();if(!p)return;
+  pg=p.id;lang=lg();Q=build(p,lang);if(!Q.length){toast(lang==='ar'?'لا يوجد نص للقراءة':'Nothing to read on this page');return}
+  i=Math.min(from,Q.length-1);SY.cancel();state='play';speak()};
+ const pause=()=>{if(state!=='play')return;state='pause';gen++;SY.cancel();pos[pg+':'+lang]=i;savePos();ui()};
+ const resume=()=>{if(state!=='pause')return;if(lg()!==lang)return start(i);state='play';speak()};
+ const stop=()=>{gen++;if(SY)SY.cancel();if(state!=='idle'&&pg){pos[pg+':'+lang]=i;savePos()}state='idle';mark(null);ui()};
+ $('lsF').onclick=()=>{if(state==='play')return pause();if(state==='pause')return resume();const p=pageOn();start(p&&pos[p.id+':'+lg()]||0)};
+ $('lsPP').onclick=()=>state==='play'?pause():resume();
+ $('lsRe').onclick=()=>{gen++;SY.cancel();pos[pg+':'+lang]=0;start(0)};
+ $('lsX').onclick=stop;
+ const jump=d=>{if(state==='idle'||!Q.length)return;gen++;SY.cancel();i=Math.max(0,Math.min(Q.length-1,i+d));pos[pg+':'+lang]=i;savePos();if(state==='play')speak();else{mark(Q[i][1]);ui()}};
+ $('lsBk').onclick=()=>jump(-1);$('lsFw').onclick=()=>jump(1);
+ $('lsSp').onclick=()=>{const R=[.75,1,1.25,1.5];rate=R[(R.indexOf(rate)+1)%R.length];LS('sgLsnRate',rate);if(state==='play'){gen++;SY.cancel();speak()}ui()};
+ /* voice picker */
+ const vp=()=>{const box=$('lsVL');const sec=l=>{const vs=voices(l),sel=(pickVoice(l)||{}).name;return`<h4>${l==='en'?bi('English voices','الأصوات الإنجليزية'):bi('Arabic voices','الأصوات العربية')}</h4>`+(vs.length?vs.map(v=>`<div class="lsvr${v.name===sel?' on':''}"><button class="pv" data-l="${l}" data-n="${escH(v.name)}" aria-label="Preview">▶</button><span>${escH(v.name.replace(/Microsoft |Google /,''))}<small>${escH(v.lang)}${v.localService?'':' · online'}</small></span><button class="use" data-l="${l}" data-n="${escH(v.name)}">${v.name===sel?bi('✓ Chosen','✓ مختار'):bi('Use','اختر')}</button></div>`).join(''):`<p class="hint">${bi('No voices for this language on this device. See the tips below.','لا توجد أصوات لهذه اللغة على هذا الجهاز. انظر النصائح بالأسفل.')}</p>`)};
+  box.innerHTML=sec('en')+sec('ar')};
+ $('lsV').onclick=$('lsVopen').onclick=()=>{vp();$('lsVP').hidden=false};
+ $('lsVclose').onclick=()=>{$('lsVP').hidden=true;SY&&state!=='play'&&SY.cancel()};
+ $('lsVP').onclick=e=>{if(e.target===$('lsVP')){$('lsVP').hidden=true;return}const b=e.target.closest('button');if(!b||!b.dataset.n)return;const l=b.dataset.l,v=voices(l).find(x=>x.name===b.dataset.n);
+  if(b.classList.contains('pv')){if(state==='play')pause();SY.cancel();const u=new SpeechSynthesisUtterance(l==='ar'?'مرحباً! هكذا يبدو صوتي عندما أقرأ لك الدرس.':'Hi! This is how I sound when I read your lessons.');if(v){u.voice=v;u.lang=v.lang}u.rate=rate;SY.speak(u)}
+  else{LS('sgVoice-'+l,b.dataset.n);vp();toast(lg()==='ar'?'تم اختيار الصوت ✓':'Voice saved ✓')}};
+ if(SY&&SY.onvoiceschanged!==undefined)SY.onvoiceschanged=()=>{if(!$('lsVP').hidden)vp()};
+ /* show the Listen button only on lesson pages; stop when leaving */
+ const vis=()=>{const p=pageOn(),ok=!!(SY&&p&&p.querySelector('.ph'));$('lsF').hidden=!ok;if(state!=='idle'&&p&&p.id!==pg)stop();
+  if(ok&&state==='idle'){const has=pos[p.id+':'+lg()]>0;$('lsF').innerHTML=has?bi('🔊 Resume','🔊 تابع الاستماع'):bi('🔊 Listen','🔊 استمع')}};
+ window.addEventListener('hashchange',()=>setTimeout(vis,60));document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')pause()});setTimeout(vis,300);
+ const _ui=ui;window.__lsVis=vis}
 
 /* ===== quiz XP & mistakes, game XP ===== */
 const _score=score;score=(k,ok)=>{_score(k,ok);if(ok)addXP(5)};
@@ -4009,7 +4085,7 @@ const splitBi=root=>{if(!root||root.nodeType!==1)return;const w=document.createT
  root.querySelectorAll('[placeholder]').forEach(x=>{const o=x.dataset.ph||x.getAttribute('placeholder');if(o.indexOf(' · ')<0||!AR.test(o))return;x.dataset.ph=o;const k=o.lastIndexOf(' · '),l=document.documentElement.dataset.lang;x.placeholder=l==='ar'?o.slice(k+3):l==='en'?o.slice(0,k):o})};
 let spT=0;new MutationObserver(ms=>{if(spT)return;spT=requestAnimationFrame(()=>{spT=0;splitBi(document.body)})}).observe(document.body,{childList:true,subtree:true});
 splitBi(document.body);document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>splitBi(document.body)));
-hooks._any=stopSpeak;
+hooks._any=()=>window.__lsVis&&__lsVis();
 window.EEB={S:()=>S,saveLocal:save,lvl,LV,LIDS,ELIDS,LN,streakNow,toast,copy,push:null,onPage:null,setUser:u=>{USER=u;homeStats()},signOut:null,refresh:()=>{xpUI();boxes.forEach(b=>b.checked=!!S.done[b.dataset.s]);prog();homeStats();qDraw();if(cur==='mistakes')misDraw();if(cur==='daily')dlyDraw();if(cur==='sandbox')sbDraw()}};
 go();
 }
