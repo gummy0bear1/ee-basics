@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1d1510">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Study Guide"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Study Guide</title>
 <meta name="claude:search" content="A minimalist study guide site for first-year university subjects, starting with Electrical Engineering, in English or Arabic. Students pick a subject, then a topic, and learn with interactive circuit diagrams, calculators, worked problems, lesson checks, a mock exam and a circuit sandbox. Includes accounts with profile photos, friends, streaks and leaderboards. Calm dark design with a faint circuit pattern.">
@@ -226,6 +227,7 @@ body.th-home{color-scheme:light;--bg:#f9cfae;--card:#fff1e6;--soft:#fcdcc4;--ink
  <h3>Last 4 weeks · آخر 4 أسابيع</h3><div class="pf-cal" id="pfCal"></div><p class="hint" id="pfCalN"></p>
  <h3>Badges · الأوسمة</h3><div class="pf-bd" id="pfBadges"></div>
  <button class="pf-go" id="lsVopen" style="width:100%;border:1px solid var(--line);font:inherit;font-weight:700;text-align:start;cursor:pointer"><span class="em">🗣</span><span>Reading voice · صوت القراءة<small>Choose the voice Listen uses · اختر صوت الاستماع</small></span><span class="ar" aria-hidden="true">→</span></button>
+ <button class="pf-go" id="instB" style="width:100%;border:1px solid var(--line);font:inherit;font-weight:700;text-align:start;cursor:pointer"><span class="em">📲</span><span>Install as an app · ثبّت كتطبيق<small id="instN">Opens from your home screen and works offline · يفتح من الشاشة الرئيسية ويعمل بدون إنترنت</small></span><span class="ar" aria-hidden="true">→</span></button>
  <a class="pf-go" href="#scores"><span class="em">📊</span><span>Lesson scores · نتائج الدروس<small id="pfScN"></small></span><span class="ar" aria-hidden="true">→</span></a>
  <h3>Account · الحساب</h3><div id="pfAcc"></div>
 </section>
@@ -4076,6 +4078,13 @@ isOrder('isPD','Program design order','ترتيب تصميم البرنامج',[
  idle();hooks.isrush=()=>{if(!st||st.done)idle()}}
 }
 
+/* offline + install */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+{let dp=null;const B=$('instB'),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(sa){B.querySelector('small').innerHTML=bi('Installed ✓ · running as an app','مثبّت ✓ · يعمل كتطبيق');B.disabled=true;B.style.opacity=.7}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+ B.onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;if(r.outcome==='accepted')toast('📲 Installed ✓');dp=null;return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);toast(ios?(document.documentElement.dataset.lang==='ar'?'في Safari: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»':'In Safari: tap Share, then “Add to Home Screen”'):(document.documentElement.dataset.lang==='ar'?'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»':'Open the browser menu ⋮ and choose “Install app” or “Add to Home screen”'))}}
 /* dark mode */
 {const b=$('dkB'),set=d=>{document.body.classList.toggle('dark',d);b.textContent=d?'☀️':'🌙';b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Light mode':'Dark mode');try{localStorage.setItem('sgDark',d?'1':'0')}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(d&&!document.body.classList.contains('th-is'))m.content='#1b1410';else if(!d)hdr(location.hash.slice(1)||'home')};
  set(document.body.classList.contains('dark'));b.onclick=()=>set(!document.body.classList.contains('dark'))}
