@@ -2120,7 +2120,7 @@ body:has(#lsP:not([hidden])) #toast{bottom:86px}body:has(#lsP:not([hidden])) mai
 <div id="toast" role="status"></div>
 <script>
 /* Topic videos. Add an English version later as en:'videos/ee-<topic>-en.mp4' */
-(()=>{const V={basics:{ar:'videos/ee-basics-ar.mp4'},rlc:{ar:'videos/ee-rlc-ar.mp4'},kirchhoff:{ar:'videos/ee-kirchhoff-ar.mp4'},ohm:{ar:'videos/ee-ohm-ar.mp4'},series:{ar:'videos/ee-series-ar.mp4'},transform:{ar:'videos/ee-transform-ar.mp4'},cheat:{ar:'videos/ee-cheat-ar.mp4'},prep:{en:'videos/ee-exam-prep-en.mp4'}};
+(()=>{const V={basics:{ar:'videos/ee-basics-ar.mp4'},rlc:{ar:'videos/ee-rlc-ar.mp4'},kirchhoff:{ar:'videos/ee-kirchhoff-ar.mp4'},ohm:{ar:'videos/ee-ohm-ar.mp4'},series:{ar:'videos/ee-series-ar.mp4'},transform:{ar:'videos/ee-transform-ar.mp4'},cheat:{ar:'videos/ee-cheat-ar.mp4'},prep:{en:'videos/ee-exam-prep-en.mp4'},divider:{ar:'videos/ee-divider-ar.mp4'},super:{ar:'videos/ee-super-ar.mp4'},thevenin:{ar:'videos/ee-thevenin-ar.mp4'},ac:{ar:'videos/ee-ac-ar.mp4'}};
 const N={ar:'العربية',en:'English'};
 for(const[id,src]of Object.entries(V)){const pg=document.getElementById('p-'+id);if(!pg)continue;const ph=pg.querySelector('.ph');const box=document.createElement('div');box.className='vid';
  const langs=Object.keys(src);
