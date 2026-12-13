@@ -173,7 +173,7 @@ body.th-home{color-scheme:light;--bg:#f9cfae;--card:#fff1e6;--soft:#fcdcc4;--ink
  <a class="hm-course" href="#course1" id="hmC1"></a>
  <h3>📌 This week's homework &amp; quizzes · واجبات واختبارات هذا الأسبوع</h3>
  <div class="hm-hw">
-  <a href="#chw"><span class="em">C++</span><span class="t"><b><span class="be">Programming: Lecture 4 review + Lab 4</span><span class="bs"> · </span><span class="ba">البرمجة: مراجعة المحاضرة 4 + المختبر 4</span></b><small><span class="be">5 questions solved, cast, ?: and precedence, 10-question quiz · due next week</span><span class="bs"> · </span><span class="ba">5 أسئلة محلولة وتمارين واختبار · للأسبوع القادم</span></small></span><span class="go">→</span></a>
+  <a href="#chw"><span class="em">C++</span><span class="t"><b><span class="be">Programming: Lecture 4 review</span><span class="bs"> · </span><span class="ba">البرمجة: مراجعة المحاضرة 4</span></b><small><span class="be">Answers to the 5 review questions</span><span class="bs"> · </span><span class="ba">أجوبة أسئلة المراجعة الخمسة</span></small></span><span class="go">→</span></a>
  </div>
  <h3>Practice · تدرّب</h3>
  <div class="hm-quick">
@@ -706,7 +706,7 @@ body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("dat
  <div class="pbar" style="margin-top:14px"><i id="cpBar" style="width:0"></i></div>
  <p class="muted" id="cpProg" style="font-size:14px;margin:6px 0 0"></p>
  <div class="code" style="margin-top:18px"><div class="ln"><span class="no">1</span><span><i class="hc">// Lectures 1–3 and Labs 1–3. Step through code, flip bits,</i></span></div><div class="ln"><span class="no">2</span><span><i class="hc">// run flowcharts and predict outputs.</i></span></div><div class="ln"><span class="no">3</span><span><i class="hf">cout</i> &lt;&lt; <i class="hs">"Let's learn C++!"</i> &lt;&lt; <i class="hf">endl</i>;</span></div></div>
- <a class="li" href="#chw" style="margin-top:16px;border:1px dashed var(--e);border-radius:14px;text-decoration:none;display:flex;gap:10px;align-items:center;padding:12px 14px"><span style="font-size:22px">📌</span><span class="tt"><span class="be">Homework &amp; quizzes</span><span class="bs"> · </span><span class="ba">الواجبات والاختبارات</span><small>Lecture 4 review + Lab 4 · due next week · للأسبوع القادم</small></span><span class="rt">→</span></a>
+ <a class="li" href="#chw" style="margin-top:16px;border:1px dashed var(--e);border-radius:14px;text-decoration:none;display:flex;gap:10px;align-items:center;padding:12px 14px"><span style="font-size:22px">📌</span><span class="tt"><span class="be">Homework &amp; quizzes</span><span class="bs"> · </span><span class="ba">الواجبات والاختبارات</span><small>Lecture 4 review answers · أجوبة مراجعة المحاضرة 4</small></span><span class="rt">→</span></a>
  <h3>Topics · المواضيع</h3><div class="list" id="cpTop"></div>
  <h3>Practice · التدريب</h3><div class="list" id="cpTools"></div>
 </section>
@@ -1067,234 +1067,25 @@ int main() {
 
 <!-- C HOMEWORK & QUIZZES -->
 <style>
-.hw-due{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed var(--e);border-radius:14px;padding:12px 14px;margin:14px 0 18px;background:color-mix(in srgb,var(--e) 8%,transparent)}
-.hw-due b{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--e)}
-.hw-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;position:sticky;top:60px;z-index:5;padding:6px 0;background:var(--bg)}
-.hw-tabs a{flex:1;min-width:92px;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 6px;font-size:14px;font-weight:600;color:var(--ink);background:var(--card)}
-.hw-tabs a:hover{border-color:var(--e)}
-.hwq{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;margin-bottom:16px}
+.hwq{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px}
 .hwq>.qh{display:flex;gap:12px;align-items:flex-start}
-.hwq>.qh .qn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--e);color:#1f1712;font:800 16px "JetBrains Mono",monospace}
+.hwq>.qh .qn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--e);color:#fff8f0;font:800 16px "JetBrains Mono",monospace}
 .hwq>.qh p{margin:4px 0 0;font-weight:700;font-size:17px}
-.hwq details{margin-top:12px}
-.hwq summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;border-radius:10px;padding:0 16px;background:var(--e);color:#1f1712;font-weight:700}
-.hwq summary::-webkit-details-marker{display:none}
-.hwq details[open] summary{background:transparent;color:var(--e);border:1px solid var(--e)}
-.hw-ans{margin-top:12px;border-inline-start:3px solid var(--e);padding-inline-start:14px}
-.hw-ans .short{font-size:17px;font-weight:700;margin:0 0 8px}
-.hw-tip{font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}
-.hw-say{font-size:15px;border-radius:10px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,var(--spark) 12%,transparent);border:1px solid color-mix(in srgb,var(--spark) 40%,transparent)}
-.hw-say b:first-child{color:var(--spark)}
-.hw-try{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.hw-try input{font:16px "JetBrains Mono",monospace;padding:8px 10px;border-radius:8px;border:1px solid #4a3a2f;background:#150f0c;color:#e6edf3;min-height:44px;width:150px}
-.hw-out{font:15px/1.6 "JetBrains Mono",monospace;color:#e6edf3}
-.hw-out .ok{color:#7ee787}.hw-out .no{color:#ff7b72}.hw-out .dim{color:#8b949e}
-.hw-sort{display:grid;gap:8px}.hw-sort .it{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid #4a3a2f;border-radius:10px;padding:8px 10px}
-.hw-sort .it>span{flex:1 1 100%;color:#e6edf3;font-size:15px}.hw-sort .it button{flex:1}
-.code i.hs{display:inline}
-.hw-sort .it button{min-height:40px;min-width:62px;border-radius:8px;border:1px solid #4a3a2f;background:#2b2019;color:#e6edf3;font:600 14px "JetBrains Mono",monospace}
-.hw-sort .it button.ok{border-color:#7ee787;background:#13201a;color:#7ee787}.hw-sort .it button.no{border-color:#ff7b72;background:#2a1515;color:#ff7b72}
-.hw-step{font:18px "JetBrains Mono",monospace;text-align:center;padding:14px 6px;color:#e6edf3;min-height:2.2em;word-break:break-word}
-.hw-step mark{background:#2a1d10;color:#ffa657;border-radius:6px;padding:0 4px;box-shadow:0 0 0 1px #ffa65788}
-.hw-lab{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
-.hw-lab h4{margin:0 0 6px;font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--e);font-size:16px}
-#hwq .q p{font-weight:600}
-#hwq .opts button.ok{border:2px solid #2f9e5a!important;background:#d9f2e0!important;color:#14532d!important}#hwq .opts button.no{border:2px solid #d9343f!important;background:#fbdcdc!important;color:#7f1d1d!important}
+.hw-ans{margin-top:12px;border-inline-start:3px solid var(--e);padding-inline-start:14px}.hw-ans p{margin:0 0 6px}
 </style>
 <section class="page" id="p-chw">
  <div class="ph"><div class="n"></div><div><h2>Homework &amp; quizzes</h2><p class="ar"><b>الواجبات والاختبارات</b></p></div></div>
- <div class="hw-due"><span style="font-size:22px">📌</span><div><b>Lecture 4 · Data types, constants &amp; operators</b><br><span class="be">5 review questions + Lab 4. Due next week. Try each one in your head first, then open the answer.</span><span class="bs"> · </span><span class="ba">5 أسئلة مراجعة + المختبر 4. للأسبوع القادم. حاول الإجابة أولاً ثم افتح الحل.</span></div></div>
- <nav class="hw-tabs"><a href="#hw-rev" data-j>❓ <span class="be">Review Qs</span><span class="ba">الأسئلة</span></a><a href="#hw-lab" data-j>🧪 <span class="be">Lab 4</span><span class="ba">المختبر 4</span></a><a href="#hw-quiz" data-j>🎯 <span class="be">Practice quiz</span><span class="ba">اختبار تدريبي</span></a></nav>
-
- <h3 id="hw-rev">Review questions · أسئلة المراجعة</h3>
-
- <!-- Q1 -->
+ <h3>Lecture 4 · Review questions · أسئلة المراجعة</h3>
  <div class="hwq"><div class="qh"><span class="qn">1</span><p>Which type would you use for: a GPA, a student count, a Y/N answer?<br><span class="ar" style="font-weight:500">ما النوع المناسب لـ: المعدل، عدد الطلاب، إجابة نعم/لا؟</span></p></div>
-  <details><summary>Show answer · أظهر الحل</summary><div class="hw-ans">
-   <p class="short">GPA → <code>double</code> · count → <code>int</code> · Y/N → <code>char</code> (or <code>bool</code>)</p>
-   <table class="stack"><thead><tr><th>Value · القيمة</th><th>Type · النوع</th><th>Why · السبب</th></tr></thead><tbody>
-    <tr><td>GPA · المعدل</td><td><code>double</code></td><td><span class="be">Has decimals (3.75). <code>float</code> also works, but <code>double</code> is more precise and is the default for decimals.</span><span class="bs"> · </span><span class="ba">فيه كسور (3.75). يمكن float لكن double أدق وهو الافتراضي.</span></td></tr>
-    <tr><td>Student count · عدد الطلاب</td><td><code>int</code></td><td><span class="be">Whole number. You can't have 41.5 students.</span><span class="bs"> · </span><span class="ba">عدد صحيح، لا يوجد نصف طالب.</span></td></tr>
-    <tr><td>Y/N answer · نعم/لا</td><td><code>char</code></td><td><span class="be">One character, <code>'Y'</code> or <code>'N'</code>. If you only store yes/no as true/false, use <code>bool</code>.</span><span class="bs"> · </span><span class="ba">حرف واحد 'Y' أو 'N'. وإذا خزنتها صح/خطأ استخدم bool.</span></td></tr></tbody></table>
-   <div class="code" data-src="double gpa = 3.75;
-int studentCount = 42;
-char answer = 'Y';      // single quotes for one char
-bool passed = true;     // if you store yes/no as true/false"></div>
-   <div class="hw-say"><b>✍️ Write this on the paper:</b> <span class="be">GPA: double (it has a decimal part). Student count: int (whole number). Y/N answer: char, because it stores one character 'Y' or 'N' (bool if stored as true/false).</span><span class="bs"> · </span><span class="ba">المعدل: double لأنه يحتوي كسوراً. عدد الطلاب: int لأنه عدد صحيح. إجابة نعم/لا: char لأنها حرف واحد (أو bool).</span></div>
-   <h4 style="margin:14px 0 6px">🎮 Type sorter · صنّف النوع <span class="score" id="hwSortS"></span></h4>
-   <div class="stage"><div class="hw-sort" id="hwSort"></div><div class="msg" id="hwSortM"></div><button class="btn g" id="hwSortR" style="margin-top:8px">New set · مجموعة جديدة</button></div>
-  </div></details></div>
-
- <!-- Q2 -->
+  <div class="hw-ans"><p class="en">GPA → <code>double</code> (it has decimals). Student count → <code>int</code> (whole number). Y/N answer → <code>char</code> (one character, <code>'Y'</code> or <code>'N'</code>), or <code>bool</code> if stored as true/false.</p><p class="ar">المعدل ← <code>double</code> لأنه يحتوي كسوراً. عدد الطلاب ← <code>int</code> لأنه عدد صحيح. إجابة نعم/لا ← <code>char</code> لأنها حرف واحد، أو <code>bool</code> إذا خُزنت صح/خطأ.</p></div></div>
  <div class="hwq"><div class="qh"><span class="qn">2</span><p>What is printed by <code>int f = 7.9; cout &lt;&lt; f;</code> and why?<br><span class="ar" style="font-weight:500">ماذا يطبع هذا الكود ولماذا؟</span></p></div>
-  <details><summary>Show answer · أظهر الحل</summary><div class="hw-ans">
-   <p class="short">It prints <code>7</code>.</p>
-   <p class="en"><code>7.9</code> is a <code>double</code>, but <code>f</code> is an <code>int</code>, which can only hold whole numbers. C++ converts the value automatically (an <b>implicit conversion</b>) by <b>cutting off the decimal part</b>. This is called <b>truncation</b>. It does <b>not round</b>, so you get 7, not 8.</p>
-   <p class="ar"><code>7.9</code> من نوع double لكن <code>f</code> من نوع int ولا يخزن إلا أعداداً صحيحة. لذلك يحوّل C++ القيمة تلقائياً (<b>تحويل ضمني</b>) و<b>يحذف الجزء العشري</b> (<b>البتر</b>). ولا <b>يقرّب</b>، لذلك الناتج 7 وليس 8.</p>
-   <div class="code" data-src="int f = 7.9;    // 7.9 is chopped to 7
-cout << f;      // prints: 7
-int g = -7.9;   // also chopped toward zero
-cout << g;      // prints: -7"></div>
-   <div class="hw-tip">💡 <span class="be">The compiler may show a <b>warning</b> (data loss), but the program still runs. With braces, <code>int f{7.9};</code>, it is an <b>error</b> instead.</span><span class="bs"> · </span><span class="ba">قد يظهر المترجم <b>تحذيراً</b> لكن البرنامج يعمل. أما مع الأقواس <code>int f{7.9};</code> فيصبح <b>خطأ</b>.</span></div>
-   <div class="hw-say"><b>✍️ Write this on the paper:</b> <span class="be">It prints 7. f is an int, so the double 7.9 is implicitly converted to int and the fractional part is truncated (dropped, not rounded).</span><span class="bs"> · </span><span class="ba">يطبع 7. لأن f من نوع int فيتم تحويل 7.9 ضمنياً ويُحذف الجزء العشري (بتر وليس تقريب).</span></div>
-   <h4 style="margin:14px 0 6px">🧪 Try any value · جرّب أي قيمة</h4>
-   <div class="stage"><div class="hw-try"><span class="mono" style="color:#ff7b72">int</span><span class="mono">f =</span><input id="hwTr" value="7.9" inputmode="decimal"><span class="mono">;</span></div><div class="hw-out" id="hwTrO"></div></div>
-  </div></details></div>
-
- <!-- Q3 -->
+  <div class="hw-ans"><p class="en">It prints <b>7</b>. <code>f</code> is an <code>int</code>, so 7.9 is converted to an int and the decimal part is cut off (truncated, not rounded).</p><p class="ar">يطبع <b>7</b>. لأن <code>f</code> من نوع int فيتم تحويل 7.9 إلى عدد صحيح ويُحذف الجزء العشري (بتر وليس تقريب).</p></div></div>
  <div class="hwq"><div class="qh"><span class="qn">3</span><p>Give two differences between <code>const</code> and <code>#define</code>.<br><span class="ar" style="font-weight:500">اذكر فرقين بين const و #define.</span></p></div>
-  <details><summary>Show answer · أظهر الحل</summary><div class="hw-ans">
-   <div class="code" data-src="const double PI = 3.14159;   // has a type, uses = and ;
-#define PI 3.14159           // no type, no =, no ;"></div>
-   <table class="stack"><thead><tr><th></th><th><code>const</code></th><th><code>#define</code></th></tr></thead><tbody>
-    <tr><td><b>1. Who handles it · من يعالجه</b></td><td><span class="be">The <b>compiler</b>. It is a real variable that can't change.</span><span class="bs"> · </span><span class="ba">المترجم. متغير حقيقي لا يتغير.</span></td><td><span class="be">The <b>preprocessor</b>, before compiling. It just <b>replaces text</b> (find &amp; replace).</span><span class="bs"> · </span><span class="ba">المعالج المسبق قبل الترجمة. مجرد <b>استبدال نص</b>.</span></td></tr>
-    <tr><td><b>2. Type · النوع</b></td><td><span class="be">Has a <b>data type</b>, so the compiler checks it.</span><span class="bs"> · </span><span class="ba">له <b>نوع بيانات</b> ويتحقق منه المترجم.</span></td><td><span class="be"><b>No type</b>, no type checking.</span><span class="bs"> · </span><span class="ba">بدون نوع ولا تحقق.</span></td></tr>
-    <tr><td><b>3. Scope · النطاق</b></td><td><span class="be">Follows scope: inside a function it only exists there.</span><span class="bs"> · </span><span class="ba">يتبع النطاق: داخل الدالة يوجد فيها فقط.</span></td><td><span class="be">No scope: works from that line to the end of the file.</span><span class="bs"> · </span><span class="ba">بلا نطاق: يعمل من سطره حتى نهاية الملف.</span></td></tr>
-    <tr><td><b>4. Syntax · الصيغة</b></td><td><code>const int MAX = 100;</code></td><td><code>#define MAX 100</code> <span class="be">(no <code>=</code>, no <code>;</code>)</span><span class="ba">(بدون = و ;)</span></td></tr></tbody></table>
-   <p class="en">You only need <b>two</b>; rows 1 and 2 are the safest to write. Why text replacement can bite you:</p><p class="ar">يكفي <b>فرقان</b>، والأفضل كتابة الأول والثاني. مثال على خطورة الاستبدال النصي:</p>
-   <div class="code" data-src="#define SUM 2+3
-cout << SUM * 2;   // becomes 2+3 * 2 = 8, not 10!
-const int SUM2 = 2 + 3;
-cout << SUM2 * 2;  // 10, as expected"></div>
-   <div class="hw-say"><b>✍️ Write this on the paper:</b> <span class="be">(1) const is handled by the compiler, while #define is handled by the preprocessor, which only replaces text before compiling. (2) const has a data type and is type-checked; #define has no type. (Also: const follows scope and ends with a semicolon; #define has no = or ;.)</span><span class="bs"> · </span><span class="ba">(1) const يعالجه المترجم، أما #define فيعالجه المعالج المسبق باستبدال النص قبل الترجمة. (2) const له نوع بيانات ويتم التحقق منه، و#define بلا نوع.</span></div>
-  </div></details></div>
-
- <!-- Q4 -->
+  <div class="hw-ans"><p class="en">1) <code>const</code> is handled by the compiler; <code>#define</code> is handled by the preprocessor, which just replaces text before compiling.<br>2) <code>const</code> has a data type and is type-checked; <code>#define</code> has no type.</p><p class="ar">1) <code>const</code> يعالجه المترجم، أما <code>#define</code> فيعالجه المعالج المسبق باستبدال النص قبل الترجمة.<br>2) <code>const</code> له نوع بيانات ويتم التحقق منه، و<code>#define</code> بلا نوع.</p></div></div>
  <div class="hwq"><div class="qh"><span class="qn">4</span><p>Why is <code>int 2ndValue;</code> invalid?<br><span class="ar" style="font-weight:500">لماذا التعريف int 2ndValue; غير صحيح؟</span></p></div>
-  <details><summary>Show answer · أظهر الحل</summary><div class="hw-ans">
-   <p class="short">A variable name can't <b>start with a digit</b>.</p>
-   <p class="en">Identifier rules in C++:</p><p class="ar">قواعد تسمية المعرّفات:</p>
-   <ul class="en"><li>Only letters, digits and underscore <code>_</code>.</li><li><b>First character must be a letter or <code>_</code></b>, never a digit.</li><li>No spaces or symbols (<code>-</code> <code>$</code> <code>#</code> …).</li><li>Can't be a keyword like <code>int</code> or <code>return</code>.</li><li>Case-sensitive: <code>value</code> and <code>Value</code> are different.</li></ul>
-   <ul class="ar"><li>حروف وأرقام وشرطة سفلية _ فقط.</li><li><b>الحرف الأول يجب أن يكون حرفاً أو _</b> وليس رقماً.</li><li>بدون مسافات أو رموز.</li><li>لا يكون كلمة محجوزة مثل int.</li><li>حساس لحالة الأحرف.</li></ul>
-   <div class="code" data-src="int 2ndValue;     // ✗ error: starts with a digit
-int secondValue;  // ✓
-int value2;       // ✓ digits are fine after the first letter
-int _2ndValue;    // ✓ (allowed, but not a nice name)"></div>
-   <div class="hw-say"><b>✍️ Write this on the paper:</b> <span class="be">Because an identifier must begin with a letter or an underscore, not a digit. A valid name would be secondValue or value2.</span><span class="bs"> · </span><span class="ba">لأن اسم المتغير يجب أن يبدأ بحرف أو شرطة سفلية وليس برقم. الاسم الصحيح مثلاً secondValue أو value2.</span></div>
-   <h4 style="margin:14px 0 6px">🔍 Name checker · فاحص الأسماء</h4>
-   <div class="stage"><div class="hw-try"><span class="mono" style="color:#ff7b72">int</span><input id="hwNm" value="2ndValue" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:190px"><span class="mono">;</span></div><div class="hw-out" id="hwNmO"></div></div>
-  </div></details></div>
-
- <!-- Q5 -->
- <div class="hwq"><div class="qh"><span class="qn">5</span><p>Why does <code>0.1 + 0.2 == 0.3</code> evaluate to false?<br><span class="ar" style="font-weight:500">لماذا تكون نتيجة 0.1 + 0.2 == 0.3 خطأ (false)؟</span></p></div>
-  <details><summary>Show answer · أظهر الحل</summary><div class="hw-ans">
-   <p class="short">Because 0.1, 0.2 and 0.3 can't be stored <b>exactly</b> in binary.</p>
-   <p class="en">Computers store decimals in <b>binary</b> (base 2). Just like 1/3 = 0.3333… never ends in decimal, 0.1 never ends in binary. So the computer keeps a <b>very close approximation</b>. The tiny errors add up, and the sum lands on a slightly different number than the stored 0.3, so <code>==</code> says <b>false</b> (it prints <code>0</code>).</p>
-   <p class="ar">يخزن الحاسوب الأعداد العشرية بالنظام <b>الثنائي</b>. وكما أن 1/3 = 0.3333… لا تنتهي بالعشري، فإن 0.1 لا تنتهي بالثنائي، لذلك يخزن <b>قيمة تقريبية جداً</b>. تتجمع الأخطاء الصغيرة فيصبح الناتج مختلفاً قليلاً عن 0.3 المخزنة، فتعطي <code>==</code> النتيجة <b>false</b>.</p>
-   <div class="code" data-src="cout << setprecision(17);   // show 17 digits
-cout << 0.1 + 0.2;   // 0.30000000000000004
-cout << 0.3;         // 0.29999999999999999
-cout << (0.1 + 0.2 == 0.3);   // 0 (false)"></div>
-   <p class="en"><b>The fix:</b> never use <code>==</code> on decimals. Check if they are <b>close enough</b>:</p><p class="ar"><b>الحل:</b> لا تستخدم == مع الكسور، بل تحقق أن الفرق صغير جداً:</p>
-   <div class="code" data-src="#include <cmath>
-double a = 0.1 + 0.2;
-if (fabs(a - 0.3) < 1e-9)   // difference is tiny
-    cout << &quot;Equal enough&quot;;"></div>
-   <div class="hw-say"><b>✍️ Write this on the paper:</b> <span class="be">Floating-point numbers are stored in binary, and 0.1, 0.2 and 0.3 have no exact binary representation, so they are stored as approximations. The rounding errors make 0.1 + 0.2 equal 0.30000000000000004, which is not exactly the stored 0.3, so == returns false. Compare with a tolerance instead: fabs(a - b) &lt; 1e-9.</span><span class="bs"> · </span><span class="ba">الأعداد العشرية تُخزن بالنظام الثنائي، و0.1 و0.2 و0.3 ليس لها تمثيل ثنائي دقيق فتُخزن تقريبياً. أخطاء التقريب تجعل الناتج 0.30000000000000004 وهو لا يساوي 0.3 المخزنة تماماً، لذلك تعطي == قيمة false. والحل المقارنة بفرق صغير.</span></div>
-   <h4 style="margin:14px 0 6px">🧪 Floating-point lab · مختبر الكسور</h4>
-   <div class="stage"><div class="hw-try"><input id="hwFa" value="0.1" inputmode="decimal" style="width:90px"><span class="mono">+</span><input id="hwFb" value="0.2" inputmode="decimal" style="width:90px"><span class="mono">==</span><input id="hwFc" value="0.3" inputmode="decimal" style="width:90px"><span class="mono">?</span></div><div class="hw-out" id="hwFO"></div>
-    <p class="tr-note">Try 0.5 + 0.25 == 0.75: that one is <b>true</b>, because halves and quarters are exact in binary. · جرّب 0.5 + 0.25: النتيجة صحيحة لأن الأنصاف والأرباع دقيقة بالثنائي.</p></div>
-  </div></details></div>
-
- <h3 id="hw-lab">🧪 Lab 4 · المختبر 4</h3>
- <p class="en">Three topics: the cast operator, the conditional operator <code>?:</code>, and operator precedence &amp; associativity. Each has an explanation, a try-it box and a lab exercise with the full solution.</p>
- <p class="ar">ثلاثة مواضيع: عامل التحويل، العامل الشرطي ?: ، وأولوية العوامل واتجاه تنفيذها. لكل منها شرح وتجربة وتمرين مع الحل الكامل.</p>
-
- <div class="hw-lab"><h4>1 · The cast operator · عامل التحويل</h4>
-  <p class="en">A <b>cast</b> tells C++ to <b>convert a value to another type on purpose</b> (an explicit conversion). The modern way is <code>static_cast&lt;type&gt;(value)</code>; the old C style <code>(type)value</code> does the same.</p>
-  <p class="ar"><b>التحويل (cast)</b> يطلب من C++ تحويل القيمة إلى نوع آخر <b>عن قصد</b> (تحويل صريح). الطريقة الحديثة <code>static_cast&lt;type&gt;(value)</code> والطريقة القديمة <code>(type)value</code>.</p>
-  <div class="code" data-src="int a = 7, b = 2;
-cout << a / b;                        // 3   (int ÷ int)
-cout << static_cast<double>(a) / b;   // 3.5 (a becomes 7.0 first)
-cout << (double)a / b;                // 3.5 (old C-style cast)
-cout << static_cast<double>(a / b);   // 3   ✗ too late: 7/2 is already 3
-cout << static_cast<int>(3.99);       // 3   (truncates)
-cout << static_cast<int>('A');        // 65  (ASCII code)
-cout << static_cast<char>(66);        // B"></div>
-  <div class="hw-tip">⚠️ <span class="be">Cast <b>before</b> dividing, not the result. <code>static_cast&lt;double&gt;(a / b)</code> is still 3, because the int division already happened.</span><span class="bs"> · </span><span class="ba">حوّل <b>قبل</b> القسمة وليس الناتج.</span></div>
-  <div class="stage"><div class="hw-try"><span class="mono">int a =</span><input id="hwCa" value="7" inputmode="numeric" style="width:80px"><span class="mono">, b =</span><input id="hwCb" value="2" inputmode="numeric" style="width:80px"></div><div class="hw-out" id="hwCO"></div></div>
-  <details class="hwq" style="padding:12px;margin:0"><summary>📝 Exercise: average of 3 grades · تمرين: معدل 3 درجات</summary><div class="hw-ans">
-   <p class="en">Read three <code>int</code> grades and print their exact average.</p><p class="ar">اقرأ ثلاث درجات من نوع int واطبع معدلها الدقيق.</p>
-   <div class="code" data-src="#include <iostream>
-using namespace std;
-int main() {
-    int g1, g2, g3;
-    cout << &quot;Enter three grades: &quot;;
-    cin >> g1 >> g2 >> g3;
-    double avg = static_cast<double>(g1 + g2 + g3) / 3;
-    cout << &quot;Average = &quot; << avg << endl;
-    return 0;
-}"></div>
-   <p class="en">Input <code>85 90 78</code> → <b>Average = 84.3333</b>. Without the cast you'd get <b>84</b>.</p><p class="ar">الإدخال 85 90 78 ← الناتج 84.3333. وبدون التحويل يكون 84.</p>
-  </div></details>
- </div>
-
- <div class="hw-lab"><h4>2 · The conditional operator ?: · العامل الشرطي</h4>
-  <p class="en">A one-line if/else that <b>gives back a value</b>. It's the only C++ operator with <b>three</b> operands (ternary).</p>
-  <p class="ar">جملة if/else في سطر واحد <b>تُرجع قيمة</b>. وهو العامل الوحيد في C++ الذي يأخذ <b>ثلاثة</b> أطراف.</p>
-  <div class="code" data-src="// condition ? valueIfTrue : valueIfFalse
-int big = (a > b) ? a : b;               // the larger number
-cout << (n % 2 == 0 ? &quot;Even&quot; : &quot;Odd&quot;);
-string r = (mark >= 50) ? &quot;Pass&quot; : &quot;Fail&quot;;"></div>
-  <p class="en">The same as:</p><p class="ar">وهو يكافئ:</p>
-  <div class="code" data-src="if (a > b) big = a;
-else       big = b;"></div>
-  <div class="stage"><div class="hw-try"><span class="mono">int n =</span><input id="hwTn" value="17" inputmode="numeric" style="width:90px"><span class="mono">, mark =</span><input id="hwTm" value="64" inputmode="numeric" style="width:90px"></div><div class="hw-out" id="hwTO"></div></div>
-  <details class="hwq" style="padding:12px;margin:0"><summary>📝 Exercise: the larger of two numbers · تمرين: العدد الأكبر</summary><div class="hw-ans">
-   <div class="code" data-src="#include <iostream>
-using namespace std;
-int main() {
-    int a, b;
-    cout << &quot;Enter two numbers: &quot;;
-    cin >> a >> b;
-    int big = (a > b) ? a : b;
-    cout << &quot;Larger = &quot; << big << endl;
-    cout << a << (a % 2 == 0 ? &quot; is even&quot; : &quot; is odd&quot;) << endl;
-    return 0;
-}"></div>
-   <p class="en">Input <code>3 4</code> → <b>Larger = 4</b>, then <b>3 is odd</b>.</p><p class="ar">الإدخال 3 4 ← الأكبر 4 ثم 3 فردي.</p>
-   <div class="hw-tip">💡 <span class="be">Put the whole <code>?:</code> in brackets inside <code>cout</code>. Without them, <code>&lt;&lt;</code> runs first and you get an error.</span><span class="bs"> · </span><span class="ba">ضع ?: داخل أقواس عند استخدامها مع cout.</span></div>
-  </div></details>
- </div>
-
- <div class="hw-lab"><h4>3 · Precedence &amp; associativity · الأولوية والاتجاه</h4>
-  <p class="en"><b>Precedence</b> decides <b>which operator goes first</b> (like × before + in maths). <b>Associativity</b> decides the direction when two operators have the <b>same</b> precedence: left→right or right→left.</p>
-  <p class="ar"><b>الأولوية</b> تحدد <b>أي عامل يُنفذ أولاً</b> (مثل الضرب قبل الجمع). <b>الاتجاه (Associativity)</b> يحدد الترتيب عند تساوي الأولوية: من اليسار لليمين أو العكس.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Operators · العوامل</th><th>Direction · الاتجاه</th></tr></thead><tbody>
-   <tr><td>1</td><td><code>()</code> brackets, <code>x++</code> <code>x--</code></td><td>→ left to right</td></tr>
-   <tr><td>2</td><td><code>++x</code> <code>--x</code> <code>!</code> <code>-x</code> <code>~</code> <code>(type)</code> cast</td><td>← right to left</td></tr>
-   <tr><td>3</td><td><code>*</code> <code>/</code> <code>%</code></td><td>→</td></tr>
-   <tr><td>4</td><td><code>+</code> <code>-</code></td><td>→</td></tr>
-   <tr><td>5</td><td><code>&lt;&lt;</code> <code>&gt;&gt;</code></td><td>→</td></tr>
-   <tr><td>6</td><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td>→</td></tr>
-   <tr><td>7</td><td><code>==</code> <code>!=</code></td><td>→</td></tr>
-   <tr><td>8</td><td><code>&amp;</code> then <code>^</code> then <code>|</code></td><td>→</td></tr>
-   <tr><td>9</td><td><code>&amp;&amp;</code> then <code>||</code></td><td>→</td></tr>
-   <tr><td>10</td><td><code>?:</code></td><td>← right to left</td></tr>
-   <tr><td>11</td><td><code>=</code> <code>+=</code> <code>-=</code> <code>*=</code> …</td><td>← right to left</td></tr></tbody></table></div>
-  <p class="en">Easy rule: brackets first, then unary, then <b>× ÷ %</b>, then <b>+ −</b>, then comparisons, then logic, and assignment last. Almost everything goes left→right; only <b>unary, ?: and assignment</b> go right→left.</p>
-  <p class="ar">تقريباً كل العوامل من اليسار لليمين، إلا <b>الأحادية و ?: والإسناد</b> فمن اليمين لليسار.</p>
-  <h4 style="margin:14px 0 6px">▶ Watch it evaluate · شاهد خطوات الحل</h4>
-  <div class="stage"><div class="chips" id="hwEx" style="justify-content:center"></div><div class="hw-step" id="hwExS"></div><p class="tr-note" id="hwExN" style="text-align:center"></p><div class="tr-ctl" style="justify-content:center"><button data-a="r">⏮</button><button data-a="b">◀</button><button class="btn" data-a="s">Next ▶</button></div></div>
-  <details class="hwq" style="padding:12px;margin:0"><summary>📝 Exercise: predict the outputs · تمرين: توقع النواتج</summary><div class="hw-ans">
-   <div class="code" data-src="cout << 2 + 3 * 4 - 6 / 2;    // ?
-cout << 10 - 4 - 3;           // ?
-cout << 20 / 3 * 3;           // ?
-cout << 2 + 3 * 4 % 5;        // ?
-int x, y, z;  x = y = z = 5;  // x, y, z = ?"></div>
-   <table class="stack"><thead><tr><th>Expression</th><th>Steps · الخطوات</th><th>Output</th></tr></thead><tbody>
-    <tr><td><code>2 + 3 * 4 - 6 / 2</code></td><td>* and / first: 2 + 12 − 3</td><td><b>11</b></td></tr>
-    <tr><td><code>10 - 4 - 3</code></td><td>left→right: (10 − 4) − 3</td><td><b>3</b></td></tr>
-    <tr><td><code>20 / 3 * 3</code></td><td>left→right: (20 / 3) * 3 = 6 * 3</td><td><b>18</b></td></tr>
-    <tr><td><code>2 + 3 * 4 % 5</code></td><td>* and % left→right: 12 % 5 = 2, then 2 + 2</td><td><b>4</b></td></tr>
-    <tr><td><code>x = y = z = 5</code></td><td>right→left: z = 5, y = z, x = y</td><td><b>5 5 5</b></td></tr></tbody></table>
-  </div></details>
- </div>
-
- <h3 id="hw-quiz">🎯 Practice quiz · اختبار تدريبي</h3>
- <p class="en">10 questions like the ones your teacher can ask, on Lecture 4 and Lab 4. Your best score is saved.</p>
- <p class="ar">10 أسئلة مشابهة لأسئلة الأستاذ عن المحاضرة 4 والمختبر 4. يتم حفظ أفضل نتيجة.</p>
- <div class="card" id="hwq"></div>
+  <div class="hw-ans"><p class="en">A variable name must start with a letter or an underscore, not a digit. A valid name would be <code>secondValue</code> or <code>value2</code>.</p><p class="ar">لأن اسم المتغير يجب أن يبدأ بحرف أو شرطة سفلية وليس برقم. الاسم الصحيح مثلاً <code>secondValue</code> أو <code>value2</code>.</p></div></div>
+ <div class="hwq"><div class="qh"><span class="qn">5</span><p>Why does <code>0.1 + 0.2 == 0.3</code> evaluate to false?<br><span class="ar" style="font-weight:500">لماذا تكون نتيجة 0.1 + 0.2 == 0.3 خطأ؟</span></p></div>
+  <div class="hw-ans"><p class="en">Decimals are stored in binary, and 0.1, 0.2 and 0.3 can't be stored exactly, only as close approximations. So 0.1 + 0.2 gives 0.30000000000000004, which isn't exactly the stored 0.3, and <code>==</code> returns false.</p><p class="ar">تُخزن الأعداد العشرية بالنظام الثنائي، و0.1 و0.2 و0.3 لا يمكن تخزينها بدقة بل تقريبياً فقط. لذلك يكون الناتج 0.30000000000000004 وهو لا يساوي 0.3 المخزنة تماماً، فتعطي <code>==</code> النتيجة false.</p></div></div>
 </section>
 
 
@@ -2357,7 +2148,7 @@ const MTOP=['plane','slope','lineq','perp','dist','circle','func','graphs','piec
 const DTOP=['edintro','tools','sheet','title','lines','drawlines','materials','dims','shapes2d','shapes3d'],DPRA=['eflash','earc','eexam'],DSEQ=[...DTOP];
 const HTOP=['hrmean','hrgen','hrhist','hrislam','dmean','dforms','dmerits','hrdem','govsys','liberty','freedoms'],HPRA=['hflash','harc','hexam'],HSEQ=[...HTOP];
 const ITOP=['iscomp','ishw','ismobo','ismem','iscards','isstore','isports','isio','issw','iswin'],IPRA=['isflash','isrush','isexam'],ISEQ=[...ITOP];
-const PRD={prep:'Problems solved step by step + sample exam PDF · مسائل محلولة ونموذج امتحان',cheat:'Flip cards to memorise every formula · بطاقات لحفظ كل القوانين',quiz:'12 questions across all topics · 12 سؤالاً من كل المواضيع',exam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',daily:'One new problem every day · مسألة جديدة كل يوم',sandbox:'Build circuits and complete missions · ابنِ دوائر وأنجز المهام',mistakes:'Retry questions you got wrong · أعد الأسئلة التي أخطأت فيها',chw:'Lecture 4 review questions + Lab 4, solved and explained · أسئلة المحاضرة 4 والمختبر 4 محلولة',cflash:'Flip cards for every key term and operator · بطاقات لكل مصطلح ومعامل',cpredict:'Read code, predict the output, beat the clock · اقرأ الشيفرة وتوقع الناتج قبل انتهاء الوقت',cexam:'12 random C++ questions in 15 minutes · 12 سؤال C++ عشوائياً خلال 15 دقيقة',mflash:'Flip cards for every formula and rule · بطاقات لكل قانون وقاعدة',marc:'Match equations to graphs against the clock · طابق المعادلات مع الرسوم بسرعة',mexam:'12 random math questions in 15 minutes · 12 سؤال رياضيات عشوائياً خلال 15 دقيقة',eflash:'Flip cards for sizes, lines and rules · بطاقات للمقاسات والخطوط والقواعد',earc:'Identify lines and hatchings against the clock · تعرّف على الخطوط والتهشير بسرعة',eexam:'12 random drawing questions in 15 minutes · 12 سؤال رسم عشوائياً خلال 15 دقيقة',hflash:'Flip cards for every date, number and list · بطاقات لكل تاريخ ورقم وقائمة',harc:'Sort rights, laws and systems against the clock · صنّف الحقوق والقوانين والأنظمة بسرعة',hexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',isflash:'Flip cards for every part, port and acronym · بطاقات لكل قطعة ومنفذ واختصار',isrush:'Sort parts, ports and software against the clock · صنّف القطع والمنافذ والبرمجيات بسرعة',isexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة'};
+const PRD={prep:'Problems solved step by step + sample exam PDF · مسائل محلولة ونموذج امتحان',cheat:'Flip cards to memorise every formula · بطاقات لحفظ كل القوانين',quiz:'12 questions across all topics · 12 سؤالاً من كل المواضيع',exam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',daily:'One new problem every day · مسألة جديدة كل يوم',sandbox:'Build circuits and complete missions · ابنِ دوائر وأنجز المهام',mistakes:'Retry questions you got wrong · أعد الأسئلة التي أخطأت فيها',chw:'Lecture 4 review questions, answered · أجوبة أسئلة المحاضرة 4',cflash:'Flip cards for every key term and operator · بطاقات لكل مصطلح ومعامل',cpredict:'Read code, predict the output, beat the clock · اقرأ الشيفرة وتوقع الناتج قبل انتهاء الوقت',cexam:'12 random C++ questions in 15 minutes · 12 سؤال C++ عشوائياً خلال 15 دقيقة',mflash:'Flip cards for every formula and rule · بطاقات لكل قانون وقاعدة',marc:'Match equations to graphs against the clock · طابق المعادلات مع الرسوم بسرعة',mexam:'12 random math questions in 15 minutes · 12 سؤال رياضيات عشوائياً خلال 15 دقيقة',eflash:'Flip cards for sizes, lines and rules · بطاقات للمقاسات والخطوط والقواعد',earc:'Identify lines and hatchings against the clock · تعرّف على الخطوط والتهشير بسرعة',eexam:'12 random drawing questions in 15 minutes · 12 سؤال رسم عشوائياً خلال 15 دقيقة',hflash:'Flip cards for every date, number and list · بطاقات لكل تاريخ ورقم وقائمة',harc:'Sort rights, laws and systems against the clock · صنّف الحقوق والقوانين والأنظمة بسرعة',hexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',isflash:'Flip cards for every part, port and acronym · بطاقات لكل قطعة ومنفذ واختصار',isrush:'Sort parts, ports and software against the clock · صنّف القطع والمنافذ والبرمجيات بسرعة',isexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة'};
 const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'},math:{n:'Math 1',a:'الرياضيات 1',s:'Math 1',sa:'الرياضيات',top:MTOP,pr:[...MPRA,...GL],seq:MSEQ,px:'mt'},draw:{n:'Engineering Drawing',a:'الرسم الهندسي',s:'Eng. Drawing',sa:'الرسم الهندسي',top:DTOP,pr:[...DPRA,...GL],seq:DSEQ,px:'eg'},hr:{n:'Democracy & Human Rights',a:'الديمقراطية وحقوق الإنسان',s:'Democracy & HR',sa:'الديمقراطية',top:HTOP,pr:[...HPRA,...GL],seq:HSEQ,px:'hr'},is:{n:'Information Systems',a:'نظم المعلومات',s:'Info Systems',sa:'نظم المعلومات',top:ITOP,pr:[...IPRA,...GL],seq:ISEQ,px:'is'}};
 const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['math','Math 1','الرياضيات 1',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['is','Information Systems','نظم المعلومات',1],['draw','Engineering Drawing','الرسم الهندسي',1],['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان',1]];
 const bi=(en,ar)=>`<span class="be">${en}</span><span class="bs"> · </span><span class="ba">${ar}</span>`;
@@ -4411,82 +4202,7 @@ let spT=0;new MutationObserver(ms=>{if(spT)return;spT=requestAnimationFrame(()=>
 splitBi(document.body);document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>splitBi(document.body)));
 hooks._any=()=>window.__lsVis&&__lsVis();
 window.EEB={S:()=>S,saveLocal:save,lvl,LV,LIDS,ELIDS,LN,streakNow,toast,copy,push:null,onPage:null,setUser:u=>{USER=u;homeStats()},signOut:null,refresh:()=>{xpUI();boxes.forEach(b=>b.checked=!!S.done[b.dataset.s]);prog();homeStats();qDraw();if(cur==='mistakes')misDraw();if(cur==='daily')dlyDraw();if(cur==='sandbox')sbDraw()}};
-/* ===== C++ homework & quizzes ===== */
-{const pg=$('p-chw'),E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
- pg.querySelectorAll('.code[data-src]').forEach(c=>c.innerHTML=codeHTML(c.dataset.src));
- pg.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})});
- /* Q1 type sorter */
- const TP=[['A GPA like 3.75 · معدل مثل 3.75','double'],['Number of students · عدد الطلاب','int'],["A Y/N answer like 'Y' · إجابة 'Y'",'char'],['Is the door locked? true/false · هل الباب مقفل؟','bool'],['Your age in years · عمرك بالسنوات','int'],['Body temperature 36.6 · درجة الحرارة 36.6','double'],["A grade letter like 'B' · حرف التقدير 'B'",'char'],['Price of a coffee 2.50 · سعر القهوة 2.50','double'],['Lectures this week · عدد المحاضرات هذا الأسبوع','int'],['Did you pass? true/false · هل نجحت؟','bool'],['First letter of your name · أول حرف من اسمك','char'],['Pi 3.14159 · باي','double'],['Is the user logged in? · هل المستخدم مسجل الدخول؟','bool'],['Rooms in a building · عدد الغرف','int']];
- const sNew=()=>{const it=shuf(TP).slice(0,5);$('hwSort').innerHTML=it.map(x=>`<div class="it" data-a="${x[1]}"><span>${x[0]}</span>${['int','double','char','bool'].map(t=>`<button data-t="${t}">${t}</button>`).join('')}</div>`).join('');$('hwSortM').textContent=''};
- $('hwSort').onclick=e=>{const b=e.target.closest('button');if(!b)return;const row=b.closest('.it');if(row.dataset.d)return;row.dataset.d=1;const ok=b.dataset.t===row.dataset.a;b.classList.add(ok?'ok':'no');if(!ok)row.querySelector(`[data-t="${row.dataset.a}"]`).classList.add('ok');score('hwSort',ok);
-  const left=[...$('hwSort').children].filter(r=>!r.dataset.d).length;if(!left)msg('hwSortM',true,'Set done! Tap “New set” for more. · انتهت المجموعة')};
- $('hwSortR').onclick=sNew;sNew();showSc('hwSort');
- /* Q2 truncation */
- inp(['hwTr'],()=>{const v=parseFloat($('hwTr').value);if(!isFinite(v)){$('hwTrO').innerHTML='<span class="dim">Type a number · اكتب رقماً</span>';return}
-  if(Math.abs(v)>2147483647){$('hwTrO').innerHTML='<span class="no">Too big for an int (max 2,147,483,647) · أكبر من سعة int</span>';return}
-  const t=Math.trunc(v)||0,r=Math.round(v);$('hwTrO').innerHTML=`cout &lt;&lt; f; → <b class="ok">${t}</b>`+(t!==v?`<br><span class="dim">${v} → decimal part ${E(+(v-t).toFixed(6))} dropped${r!==t?` (rounding would give ${r}, but C++ doesn't round)`:''}</span>`:'<br><span class="dim">Already a whole number, nothing lost · لا يوجد كسر</span>')});
- /* Q4 identifier checker */
- const KW=['int','double','float','char','bool','long','short','unsigned','signed','return','using','namespace','if','else','while','for','do','true','false','const','void','break','continue','switch','case','default','class','struct','new','delete','public','private','protected','static','auto','sizeof','this','try','catch','throw','enum','union','goto','typedef','virtual','template','friend','operator','register','volatile','inline','extern','string'];
- inp(['hwNm'],()=>{const n=$('hwNm').value,bad=v=>$('hwNmO').innerHTML=`<span class="no">✗ ${v}</span>`;
-  if(!n)return bad('Empty name · الاسم فارغ');
-  if(/\s/.test(n))return bad('No spaces allowed · لا مسافات');
-  if(/^[0-9]/.test(n))return bad(`Starts with the digit “${E(n[0])}” · يبدأ برقم`);
-  const sy=[...new Set(n.replace(/[A-Za-z0-9_]/g,''))];if(sy.length)return bad(`Symbol ${sy.map(c=>'“'+E(c)+'”').join(' ')} not allowed · رمز غير مسموح`);
-  if(KW.includes(n))return bad(n==='string'?'“string” is a type name, avoid it · اسم نوع':`“${n}” is a C++ keyword · كلمة محجوزة`);
-  $('hwNmO').innerHTML=`<span class="ok">✓ Valid name · اسم صحيح</span>`+(/^_[A-Z_]/.test(n)?'<br><span class="dim">Works, but names starting with _ + capital are reserved for the compiler. Avoid. · يُفضل تجنبه</span>':'')});
- /* Q5 float lab */
- inp(['hwFa','hwFb','hwFc'],()=>{const a=parseFloat($('hwFa').value),b=parseFloat($('hwFb').value),c=parseFloat($('hwFc').value);if(![a,b,c].every(isFinite)){$('hwFO').innerHTML='<span class="dim">Type three numbers · اكتب ثلاثة أرقام</span>';return}
-  const s=a+b,p=x=>x.toPrecision(17).replace(/(\.\d*?[1-9])0+$|\.0+$/,'$1'),eq=s===c,cl=Math.abs(s-c)<1e-9;
-  $('hwFO').innerHTML=`<span class="dim">stored a + b =</span> ${p(s)}<br><span class="dim">stored c &nbsp;&nbsp;&nbsp;&nbsp;=</span> ${p(c)}<br>a + b == c → <b class="${eq?'ok':'no'}">${eq?'1 (true)':'0 (false)'}</b><br>fabs(a + b − c) &lt; 1e-9 → <b class="${cl?'ok':'no'}">${cl?'1 (true)':'0 (false)'}</b>`});
- /* Lab: cast */
- inp(['hwCa','hwCb'],()=>{const a=parseInt($('hwCa').value,10),b=parseInt($('hwCb').value,10);if(!isFinite(a)||!isFinite(b)){$('hwCO').innerHTML='<span class="dim">Type two whole numbers · اكتب عددين صحيحين</span>';return}
-  if(b===0){$('hwCO').innerHTML='<span class="no">b = 0: dividing an int by zero crashes · القسمة على صفر</span>';return}
-  const d=x=>+x.toFixed(6);$('hwCO').innerHTML=`a / b <span class="dim">→</span> <b>${Math.trunc(a/b)}</b> <span class="dim">(int ÷ int)</span><br>static_cast&lt;double&gt;(a) / b <span class="dim">→</span> <b class="ok">${d(a/b)}</b><br>static_cast&lt;double&gt;(a / b) <span class="dim">→</span> <b class="no">${Math.trunc(a/b)}</b> <span class="dim">(cast too late)</span>`});
- /* Lab: ternary */
- inp(['hwTn','hwTm'],()=>{const n=parseInt($('hwTn').value,10),m=parseInt($('hwTm').value,10);if(!isFinite(n)||!isFinite(m)){$('hwTO').innerHTML='<span class="dim">Type two whole numbers · اكتب عددين صحيحين</span>';return}
-  $('hwTO').innerHTML=`(n % 2 == 0) ? "Even" : "Odd" <span class="dim">→</span> <b class="ok">${n%2===0?'Even':'Odd'}</b><br>(mark >= 50) ? "Pass" : "Fail" <span class="dim">→</span> <b class="${m>=50?'ok':'no'}">${m>=50?'Pass':'Fail'}</b><br>(n > mark) ? n : mark <span class="dim">→</span> <b>${n>m?n:m}</b>`});
- /* Lab: precedence stepper; ⟦ ⟧ marks the part done next */
- const EX=[['2 + 3 * 4 - 6 / 2',['2 + ⟦3 * 4⟧ - 6 / 2','2 + 12 - ⟦6 / 2⟧','⟦2 + 12⟧ - 3','⟦14 - 3⟧','11'],['* and / come before + and −. Start with 3 * 4. · الضرب قبل الجمع','Same level as *, so 6 / 2 next. · ثم القسمة','Now + and − from left to right. · الآن الجمع والطرح من اليسار','Left to right: 14 − 3. · من اليسار لليمين','Answer: 11 ✓']],
-  ['10 - 4 - 3',['⟦10 - 4⟧ - 3','⟦6 - 3⟧','3'],['Both are −, same precedence, so go left → right. · نفس الأولوية: من اليسار','6 − 3. · ثم 6 − 3','Answer: 3 (not 9!) ✓ · الناتج 3 وليس 9']],
-  ['x = y = 5',['x = ⟦y = 5⟧','⟦x = 5⟧','x is 5, y is 5'],['= goes right → left, so y = 5 happens first. · الإسناد من اليمين لليسار','y = 5 gives back 5, so x = 5. · ثم x = 5','Both are 5 ✓']],
-  ['5 > 3 ? 10 : 20',['⟦5 > 3⟧ ? 10 : 20','⟦true ? 10 : 20⟧','10'],['> has higher precedence than ?:, compare first. · المقارنة أولاً','Condition is true, so take the first value. · الشرط صحيح فنأخذ القيمة الأولى','Answer: 10 ✓']],
-  ['(double)7 / 2',['⟦(double)7⟧ / 2','⟦7.0 / 2⟧','3.5'],['A cast is unary, higher than /, so 7 becomes 7.0 first. · التحويل قبل القسمة','double ÷ int gives a double. · قسمة عشرية','Answer: 3.5 ✓']],
-  ['!0 && 1 || 0',['⟦!0⟧ && 1 || 0','⟦1 && 1⟧ || 0','⟦1 || 0⟧','1'],['! is unary, it goes first: !0 is 1 (true). · النفي أولاً','&& comes before ||. · AND قبل OR','Then ||. · ثم OR','Answer: 1 (true) ✓']]];
- let ex=0,st=0;const exD=()=>{const e=EX[ex];$('hwEx').innerHTML=EX.map((x,k)=>`<button data-k="${k}" class="mono" aria-pressed="${k===ex}">${E(x[0])}</button>`).join('');
-  $('hwExS').innerHTML=st<0?E(e[0]):E(e[1][st]).replace('⟦','<mark>').replace('⟧','</mark>');$('hwExN').innerHTML=st<0?'Press Next ▶ · اضغط التالي':E(e[2][st])};
- $('hwEx').onclick=e=>{const b=e.target.closest('button');if(!b)return;ex=+b.dataset.k;st=-1;exD()};
- pg.querySelector('.hw-lab .tr-ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,n=EX[ex][1].length;st=a==='r'?-1:a==='b'?Math.max(-1,st-1):Math.min(n-1,st+1);exD()};
- st=-1;exD();
- /* practice quiz */
- const QB=[{q:'<code>int x = 9.99; cout &lt;&lt; x;</code> prints?',o:['9','10','9.99','error'],why:'int keeps only the whole part (truncation), no rounding. · البتر وليس التقريب'},
-  {q:'Which is a valid variable name? · أي اسم صحيح؟',o:['_total','2total','total-sum','int'],why:'Must start with a letter or _, no symbols, not a keyword. · يبدأ بحرف أو _'},
-  {q:'Best type for a GPA like 3.67? · أفضل نوع للمعدل؟',o:['double','int','char','bool'],why:'It has decimals, so double. · فيه كسور'},
-  {q:"Best type to store the answer 'Y' or 'N'? · أفضل نوع لتخزين 'Y'؟",o:['char','int','double','string only'],why:'One character in single quotes is a char. · حرف واحد'},
-  {q:'<code>#define MAX 100;</code> What is wrong? · ما الخطأ؟',o:['The ; becomes part of MAX','#define needs a type','Nothing, it is correct','MAX must be lowercase'],why:'#define copies text exactly, so every MAX becomes “100;”. No = and no ; with #define. · لا يوضع ; مع #define'},
-  {q:'Which one does the compiler type-check? · أيهما يتحقق المترجم من نوعه؟',o:['const','#define','both','neither'],why:'const has a real type. #define is just text replaced by the preprocessor. · const له نوع'},
-  {q:'<code>const int N = 5; N = 6;</code> What happens? · ماذا يحدث؟',o:['Compile error','N becomes 6','N stays 5, no error','Runtime crash'],why:'A const can never be changed after it is set. · لا يمكن تغيير الثابت'},
-  {q:'<code>cout &lt;&lt; 7 / 2;</code> prints?',o:['3','3.5','4','3.0'],why:'int ÷ int drops the decimals. · قسمة صحيحة'},
-  {q:'<code>cout &lt;&lt; static_cast&lt;double&gt;(7) / 2;</code> prints?',o:['3.5','3','4','7'],why:'7 becomes 7.0 before dividing, so the result is a double. · التحويل قبل القسمة'},
-  {q:'<code>int a = 4, b = 9; cout &lt;&lt; (a &gt; b ? a : b);</code> prints?',o:['9','4','1','0'],why:'4 > 9 is false, so ?: gives the second value, b. · الشرط خاطئ فنأخذ القيمة الثانية'},
-  {q:'<code>cout &lt;&lt; 10 - 4 - 3;</code> prints?',o:['3','9','-3','1'],why:'Same precedence, left → right: (10 − 4) − 3. · من اليسار لليمين'},
-  {q:'<code>cout &lt;&lt; 2 + 3 * 4;</code> prints?',o:['14','20','24','9'],why:'* before +: 2 + 12. · الضرب قبل الجمع'},
-  {q:'Which operator groups right → left? · أي عامل اتجاهه من اليمين لليسار؟',o:['=','-','*','&lt;'],why:'Assignment (and ?: and unary operators) go right → left, so a = b = 5 works. · الإسناد'},
-  {q:'Safest way to check if two doubles a and b are equal? · أفضل طريقة لمقارنة عددين عشريين؟',o:['fabs(a - b) &lt; 1e-9','a == b','a = b','(int)a == (int)b'],why:'Decimals are stored approximately, so check that the difference is tiny. · تحقق أن الفرق صغير'},
-  {q:'<code>cout &lt;&lt; (0.1 + 0.2 == 0.3);</code> prints?',o:['0','1','0.3','error'],why:'0.1 and 0.2 are not exact in binary, so the sum is 0.30000000000000004. · ليست دقيقة بالثنائي'},
-  {q:'<code>cout &lt;&lt; 2 + 3 * 4 % 5;</code> prints?',o:['4','0','14','5'],why:'* and % are left → right: 12 % 5 = 2, then 2 + 2 = 4. · الضرب ثم باقي القسمة ثم الجمع'}];
- let HQ=null;const box=$('hwq');
- const hqNew=()=>{HQ={qs:shuf(QB).slice(0,10).map(q=>{const o=shuf(q.o);return{...q,o,a:o.indexOf(q.o[0])}}),i:0,res:[],pick:[]};hqD()};
- const hqD=()=>{if(!HQ){box.innerHTML=`<div style="text-align:center"><p style="font-size:18px;font-weight:700;margin:0 0 6px">10 questions · 10 أسئلة</p><p style="color:var(--mute);margin:0 0 12px">${S.hwBest!=null?bi('Best: '+S.hwBest+'/10','أفضل نتيجة: '+S.hwBest+'/10'):bi('No attempts yet','لا توجد محاولات بعد')}</p><button class="btn" data-go>Start quiz · ابدأ</button></div>`;return}
-  if(HQ.done){const c=HQ.res.filter(x=>x).length;box.innerHTML=`<div style="text-align:center"><div class="big" style="font-size:60px">${c}/10</div><p style="font-size:18px;font-weight:800;margin:0">${c>=9?'Excellent! · ممتاز':c>=7?'Very good · جيد جداً':c>=5?'Good, review the red ones · جيد':'Read the answers above again · راجع الحلول'}</p><p style="color:var(--mute)">+${c*5} XP${HQ.nb?' · New best! · رقم قياسي':''}</p><button class="btn" data-go>Try again · أعد المحاولة</button></div>`;return}
-  const q=HQ.qs[HQ.i],ans=HQ.res[HQ.i]!==undefined;box.innerHTML=`<div style="display:flex;justify-content:space-between"><b>Q ${HQ.i+1}/10</b><b style="color:var(--e)">${HQ.res.filter(x=>x).length} ✓</b></div><div class="q" style="margin-top:10px"><p>${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" class="mono" ${ans?'disabled':''}>${o}</button>`).join('')}</div>${ans?`<div class="why">${HQ.res[HQ.i]?'✓':'✗'} ${q.why}</div><button class="btn" style="margin-top:10px" data-next>${HQ.i<9?'Next · التالي →':'Finish · إنهاء'}</button>`:''}</div>`;
-  if(ans)box.querySelectorAll('[data-o]').forEach(b=>{const j=+b.dataset.o;if(j===q.a)b.classList.add('ok');else if(j===HQ.pick[HQ.i])b.classList.add('no')})};
- box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-go'))return hqNew();
-  if(b.hasAttribute('data-next')){if(HQ.i<9){HQ.i++;hqD()}else{HQ.done=true;const c=HQ.res.filter(x=>x).length;HQ.nb=S.hwBest==null||c>S.hwBest;if(HQ.nb)S.hwBest=c;save();if(typeof addXP==='function')addXP(c*5,'homework quiz');hqD()}return}
-  if(b.dataset.o!=null&&HQ.res[HQ.i]===undefined){const j=+b.dataset.o;HQ.pick[HQ.i]=j;HQ.res[HQ.i]=j===HQ.qs[HQ.i].a;hqD()}};
- hooks.chw=()=>{if(HQ&&HQ.done)return;if(!HQ)hqD()};hqD();
- const lab=pg.querySelector('.ph .n');if(lab)lab.textContent='homework';
-}
+{const n=document.querySelector('#p-chw .ph .n');if(n)n.textContent='homework'}
 
 go();
 }
