@@ -5935,94 +5935,189 @@ body.dark .ins button{color:#1d1d1f;--mute:#6e6e73;--ink:#1d1d1f}
  .glgrab{display:none}}
 @media(prefers-reduced-motion:reduce){.glcard,.glbd{transition:none}}
 
-/* ===== glossy layer ======================================================
-   Depth and sheen on top of the flat themes. Gradients and shadows only on
-   cards (cheap to paint); real blur kept for the header and the word card. */
+/* ===== liquid glass layer ================================================
+   Real gloss needs translucency: the surfaces are tinted glass sitting over
+   a slow-moving coloured background, with a bright rim along the top edge,
+   an inner shade along the bottom, and a coloured ambient shadow beneath. */
 body{background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+body:not(.dark){background-color:color-mix(in srgb,var(--e) 9%,var(--bg))!important}
+body.dark{background-color:color-mix(in srgb,var(--e) 7%,var(--bg))!important}
+body::before,body::after{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none}
+body::before{
  background:
-  radial-gradient(1000px 560px at 10% -10%,color-mix(in srgb,var(--e) 22%,transparent),transparent 62%),
-  radial-gradient(820px 520px at 95% 2%,color-mix(in srgb,var(--spark) 18%,transparent),transparent 60%),
-  radial-gradient(1000px 760px at 50% 110%,color-mix(in srgb,var(--e) 12%,transparent),transparent 62%)}
-body.dark::before{opacity:.6}
+  radial-gradient(42% 38% at 18% 14%,color-mix(in srgb,var(--e) 68%,transparent),transparent 70%),
+  radial-gradient(38% 34% at 86% 10%,color-mix(in srgb,var(--spark) 62%,transparent),transparent 70%),
+  radial-gradient(46% 40% at 72% 88%,color-mix(in srgb,var(--e) 52%,transparent),transparent 72%);
+ filter:blur(40px);animation:glDrift 34s ease-in-out infinite alternate}
+body::after{
+ background:
+  radial-gradient(34% 30% at 8% 70%,color-mix(in srgb,var(--spark) 52%,transparent),transparent 72%),
+  radial-gradient(30% 28% at 50% 36%,color-mix(in srgb,var(--e) 38%,transparent),transparent 74%);
+ filter:blur(52px);animation:glDrift2 46s ease-in-out infinite alternate;opacity:.9}
+@keyframes glDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(3%,-2.5%,0) scale(1.12)}}
+@keyframes glDrift2{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-3.5%,3%,0) scale(1)}}
+body.dark::before{opacity:.5}body.dark::after{opacity:.4}
 
-/* --- surfaces --- */
-body :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.wp){
- position:relative;
- background-image:linear-gradient(165deg,#fff 0%,color-mix(in srgb,var(--e) 4%,#fff) 55%,color-mix(in srgb,var(--e) 8%,#fff) 100%)!important;
- border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)!important;
+/* --- glass surfaces --- */
+body[class][class] :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.wp,.trybox,.calc,.vid,.ex,.q){
+ position:relative;isolation:isolate;
+ background-color:color-mix(in srgb,var(--card) 60%,transparent)!important;
+ background-image:linear-gradient(158deg,color-mix(in srgb,#fff 60%,transparent) 0%,color-mix(in srgb,#fff 10%,transparent) 34%,transparent 62%,color-mix(in srgb,var(--e) 9%,transparent) 100%)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(185%)!important;backdrop-filter:blur(16px) saturate(185%)!important;
+ border:1px solid color-mix(in srgb,#fff 70%,transparent)!important;
  box-shadow:
-  inset 0 1px 0 #fff,
-  inset 0 -1px 0 color-mix(in srgb,var(--ink) 4%,transparent),
-  0 1px 1.5px rgba(16,12,30,.05),
-  0 10px 20px -14px rgba(16,12,30,.26),
-  0 30px 52px -30px color-mix(in srgb,var(--e) 55%,transparent)!important}
-body.dark :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.wp){
- background-image:linear-gradient(165deg,color-mix(in srgb,#fff 13%,transparent) 0%,color-mix(in srgb,#fff 4%,transparent) 46%,color-mix(in srgb,var(--e) 7%,transparent) 100%)!important;
- border-color:color-mix(in srgb,#fff 12%,transparent)!important;
+  inset 0 1.5px 0 color-mix(in srgb,#fff 95%,transparent),
+  inset 0 -2px 6px color-mix(in srgb,var(--ink) 7%,transparent),
+  inset 1px 0 0 color-mix(in srgb,#fff 45%,transparent),
+  0 2px 4px -2px rgba(18,14,32,.14),
+  0 14px 28px -16px rgba(18,14,32,.3),
+  0 34px 60px -32px color-mix(in srgb,var(--e) 72%,transparent)!important}
+body.dark[class][class] :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.wp,.trybox,.calc,.vid,.ex,.q){
+ background-color:color-mix(in srgb,var(--card) 52%,transparent)!important;
+ background-image:linear-gradient(158deg,color-mix(in srgb,#fff 17%,transparent) 0%,color-mix(in srgb,#fff 5%,transparent) 36%,transparent 64%,color-mix(in srgb,var(--e) 13%,transparent) 100%)!important;
+ border-color:color-mix(in srgb,#fff 17%,transparent)!important;
  box-shadow:
-  inset 0 1px 0 color-mix(in srgb,#fff 20%,transparent),
-  0 18px 40px -22px rgba(0,0,0,.85),
-  0 30px 60px -34px color-mix(in srgb,var(--e) 50%,transparent)!important}
-/* specular sweep across the top of the big surfaces */
-body :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub)::after{
- content:"";position:absolute;left:0;right:0;top:0;height:52%;border-radius:inherit;pointer-events:none;
- background:linear-gradient(103deg,color-mix(in srgb,#fff 90%,transparent) 0%,color-mix(in srgb,#fff 30%,transparent) 32%,transparent 60%);
- mix-blend-mode:soft-light;opacity:.9}
-body.dark :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub)::after{
- background:linear-gradient(103deg,color-mix(in srgb,#fff 26%,transparent) 0%,color-mix(in srgb,#fff 8%,transparent) 34%,transparent 62%);opacity:.7}
-body :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub)>*{position:relative;z-index:1}
-body :is(.hm-quick a,.pf-go,.cont,.hm-s,.sc-sub){transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s}
-body :is(.hm-quick a,.pf-go,.cont,.hm-s):hover{transform:translateY(-2px);
- box-shadow:inset 0 1px 0 #fff,0 14px 26px -14px rgba(16,12,30,.3),0 36px 60px -30px color-mix(in srgb,var(--e) 65%,transparent)!important}
+  inset 0 1.5px 0 color-mix(in srgb,#fff 28%,transparent),
+  inset 0 -2px 8px rgba(0,0,0,.4),
+  0 16px 34px -18px rgba(0,0,0,.85),
+  0 40px 70px -36px color-mix(in srgb,var(--e) 58%,transparent)!important}
 
-/* --- header glass --- */
-body .top{background:color-mix(in srgb,var(--bg) 60%,transparent)!important;
- -webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);
- border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)!important;
- box-shadow:inset 0 -1px 0 color-mix(in srgb,#fff 60%,transparent),0 12px 30px -24px rgba(16,12,30,.65)}
-body.dark .top{box-shadow:inset 0 -1px 0 color-mix(in srgb,#fff 10%,transparent),0 12px 30px -22px rgba(0,0,0,.9)}
+/* specular sweep across the top-left */
+body[class][class] :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub,.trybox,.calc,.vid,.ex,.q)::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:linear-gradient(118deg,color-mix(in srgb,#fff 85%,transparent) 0%,color-mix(in srgb,#fff 28%,transparent) 22%,transparent 46%)}
+body.dark[class][class] :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub,.trybox,.calc,.vid,.ex,.q)::after{
+ background:linear-gradient(118deg,color-mix(in srgb,#fff 24%,transparent) 0%,color-mix(in srgb,#fff 8%,transparent) 24%,transparent 48%)}
 
-/* --- buttons --- */
-body .btn:not(.g),body .cont .go{
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 42%,transparent) 0%,color-mix(in srgb,#fff 12%,transparent) 46%,color-mix(in srgb,#000 4%,transparent) 52%,color-mix(in srgb,#000 12%,transparent) 100%)!important;
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),inset 0 -2px 6px color-mix(in srgb,#000 10%,transparent),
-  0 2px 4px -2px rgba(16,12,30,.3),0 10px 22px -10px color-mix(in srgb,var(--e) 85%,transparent)!important;
- transition:transform .14s,filter .14s,box-shadow .14s}
-body .btn:not(.g):hover{filter:saturate(1.1) brightness(1.05)}
-body .btn:active{transform:translateY(1px) scale(.994)}
-body .btn.g{background-image:linear-gradient(180deg,#fff,color-mix(in srgb,var(--e) 5%,#fff) 100%)!important;
- box-shadow:inset 0 1px 0 #fff,0 2px 4px -2px rgba(16,12,30,.18),0 12px 24px -14px color-mix(in srgb,var(--e) 50%,transparent)!important}
-body.dark .btn.g{background-image:linear-gradient(180deg,color-mix(in srgb,#fff 12%,transparent),transparent 60%)!important;
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 16%,transparent),0 10px 24px -14px rgba(0,0,0,.8)!important}
+/* lift on touch/hover */
+body[class][class] :is(.hm-quick a,.pf-go,.cont,.hm-s,.pf-sj a){transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s}
+body[class][class] :is(.hm-quick a,.pf-go,.cont,.hm-s):hover{transform:translateY(-3px);
+ box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 6px color-mix(in srgb,var(--ink) 7%,transparent),
+  0 18px 32px -16px rgba(18,14,32,.34),0 48px 80px -36px color-mix(in srgb,var(--e) 85%,transparent)!important}
+body[class][class] :is(.hm-quick a,.pf-go,.cont,.hm-s):active{transform:translateY(-1px) scale(.995)}
 
-/* --- pills, chips, options --- */
-body :is(.opts button,.chips button,.fcs button,.dhg button,.isg button,.seg button,.dkb){
- background-image:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--e) 5%,#fff) 100%)!important;
- box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(16,12,30,.04),0 8px 16px -12px rgba(16,12,30,.4)!important;
- transition:transform .14s,box-shadow .14s,background-color .14s,filter .14s}
-body.dark :is(.opts button,.chips button,.fcs button,.dhg button,.isg button,.seg button,.dkb){
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 12%,transparent),transparent 58%)!important;
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 15%,transparent),0 6px 16px -9px rgba(0,0,0,.75)!important}
-body .opts button:active{transform:scale(.985)}
-body .opts button:hover{filter:brightness(1.02)}
+/* --- header --- */
+body[class][class] .top{background:color-mix(in srgb,var(--bg) 46%,transparent)!important;
+ -webkit-backdrop-filter:saturate(200%) blur(26px)!important;backdrop-filter:saturate(200%) blur(26px)!important;
+ border-bottom:1px solid color-mix(in srgb,#fff 40%,transparent)!important;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 85%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--ink) 7%,transparent),0 14px 34px -26px rgba(18,14,32,.7)}
+body.dark[class][class] .top{border-bottom-color:color-mix(in srgb,#fff 12%,transparent)!important;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 14%,transparent),0 14px 34px -24px rgba(0,0,0,.95)}
 
-/* --- progress, badges, tiles --- */
-body :is(.pbar i,.hm-course .pb i,.pb i){
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 65%,transparent),color-mix(in srgb,#fff 0%,transparent) 58%,color-mix(in srgb,#000 10%,transparent))!important;
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 70%,transparent),0 2px 10px -3px color-mix(in srgb,var(--e) 85%,transparent)}
-body :is(.hm-ic,.hm-course .ics span,.ph .n){
- background-image:linear-gradient(170deg,#fff,color-mix(in srgb,var(--e) 14%,#fff))!important;
- box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(16,12,30,.05),0 8px 16px -9px color-mix(in srgb,var(--e) 70%,transparent)}
-body.dark :is(.hm-ic,.hm-course .ics span,.ph .n){
- background-image:linear-gradient(170deg,color-mix(in srgb,#fff 16%,transparent),color-mix(in srgb,var(--e) 12%,transparent))!important;
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 18%,transparent),0 8px 18px -10px rgba(0,0,0,.7)}
+/* --- buttons: domed glass --- */
+body[class][class] .btn:not(.g),body[class][class] .cont .go{position:relative;overflow:hidden;
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 55%,transparent) 0%,color-mix(in srgb,#fff 16%,transparent) 44%,color-mix(in srgb,#000 3%,transparent) 52%,color-mix(in srgb,#000 16%,transparent) 100%)!important;
+ box-shadow:
+  inset 0 1.5px 0 color-mix(in srgb,#fff 80%,transparent),
+  inset 0 -3px 8px color-mix(in srgb,#000 18%,transparent),
+  inset 0 0 0 1px color-mix(in srgb,#fff 22%,transparent),
+  0 2px 4px -2px rgba(18,14,32,.35),
+  0 12px 26px -10px color-mix(in srgb,var(--e) 92%,transparent)!important;
+ transition:transform .16s,filter .16s,box-shadow .16s}
+body[class][class] .btn:not(.g)::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-45%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,color-mix(in srgb,#fff 60%,transparent),transparent);transform:skewX(-18deg)}
+body[class][class] .btn:not(.g):hover::after{animation:glShine .75s ease-out}
+@keyframes glShine{to{left:120%}}
+body[class][class] .btn:not(.g):hover{filter:saturate(1.14) brightness(1.06)}
+body[class][class] .btn:active{transform:translateY(1.5px) scale(.99)}
+body[class][class] .btn.g{background-color:color-mix(in srgb,var(--card) 72%,transparent)!important;
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 72%,transparent),color-mix(in srgb,var(--e) 7%,transparent))!important;
+ -webkit-backdrop-filter:blur(10px) saturate(180%)!important;backdrop-filter:blur(10px) saturate(180%)!important;
+ border:1px solid color-mix(in srgb,#fff 75%,transparent)!important;
+ box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 5px color-mix(in srgb,var(--ink) 8%,transparent),0 10px 22px -12px color-mix(in srgb,var(--e) 60%,transparent)!important}
+body.dark[class][class] .btn.g{background-color:color-mix(in srgb,var(--card) 60%,transparent)!important;
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 16%,transparent),transparent 62%)!important;
+ border-color:color-mix(in srgb,#fff 18%,transparent)!important;
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 24%,transparent),0 12px 26px -14px rgba(0,0,0,.85)!important}
 
-/* --- lesson stage --- */
-body .stage{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 30%,transparent),0 20px 46px -24px rgba(16,12,30,.65),0 40px 70px -40px color-mix(in srgb,var(--e) 55%,transparent)!important}
-body h1,body .hm-course h2{letter-spacing:-.022em}
+/* --- glass pills --- */
+body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button,.seg button,.dkb,.tgl){
+ background-color:color-mix(in srgb,var(--card) 88%,transparent)!important;
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 82%,transparent) 0%,color-mix(in srgb,#fff 16%,transparent) 52%,color-mix(in srgb,var(--e) 10%,transparent) 100%)!important;
+ border:1px solid color-mix(in srgb,#fff 72%,transparent)!important;
+ box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 5px color-mix(in srgb,var(--ink) 8%,transparent),0 6px 14px -8px rgba(18,14,32,.4)!important;
+ transition:transform .16s,box-shadow .16s,filter .16s}
+body.dark[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button,.seg button,.dkb,.tgl){
+ background-color:color-mix(in srgb,var(--card) 82%,transparent)!important;
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 20%,transparent),transparent 58%)!important;
+ border-color:color-mix(in srgb,#fff 16%,transparent)!important;
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 22%,transparent),0 8px 18px -10px rgba(0,0,0,.8)!important}
+body[class][class] .opts button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+body[class][class] .opts button:active{transform:scale(.98)}
 
-@media(prefers-reduced-motion:reduce){body *{transition:none!important}}
+/* --- progress: glass capsule --- */
+body[class][class] :is(.pbar,.hm-course .pb,.pb){box-shadow:inset 0 1px 3px color-mix(in srgb,var(--ink) 20%,transparent),inset 0 -1px 0 color-mix(in srgb,#fff 60%,transparent)}
+body[class][class] :is(.pbar i,.hm-course .pb i,.pb i){position:relative;overflow:hidden;
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 78%,transparent) 0%,color-mix(in srgb,#fff 10%,transparent) 48%,color-mix(in srgb,#000 14%,transparent) 100%)!important;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 85%,transparent),0 0 14px -2px color-mix(in srgb,var(--e) 90%,transparent)}
+
+/* --- domed icon tiles --- */
+body[class][class] :is(.hm-ic,.hm-course .ics span,.ph .n,.em){
+ background-image:radial-gradient(120% 100% at 30% 8%,color-mix(in srgb,#fff 95%,transparent),color-mix(in srgb,#fff 25%,transparent) 48%,color-mix(in srgb,var(--e) 20%,transparent) 100%)!important;
+ box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 5px color-mix(in srgb,var(--ink) 12%,transparent),0 7px 16px -7px color-mix(in srgb,var(--e) 80%,transparent)}
+body.dark[class][class] :is(.hm-ic,.hm-course .ics span,.ph .n,.em){
+ background-image:radial-gradient(120% 100% at 30% 8%,color-mix(in srgb,#fff 30%,transparent),color-mix(in srgb,#fff 8%,transparent) 50%,color-mix(in srgb,var(--e) 18%,transparent) 100%)!important;
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 26%,transparent),0 8px 18px -8px rgba(0,0,0,.7)}
+
+/* --- code + stage keep their own dark look, just add the glass edge --- */
+body[class][class] .code{border:1px solid color-mix(in srgb,#fff 16%,transparent);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 22%,transparent),0 16px 34px -20px rgba(18,14,32,.6)}
+body[class][class] .stage{border:1px solid color-mix(in srgb,#fff 14%,transparent);
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 20%,transparent),0 20px 44px -22px rgba(18,14,32,.68),0 44px 76px -42px color-mix(in srgb,var(--e) 62%,transparent)!important}
+
+/* --- the word card gets the same glass --- */
+body[class][class] .glcard{background-color:color-mix(in srgb,var(--card) 76%,transparent);
+ -webkit-backdrop-filter:blur(26px) saturate(190%)!important;backdrop-filter:blur(26px) saturate(190%)!important;
+ border-color:color-mix(in srgb,#fff 70%,transparent);
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 95%,transparent),0 -26px 64px -22px rgba(18,14,32,.6)}
+body.dark[class][class] .glcard{border-color:color-mix(in srgb,#fff 16%,transparent);
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 22%,transparent),0 -26px 64px -20px rgba(0,0,0,.9)}
+
+body[class][class] h1,body[class][class] .hm-course h2{letter-spacing:-.024em;text-shadow:0 1px 0 color-mix(in srgb,#fff 55%,transparent)}
+body.dark[class][class] h1,body.dark[class][class] .hm-course h2{text-shadow:0 1px 0 rgba(0,0,0,.4)}
+
+/* selected pills keep their accent, with gloss on top */
+body[class][class] :is(.chips button,.tr-ctl button,.fcs button,.dhg button,.isg button,.opts button)[aria-pressed=true],
+body[class][class] :is(.chips button,.fcs button,.dhg button,.opts button).on{
+ background-color:var(--e)!important;
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 44%,transparent) 0%,color-mix(in srgb,#fff 8%,transparent) 48%,color-mix(in srgb,#000 6%,transparent) 54%,color-mix(in srgb,#000 16%,transparent) 100%)!important;
+ border-color:color-mix(in srgb,var(--e) 55%,#fff)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 70%,transparent),inset 0 -2px 6px color-mix(in srgb,#000 18%,transparent),0 8px 18px -8px color-mix(in srgb,var(--e) 92%,transparent)!important}
+/* right / wrong answers keep their own colour */
+body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).ok,
+body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).no{
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 55%,transparent),transparent 62%)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).ok{
+ background-color:color-mix(in srgb,var(--ok) 26%,var(--card))!important;
+ border-color:var(--ok)!important;
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 70%,transparent),0 8px 18px -10px color-mix(in srgb,var(--ok) 85%,transparent)!important}
+body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).no{
+ background-color:color-mix(in srgb,var(--bad) 24%,var(--card))!important;
+ border-color:var(--bad)!important;
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 70%,transparent),0 8px 18px -10px color-mix(in srgb,var(--bad) 85%,transparent)!important}
+body.dark[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).ok{
+ background-color:color-mix(in srgb,var(--ok) 30%,var(--card))!important;
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 20%,transparent),0 8px 18px -10px rgba(0,0,0,.6)!important}
+body.dark[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).no{
+ background-color:color-mix(in srgb,var(--bad) 28%,var(--card))!important;
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 20%,transparent),0 8px 18px -10px rgba(0,0,0,.6)!important}
+/* the language switch stays a plain solid pill */
+body[class][class] .seg button[aria-pressed=true]{
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 70%,transparent),transparent 70%)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* respect the reader's settings */
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none}
+ body[class][class] *{transition:none!important}
+ body[class][class] .btn:not(.g):hover::after{animation:none}}
+@media(prefers-reduced-transparency:reduce){
+ body[class][class] :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,table.stack,.hm-hw,.wp,.trybox,.calc,.vid,.ex,.q,.top,.glcard,.opts button,.chips button,.btn.g){
+  background-color:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ body::before,body::after{opacity:.25}}
+
 
 </style>
 <script>
