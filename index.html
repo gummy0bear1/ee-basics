@@ -708,7 +708,7 @@ body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("dat
  <h1 class="en">Programming (C++)</h1><h1 class="ar">أساسيات البرمجة (C++)</h1>
  <div class="pbar" style="margin-top:14px"><i id="cpBar" style="width:0"></i></div>
  <p class="muted" id="cpProg" style="font-size:14px;margin:6px 0 0"></p>
- <div class="code" style="margin-top:18px"><div class="ln"><span class="no">1</span><span><i class="hc">// Lectures 1–3 and Labs 1–3. Step through code, flip bits,</i></span></div><div class="ln"><span class="no">2</span><span><i class="hc">// run flowcharts and predict outputs.</i></span></div><div class="ln"><span class="no">3</span><span><i class="hf">cout</i> &lt;&lt; <i class="hs">"Let's learn C++!"</i> &lt;&lt; <i class="hf">endl</i>;</span></div></div>
+ <div class="code" style="margin-top:18px"><div class="ln"><span class="no">1</span><span><i class="hc">// Lectures 1–4 and Labs 1–4. Step through code, flip bits,</i></span></div><div class="ln"><span class="no">2</span><span><i class="hc">// cast, compare and predict every output.</i></span></div><div class="ln"><span class="no">3</span><span><i class="hf">cout</i> &lt;&lt; <i class="hs">"Let's learn C++!"</i> &lt;&lt; <i class="hf">endl</i>;</span></div></div>
  <a class="li" href="#chw" style="margin-top:16px;border:1px dashed var(--e);border-radius:14px;text-decoration:none;display:flex;gap:10px;align-items:center;padding:12px 14px"><span style="font-size:22px">📌</span><span class="tt"><span class="be">Homework &amp; quizzes</span><span class="bs"> · </span><span class="ba">الواجبات والاختبارات</span><small>Lecture 4 review answers · أجوبة مراجعة المحاضرة 4</small></span><span class="rt">→</span></a>
  <h3>Topics · المواضيع</h3><div class="list" id="cpTop"></div>
  <h3>Practice · التدريب</h3><div class="list" id="cpTools"></div>
@@ -1053,6 +1053,209 @@ int main() {
 </section>
 
 <!-- C PRACTICE: flashcards -->
+<!-- C9 DATA TYPES (Lecture 4) -->
+<section class="page" id="p-types">
+ <div class="ph"><div class="n"></div><div><h2>Data types, size &amp; range</h2><p class="ar"><b>أنواع البيانات وحجمها ومداها</b></p></div></div>
+ <p class="en">Every variable has a <b>type</b>. The type decides three things: how many <b>bytes</b> it takes in memory, the <b>range</b> of values it can hold, and which operations are allowed on it.</p>
+ <p class="ar">لكل متغير <b>نوع</b>، والنوع يحدد ثلاثة أشياء: عدد <b>البايتات</b> التي يشغلها في الذاكرة، و<b>مدى</b> القيم التي يستطيع حملها، والعمليات المسموح بها عليه.</p>
+ <h3>Pick a type · اختر نوعاً</h3>
+ <div class="game"><div class="chips" id="tyB"></div><div class="stage" id="tyS" style="margin-top:12px"></div></div>
+ <p class="en">Sizes can change from one compiler to another. <code>sizeof</code> tells you the real size on <i>your</i> machine, in bytes. It works on a type or on a variable.</p>
+ <p class="ar">قد تختلف الأحجام من مترجم إلى آخر. الأمر <code>sizeof</code> يخبرك بالحجم الحقيقي على <i>جهازك</i> بالبايت، ويعمل مع النوع ومع المتغير.</p>
+ <div class="code" id="tyCode"></div>
+ <h3>Which type would you use? · أي نوع تستخدم؟</h3>
+ <div class="game"><div class="code" id="tyqC"></div><div class="opts" id="tyqO"></div><div class="msg" id="tyqM"></div></div>
+ <table class="stack"><thead><tr><th>You are storing · ما تخزنه</th><th>Use · استخدم</th><th>Why · لماذا</th></tr></thead><tbody>
+  <tr><td>Counts, indexes · العدّ والفهارس</td><td><code>int</code></td><td>whole numbers · أعداد صحيحة</td></tr>
+  <tr><td>Prices, averages, marks · الأسعار والمعدلات</td><td><code>double</code></td><td>needs decimals · تحتاج كسوراً</td></tr>
+  <tr><td>A grade, Y/N · درجة أو جواب بحرف</td><td><code>char</code></td><td>one character · حرف واحد</td></tr>
+  <tr><td>passed, found, isValid · صح أم خطأ</td><td><code>bool</code></td><td>only two states · حالتان فقط</td></tr>
+  <tr><td>Populations, file sizes · أعداد ضخمة</td><td><code>long long</code></td><td>int is too small · int أصغر من اللازم</td></tr>
+  <tr><td>Names, addresses · الأسماء والعناوين</td><td><code>string</code></td><td>text · نص</td></tr></tbody></table>
+ <div class="ex"><p class="en"><b>float or double?</b> <code>float</code> keeps about 7 digits, <code>double</code> about 15. Decimal literals like <code>3.14</code> are <code>double</code> already, so prefer <code>double</code> unless memory is tight.</p><p class="ar"><b>float أم double؟</b> يحفظ <code>float</code> نحو 7 أرقام و<code>double</code> نحو 15 رقماً. والأعداد العشرية مثل <code>3.14</code> تُعد <code>double</code> أصلاً، لذا فضّل <code>double</code> إلا إذا كانت الذاكرة ضيقة.</p></div>
+ <h3>Two traps · فخّان</h3>
+ <div class="game"><h3 style="margin-top:0">Overflow · تجاوز المدى</h3>
+  <p class="en" style="margin:0 0 8px">Each type has a ceiling. Push past it and the value wraps around to the other end.</p>
+  <p class="ar" style="margin:0 0 8px">لكل نوع سقف، وإذا تجاوزته تلتف القيمة إلى الطرف الآخر.</p>
+  <div class="stage" id="ovS"></div><div class="chips" style="margin-top:10px"><button id="ovAdd">+ 1</button><button id="ovR" class="g">Reset · إعادة</button></div></div>
+ <div class="game"><h3 style="margin-top:0">0.1 + 0.2 is not 0.3 · ليست 0.3</h3>
+  <p class="en" style="margin:0 0 8px">Decimals are stored as binary approximations, so tiny errors appear. <b>Never compare doubles with <code>==</code></b> — check that the difference is tiny instead.</p>
+  <p class="ar" style="margin:0 0 8px">تُخزن الأعداد العشرية كتقريب ثنائي فتظهر أخطاء دقيقة جداً. <b>لا تقارن أبداً بين عددين عشريين بـ <code>==</code></b>، بل تحقق أن الفرق بينهما صغير جداً.</p>
+  <div class="code" id="epC"></div></div>
+<div class="trybox"><h3>Try it yourself · جرّبها بنفسك</h3><p class="en">Print <code>sizeof</code> for <code>bool</code>, <code>char</code>, <code>int</code>, <code>double</code>. Then run <code>cout &lt;&lt; (0.1 + 0.2 == 0.3);</code> and see the 0.</p><p class="ar">اطبع <code>sizeof</code> لكل من <code>bool</code> و<code>char</code> و<code>int</code> و<code>double</code>. ثم نفّذ <code>cout &lt;&lt; (0.1 + 0.2 == 0.3);</code> وانظر كيف تطبع 0.</p></div>
+</section>
+
+<!-- C10 LITERALS & CONSTANTS (Lecture 4) -->
+<section class="page" id="p-consts">
+ <div class="ph"><div class="n"></div><div><h2>Literals &amp; constants</h2><p class="ar"><b>القيم الصريحة والثوابت</b></p></div></div>
+ <p class="en">A <b>literal</b> is a value written straight into the code, like <code>42</code> or <code>'A'</code>. A <b>constant</b> is a named value that is not allowed to change after it is set.</p>
+ <p class="ar"><b>القيمة الصريحة</b> قيمة تُكتب مباشرة في الشيفرة مثل <code>42</code> أو <code>'A'</code>. أما <b>الثابت</b> فهو قيمة لها اسم ولا يُسمح بتغييرها بعد تحديدها.</p>
+ <h3>Sort the literals · صنّف القيم</h3>
+ <p class="en" style="margin:0 0 8px">Tap a value, then tap the kind it belongs to.</p>
+ <p class="ar" style="margin:0 0 8px">اضغط قيمة ثم اضغط النوع الذي تنتمي إليه.</p>
+ <div class="game"><div class="stage" id="liS"></div><div class="msg" id="liM"></div><div class="chips" style="margin-top:10px"><button id="liR" class="g">New round · جولة جديدة</button></div></div>
+ <table class="stack"><thead><tr><th>Kind · النوع</th><th>Examples · أمثلة</th><th>Type · نوعها</th><th>Note · ملاحظة</th></tr></thead><tbody>
+  <tr><td>Integer · صحيح</td><td><code>42</code> <code>-7</code> <code>0</code></td><td><code>int</code></td><td>no decimal point · بلا فاصلة عشرية</td></tr>
+  <tr><td>Floating-point · عشري</td><td><code>3.14</code> <code>2.5e3</code> <code>0.5f</code></td><td><code>double</code> / <code>float</code></td><td><code>2.5e3</code> = 2500 · اللاحقة <code>f</code> تعني float</td></tr>
+  <tr><td>Character · محرف</td><td><code>'A'</code> <code>'7'</code> <code>'\n'</code></td><td><code>char</code></td><td>single quotes, one character · علامة مفردة ومحرف واحد</td></tr>
+  <tr><td>String · نص</td><td><code>"Hello"</code> <code>"C++"</code></td><td>text · نص</td><td>double quotes · علامتان مزدوجتان</td></tr>
+  <tr><td>Boolean · منطقي</td><td><code>true</code> <code>false</code></td><td><code>bool</code></td><td>printed as 1 and 0 · تُطبع 1 و0</td></tr></tbody></table>
+ <div class="ex"><p class="en"><code>'7'</code> is the <b>character</b> seven, whose ASCII code is 55. It is not the number 7.</p><p class="ar"><code>'7'</code> هو <b>المحرف</b> سبعة ورمزه في ASCII هو 55، وليس العدد 7.</p></div>
+ <h3>const vs #define · الفرق بينهما</h3>
+ <div class="code" id="cdC"></div>
+ <table class="stack"><thead><tr><th></th><th><code>const</code></th><th><code>#define</code></th></tr></thead><tbody>
+  <tr><td>Handled by · يعالجه</td><td>the compiler · المترجم</td><td>the preprocessor · المعالج الأولي</td></tr>
+  <tr><td>Has a type · له نوع</td><td>yes, and it is checked · نعم ويُفحص</td><td>no — plain text replacement · لا، استبدال نصي</td></tr>
+  <tr><td>Obeys scope · يحترم النطاق</td><td>yes · نعم</td><td>no · لا</td></tr>
+  <tr><td>Semicolon · فاصلة منقوطة</td><td>yes · نعم</td><td>no · لا</td></tr>
+  <tr><td>Recommended · المفضل</td><td><b>yes</b> · <b>نعم</b></td><td>old style · أسلوب قديم</td></tr></tbody></table>
+ <p class="en">A <code>const</code> <b>must</b> be given its value on the same line. <code>const int n; n = 60;</code> is an error, because after that first line <code>n</code> can never be assigned again.</p>
+ <p class="ar">يجب إعطاء <code>const</code> قيمته في السطر نفسه. فكتابة <code>const int n; n = 60;</code> خطأ، لأن <code>n</code> لا يمكن إسناد قيمة له بعد سطر التعريف.</p>
+ <div class="ex"><p class="en">Naming habit: constants in <code>UPPER_CASE</code>, variables in <code>camelCase</code>. Names may use letters, digits and <code>_</code>, must not start with a digit, and must not be a keyword. <code>int 2ndValue;</code> is invalid for exactly that reason.</p><p class="ar">العُرف في التسمية: الثوابت بأحرف كبيرة <code>UPPER_CASE</code> والمتغيرات بصيغة <code>camelCase</code>. ويُسمح بالأحرف والأرقام و<code>_</code>، ولا يجوز أن يبدأ الاسم برقم ولا أن يكون كلمة محجوزة. ولهذا السبب بالذات فإن <code>int 2ndValue;</code> غير صحيح.</p></div>
+<div class="trybox"><h3>Try it yourself · جرّبها بنفسك</h3><p class="en">Declare <code>const double PI = 3.14159;</code> and print the area of a circle with r = 2. Then add the line <code>PI = 3.14;</code> and read the error the compiler gives you.</p><p class="ar">عرّف <code>const double PI = 3.14159;</code> واطبع مساحة دائرة نصف قطرها 2. ثم أضف السطر <code>PI = 3.14;</code> واقرأ رسالة الخطأ التي يعطيك إياها المترجم.</p></div>
+</section>
+
+<!-- C14 CASTING (Lab 4) -->
+<section class="page" id="p-cast">
+ <div class="ph"><div class="n"></div><div><h2>Type conversion &amp; casting</h2><p class="ar"><b>تحويل الأنواع والتحويل الصريح</b></p></div></div>
+ <p class="en">When values of different types meet, C++ converts one of them. Sometimes it does this quietly on its own (<b>implicit</b>), and sometimes you order it yourself (<b>explicit</b>, a <b>cast</b>).</p>
+ <p class="ar">عندما تلتقي قيم من أنواع مختلفة يحوّل C++ إحداها. أحياناً يفعل ذلك تلقائياً وبصمت (<b>تحويل ضمني</b>)، وأحياناً تأمره أنت بذلك (<b>تحويل صريح</b> ويسمى <b>Cast</b>).</p>
+ <div class="ex"><p class="en">Promotion always goes towards the <b>wider</b> type: <code>char → int → long long → float → double</code>.</p><p class="ar">يتجه الترقية دائماً نحو النوع <b>الأوسع</b>: <code>char → int → long long → float → double</code>.</p></div>
+ <table class="stack"><thead><tr><th>Situation · الحالة</th><th>Example · مثال</th><th>What happens · ماذا يحدث</th><th>Result · الناتج</th></tr></thead><tbody>
+  <tr><td>Mixed arithmetic · عملية مختلطة</td><td><code>5 + 2.5</code></td><td>int promoted to double · يُرقّى int إلى double</td><td><code>7.5</code></td></tr>
+  <tr><td>int / int</td><td><code>7 / 2</code></td><td>no conversion, integer division · لا تحويل، قسمة صحيحة</td><td><code>3</code></td></tr>
+  <tr><td>double into int · إسناد عشري لصحيح</td><td><code>int n = 9.8;</code></td><td>fraction cut off, not rounded · يُبتر الكسر ولا يُقرَّب</td><td><code>9</code></td></tr>
+  <tr><td>int into double</td><td><code>double d = 4;</code></td><td>widened safely · توسيع آمن</td><td><code>4.0</code></td></tr>
+  <tr><td>char in arithmetic · محرف في عملية</td><td><code>'A' + 1</code></td><td>char promoted to its ASCII code · يُرقّى المحرف إلى رمزه</td><td><code>66</code></td></tr></tbody></table>
+ <h3>The classic bug · الخطأ الشهير</h3>
+ <p class="en">Dividing two <code>int</code>s throws the decimals away <b>before</b> anything else can save them. Change <code>a</code> and <code>b</code> and watch where the cast has to go.</p>
+ <p class="ar">قسمة عددين صحيحين تتخلص من الكسور <b>قبل</b> أن ينقذها أي شيء آخر. غيّر <code>a</code> و<code>b</code> ولاحظ أين يجب أن يوضع التحويل.</p>
+ <div class="calc card"><div class="row"><div><label>a</label><input id="caA" inputmode="numeric" value="17"></div><div><label>b</label><input id="caB" inputmode="numeric" value="4"></div></div><div id="caO" class="mono" style="margin-top:12px"></div></div>
+ <div class="ex"><p class="en">Three ways to write the same cast: <code>(double)a</code> (C style), <code>double(a)</code> (functional), <code>static_cast&lt;double&gt;(a)</code> (modern C++, the clearest).</p><p class="ar">ثلاث طرق لكتابة التحويل نفسه: <code>(double)a</code> بأسلوب لغة C، و<code>double(a)</code> بأسلوب الدالة، و<code>static_cast&lt;double&gt;(a)</code> بأسلوب C++ الحديث وهو الأوضح.</p></div>
+ <h3>Letters and codes · الحروف والرموز</h3>
+ <p class="en">A <code>char</code> is really stored as a small number, its <b>ASCII</b> code. That is why you can do arithmetic on it.</p>
+ <p class="ar">يُخزن <code>char</code> في الحقيقة كعدد صغير هو رمزه في <b>ASCII</b>، ولهذا يمكن إجراء عمليات حسابية عليه.</p>
+ <div class="game"><div class="stage" id="chS"></div><div class="chips" style="margin-top:10px" id="chB"></div></div>
+ <p class="en">Two tricks worth memorising: <code>digit - '0'</code> turns a digit character into its value, and uppercase letters are exactly <b>32</b> below their lowercase partners.</p>
+ <p class="ar">حيلتان تستحقان الحفظ: <code>digit - '0'</code> تحوّل محرف الرقم إلى قيمته العددية، والأحرف الكبيرة تقل بمقدار <b>32</b> بالضبط عن نظيراتها الصغيرة.</p>
+ <h3>Rounding without a library · التقريب بلا مكتبة</h3>
+ <div class="calc card"><div class="row"><div><label>x</label><input id="rdX" inputmode="decimal" value="3.7"></div></div><div id="rdO" class="mono" style="margin-top:12px"></div></div>
+ <p class="en">Casting to <code>int</code> always cuts downwards, so adding <code>0.5</code> first rounds a <b>positive</b> number to the nearest whole number.</p>
+ <p class="ar">التحويل إلى <code>int</code> يبتر دائماً إلى الأسفل، لذا فإن إضافة <code>0.5</code> أولاً تقرّب العدد <b>الموجب</b> إلى أقرب عدد صحيح.</p>
+<div class="trybox"><h3>Try it yourself · جرّبها بنفسك</h3><p class="en">Read three integer marks and print their average with decimals. The whole task is one cast in the right place.</p><p class="ar">اقرأ ثلاث درجات صحيحة واطبع معدلها بالكسور العشرية. المهمة كلها تحويل واحد في المكان الصحيح.</p></div>
+</section>
+
+<!-- C15 CONDITIONAL OPERATOR (Lab 4) -->
+<section class="page" id="p-tern">
+ <div class="ph"><div class="n"></div><div><h2>The conditional operator <code>?:</code></h2><p class="ar"><b>العامل الشرطي</b></p></div></div>
+ <p class="en">It picks between <b>two values</b> using a condition, all on one line:</p>
+ <p class="ar">يختار بين <b>قيمتين</b> اعتماداً على شرط، وكل ذلك في سطر واحد:</p>
+ <div class="ex"><p class="mono" style="margin:0;font-size:17px"><b>condition ? value1 : value2</b></p><p class="en" style="margin:8px 0 0">True → you get <code>value1</code>. False → you get <code>value2</code>.</p><p class="ar" style="margin:4px 0 0">إذا تحقق الشرط تحصل على <code>value1</code>، وإلا فعلى <code>value2</code>.</p></div>
+ <p class="en">It is the only operator in C++ that takes <b>three</b> operands, so it is also called the <b>ternary</b> operator. It is a short form of a simple <code>if-else</code>.</p>
+ <p class="ar">وهو العامل الوحيد في C++ الذي يأخذ <b>ثلاثة</b> معاملات، ولذلك يسمى <b>العامل الثلاثي</b>. وهو اختصار لجملة <code>if-else</code> البسيطة.</p>
+ <h3>Watch it choose · شاهده يختار</h3>
+ <div class="calc card"><div class="row"><div><label>a</label><input id="tnA" inputmode="numeric" value="8"></div><div><label>b</label><input id="tnB" inputmode="numeric" value="13"></div></div><div id="tnO" class="mono" style="margin-top:12px"></div></div>
+ <div class="stage" id="tnS"></div>
+ <h3>Three everyday uses · ثلاثة استعمالات يومية</h3>
+ <div class="code" id="tnC"></div>
+ <h3>Your turn · دورك</h3>
+ <div class="game"><div class="code" id="tgC"></div><div class="opts" id="tgO"></div><div class="msg" id="tgM"></div></div>
+ <ul class="en"><li>Wrap <code>?:</code> in parentheses inside <code>cout</code>, because <code>&lt;&lt;</code> binds tighter than <code>?:</code>.</li><li>Both results should be of compatible types.</li><li>Do not nest one <code>?:</code> inside another — use <code>if-else</code> there instead.</li></ul>
+ <ul class="ar"><li>ضع <code>?:</code> بين قوسين داخل <code>cout</code>، لأن أولوية <code>&lt;&lt;</code> أعلى من أولويته.</li><li>يجب أن تكون القيمتان من نوعين متوافقين.</li><li>لا تضع عاملاً شرطياً داخل آخر، واستخدم <code>if-else</code> في تلك الحالة.</li></ul>
+<div class="trybox"><h3>Try it yourself · جرّبها بنفسك</h3><p class="en">Read three integers and print the largest using <code>?:</code> only, with no <code>if</code> at all.</p><p class="ar">اقرأ ثلاثة أعداد صحيحة واطبع أكبرها مستخدماً <code>?:</code> فقط وبلا أي <code>if</code>.</p></div>
+</section>
+
+<!-- C16 PRECEDENCE (Lab 4) -->
+<section class="page" id="p-prec">
+ <div class="ph"><div class="n"></div><div><h2>Operator precedence</h2><p class="ar"><b>أولوية العوامل</b></p></div></div>
+ <p class="en">When one expression holds several operators, C++ does not simply work left to right. It does the operator with the <b>highest precedence</b> first. Operators on the same level follow their <b>associativity</b> — usually left to right.</p>
+ <p class="ar">عندما يحتوي تعبير واحد على عدة عوامل فإن C++ لا ينفذها من اليسار إلى اليمين ببساطة، بل ينفذ العامل صاحب <b>الأولوية الأعلى</b> أولاً. والعوامل في المستوى نفسه تتبع <b>اتجاه التجميع</b> وهو غالباً من اليسار إلى اليمين.</p>
+ <h3>Step through an expression · نفّذ التعبير خطوة بخطوة</h3>
+ <div class="game"><div class="chips" id="prB"></div><div class="stage" id="prS" style="margin-top:12px"></div></div>
+ <h3>The table · الجدول</h3>
+ <table class="stack"><thead><tr><th>Level · المستوى</th><th>Operators · العوامل</th><th>Group · المجموعة</th><th>Associativity · اتجاه التجميع</th></tr></thead><tbody>
+  <tr><td>1</td><td><code>( )</code> <code>x++</code> <code>x--</code></td><td>brackets, postfix · الأقواس واللاحق</td><td>→ left to right · من اليسار</td></tr>
+  <tr><td>2</td><td><code>++x</code> <code>--x</code> <code>!</code> <code>~</code> <code>-x</code> <code>(type)</code> <code>sizeof</code></td><td>unary · أحادية</td><td>← right to left · من اليمين</td></tr>
+  <tr><td>3</td><td><code>*</code> <code>/</code> <code>%</code></td><td>multiplicative · الضرب والقسمة</td><td>→</td></tr>
+  <tr><td>4</td><td><code>+</code> <code>-</code></td><td>additive · الجمع والطرح</td><td>→</td></tr>
+  <tr><td>5</td><td><code>&lt;&lt;</code> <code>&gt;&gt;</code></td><td>shift · الإزاحة</td><td>→</td></tr>
+  <tr><td>6</td><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td>relational · المقارنة</td><td>→</td></tr>
+  <tr><td>7</td><td><code>==</code> <code>!=</code></td><td>equality · المساواة</td><td>→</td></tr>
+  <tr><td>8</td><td><code>&amp;</code> then <code>^</code> then <code>|</code></td><td>bitwise · عوامل البتات</td><td>→</td></tr>
+  <tr><td>9</td><td><code>&amp;&amp;</code> then <code>||</code></td><td>logical · المنطقية</td><td>→</td></tr>
+  <tr><td>10</td><td><code>?:</code> <code>=</code> <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code></td><td>conditional, assignment · الشرطي والإسناد</td><td>← right to left · من اليمين</td></tr></tbody></table>
+ <div class="ex"><p class="en">Assignment runs right to left, which is why <code>a = b = 5;</code> sets <code>b</code> first and then <code>a</code>.</p><p class="ar">الإسناد يُنفذ من اليمين إلى اليسار، ولهذا فإن <code>a = b = 5;</code> تضع القيمة في <code>b</code> أولاً ثم في <code>a</code>.</p></div>
+ <h3>Guess the value · خمّن الناتج</h3>
+ <div class="game"><div class="code" id="prqC"></div><div class="opts" id="prqO"></div><div class="msg" id="prqM"></div></div>
+ <p class="en"><b>The honest advice:</b> nobody memorises all ten levels. Learn the first four, and put parentheses everywhere else. They cost nothing and they make your intention obvious to whoever reads the code — including you, next week.</p>
+ <p class="ar"><b>النصيحة الصادقة:</b> لا أحد يحفظ المستويات العشرة كلها. احفظ الأربعة الأولى وضع الأقواس في كل ما عداها، فهي لا تكلف شيئاً وتجعل قصدك واضحاً لمن يقرأ الشيفرة، ومنهم أنت بعد أسبوع.</p>
+<div class="trybox"><h3>Try it yourself · جرّبها بنفسك</h3><p class="en">With <code>int x = 5, y = 2;</code> work out on paper: <code>x / y * y + x % y</code>, <code>(double)x / y</code>, <code>x &gt; y ? x - y : y - x</code>, <code>!x || y == 2</code>. Then run them and compare.</p><p class="ar">إذا كان <code>int x = 5, y = 2;</code> فاحسب على الورق: <code>x / y * y + x % y</code> و<code>(double)x / y</code> و<code>x &gt; y ? x - y : y - x</code> و<code>!x || y == 2</code>. ثم نفّذها وقارن.</p></div>
+</section>
+
+<!-- C17 STRINGS (Lecture 4) -->
+<section class="page" id="p-strs">
+ <div class="ph"><div class="n"></div><div><h2>Strings</h2><p class="ar"><b>النصوص</b></p></div></div>
+ <p class="en">A <code>string</code> stores text: a row of characters inside <b>double</b> quotes. To use it you must include the <code>&lt;string&gt;</code> library.</p>
+ <p class="ar">يخزن <code>string</code> نصاً، أي سلسلة من المحارف بين علامتي اقتباس <b>مزدوجتين</b>. ولاستخدامه يجب تضمين مكتبة <code>&lt;string&gt;</code>.</p>
+ <div class="code" id="srHead"></div>
+ <h3>String lab · مختبر النصوص</h3>
+ <p class="en" style="margin:0 0 8px">Type anything and watch what C++ would report.</p>
+ <p class="ar" style="margin:0 0 8px">اكتب ما تشاء وشاهد ما سيعطيه C++.</p>
+ <div class="calc card"><div class="row"><div style="flex:2"><label>text</label><input id="srIn" value="Hello" placeholder="type here · اكتب هنا"></div><div><label>index</label><input id="srIdx" inputmode="numeric" value="0"></div></div><div id="srO" class="mono" style="margin-top:12px"></div></div>
+ <h3>Joining strings · دمج النصوص</h3>
+ <p class="en">The <code>+</code> operator glues strings together. This is called <b>concatenation</b>. The <code>append()</code> function does the same job.</p>
+ <p class="ar">العامل <code>+</code> يلصق النصوص بعضها ببعض، وتسمى هذه العملية <b>الدمج</b>. والدالة <code>append()</code> تؤدي العمل نفسه.</p>
+ <div class="code" id="srCat"></div>
+ <div class="ex"><p class="en"><code>"10" + "20"</code> gives <code>"1020"</code>, not 30 — they are text, so they are joined, not added. And adding a number to a string is an error.</p><p class="ar">الناتج من <code>"10" + "20"</code> هو <code>"1020"</code> وليس 30، لأنهما نصان فيُدمجان ولا يُجمعان. أما إضافة عدد إلى نص فهي خطأ.</p></div>
+ <h3>Escape characters · محارف الهروب</h3>
+ <p class="en">Quotes end a string, so to put a quote <i>inside</i> one you mark it with a backslash.</p>
+ <p class="ar">علامة الاقتباس تنهي النص، فلوضع علامة اقتباس <i>داخله</i> تسبقها بشرطة مائلة عكسية.</p>
+ <table class="stack"><thead><tr><th>You write · تكتب</th><th>You get · تحصل على</th><th>Name · الاسم</th></tr></thead><tbody>
+  <tr><td><code>\"</code></td><td><code>"</code></td><td>double quote · اقتباس مزدوج</td></tr>
+  <tr><td><code>\'</code></td><td><code>'</code></td><td>single quote · اقتباس مفرد</td></tr>
+  <tr><td><code>\\</code></td><td><code>\</code></td><td>backslash · شرطة عكسية</td></tr>
+  <tr><td><code>\n</code></td><td>a new line · سطر جديد</td><td>newline · سطر جديد</td></tr>
+  <tr><td><code>\t</code></td><td>a tab space · مسافة جدولة</td><td>tab · جدولة</td></tr></tbody></table>
+ <h3>Reading a full line · قراءة سطر كامل</h3>
+ <p class="en"><code>cin >> name</code> stops at the first space, so a full name loses its second half. Use <code>getline(cin, name)</code> to read the whole line.</p>
+ <p class="ar">يتوقف <code>cin >> name</code> عند أول مسافة، فيضيع نصف الاسم الثاني. استخدم <code>getline(cin, name)</code> لقراءة السطر كاملاً.</p>
+ <div class="game"><div class="stage" id="glS"></div><div class="chips" style="margin-top:10px" id="glB"></div></div>
+<div class="trybox"><h3>Try it yourself · جرّبها بنفسك</h3><p class="en">Read your first and last name with <code>getline</code>, join them with a space, and print the full name and its length.</p><p class="ar">اقرأ اسمك الأول واسم عائلتك بـ <code>getline</code>، وادمجهما بمسافة، ثم اطبع الاسم الكامل وطوله.</p></div>
+</section>
+
+<!-- C18 MATH FUNCTIONS (Lecture 4) -->
+<section class="page" id="p-cmath">
+ <div class="ph"><div class="n"></div><div><h2>Math functions</h2><p class="ar"><b>الدوال الرياضية</b></p></div></div>
+ <p class="en">C++ comes with ready-made maths. <code>max</code> and <code>min</code> work on their own; the rest live in the <code>&lt;cmath&gt;</code> library, so you must include it first.</p>
+ <p class="ar">يأتي C++ بدوال رياضية جاهزة. تعمل <code>max</code> و<code>min</code> وحدهما، أما البقية فتوجد في مكتبة <code>&lt;cmath&gt;</code> ويجب تضمينها أولاً.</p>
+ <h3>Try a function · جرّب دالة</h3>
+ <div class="calc card"><div class="row"><div><label>function</label><select id="cmF"></select></div><div><label>x</label><input id="cmX" inputmode="decimal" value="64"></div><div><label>y</label><input id="cmY" inputmode="decimal" value="2"></div></div><div id="cmO" class="mono" style="margin-top:12px"></div></div>
+ <table class="stack"><thead><tr><th>Function · الدالة</th><th>Gives · تعطي</th></tr></thead><tbody>
+  <tr><td><code>sqrt(x)</code></td><td>square root · الجذر التربيعي</td></tr>
+  <tr><td><code>pow(x, y)</code></td><td>x to the power y · x مرفوعاً للأس y</td></tr>
+  <tr><td><code>abs(x)</code> · <code>fabs(x)</code></td><td>absolute value · القيمة المطلقة</td></tr>
+  <tr><td><code>round(x)</code></td><td>nearest whole number · أقرب عدد صحيح</td></tr>
+  <tr><td><code>ceil(x)</code></td><td>rounded up · التقريب لأعلى</td></tr>
+  <tr><td><code>floor(x)</code></td><td>rounded down · التقريب لأسفل</td></tr>
+  <tr><td><code>max(x, y)</code> · <code>min(x, y)</code></td><td>the bigger · the smaller · الأكبر والأصغر</td></tr>
+  <tr><td><code>fmod(x, y)</code></td><td>remainder for decimals · الباقي للأعداد العشرية</td></tr>
+  <tr><td><code>hypot(x, y)</code></td><td><code>sqrt(x² + y²)</code> safely · بأمان من التجاوز</td></tr>
+  <tr><td><code>log(x)</code> · <code>exp(x)</code></td><td>natural logarithm · e to the power x · اللوغاريتم الطبيعي وe مرفوعاً لـ x</td></tr>
+  <tr><td><code>sin(x)</code> <code>cos(x)</code> <code>tan(x)</code></td><td>trigonometry, x in radians · المثلثات وx بالتقدير الدائري</td></tr></tbody></table>
+ <div class="ex"><p class="en"><code>round</code> is not the same as a cast. <code>(int)3.7</code> gives <b>3</b> because it cuts; <code>round(3.7)</code> gives <b>4</b> because it rounds.</p><p class="ar">الدالة <code>round</code> ليست كالتحويل. فـ <code>(int)3.7</code> تعطي <b>3</b> لأنها تبتر، بينما <code>round(3.7)</code> تعطي <b>4</b> لأنها تقرّب.</p></div>
+ <div class="code" id="cmC"></div>
+<div class="trybox"><h3>Try it yourself · جرّبها بنفسك</h3><p class="en">Solve <code>ax² + bx + c = 0</code>: read a, b and c, compute <code>d = b*b - 4*a*c</code>, and use <code>sqrt(d)</code> for the two roots. Print a message when d is negative.</p><p class="ar">حل المعادلة <code>ax² + bx + c = 0</code>: اقرأ a وb وc، واحسب <code>d = b*b - 4*a*c</code>، واستخدم <code>sqrt(d)</code> لإيجاد الجذرين. واطبع رسالة عندما تكون d سالبة.</p></div>
+</section>
+
+<!-- CP SOLVED PROBLEMS -->
+<section class="page" id="p-csolved">
+ <div class="ph"><div class="n"></div><div><h2>16 solved problems</h2><p class="ar"><b>16 مسألة محلولة</b></p></div></div>
+ <p class="en">Every solved program from the lecture handout. Read the task, try it on paper or in the playground first, then open the solution and compare.</p>
+ <p class="ar">كل برنامج محلول في ملزمة المحاضرة. اقرأ المطلوب وحاول حله على الورق أو في الملعب أولاً، ثم افتح الحل وقارن.</p>
+ <div class="chips" id="spF" style="margin-bottom:12px"></div>
+ <div id="spL"></div>
+</section>
+
 <section class="page" id="p-cplay">
  <div class="ph"><div class="n"></div><div><h2>C++ playground</h2><p class="ar"><b>ملعب C++‎</b></p></div></div>
  <p class="en">Write a real C++ program, press <b>Compile &amp; Run</b>, and it runs here in a console window like Dev-C++ or Code::Blocks. When the program uses <code>cin</code>, type your answer in the console and press Enter. Mistakes show the same error messages as the g++ compiler, with a hint to help you fix them.</p>
@@ -2202,19 +2405,19 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset
 
 /* pages & routing */
 const P=[['home','Home','الرئيسية'],['prep','Exam prep video','فيديو التحضير للامتحان'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['course1','Course One','الكورس الأول'],['profile','Profile','الملف الشخصي'],['scores','Lesson scores','نتائج الدروس'],
- ['cpp','Programming (C++)','أساسيات البرمجة'],['chw','Homework & quizzes','الواجبات والاختبارات'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['cplay','C++ playground','ملعب C++'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي'],
+ ['cpp','Programming (C++)','أساسيات البرمجة'],['chw','Homework & quizzes','الواجبات والاختبارات'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['types','Data types, size & range','أنواع البيانات'],['consts','Literals & constants','القيم الصريحة والثوابت'],['cast','Type conversion & casting','تحويل الأنواع'],['tern','The conditional operator ?:','العامل الشرطي'],['prec','Operator precedence','أولوية العوامل'],['strs','Strings','النصوص'],['cmath','Math functions','الدوال الرياضية'],['csolved','16 solved problems','16 مسألة محلولة'],['cplay','C++ playground','ملعب C++'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي'],
  ['math','Math 1','الرياضيات 1'],['plane','Coordinate plane & increments','المستوى الإحداثي'],['slope','Slope','الميل'],['lineq','Equations of a line','معادلة المستقيم'],['perp','Parallel & perpendicular','التوازي والتعامد'],['dist','Distance formula','قانون المسافة'],['circle','The circle','الدائرة'],['func','Functions, domain & range','الدوال والمجال والمدى'],['graphs','Graphs & vertical line test','الرسم واختبار الخط العمودي'],['piece','Piecewise & increasing','الدوال متعددة القواعد'],['sym','Even & odd functions','الدوال الزوجية والفردية'],['common','Common functions','الدوال الشائعة'],['mflash','Math flashcards','بطاقات الرياضيات'],['marc','Graph match','طابق المنحنى'],['mexam','Math mock exam','امتحان رياضيات تجريبي'],
  ['draw','Engineering Drawing','الرسم الهندسي'],['edintro','What is engineering drawing?','ما هو الرسم الهندسي؟'],['tools','Drawing instruments','أدوات الرسم'],['sheet','Sheet sizes & layout','مقاسات اللوحة وتخطيطها'],['title','Title block & parts list','جدول البيانات وقائمة الأجزاء'],['lines','Line types A–K','أنواع الخطوط'],['drawlines','How to draw each line','كيف ترسم كل خط'],['materials','Materials (hatching)','تمثيل المواد'],['dims','Dimensioning','وضع الأبعاد'],['shapes2d','How to draw plane shapes','رسم الأشكال المستوية'],['shapes3d','How to draw 3D (isometric)','الرسم الأيزومتري'],['eflash','Drawing flashcards','بطاقات الرسم'],['ecad','CAD lab (AutoCAD)','مختبر الأوتوكاد'],['earc','Line & hatch rush','تحدي الخطوط'],['eexam','Drawing mock exam','امتحان رسم تجريبي'],
  ['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان'],['hrmean','What are human rights?','مفهوم حقوق الإنسان وخصائصها'],['hrgen','Generations & basic rights','أجيال الحقوق والحقوق الأساسية'],['hrhist','Roots: Mesopotamia','الجذور: وادي الرافدين'],['hrislam','Human rights in Islam','حقوق الإنسان في الإسلام'],['dmean','What is democracy?','مفهوم الديمقراطية'],['dforms','Forms of democracy','أشكال الديمقراطية'],['dmerits','Merits, components & criteria','المزايا والمكونات والمعايير'],['hrdem','Human rights & democracy','الحقوق والديمقراطية'],['govsys','Systems of government','أنظمة الحكم'],['liberty','Freedom & its limits','الحرية وتنظيمها'],['freedoms','Five key freedoms','الحريات الأساسية'],['hflash','Flashcards','بطاقات المراجعة'],['harc','Sort-it rush','تحدي التصنيف'],['hexam','Mock exam','امتحان تجريبي'],
  ['is','Information Systems','نظم المعلومات'],['iscomp','What is an information system?','مكونات نظام المعلومات'],['ishw','Hardware: inside the box','المكونات المادية'],['ismobo','The motherboard','اللوحة الأم'],['ismem','Memory: RAM & ROM','الذاكرة'],['iscards','Adapter cards & slots','بطاقات التوسعة'],['isstore','Storage devices','أجهزة التخزين'],['isports','Ports, cables & adapters','المنافذ والمحولات'],['isio','Input & output devices','الإدخال والإخراج'],['issw','Software & programs','البرمجيات والبرامج'],['iswin','The Windows 10 desktop','سطح مكتب ويندوز 10'],['isflash','Flashcards','بطاقات المراجعة'],['isrush','Overclock rush','تحدي السرعة'],['isexam','Mock exam','امتحان تجريبي']];
 const ids=P.map(p=>p[0]),PN=id=>P.find(p=>p[0]===id)||['','',''];
 const TOP=['basics','ohm','series','divider','kirchhoff','transform','super','thevenin','ac','rlc'],PRA=['prep','cheat','quiz','exam','sandbox'],SEQ=[...TOP,'cheat','quiz'];
-const CTOP=['comp','binary','langs','errors','algo','hello','io','vars','incdec','logic','bits'],CPRA=['cplay','chw','cflash','cpredict','cexam'],CSEQ=[...CTOP],GL=['daily','mistakes'];
+const CTOP=['comp','binary','langs','errors','algo','hello','io','vars','types','consts','incdec','logic','bits','cast','tern','prec','strs','cmath'],CPRA=['cplay','chw','csolved','cflash','cpredict','cexam'],CSEQ=[...CTOP],GL=['daily','mistakes'];
 const MTOP=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common'],MPRA=['mflash','marc','mexam'],MSEQ=[...MTOP];
 const DTOP=['edintro','tools','sheet','title','lines','drawlines','materials','dims','shapes2d','shapes3d'],DPRA=['ecad','eflash','earc','eexam'],DSEQ=[...DTOP];
 const HTOP=['hrmean','hrgen','hrhist','hrislam','dmean','dforms','dmerits','hrdem','govsys','liberty','freedoms'],HPRA=['hflash','harc','hexam'],HSEQ=[...HTOP];
 const ITOP=['iscomp','ishw','ismobo','ismem','iscards','isstore','isports','isio','issw','iswin'],IPRA=['isflash','isrush','isexam'],ISEQ=[...ITOP];
-const PRD={prep:'Problems solved step by step + sample exam PDF · مسائل محلولة ونموذج امتحان',cheat:'Flip cards to memorise every formula · بطاقات لحفظ كل القوانين',quiz:'12 questions across all topics · 12 سؤالاً من كل المواضيع',exam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',daily:'One new problem every day · مسألة جديدة كل يوم',sandbox:'Build circuits and complete missions · ابنِ دوائر وأنجز المهام',mistakes:'Retry questions you got wrong · أعد الأسئلة التي أخطأت فيها',chw:'Lecture 4 review questions, answered · أجوبة أسئلة المحاضرة 4',cplay:'Write, compile and run real C++ with a console · اكتب وترجم وشغّل C++ حقيقي',cflash:'Flip cards for every key term and operator · بطاقات لكل مصطلح ومعامل',cpredict:'Read code, predict the output, beat the clock · اقرأ الشيفرة وتوقع الناتج قبل انتهاء الوقت',cexam:'12 random C++ questions in 15 minutes · 12 سؤال C++ عشوائياً خلال 15 دقيقة',mflash:'Flip cards for every formula and rule · بطاقات لكل قانون وقاعدة',marc:'Match equations to graphs against the clock · طابق المعادلات مع الرسوم بسرعة',mexam:'12 random math questions in 15 minutes · 12 سؤال رياضيات عشوائياً خلال 15 دقيقة',eflash:'Flip cards for sizes, lines and rules · بطاقات للمقاسات والخطوط والقواعد',ecad:'Draw like AutoCAD with the real commands · ارسم بأوامر الأوتوكاد الحقيقية',earc:'Identify lines and hatchings against the clock · تعرّف على الخطوط والتهشير بسرعة',eexam:'12 random drawing questions in 15 minutes · 12 سؤال رسم عشوائياً خلال 15 دقيقة',hflash:'Flip cards for every date, number and list · بطاقات لكل تاريخ ورقم وقائمة',harc:'Sort rights, laws and systems against the clock · صنّف الحقوق والقوانين والأنظمة بسرعة',hexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',isflash:'Flip cards for every part, port and acronym · بطاقات لكل قطعة ومنفذ واختصار',isrush:'Sort parts, ports and software against the clock · صنّف القطع والمنافذ والبرمجيات بسرعة',isexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة'};
+const PRD={prep:'Problems solved step by step + sample exam PDF · مسائل محلولة ونموذج امتحان',cheat:'Flip cards to memorise every formula · بطاقات لحفظ كل القوانين',quiz:'12 questions across all topics · 12 سؤالاً من كل المواضيع',exam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',daily:'One new problem every day · مسألة جديدة كل يوم',sandbox:'Build circuits and complete missions · ابنِ دوائر وأنجز المهام',mistakes:'Retry questions you got wrong · أعد الأسئلة التي أخطأت فيها',chw:'Lecture 4 review questions, answered · أجوبة أسئلة المحاضرة 4',csolved:'All 16 solved programs from the handout · كل البرامج المحلولة الستة عشر',cplay:'Write, compile and run real C++ with a console · اكتب وترجم وشغّل C++ حقيقي',cflash:'Flip cards for every key term and operator · بطاقات لكل مصطلح ومعامل',cpredict:'Read code, predict the output, beat the clock · اقرأ الشيفرة وتوقع الناتج قبل انتهاء الوقت',cexam:'12 random C++ questions in 15 minutes · 12 سؤال C++ عشوائياً خلال 15 دقيقة',mflash:'Flip cards for every formula and rule · بطاقات لكل قانون وقاعدة',marc:'Match equations to graphs against the clock · طابق المعادلات مع الرسوم بسرعة',mexam:'12 random math questions in 15 minutes · 12 سؤال رياضيات عشوائياً خلال 15 دقيقة',eflash:'Flip cards for sizes, lines and rules · بطاقات للمقاسات والخطوط والقواعد',ecad:'Draw like AutoCAD with the real commands · ارسم بأوامر الأوتوكاد الحقيقية',earc:'Identify lines and hatchings against the clock · تعرّف على الخطوط والتهشير بسرعة',eexam:'12 random drawing questions in 15 minutes · 12 سؤال رسم عشوائياً خلال 15 دقيقة',hflash:'Flip cards for every date, number and list · بطاقات لكل تاريخ ورقم وقائمة',harc:'Sort rights, laws and systems against the clock · صنّف الحقوق والقوانين والأنظمة بسرعة',hexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',isflash:'Flip cards for every part, port and acronym · بطاقات لكل قطعة ومنفذ واختصار',isrush:'Sort parts, ports and software against the clock · صنّف القطع والمنافذ والبرمجيات بسرعة',isexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة'};
 const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'},math:{n:'Math 1',a:'الرياضيات 1',s:'Math 1',sa:'الرياضيات',top:MTOP,pr:[...MPRA,...GL],seq:MSEQ,px:'mt'},draw:{n:'Engineering Drawing',a:'الرسم الهندسي',s:'Eng. Drawing',sa:'الرسم الهندسي',top:DTOP,pr:[...DPRA,...GL],seq:DSEQ,px:'eg'},hr:{n:'Democracy & Human Rights',a:'الديمقراطية وحقوق الإنسان',s:'Democracy & HR',sa:'الديمقراطية',top:HTOP,pr:[...HPRA,...GL],seq:HSEQ,px:'hr'},is:{n:'Information Systems',a:'نظم المعلومات',s:'Info Systems',sa:'نظم المعلومات',top:ITOP,pr:[...IPRA,...GL],seq:ISEQ,px:'is'}};
 const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['math','Math 1','الرياضيات 1',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['is','Information Systems','نظم المعلومات',1],['draw','Engineering Drawing','الرسم الهندسي',1],['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان',1]];
 const bi=(en,ar)=>`<span class="be">${en}</span><span class="bs"> · </span><span class="ba">${ar}</span>`;
@@ -2442,8 +2645,8 @@ sym:['<span class="be">Is f(x) = x² + 1 even, odd or neither? And x + 1?</span>
 slope:['<span class="be">Slopes of L₁ through (0, −2), (3, 6) and L₂ through (0, 5), (4, 2).</span><span class="bs"><br></span><span class="ba">أوجد ميل L₁ المار بـ (0, −2) و(3, 6)، وميل L₂ المار بـ (0, 5) و(4, 2).</span>',['m₁ = (6 − (−2)) / (3 − 0) = 8/3','Positive → L₁ goes uphill','m₂ = (2 − 5) / (4 − 0) = −3/4','Negative → L₂ goes downhill; |8/3| > |3/4|, so L₁ is steeper']]};
 
 /* ===== C++ data (banks, names, worked problems) ===== */
-const CIDS=['comp','binary','langs','errors','algo','hello','io','vars','incdec','logic','bits'];
-const CLN={comp:'Computers & programs · الحاسوب والبرامج',binary:'Bits & binary · النظام الثنائي',langs:'Languages & translators · اللغات والمترجمات',errors:'Errors & dev cycle · الأخطاء ودورة التطوير',algo:'Algorithms & flowcharts · الخوارزميات',hello:'First program · البرنامج الأول',io:'Input & output · الإدخال والإخراج',vars:'Variables & arithmetic · المتغيرات',incdec:'Increment & decrement · الزيادة والنقصان',logic:'Relational & logical · العوامل المنطقية',bits:'Bitwise operators · عوامل البتات'};
+const CIDS=['comp','binary','langs','errors','algo','hello','io','vars','types','consts','incdec','logic','bits','cast','tern','prec','strs','cmath'];
+const CLN={comp:'Computers & programs · الحاسوب والبرامج',binary:'Bits & binary · النظام الثنائي',langs:'Languages & translators · اللغات والمترجمات',errors:'Errors & dev cycle · الأخطاء ودورة التطوير',algo:'Algorithms & flowcharts · الخوارزميات',hello:'First program · البرنامج الأول',io:'Input & output · الإدخال والإخراج',vars:'Variables & arithmetic · المتغيرات',incdec:'Increment & decrement · الزيادة والنقصان',logic:'Relational & logical · العوامل المنطقية',bits:'Bitwise operators · عوامل البتات',types:'Data types · أنواع البيانات',consts:'Literals & constants · القيم والثوابت',cast:'Casting · تحويل الأنواع',tern:'Conditional ?: · العامل الشرطي',prec:'Precedence · أولوية العوامل',strs:'Strings · النصوص',cmath:'Math functions · الدوال الرياضية'};
 const bin=(n,w=8)=>(n>>>0).toString(2).padStart(w,'0').slice(-w);
 const CB={
 comp:[
@@ -2515,6 +2718,57 @@ logic:[
  r=>mk(r,'!(x == 10) when x = 10 is','false',['true','10','0'],'x == 10 is true, ! flips it.'),
  r=>mk(r,'Which operator means "not equal"?','!=',['=!','<>','=='],'!= is not equal.'),
  r=>mk(r,'if (x = 5) is usually a bug because…','= assigns, == compares',['5 is not a bool','x must be const','it needs &&'],'Use == to compare.')],
+types:[
+ r=>mk(r,'How many bytes does a <code>double</code> usually take?','8',['4','2','16'],'double = 8 bytes, about 15 significant digits.'),
+ r=>mk(r,'Which type would you use for a GPA like 3.45?','double',['int','char','bool'],'A GPA has decimals, so int would throw them away.'),
+ r=>mk(r,'Which type would you use for a Y/N answer?','char',['int','double','long long'],"char holds one character, like 'Y'. bool is fine too if you store true/false."),
+ r=>mk(r,'<code>int f = 7.9; cout &lt;&lt; f;</code> prints…','7',['7.9','8','an error'],'Assigning a double to an int cuts the fraction off. It does not round.'),
+ r=>mk(r,'<code>sizeof</code> gives you the size in…','bytes',['bits','characters','digits'],'sizeof counts bytes. One byte is 8 bits.'),
+ r=>mk(r,'Why does <code>0.1 + 0.2 == 0.3</code> give false?','Decimals are stored as binary approximations',['0.3 is not a double','== does not work on numbers','The compiler rounds up'],'0.1 has no exact binary form, so a tiny error remains. Compare the difference instead.'),
+ r=>mk(r,'Going past the highest value a type can hold is called…','overflow',['underflow','truncation','promotion'],'The value wraps round to the other end of the range.')],
+consts:[
+ r=>mk(r,"<code>'7'</code> is…",'the character seven (ASCII 55)',['the number 7','a string','an error'],"Single quotes make a char. Its value is its ASCII code, 55."),
+ r=>mk(r,'Which literal is a <code>double</code>?','2.5e3',["'A'",'42','"3.14"'],'2.5e3 means 2.5 × 10³ = 2500, a floating-point literal.'),
+ r=>mk(r,'One real difference between <code>const</code> and <code>#define</code>:','const has a type and is checked by the compiler',['const is faster','#define cannot hold numbers','const needs no value'],'#define is plain text replacement done by the preprocessor, with no type.'),
+ r=>mk(r,'Why is <code>int 2ndValue;</code> invalid?','A name cannot start with a digit',['2 is a keyword','Names cannot contain digits','It needs a const'],'Names start with a letter or _, then letters, digits or _.'),
+ r=>mk(r,'<code>const int n; n = 60;</code> gives an error because…','a const must get its value on the same line',['60 is too large','n is not a good name','const needs #define'],'After the declaration a const can never be assigned again.'),
+ r=>mk(r,'Which is written with double quotes?','a string literal',['a char literal','an int literal','a bool literal'],'"Hello" is a string. \'H\' is a char.')],
+cast:[
+ r=>{const a=rp(r,[7,17,21]),b=rp(r,[2,4,5]);return mk(r,`int a = ${a}, b = ${b}; cout &lt;&lt; (double)a / b;`,String(+(a/b).toFixed(4)),[String(Math.trunc(a/b)),Math.trunc(a/b).toFixed(1),String(a%b)],'The cast happens before the division, so the decimals survive.')},
+ r=>{const a=rp(r,[7,17,21]),b=rp(r,[2,4,5]);return mk(r,`cout &lt;&lt; (double)(a / b);  // a = ${a}, b = ${b}`,Math.trunc(a/b).toFixed(1),[String(+(a/b).toFixed(4)),String(Math.trunc(a/b)),String(a%b)],'The brackets divide first, so the fraction is already lost. The cast arrives too late.')},
+ r=>mk(r,"<code>cout &lt;&lt; 'A' + 1;</code> prints…",'66',["'B'",'65','A1'],"'A' is promoted to its ASCII code 65, so you get 66. Cast back to char to see 'B'."),
+ r=>mk(r,'<code>double x = 3.7; cout &lt;&lt; (int)(x + 0.5);</code>','4',['3','3.7','4.2'],'Casting to int cuts downwards, so adding 0.5 first rounds a positive number.'),
+ r=>mk(r,"<code>char d = '7'; cout &lt;&lt; d - '0';</code>",'7',["'7'",'55','0'],"'7' is 55 and '0' is 48, so the difference is the digit's value."),
+ r=>mk(r,'Which is the modern C++ way to cast?','static_cast&lt;double&gt;(a)',['(double)a','double(a)','cast a to double'],'All three work; static_cast is clearest and safest.'),
+ r=>mk(r,'Promotion in a mixed expression goes towards the…','wider type',['narrower type','left operand','int type'],'char → int → long long → float → double.')],
+tern:[
+ r=>{const a=rp(r,[3,8,12]),b=rp(r,[5,13,7]);return mk(r,`int m = (${a} > ${b}) ? ${a} : ${b}; cout &lt;&lt; m;`,String(Math.max(a,b)),[String(Math.min(a,b)),String(a+b),'1'],'True takes the first value, false takes the second.')},
+ r=>mk(r,'How many operands does <code>?:</code> take?','three',['two','one','four'],'It is the only ternary operator in C++, hence the name.'),
+ r=>{const n=rp(r,[4,7,10,13]);return mk(r,`cout &lt;&lt; (${n} % 2 == 0 ? "even" : "odd");`,n%2===0?'even':'odd',[n%2===0?'odd':'even','1','0'],'The condition is checked first, then one of the two values is chosen.')},
+ r=>mk(r,'<code>?:</code> is a short form of…','a simple if-else',['a loop','a function','a switch'],'cond ? x : y is the same as if (cond) … else …'),
+ r=>mk(r,'Why wrap <code>?:</code> in brackets inside <code>cout</code>?','&lt;&lt; has higher precedence than ?:',['cout cannot print text','?: needs brackets always','to make it faster'],'Without brackets the << grabs the first part and the result is wrong.'),
+ r=>{const n=rp(r,[-5,-12,-3]);return mk(r,`int n = ${n}; cout &lt;&lt; ((n &lt; 0) ? -n : n);`,String(-n),[String(n),'0','1'],'This is the absolute value written with ?:.')}],
+prec:[
+ r=>mk(r,'<code>cout &lt;&lt; 4 + 6 * 2;</code>','16',['20','14','12'],'* comes before +, so 6 * 2 happens first.'),
+ r=>mk(r,'<code>cout &lt;&lt; 6 / 2 * 4;</code>','12',['3','0.75','48'],'Same level, so left to right: 6 / 2 = 3, then 3 * 4.'),
+ r=>mk(r,'<code>cout &lt;&lt; 7 + 10 % 4;</code>','9',['4','3','17'],'% is on the same level as * and /, so it goes before +.'),
+ r=>mk(r,'Which runs right to left?','assignment, like a = b = 5',['addition','multiplication','comparison'],'b is set first, then a. Unary operators and ?: are right to left too.'),
+ r=>mk(r,'Which has the highest precedence of these four?','brackets ( )',['&amp;&amp;','*','+'],'Brackets are level 1 — that is why they are the safe way to fix any order.'),
+ r=>mk(r,'In <code>x || y &amp;&amp; z</code>, what happens first?','y &amp;&amp; z',['x || y','left to right','nothing, it is an error'],'&& binds tighter than ||, so it is x || (y && z).')],
+strs:[
+ r=>mk(r,'Which library must you include to use <code>string</code>?','&lt;string&gt;',['&lt;iostream&gt;','&lt;cmath&gt;','&lt;text&gt;'],'iostream gives you cin and cout; string gives you the string type.'),
+ r=>mk(r,'<code>string s = "Hello"; cout &lt;&lt; s.length();</code>','5',['4','6','1'],'length() counts every character, spaces included.'),
+ r=>mk(r,'<code>string s = "Hello"; cout &lt;&lt; s[1];</code>','e',['H','l','1'],'Index counting starts at 0, so s[1] is the second character.'),
+ r=>mk(r,'<code>string x = "10", y = "20"; cout &lt;&lt; x + y;</code>','1020',['30','"30"','an error'],'They are text, so + joins them. That is concatenation.'),
+ r=>mk(r,'You need to read "Mustafa Ibrahim" into one string. Use…','getline(cin, name)',['cin &gt;&gt; name','cout &lt;&lt; name','cin.length()'],'cin >> stops at the first space, so it would only store "Mustafa".'),
+ r=>mk(r,'What does <code>\\n</code> do inside a string?','starts a new line',['prints a backslash','prints an n','ends the program'],'\\\\ prints a backslash and \\t makes a tab.')],
+cmath:[
+ r=>mk(r,'Which library holds <code>sqrt</code> and <code>pow</code>?','&lt;cmath&gt;',['&lt;string&gt;','&lt;iostream&gt;','&lt;math&gt;'],'max and min work without it; the rest need <cmath>.'),
+ r=>mk(r,'<code>cout &lt;&lt; sqrt(64);</code>','8',['32','4096','6'],'The square root of 64 is 8.'),
+ r=>mk(r,'<code>cout &lt;&lt; pow(2, 10);</code>','1024',['20','100','12'],'pow(x, y) is x to the power y.'),
+ r=>mk(r,'<code>cout &lt;&lt; round(2.6);</code>','3',['2','2.6','2.5'],'round goes to the nearest whole number, unlike a cast which always cuts.'),
+ r=>mk(r,'Which pair gives rounded up and rounded down?','ceil and floor',['round and abs','max and min','pow and sqrt'],'ceil(2.1) = 3, floor(2.9) = 2.'),
+ r=>mk(r,'<code>(int)3.7</code> and <code>round(3.7)</code> give…','3 and 4',['4 and 4','3 and 3','4 and 3'],'A cast truncates; round rounds.')],
 bits:[
  r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} & ${b} = ?`,String(a&b),[String(a|b),String(a^b),String(a+b),String(Math.min(a,b)),String((a&b)+1),String(a)],`${bin(a,4)} & ${bin(b,4)} = ${bin(a&b,4)}`)},
  r=>{const a=rp(r,[5,6,12,9]),b=rp(r,[3,10,7]);return mk(r,`${a} | ${b} = ?`,String(a|b),[String(a&b),String(a^b),String(a+b+1),String(Math.max(a,b)),String((a|b)-1)],`${bin(a,4)} | ${bin(b,4)} = ${bin(a|b,4)}`)},
@@ -3481,7 +3735,193 @@ const tracer=(el,src,steps)=>{let i=-1,tm=0;el.innerHTML=`<div class="trc"><div 
  $('bqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.v===bq[1];b.classList.add(ok?'ok':'no');msg('bqM',ok,ok?'⚡ Bit-perfect!':`✗ ${bq[0]} = ${bq[1]}`);score('cpBw',ok);setTimeout(bNew,ok?1000:2200)};bNew();showSc('cpBw')}
 
 /* C flashcards */
-{const CF=[['Program','A set of step-by-step instructions for a computer'],['Machine cycle','Fetch → Decode → Execute → Store'],['RAM','Main memory: fast, volatile, holds running programs'],['ALU','Does arithmetic and logic inside the CPU'],['Bit / byte','0 or 1 / 8 bits = 256 values'],['13 in binary','1101'],["ASCII 'A'",'65 (a = 97, space = 32)'],['Compiler','Translates the whole program → executable'],['Interpreter','Runs one statement at a time'],['Assembler','Assembly → machine code'],['Linker','Joins object code + libraries → .exe'],['Logic error','Runs but gives a wrong answer'],['Algorithm','Finite, definite steps that solve a problem'],['Diamond symbol','Decision: Yes / No'],['Parallelogram','Input / output'],['#include <iostream>','Gives cin and cout'],['int main()','Where every program starts'],['\\n  \\t  \\\\  \\"','new line, tab, backslash, quote'],['cout << / cin >>','insertion (print) / extraction (read)'],['int ÷ int','Drops the decimals: 7 / 2 = 3'],['%','Remainder: 7 % 2 = 1 (integers only)'],['x++ vs ++x','use then add / add then use'],['== vs =','compare / assign'],['&& / || / !','both / at least one / flip'],['5 & 3, 5 | 3, 5 ^ 3','1, 7, 6'],['x << 1 / x >> 1','× 2 / ÷ 2']];
+
+/* ===== Lecture 4 + Lab 4 topics ===== */
+/* C9 data types */
+{const TY=[
+ ['bool','1','true or false','صح أو خطأ','bool passed = true;'],
+ ['char','1','one character, −128 … 127','محرف واحد، من −128 إلى 127',"char grade = 'A';"],
+ ['short','2','−32,768 … 32,767','من −32,768 إلى 32,767','short year = 2026;'],
+ ['int','4','about ±2.1 billion','نحو ±2.1 مليار','int count = 150;'],
+ ['long long','8','about ±9.2 × 10¹⁸','نحو ±9.2 × 10¹⁸','long long pop = 8000000000;'],
+ ['float','4','about 7 significant digits','نحو 7 أرقام معنوية','float t = 36.6f;'],
+ ['double','8','about 15 significant digits','نحو 15 رقماً معنوياً','double pi = 3.14159;']];
+ $('tyB').innerHTML=TY.map((t,i)=>`<button data-i="${i}" class="mono">${t[0]}</button>`).join('');
+ const BT=[...$("tyB").children];
+ const draw=i=>{const t=TY[i];press(BT,BT[i]);
+  $('tyS').innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">${Array.from({length:+t[1]},(_,k)=>`<span style="width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font:600 11px Inter,system-ui;background:color-mix(in srgb,var(--e) 22%,transparent);border:1px solid var(--e)">${k+1}</span>`).join('')}<span style="align-self:center;margin-inline-start:6px;color:var(--mute)">${t[1]} ${+t[1]===1?'byte':'bytes'} = ${t[1]*8} bits</span></div>`+
+   `<div style="font-size:15px;margin-bottom:6px"><b style="color:var(--e)">${t[0]}</b> ${bi('holds '+t[2],'يحمل '+t[3])}</div>`+
+   `<div class="mono" style="font-size:14px;color:var(--mute)">${hl(t[4])}</div>`};
+ $('tyB').onclick=e=>{const b=e.target.closest('button');if(b)draw(+b.dataset.i)};draw(3);
+ $('tyCode').innerHTML=codeHTML('#include <iostream>\nusing namespace std;\nint main() {\n    cout << "int    : " << sizeof(int) << endl;    // 4\n    cout << "double : " << sizeof(double) << endl; // 8\n    int marks = 90;\n    cout << "marks  : " << sizeof(marks) << endl;  // 4\n    return 0;\n}');
+ $('epC').innerHTML=codeHTML('double x = 0.1 + 0.2;\ncout << (x == 0.3);        // 0  -> false!\ncout << (x - 0.3 < 1e-9);  // 1  -> true');
+ /* which type game */
+ const TQ=[['a GPA like 3.45','double'],['the number of students','int'],['a Y/N answer','char'],['whether a student passed','bool'],['the price of a book','double'],['a letter grade','char'],['the population of a country','long long'],['a loop counter','int'],['the temperature 36.6','double'],['a full name','string']];
+ let tq;const tNew=()=>{tq=pick(TQ);$('tyqC').innerHTML=`<div class="ln"><span class="no">?</span><span>Which type for <b>${tq[0]}</b>?</span></div>`;
+  $('tyqO').innerHTML=shuf([tq[1],...shuf(['int','double','char','bool','long long','string'].filter(x=>x!==tq[1])).slice(0,3)]).map(o=>`<button data-v="${o}" class="mono">${o}</button>`).join('');$('tyqM').textContent=''};
+ $('tyqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===tq[1];b.classList.add(ok?'ok':'no');
+  msg('tyqM',ok,ok?'⚡ Correct! · صحيح':`✗ ${tq[1]} · الجواب ${tq[1]}`);score('cpTy',ok);setTimeout(tNew,ok?1100:2200)};tNew();showSc('cpTy');
+ /* overflow */
+ let ov=32760;const oDraw=()=>{const over=ov>32767;
+  $('ovS').innerHTML=`<div class="mono" style="font-size:14px;color:var(--mute);margin-bottom:8px">short n = ${over?32767:ov};${over?'  n++;':''}</div>`+
+   `<div style="font-size:40px;font-weight:800;color:${over?'var(--bad)':'var(--e)'}">${ov>32767?-32768+(ov-32768):ov}</div>`+
+   `<div style="color:var(--mute);font-size:14px;margin-top:6px">${over?bi('Past the ceiling of 32,767 it wraps round to the bottom. This is overflow.','بعد السقف 32,767 تلتف القيمة إلى الأسفل، وهذا هو تجاوز المدى.'):bi('Ceiling for short is 32,767','سقف النوع short هو 32,767')}</div>`};
+ $('ovAdd').onclick=()=>{ov++;oDraw()};$('ovR').onclick=()=>{ov=32760;oDraw()};oDraw()}
+
+/* C10 literals & constants */
+{const LI=[['42','Integer · صحيح'],['-7','Integer · صحيح'],['3.14','Floating-point · عشري'],['2.5e3','Floating-point · عشري'],["'A'",'Character · محرف'],["'7'",'Character · محرف'],['"Hello"','String · نص'],['"C++"','String · نص'],['true','Boolean · منطقي'],['false','Boolean · منطقي']];
+ const KINDS=['Integer · صحيح','Floating-point · عشري','Character · محرف','String · نص','Boolean · منطقي'];
+ let items,sel=null;
+ const round=()=>{items=shuf(LI).slice(0,5).map(x=>({v:x[0],k:x[1],done:false}));sel=null;$('liM').textContent='';draw()};
+ const draw=()=>{$('liS').innerHTML=
+  `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">${items.map((it,i)=>`<button data-v="${i}" class="mono" style="padding:8px 14px;border-radius:10px;cursor:pointer;font-size:15px;border:1px solid ${it.done?'var(--ok)':sel===i?'var(--e)':'var(--line)'};background:${it.done?'color-mix(in srgb,var(--ok) 20%,transparent)':sel===i?'color-mix(in srgb,var(--e) 20%,transparent)':'transparent'};color:inherit;${it.done?'opacity:.6':''}">${it.v.replace(/</g,'&lt;')}</button>`).join('')}</div>`+
+  `<div style="display:flex;flex-direction:column;gap:6px">${KINDS.map(k=>`<button data-k="${k}" style="padding:10px 12px;border-radius:10px;cursor:pointer;font:inherit;text-align:start;border:1px solid var(--line);background:transparent;color:inherit">${k}</button>`).join('')}</div>`};
+ $('liS').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v!==undefined){const i=+b.dataset.v;if(!items[i].done){sel=sel===i?null:i;draw()}return}
+  if(sel===null){msg('liM',false,bi('Pick a value first','اختر قيمة أولاً'));return}
+  const ok=items[sel].k===b.dataset.k;
+  if(ok){items[sel].done=true;sel=null;const left=items.filter(x=>!x.done).length;
+   msg('liM',true,left?bi('Correct — '+left+' left','صحيح، بقي '+left):bi('All five sorted! ⚡','صنّفت الخمسة كلها! ⚡'));score('cpLit',true);draw();if(!left)setTimeout(round,1600)}
+  else{msg('liM',false,bi('Not that one — look at the quotes and the decimal point','ليس هذا، انظر إلى علامات الاقتباس والفاصلة العشرية'));score('cpLit',false)}};
+ $('liR').onclick=round;round();
+ $('cdC').innerHTML=codeHTML('#define TAX_RATE 0.15        // preprocessor, no type, no ;\nconst double PI = 3.14159;   // compiler, has a type\nconst int DAYS_IN_WEEK = 7;\n\ncout << "Area: " << PI * 2 * 2 << endl;\ncout << "Tax : " << 200 * TAX_RATE << endl;\n// PI = 3.14;   <-- error: PI is read-only')}
+
+/* C14 casting */
+{inp(['caA','caB'],()=>{const a=Math.trunc(n_($('caA').value)),b=Math.trunc(n_($('caB').value));
+ if(!isFinite(a)||!isFinite(b)||!b){$('caO').textContent=b?'Enter two whole numbers · أدخل عددين صحيحين':'b cannot be 0 · لا يمكن أن تكون b صفراً';return}
+ const exact=a/b,row=(code,val,good)=>`<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0"><span class="mono" style="font-size:13.5px">${hl(code)}</span><b style="color:${good?'var(--ok)':'var(--bad)'}">${val}</b></div>`;
+ $('caO').innerHTML=`<div style="color:var(--mute);font-size:13px">int a = ${a}, b = ${b};  → exact answer ${+exact.toFixed(4)}</div>`+
+  row(`a / b`,Math.trunc(exact),false)+
+  row(`(double)(a / b)`,Math.trunc(exact).toFixed(1),false)+
+  row(`(double)a / b`,+exact.toFixed(4),true)+
+  row(`static_cast<double>(a) / b`,+exact.toFixed(4),true)+
+  `<p style="font-size:14px;color:var(--mute);margin:10px 0 0">${bi('The cast must happen <b>before</b> the division. Once two ints have been divided the fraction is already gone.','يجب أن يحدث التحويل <b>قبل</b> القسمة، فبعد قسمة عددين صحيحين يكون الكسر قد ضاع.')}</p>`});
+ const CH=[['A',65],['a',97],['B',66],['Z',90],['7',55],['0',48],[' ',32]];
+ let ci=0;const cDraw=()=>{const [c,n]=CH[ci];
+  $('chS').innerHTML=`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+   <div style="font-size:46px;font-weight:800;color:var(--e);min-width:54px;text-align:center">${c===' '?'␣':c}</div>
+   <div style="font-size:28px;color:var(--mute)">⇄</div>
+   <div style="font-size:46px;font-weight:800">${n}</div></div>
+   <div class="mono" style="margin-top:10px;font-size:13.5px;color:var(--mute)">${hl(`char c = '${c===' '?' ':c}';  cout << (int)c;   // ${n}`)}<br>${hl(`int n = ${n};  cout << (char)n;   // ${c===' '?'a space':c}`)}</div>
+   <div style="margin-top:8px;font-size:14px">${c>='a'&&c<='z'?bi(`Uppercase is 32 lower: '${c}' − 32 = '${c.toUpperCase()}'`,`الحرف الكبير أقل بـ 32: '${c}' − 32 = '${c.toUpperCase()}'`):c>='0'&&c<='9'?bi(`As a number: '${c}' − '0' = ${+c}`,`كعدد: '${c}' − '0' = ${+c}`):bi(`Lowercase is 32 higher: '${c}' + 32 = '${c.toLowerCase()}'`,`الحرف الصغير أعلى بـ 32: '${c}' + 32 = '${c.toLowerCase()}'`)}</div>`};
+ $('chB').innerHTML=CH.map((c,i)=>`<button data-i="${i}" class="mono">${c[0]===' '?'space':"'"+c[0]+"'"}</button>`).join('');
+ const CB2=[...$('chB').children];$('chB').onclick=e=>{const b=e.target.closest('button');if(b){ci=+b.dataset.i;press(CB2,b);cDraw()}};press(CB2,CB2[0]);cDraw();
+ inp(['rdX'],()=>{const x=n_($('rdX').value);if(!isFinite(x)){$('rdO').textContent='Enter a number · أدخل عدداً';return}
+  $('rdO').innerHTML=`<div class="mono" style="font-size:14px">double x = ${x};</div>`+
+   [[`(int)x`,Math.trunc(x),'cuts the fraction · يبتر الكسر'],[`(int)(x + 0.5)`,Math.trunc(x+0.5),'rounds, for positive x · يقرّب للأعداد الموجبة'],[`round(x)`,Math.round(x),'needs <cmath> · يحتاج المكتبة']].map(r=>`<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0"><span class="mono" style="font-size:13.5px">${hl(r[0])}</span><span><b style="color:var(--e)">${r[1]}</b> <small style="color:var(--mute)">${r[2]}</small></span></div>`).join('')})}
+
+/* C15 conditional operator */
+{inp(['tnA','tnB'],()=>{const a=n_($('tnA').value),b=n_($('tnB').value);
+ if(!isFinite(a)||!isFinite(b)){$('tnO').textContent='Enter two numbers · أدخل عددين';return}
+ const cond=a>b,res=cond?a:b;
+ $('tnO').innerHTML=`<div class="mono" style="font-size:14.5px">int larger = (a > b) ? a : b;</div>
+  <div class="mono" style="font-size:14.5px;margin-top:6px">int larger = (${a} > ${b}) ? ${a} : ${b};</div>
+  <div style="margin-top:10px;font-size:15px">${bi('The condition is','الشرط')} <b style="color:${cond?'var(--ok)':'var(--bad)'}">${cond}</b>, ${bi('so it takes the','فيأخذ')} <b>${cond?'first':'second'}</b> ${bi('value','قيمة')}</div>
+  <div style="font-size:40px;font-weight:800;color:var(--e);margin-top:6px">${res}</div>`;
+ $('tnS').innerHTML=`<div style="display:flex;align-items:stretch;gap:10px;flex-wrap:wrap">
+  <div style="flex:1;min-width:120px;padding:12px;border-radius:12px;text-align:center;border:2px solid ${cond?'var(--ok)':'var(--line)'};opacity:${cond?1:.4}"><div style="font-size:12px;color:var(--mute)">true →</div><div class="mono" style="font-size:20px;font-weight:700">${a}</div></div>
+  <div style="flex:1;min-width:120px;padding:12px;border-radius:12px;text-align:center;border:2px solid ${cond?'var(--line)':'var(--ok)'};opacity:${cond?.4:1}"><div style="font-size:12px;color:var(--mute)">false →</div><div class="mono" style="font-size:20px;font-weight:700">${b}</div></div></div>`});
+ $('tnC').innerHTML=codeHTML('cout << n << " is " << (n % 2 == 0 ? "even" : "odd");\n\ncout << "Result: " << (mark >= 50 ? "Pass" : "Fail");\n\nint absN = (n < 0) ? -n : n;      // absolute value');
+ const TG=[()=>{const n=rnd(-9,9);return{c:`int n = ${n};\ncout << (n % 2 == 0 ? "even" : "odd");`,a:Math.abs(n%2)===0?'even':'odd',w:['odd','even','1','0']}},
+  ()=>{const m=rnd(30,90);return{c:`int mark = ${m};\ncout << (mark >= 50 ? "Pass" : "Fail");`,a:m>=50?'Pass':'Fail',w:['Pass','Fail','1','0']}},
+  ()=>{const n=rnd(-20,-1);return{c:`int n = ${n};\ncout << ((n < 0) ? -n : n);`,a:String(-n),w:[String(n),'0','1']}},
+  ()=>{const a=rnd(2,20),b=rnd(2,20);return{c:`int a = ${a}, b = ${b};\ncout << (a > b ? a : b);`,a:String(Math.max(a,b)),w:[String(Math.min(a,b)),String(a+b),'1']}}];
+ let tg;const tgNew=()=>{tg=pick(TG)();$('tgC').innerHTML=codeHTML(tg.c);
+  $('tgO').innerHTML=shuf([tg.a,...[...new Set(tg.w)].filter(x=>x!==tg.a).slice(0,3)]).map(o=>`<button data-v="${o}" class="mono">${o}</button>`).join('');$('tgM').textContent=''};
+ $('tgO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===tg.a;b.classList.add(ok?'ok':'no');
+  msg('tgM',ok,ok?'⚡ Correct! · صحيح':`✗ ${tg.a}`);score('cpTern',ok);setTimeout(tgNew,ok?1100:2200)};tgNew();showSc('cpTern')}
+
+/* C16 precedence */
+{const EX=[
+ {e:'a + b * c',s:[['b * c = 6 * 2 = 12','* before +  ·  الضرب قبل الجمع'],['4 + 12 = <b>16</b>','']]},
+ {e:'(a + b) * c',s:[['a + b = 4 + 6 = 10','brackets first  ·  الأقواس أولاً'],['10 * 2 = <b>20</b>','']]},
+ {e:'b / c * a',s:[['b / c = 6 / 2 = 3','same level → left to right  ·  المستوى نفسه فمن اليسار'],['3 * 4 = <b>12</b>','']]},
+ {e:'a + b > 9 && c < 3',s:[['a + b = 10','arithmetic first  ·  الحساب أولاً'],['10 > 9 → true, 2 < 3 → true','then the comparisons  ·  ثم المقارنات'],['true && true = <b>1</b>','&& comes last  ·  && في النهاية']]},
+ {e:'-a + b % c',s:[['-a = -4','unary minus first  ·  السالب الأحادي أولاً'],['b % c = 6 % 2 = 0','% before +  ·  % قبل الجمع'],['-4 + 0 = <b>-4</b>','']]},
+ {e:'(double)a / c * 3',s:[['(double)a = 4.0','the cast is unary, it binds first  ·  التحويل أحادي فيرتبط أولاً'],['4.0 / 2 = 2.0',''],['2.0 * 3 = <b>6</b>','']]}];
+ $('prB').innerHTML=EX.map((x,i)=>`<button data-i="${i}" class="mono">${x.e.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</button>`).join('');
+ const BP=[...$("prB").children];let cur=0,step=0;
+ const draw=()=>{const x=EX[cur];press(BP,BP[cur]);
+  $('prS').innerHTML=`<div class="mono" style="font-size:13px;color:var(--mute);margin-bottom:10px">int a = 4, b = 6, c = 2;</div>`+
+   `<div class="mono" style="font-size:19px;font-weight:700;margin-bottom:14px">${hl(x.e)}</div>`+
+   x.s.slice(0,step).map((s,k)=>`<div style="display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><b style="color:var(--e);min-width:20px">${k+1}</b><span><span class="mono">${s[0]}</span>${s[1]?`<br><small style="color:var(--mute)">${s[1]}</small>`:''}</span></div>`).join('')+
+   (step<x.s.length?`<button class="btn" id="prN" style="margin-top:12px">${bi('Next step','الخطوة التالية')} →</button>`:`<p style="margin:12px 0 0;color:var(--ok);font-weight:700">${bi('Done — that is the order C++ uses.','انتهى، وهذا هو الترتيب الذي يستخدمه C++.')}</p>`);
+  const n=$('prN');if(n)n.onclick=()=>{step++;draw()}};
+ $('prB').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;step=0;draw()}};draw();
+ const PQ=[()=>({c:'int a = 4, b = 6, c = 2;\ncout << a + b * c;',a:'16',w:['20','14','12']}),
+  ()=>({c:'int a = 4, b = 6, c = 2;\ncout << b / c * a;',a:'12',w:['3','0.75','1']}),
+  ()=>({c:'cout << 7 + 10 % 4;',a:'9',w:['4','3','17']}),
+  ()=>({c:'cout << 20 / 4 * 2;',a:'10',w:['2.5','40','5']}),
+  ()=>({c:'cout << 10 - 4 - 3;',a:'3',w:['9','11','-3']}),
+  ()=>({c:'int x = 5;\ncout << (!x || 2 == 2);',a:'1',w:['0','5','2']})];
+ let pq;const pqNew=()=>{pq=pick(PQ)();$('prqC').innerHTML=codeHTML(pq.c);
+  $('prqO').innerHTML=shuf([pq.a,...[...new Set(pq.w)].filter(x=>x!==pq.a).slice(0,3)]).map(o=>`<button data-v="${o}" class="mono">${o}</button>`).join('');$('prqM').textContent=''};
+ $('prqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===pq.a;b.classList.add(ok?'ok':'no');
+  msg('prqM',ok,ok?'⚡ Correct! · صحيح':`✗ ${pq.a} — ${bi('check the table above','راجع الجدول أعلاه')}`);score('cpPrec',ok);setTimeout(pqNew,ok?1100:2400)};pqNew();showSc('cpPrec')}
+
+/* C17 strings */
+{$('srHead').innerHTML=codeHTML('#include <iostream>\n#include <string>          // needed for string\nusing namespace std;\n\nstring greeting = "Hello";\ncout << greeting;');
+ $('srCat').innerHTML=codeHTML('string first = "Mustafa";\nstring last  = "Ibrahim";\n\nstring full = first + " " + last;   // concatenation\nstring same = first.append(" Ibrahim");\n\ncout << full;          // Mustafa Ibrahim\ncout << full.length(); // 15');
+ inp(['srIn','srIdx'],()=>{const t=$('srIn').value,i=Math.trunc(n_($('srIdx').value));
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const ok=Number.isFinite(i)&&i>=0&&i<t.length;
+  const row=(code,val,note)=>`<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0"><span class="mono" style="font-size:13.5px">${hl(code)}</span><span><b style="color:var(--e)">${val}</b>${note?` <small style="color:var(--mute)">${note}</small>`:''}</span></div>`;
+  $('srO').innerHTML=`<div class="mono" style="font-size:13px;color:var(--mute)">string s = "${esc(t)}";</div>`+
+   row('s.length()',t.length,bi('characters, spaces included','محرفاً بما فيها المسافات'))+
+   row(`s[${i}]`,ok?`'${esc(t[i])}'`:'⛔',ok?bi('counting starts at 0','العد يبدأ من الصفر'):bi('outside the string','خارج حدود النص'))+
+   (i===0?'':row('s[0]',t.length?`'${esc(t[0])}'`:'⛔',bi('the first character','المحرف الأول')))+
+   row('s + "!"',`"${esc(t)}!"`,bi('joined, not added','دُمج ولم يُجمع'))});
+ const GL=[['cin >> name','Mustafa Ibrahim','Mustafa',false],['getline(cin, name)','Mustafa Ibrahim','Mustafa Ibrahim',true]];
+ let gi=0;const gDraw=()=>{const [code,typed,got,good]=GL[gi];
+  $('glS').innerHTML=`<div class="mono" style="font-size:13.5px;color:var(--mute);margin-bottom:10px">${hl('string name;\ncout << "Type your full name: ";\n'+code+';\ncout << "Your name is: " << name;')}</div>
+   <div style="padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-family:ui-monospace,monospace;font-size:14px">
+    <div style="color:var(--mute)">Type your full name: <b style="color:inherit">${typed}</b></div>
+    <div>Your name is: <b style="color:${good?'var(--ok)':'var(--bad)'}">${got}</b></div></div>
+   <div style="margin-top:10px;font-size:14.5px">${good?bi('getline reads the whole line, spaces and all.','تقرأ getline السطر كاملاً بما فيه المسافات.'):bi('cin stops at the first space, so the second half is lost.','يتوقف cin عند أول مسافة فيضيع النصف الثاني.')}</div>`};
+ $('glB').innerHTML=GL.map((g,i)=>`<button data-i="${i}" class="mono">${g[0].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</button>`).join('');
+ const GB=[...$('glB').children];$('glB').onclick=e=>{const b=e.target.closest('button');if(b){gi=+b.dataset.i;press(GB,b);gDraw()}};press(GB,GB[0]);gDraw()}
+
+/* C18 cmath */
+{const FN=[['sqrt',1,x=>Math.sqrt(x)],['pow',2,(x,y)=>Math.pow(x,y)],['abs',1,x=>Math.abs(x)],['round',1,x=>Math.round(x)],['ceil',1,x=>Math.ceil(x)],['floor',1,x=>Math.floor(x)],['max',2,(x,y)=>Math.max(x,y)],['min',2,(x,y)=>Math.min(x,y)],['fmod',2,(x,y)=>y?x%y:NaN],['hypot',2,(x,y)=>Math.hypot(x,y)],['log',1,x=>Math.log(x)],['exp',1,x=>Math.exp(x)]];
+ $('cmF').innerHTML=FN.map(f=>`<option value="${f[0]}">${f[0]}</option>`).join('');
+ inp(['cmF','cmX','cmY'],()=>{const f=FN.find(f=>f[0]===$('cmF').value),x=n_($('cmX').value),y=n_($('cmY').value);
+  $('cmY').closest('div').style.opacity=f[1]===2?1:.35;
+  if(!isFinite(x)||(f[1]===2&&!isFinite(y))){$('cmO').textContent='Enter a number · أدخل عدداً';return}
+  const v=f[1]===2?f[2](x,y):f[2](x);
+  const call=f[1]===2?`${f[0]}(${x}, ${y})`:`${f[0]}(${x})`;
+  $('cmO').innerHTML=`<div class="mono" style="font-size:14.5px">cout &lt;&lt; ${call};</div>
+   <div style="font-size:38px;font-weight:800;color:var(--e);margin-top:8px">${Number.isFinite(v)?(Math.abs(v-Math.round(v))<1e-9?v:+v.toFixed(6)):'nan'}</div>
+   ${!Number.isFinite(v)?`<p style="color:var(--bad);font-size:14px;margin:4px 0 0">${bi('Not a number — check the input is allowed for this function.','ليس عدداً، تأكد أن المُدخل مسموح لهذه الدالة.')}</p>`:''}`});
+ $('cmC').innerHTML=codeHTML('#include <iostream>\n#include <cmath>       // sqrt, pow, round, floor...\nusing namespace std;\nint main() {\n    cout << sqrt(64) << endl;    // 8\n    cout << pow(2, 10) << endl;  // 1024\n    cout << round(2.6) << endl;  // 3\n    cout << max(5, 10) << endl;  // 10  (no <cmath> needed)\n    return 0;\n}')}
+
+/* solved problems */
+{const SP=[
+ ['Print your name','اطبع اسمك','io','string name;\ncout << "Enter your name : ";\ncin >> name;\ncout << "My name is :" << name;'],
+ ['Sum of two numbers','مجموع عددين','io','int x, y, sum;\ncout << "Enter First number :";\ncin >> x;\ncout << "Enter Second number :";\ncin >> y;\nsum = x + y;\ncout << "Sum = " << sum;'],
+ ['Square of a number','مربع عدد','vars','int a, l;\ncout << "Enter length :";\ncin >> l;\na = l * l;\ncout << "area = " << a;'],
+ ['Fahrenheit to Celsius','من فهرنهايت إلى مئوية','cast','int f;\nfloat c;\ncout << " Enter Fahrenheit degree :";\ncin >> f;\nc = ( f - 32 ) * 5 / 9.0;   // 9.0 keeps the decimals\ncout << " Celsius degree = " << c;'],
+ ['Miles to kilometres','من ميل إلى كيلومتر','vars','int m;\nfloat k;\ncout << " Enter number of mile :";\ncin >> m;\nk = 1.60934 * m;\ncout << " Kilometers = " << k;'],
+ ['Evaluate y = 2x² − 3x + 6','احسب y = 2x² − 3x + 6','vars','int x, y;\ncout << " Enter x number : ";\ncin >> x;\ny = 2 * x * x - 3 * x + 6;\ncout << " y = " << y;'],
+ ['Evaluate z = (3x + 7) / (2y − 4)','احسب z = (3x + 7) / (2y − 4)','cast','int x, y;\nfloat z;\ncout << " Enter x number : ";\ncin >> x;\ncout << " Enter y number : ";\ncin >> y;\nz = (3 * x + 7) / (2.0 * y - 4);   // 2.0 forces real division\ncout << " z = " << z;'],
+ ['Swap two numbers','بدّل بين عددين','vars','int x, y, z;\ncout << " Enter x number : ";\ncin >> x;\ncout << " Enter y number : ";\ncin >> y;\nz = x;\nx = y;\ny = z;\ncout << " x = " << x << endl;\ncout << " y = " << y;'],
+ ['Average of three marks','معدل ثلاث درجات','cast','int x, y, z;\nfloat av;\ncin >> x >> y >> z;\nav = ( x + y + z ) / 3.0;   // 3.0 not 3\ncout << " av = " << av;'],
+ ['Area and perimeter of a rectangle','مساحة ومحيط المستطيل','vars','int l, w, area, per;\ncin >> l >> w;\narea = l * w;\nper = 2 * ( l + w );\ncout << " area = " << area << endl;\ncout << " perimeter = " << per;'],
+ ['Area and circumference of a circle','مساحة ومحيط الدائرة','consts','int radius;\nfloat area, per;\nconst float pi = 3.14;\ncin >> radius;\narea = radius * radius * pi;\nper = 2 * radius * pi;\ncout << " area = " << area << endl;\ncout << " perimeter = " << per;'],
+ ['Multiply and divide','الضرب والقسمة','cast','int x, y, m;\nfloat d;\ncin >> x >> y;\nm = x * y;\nd = (float)x / y;   // the cast saves the decimals\ncout << " Multiplication = " << m << endl;\ncout << " Division = " << d;'],
+ ['Swap without a third variable','بدّل بلا متغير ثالث','vars','int a, b;\ncin >> a >> b;\na = a + b;\nb = a - b;\na = a - b;\ncout << "a = " << a << "  b = " << b;'],
+ ['Gallons to litres','من غالون إلى لتر','vars','float gallons, liters;\ncout << "Enter number of gallons: ";\ncin >> gallons;\nliters = gallons * 3.7854;\ncout << "Liters = " << liters << endl;'],
+ ['Days into years, weeks and days','حوّل الأيام إلى سنوات وأسابيع وأيام','vars','int y, d, w;\ncout << "Enter No. of days:";\ncin >> d;\ny = d / 365;\nd = d % 365;\nw = d / 7;\nd = d % 7;\ncout << "\\nYears: " << y << "\\nWeeks: " << w << "\\nDays: " << d;'],
+ ['Roots of a quadratic equation','جذور المعادلة التربيعية','cmath','float root1, root2, a, b, c, d;\ncin >> a >> b >> c;\nd = (b * b) - (4 * a * c);\nif (d > 0) {\n    root1 = (-b + sqrt(d)) / (2 * a);\n    root2 = (-b - sqrt(d)) / (2 * a);\n    cout << "\\n Roots are " << root1 << " and " << root2;\n} else if (d == 0) {\n    root1 = root2 = -b / (2 * a);\n    cout << "\\n Two real and equal roots: " << root1;\n} else {\n    cout << "\\n Roots are COMPLEX and IMAGINARY !!!";\n}']];
+ const TAGS=[['all','All · الكل'],['vars','Variables · المتغيرات'],['cast','Casting · التحويل'],['io','Input/output · الإدخال والإخراج'],['consts','Constants · الثوابت'],['cmath','Math · الرياضية']];
+ let tag='all';
+ const draw=()=>{$('spF').innerHTML=TAGS.map(t=>`<button data-t="${t[0]}" aria-pressed="${t[0]===tag}">${t[1]}</button>`).join('');
+  const list=SP.map((s,i)=>[s,i]).filter(([s])=>tag==='all'||s[2]===tag);
+  $('spL').innerHTML=list.map(([s,i])=>`<details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:700;padding:4px 0">Q${i+1}. ${bi(s[0],s[1])}</summary>
+   <div class="code" style="margin-top:10px">${codeHTML('#include <iostream>\n'+(s[2]==='cmath'?'#include <cmath>\n':'')+'using namespace std;\nint main() {\n'+s[3].split('\n').map(l=>l?'    '+l:l).join('\n')+'\n    return 0;\n}')}</div></details>`).join('')
+   ||`<p style="color:var(--mute)">${bi('Nothing in this group yet.','لا يوجد شيء في هذه المجموعة.')}</p>`};
+ $('spF').onclick=e=>{const b=e.target.closest('button');if(b){tag=b.dataset.t;draw()}};draw()}
+
+{const CF=[['Program','A set of step-by-step instructions for a computer'],['sizeof','Size of a type or variable, in bytes'],['int / double / char / bool','4 / 8 / 1 / 1 bytes'],['float vs double','~7 vs ~15 significant digits - prefer double'],['Overflow','Past the top of the range the value wraps round'],['0.1 + 0.2 == 0.3','false - never compare doubles with =='],['Literal','A value written straight into the code: 42, &quot;Hi&quot;'],['Character 7 vs number 7','\'7\' is ASCII 55; 7 is the number'],['const vs #define','const has a type and scope; #define is text replacement'],['Promotion order','char -> int -> long long -> float -> double'],['(double)a / b','Cast BEFORE dividing, or the decimals are already gone'],['(int)3.7','3 - a cast truncates, round(3.7) gives 4'],['(int)(x + 0.5)','Rounds a positive x to the nearest whole number'],['digit minus zero-char','Turns a digit character into its value'],['Upper vs lower case','Exactly 32 apart in ASCII'],['cond ? x : y','The ternary operator - a short if-else'],['Precedence: first four','( ) then unary then * / % then + -'],['a = b = 5','Assignment runs right to left'],['string length','s.length() - s[0] is the first character'],['cin >> vs getline','cin stops at a space; getline reads the whole line'],['sqrt / pow / round','All live in <cmath>; max and min do not'],['Machine cycle','Fetch → Decode → Execute → Store'],['RAM','Main memory: fast, volatile, holds running programs'],['ALU','Does arithmetic and logic inside the CPU'],['Bit / byte','0 or 1 / 8 bits = 256 values'],['13 in binary','1101'],["ASCII 'A'",'65 (a = 97, space = 32)'],['Compiler','Translates the whole program → executable'],['Interpreter','Runs one statement at a time'],['Assembler','Assembly → machine code'],['Linker','Joins object code + libraries → .exe'],['Logic error','Runs but gives a wrong answer'],['Algorithm','Finite, definite steps that solve a problem'],['Diamond symbol','Decision: Yes / No'],['Parallelogram','Input / output'],['#include <iostream>','Gives cin and cout'],['int main()','Where every program starts'],['\\n  \\t  \\\\  \\"','new line, tab, backslash, quote'],['cout << / cin >>','insertion (print) / extraction (read)'],['int ÷ int','Drops the decimals: 7 / 2 = 3'],['%','Remainder: 7 % 2 = 1 (integers only)'],['x++ vs ++x','use then add / add then use'],['== vs =','compare / assign'],['&& / || / !','both / at least one / flip'],['5 & 3, 5 | 3, 5 ^ 3','1, 7, 6'],['x << 1 / x >> 1','× 2 / ÷ 2']];
  let o=CF.map((_,i)=>i);const d=()=>{$('cfs').innerHTML=o.map(i=>`<button data-i="${i}"><b class="mono">${CF[i][0].replace(/</g,'&lt;')}</b><span>?</span></button>`).join('')};
  $('cfs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('span').textContent=on?CF[+b.dataset.i][1]:'?'};
  $('cfShuf').onclick=()=>{o=shuf(o);d()};$('cfAll').onclick=()=>{const all=[...$('cfs').children],on=!all.every(b=>b.classList.contains('on'));all.forEach(b=>{b.classList.toggle('on',on);b.querySelector('span').textContent=on?CF[+b.dataset.i][1]:'?'})};d()}
@@ -5730,6 +6170,20 @@ const GT=[
 ["pluralism","التعددية","Many parties and many opinions are allowed to exist.","السماح بوجود أحزاب وآراء متعددة."],
 ["accountability","المساءلة","People in power must answer for what they do.","محاسبة أصحاب السلطة على ما يفعلون."],
 ["human rights","حقوق الإنسان","Rights that every person has simply for being human.","حقوق يملكها كل إنسان لمجرد كونه إنساناً."],
+["cast","التحويل الصريح","Ordering C++ to change a value from one type to another, as in (double)a.","أن تأمر C++ بتغيير قيمة من نوع إلى آخر، مثل (double)a."],
+["promotion","الترقية","C++ quietly widening the narrower value so two types can meet: char to int to double.","توسيع C++ تلقائياً للقيمة الأضيق كي يلتقي النوعان: char ثم int ثم double."],
+["ternary","العامل الثلاثي","The ?: operator, the only one taking three parts: condition ? value1 : value2.","العامل ?: وهو الوحيد الذي يأخذ ثلاثة أجزاء: شرط ? قيمة1 : قيمة2."],
+["precedence","الأولوية","Which operator C++ carries out first inside one expression.","أي عامل ينفذه C++ أولاً داخل التعبير الواحد."],
+["associativity","اتجاه التجميع","For operators of equal precedence, whether C++ works left to right or right to left.","للعوامل المتساوية في الأولوية، هل يعمل C++ من اليسار أم من اليمين."],
+["literal","القيمة الصريحة","A value written straight into the code, like 42 or 'A'.","قيمة تُكتب مباشرة في الشيفرة مثل 42 أو 'A'."],
+["overflow","تجاوز المدى","Pushing a value past the top of its type's range, so it wraps round to the bottom.","دفع القيمة فوق سقف مدى نوعها فتلتف إلى الأسفل."],
+["concatenation","الدمج","Joining two strings end to end with +.","لصق نصين أحدهما بعد الآخر بالعامل +."],
+["escape character","محرف الهروب","A backslash that lets you put a special character inside a string, like \\n for a new line.","شرطة مائلة عكسية تتيح وضع محرف خاص داخل النص، مثل \\n للسطر الجديد."],
+["ascii","أسكي","The numbering that gives every character a code: 'A' is 65, '0' is 48.","الترقيم الذي يعطي كل محرف رمزاً: 'A' هو 65 و'0' هو 48."],
+["sizeof","حجم النوع","Tells you how many bytes a type or a variable takes on your machine.","يخبرك بعدد البايتات التي يشغلها النوع أو المتغير على جهازك."],
+["short-circuit","التقييم القصير","&& stops at the first false and || stops at the first true, without checking the rest.","يتوقف && عند أول قيمة خاطئة ويتوقف || عند أول قيمة صحيحة دون فحص الباقي."],
+["getline","قراءة السطر","Reads a whole line of text including spaces, unlike cin which stops at the first space.","تقرأ سطراً كاملاً بما فيه المسافات، بخلاف cin الذي يتوقف عند أول مسافة."],
+["identifier","المعرّف","The name you give a variable, constant or function.","الاسم الذي تعطيه لمتغير أو ثابت أو دالة."],
 ["liberty","الحرية","Doing what you choose, within the law and the rights of others.","أن تفعل ما تختار ضمن حدود القانون وحقوق الآخرين."]
 ];
 
