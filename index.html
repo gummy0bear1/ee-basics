@@ -5578,8 +5578,14 @@ const loadFriends=async()=>{const el=$('fL');if(!el)return;await pushNow();const
  try{const ds=await Promise.all(ids.map(id=>getDoc(doc(db,'users',id))));const us=ds.filter(d=>d.exists()).map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.all??b.total)|0)-((a.all??a.total)|0)||(b.xp|0)-(a.xp|0));
   el.innerHTML=(us.length<2?'<p style="color:var(--mute);margin:0 0 8px">No friends yet. Add classmates by username or tap Invite. · لا يوجد أصدقاء بعد</p>':'')+table(us.map((u,i)=>row(u,i,true)).join(''),true)}catch(e){el.textContent=emsg(e)}};
 const loadGlobal=async()=>{const el=$('gL');if(!el)return;el.textContent='Loading…';
- try{const qs=await getDocs(query(collection(db,'users'),orderBy(board,'desc'),limit(50)));let us=qs.docs.map(d=>({id:d.id,...d.data()}));
+ try{const qs=await getDocs(query(collection(db,'users'),orderBy(board,'desc'),limit(150)));let us=qs.docs.map(d=>({id:d.id,...d.data()}));
+  /* Only accounts that have actually done something show up here. Scripted
+     sign-ups never open a lesson, so they never qualify. You always see
+     yourself, even on your first day. This hides them; it does not delete
+     them - that is done from the Firebase console. */
+  us=us.filter(u=>(me&&u.id===me.uid)||(u.xp|0)>0||(u.all|0)>0||(u.total|0)>0||(u.streak|0)>0);
   if(board==='streak')us=us.filter(u=>liveStreak(u.streak,u.last)>0);
+  us=us.slice(0,50);
   el.innerHTML=us.length?table(us.map((u,i)=>row(u,i,false)).join(''),false):'<p style="color:var(--mute)">Nobody here yet. Be the first! ⚡</p>'}catch(e){el.textContent=emsg(e)}};
 
 /* ---- auth state ---- */
