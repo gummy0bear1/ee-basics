@@ -17,6 +17,8 @@ body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://
 .ar,.ba{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}.ar{direction:rtl;text-align:right;color:var(--mute)}
 [data-lang=en] .ar,[data-lang=ar] .en{display:none!important}[data-lang=ar] .ar{color:inherit}
 [data-lang=en] .bs,[data-lang=en] .ba,[data-lang=ar] .be,[data-lang=ar] .bs{display:none}.ba{color:var(--mute)}[data-lang=ar] .ba{color:inherit}
+[data-lang=en] .bs2{display:none}.ba{unicode-bidi:isolate}.bk{unicode-bidi:isolate}
+[data-lang=ar] .q p,[data-lang=ar] .wp>h3,[data-lang=ar] .wp>p{direction:rtl;text-align:right}
 h1,h2,h3{font-weight:700;line-height:1.25;margin:0 0 .4em;letter-spacing:-.01em}h1{font-size:30px}h3{font-size:18px;margin-top:1.6em}
 a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{outline:2px solid var(--e);outline-offset:2px}
 .si{stroke:var(--ink)}.se{stroke:var(--e)}.ss{stroke:var(--spark)}.sm{stroke:var(--line)}.fi{fill:var(--ink)}.fe{fill:var(--e)}.fs{fill:var(--spark)}.fm{fill:var(--mute)}.fc{fill:var(--card)}
@@ -179,6 +181,7 @@ body.th-home{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <div class="hm-quick">
   <a href="#daily"><span class="em">☀️</span><span>Daily challenge · تحدي اليوم<small class="en">One new question every day</small><small class="ar">سؤال جديد كل يوم</small></span></a>
   <a href="#mistakes"><span class="em">📒</span><span>Mistake notebook · دفتر الأخطاء<small class="en">Retry what you got wrong</small><small class="ar">أعد ما أخطأت فيه</small></span></a>
+  <a href="#home" data-gl-open><span class="em">📖</span><span>Dictionary · القاموس<small class="en">Every hard word, in simple English and Arabic</small><small class="ar">كل كلمة صعبة بإنكليزية مبسطة وعربي</small></span></a>
   <a href="#friends"><span class="em">👥</span><span>Friends · الأصدقاء<small class="en">Streaks and leaderboard</small><small class="ar">السلاسل والترتيب</small></span></a>
  </div>
 </section>
@@ -2345,8 +2348,8 @@ shapes3d:[
 const EWP={
 sheet:['How many A4 sheets make one A0? · كم ورقة A4 في A0؟',['A0 → A1: one fold, 2 pieces','A1 → A2: 4 pieces','A2 → A3: 8 pieces','A3 → A4: <b>16 pieces</b>. Each step doubles the count.']],
 lines:['Which lines do you need to draw a cylinder with a hole through it? · أي خطوط تحتاج؟',['The visible outline of the cylinder: <b>A</b> (continuous thick)','The axis down the middle: <b>G</b> (centre line)','The hole you can\'t see: <b>F</b> (dashed thin, hidden)','Its sizes: <b>B</b> (dimension and extension lines)']],
-dims:['Dimension a 60 × 30 mm plate with a Ø10 hole whose centre is 15 mm from the left edge. · ضع الأبعاد',['Draw thin extension lines from the corners, about 3 mm past where the dimension lines will be','Draw the 60 and 30 size dimensions (F) with arrowheads and the numbers above the lines','Add the 15 mm location dimension (L) from the left edge to the hole\'s centre line','Use a leader to the hole with the note "Ø10 DRILL"']],
-shapes3d:['Draw an isometric cube of side 40 mm. · ارسم مكعباً أيزومترياً',['Draw a 40 mm vertical line: the front edge','From its bottom, draw two 40 mm lines at 30° (left and right)','Draw 40 mm verticals at their ends, then join the tops with 30° lines','Close the top face with two more 30° lines and darken the visible edges']]};
+dims:['<span class="be">Dimension a 60 × 30 mm plate with a Ø10 hole whose centre is 15 mm from the left edge.</span><span class="bs"><br></span><span class="ba">ضع أبعاد صفيحة 60 × 30 mm فيها ثقب Ø10 يبعد مركزه 15 mm عن الحافة اليسرى.</span>',['Draw thin extension lines from the corners, about 3 mm past where the dimension lines will be','Draw the 60 and 30 size dimensions (F) with arrowheads and the numbers above the lines','Add the 15 mm location dimension (L) from the left edge to the hole\'s centre line','Use a leader to the hole with the note "Ø10 DRILL"']],
+shapes3d:['<span class="be">Draw an isometric cube of side 40 mm.</span><span class="bs"><br></span><span class="ba">ارسم مكعباً أيزومترياً طول ضلعه 40 mm.</span>',['Draw a 40 mm vertical line: the front edge','From its bottom, draw two 40 mm lines at 30° (left and right)','Draw 40 mm verticals at their ends, then join the tops with 30° lines','Close the top face with two more 30° lines and darken the visible edges']]};
 
 /* ===== Math data ===== */
 const MIDS=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common'];
@@ -2430,13 +2433,13 @@ common:[
  r=>mk(r,'Same f and g: domain of f/g?','[0, 1)',['[0, 1]','(0, 1]','(0, 1)'],'Also remove x = 1, where g = 0.'),
  r=>mk(r,'Lines that a rational graph approaches are called…','asymptotes',['tangents','intercepts','vertices'],'The curve gets closer and closer.')]};
 const MWP={
-lineq:['Find the line through (2, 3) with slope −3/2. · أوجد معادلة المستقيم',['Point-slope: y = y₁ + m(x − x₁)','y = 3 + (−3/2)(x − 2)','Expand: y = 3 − (3/2)x + 3','<b>y = −(3/2)x + 6</b>: slope −3/2, y-intercept 6']],
-perp:['Line through (0, 1) perpendicular to 8x − 13y = −13. · مستقيم عمودي',['Solve for y: 13y = 8x + 13 → y = (8/13)x + 1','So m₁ = 8/13','Perpendicular: m₂ = −13/8 (flip and change sign)','<b>y = −(13/8)x + 1</b>']],
-dist:['Distance between P(−1, 2) and Q(3, 4). · المسافة',['Δx = 3 − (−1) = 4, Δy = 4 − 2 = 2','d = √(4² + 2²) = √(16 + 4)','= √20 = √(4 · 5)','<b>d = 2√5 ≈ 4.47</b>']],
-circle:['Find the centre and radius of x² + y² + 4x − 6y − 3 = 0. · المركز ونصف القطر',['Group: (x² + 4x) + (y² − 6y) = 3','Add (4/2)² = 4 and (−6/2)² = 9 to both sides','(x + 2)² + (y − 3)² = 3 + 4 + 9 = 16','<b>Centre (−2, 3), radius 4</b>']],
-func:['Domain and range of y = √(2x² + 5x − 12). · المجال والمدى',['Need 2x² + 5x − 12 ≥ 0. Factor: (2x − 3)(x + 4) ≥ 0','Roots x = 3/2 and x = −4 split the line into 3 intervals','Test x = −5 ✓, x = 0 ✗, x = 2 ✓','<b>Domain (−∞, −4] ∪ [3/2, ∞)</b>, range [0, ∞)']],
-sym:['Is f(x) = x² + 1 even, odd or neither? And x + 1? · زوجية أم فردية',['f(−x) = (−x)² + 1 = x² + 1 = f(x) → <b>even</b> (symmetric about the y-axis)','For g(x) = x + 1: g(−x) = −x + 1','Is it g(x) = x + 1? No. Is it −g(x) = −x − 1? No','So x + 1 is <b>neither</b> even nor odd']],
-slope:['Slopes of L₁ through (0, −2), (3, 6) and L₂ through (0, 5), (4, 2). · الميل',['m₁ = (6 − (−2)) / (3 − 0) = 8/3','Positive → L₁ goes uphill','m₂ = (2 − 5) / (4 − 0) = −3/4','Negative → L₂ goes downhill; |8/3| > |3/4|, so L₁ is steeper']]};
+lineq:['<span class="be">Find the line through (2, 3) with slope −3/2.</span><span class="bs"><br></span><span class="ba">أوجد معادلة المستقيم المار بالنقطة (2, 3) وميله −3/2.</span>',['Point-slope: y = y₁ + m(x − x₁)','y = 3 + (−3/2)(x − 2)','Expand: y = 3 − (3/2)x + 3','<b>y = −(3/2)x + 6</b>: slope −3/2, y-intercept 6']],
+perp:['<span class="be">Line through (0, 1) perpendicular to 8x − 13y = −13.</span><span class="bs"><br></span><span class="ba">أوجد معادلة المستقيم المار بـ (0, 1) والعمودي على 8x − 13y = −13.</span>',['Solve for y: 13y = 8x + 13 → y = (8/13)x + 1','So m₁ = 8/13','Perpendicular: m₂ = −13/8 (flip and change sign)','<b>y = −(13/8)x + 1</b>']],
+dist:['<span class="be">Distance between P(−1, 2) and Q(3, 4).</span><span class="bs"><br></span><span class="ba">أوجد المسافة بين النقطتين P(−1, 2) وQ(3, 4).</span>',['Δx = 3 − (−1) = 4, Δy = 4 − 2 = 2','d = √(4² + 2²) = √(16 + 4)','= √20 = √(4 · 5)','<b>d = 2√5 ≈ 4.47</b>']],
+circle:['<span class="be">Find the centre and radius of x² + y² + 4x − 6y − 3 = 0.</span><span class="bs"><br></span><span class="ba">أوجد مركز ونصف قطر الدائرة x² + y² + 4x − 6y − 3 = 0.</span>',['Group: (x² + 4x) + (y² − 6y) = 3','Add (4/2)² = 4 and (−6/2)² = 9 to both sides','(x + 2)² + (y − 3)² = 3 + 4 + 9 = 16','<b>Centre (−2, 3), radius 4</b>']],
+func:['<span class="be">Domain and range of y = √(2x² + 5x − 12).</span><span class="bs"><br></span><span class="ba">أوجد مجال ومدى الدالة y = √(2x² + 5x − 12).</span>',['Need 2x² + 5x − 12 ≥ 0. Factor: (2x − 3)(x + 4) ≥ 0','Roots x = 3/2 and x = −4 split the line into 3 intervals','Test x = −5 ✓, x = 0 ✗, x = 2 ✓','<b>Domain (−∞, −4] ∪ [3/2, ∞)</b>, range [0, ∞)']],
+sym:['<span class="be">Is f(x) = x² + 1 even, odd or neither? And x + 1?</span><span class="bs"><br></span><span class="ba">هل الدالة f(x) = x² + 1 زوجية أم فردية أم لا هذه ولا تلك؟ وماذا عن x + 1؟</span>',['f(−x) = (−x)² + 1 = x² + 1 = f(x) → <b>even</b> (symmetric about the y-axis)','For g(x) = x + 1: g(−x) = −x + 1','Is it g(x) = x + 1? No. Is it −g(x) = −x − 1? No','So x + 1 is <b>neither</b> even nor odd']],
+slope:['<span class="be">Slopes of L₁ through (0, −2), (3, 6) and L₂ through (0, 5), (4, 2).</span><span class="bs"><br></span><span class="ba">أوجد ميل L₁ المار بـ (0, −2) و(3, 6)، وميل L₂ المار بـ (0, 5) و(4, 2).</span>',['m₁ = (6 − (−2)) / (3 − 0) = 8/3','Positive → L₁ goes uphill','m₂ = (2 − 5) / (4 − 0) = −3/4','Negative → L₂ goes downhill; |8/3| > |3/4|, so L₁ is steeper']]};
 
 /* ===== C++ data (banks, names, worked problems) ===== */
 const CIDS=['comp','binary','langs','errors','algo','hello','io','vars','incdec','logic','bits'];
@@ -2521,12 +2524,12 @@ bits:[
  r=>mk(r,'~5 for an int equals','-6',['-5','10','2'],"~ flips every bit; in two's complement ~x = −x − 1.")]};
 const CWP={
 binary:['Convert 25 to binary, then check it. · حوّل 25 إلى ثنائي',['25 ÷ 2 = 12 remainder <b>1</b>','12 ÷ 2 = 6 remainder <b>0</b>, 6 ÷ 2 = 3 remainder <b>0</b>','3 ÷ 2 = 1 remainder <b>1</b>, 1 ÷ 2 = 0 remainder <b>1</b>','Read bottom-up: <b>11001</b>. Check: 16 + 8 + 1 = 25 ✓']],
-algo:['Trace the sum algorithm for N = 3. · تتبع الخوارزمية عندما N = 3',['Start: Sum = 0, i = 1','i = 1 ≤ 3 → Sum = 1, i = 2','i = 2 ≤ 3 → Sum = 3, i = 3','i = 3 ≤ 3 → Sum = 6, i = 4; then 4 ≤ 3 is false → print <b>6</b>. Check: 3 × 4 / 2 = 6 ✓']],
-errors:['Find the 3 errors: cout << "Sum: " << a + b   then   avg = a + b / 2;   then   cout << a / 0; · جد الأخطاء',['Line 1 has no <b>;</b> → <b>syntax</b> error, the compiler stops','Line 2 divides only b by 2 → <b>logic</b> error, use (a + b) / 2','Line 3 divides by zero → <b>run-time</b> error, crashes while running','Fix the syntax one first: later messages often disappear with it']],
-vars:['int a = 17, b = 5; find a / b, a % b, and (double)a / b. · أوجد النتائج',['a / b: both int, so 17 / 5 = 3.4 → decimals dropped → <b>3</b>','a % b: 17 = 5 × 3 + 2 → remainder <b>2</b>','Check: b × (a / b) + a % b = 5 × 3 + 2 = 17 ✓','(double)a / b = 17.0 / 5 = <b>3.4</b>: one double is enough to keep decimals']],
-incdec:['int x = 5; int y = x++ + 10; int z = --x; find x, y, z. · أوجد القيم',['y = x++ + 10 uses the OLD x: y = 5 + 10 = <b>15</b>, then x becomes 6','z = --x decrements FIRST: x becomes 5','then z gets the new value: z = <b>5</b>','Final: <b>x = 5, y = 15, z = 5</b>']],
-bits:['Find 12 & 10, 12 | 10, 12 ^ 10. · احسب',['12 = 1100, 10 = 1010','AND (both 1): 1000 = <b>8</b>','OR (either 1): 1110 = <b>14</b>','XOR (different): 0110 = <b>6</b>. Check: AND + XOR = OR → 8 + 6 = 14 ✓']],
-logic:['int x = 12. Evaluate (x > 5 && x < 10) || !(x == 12). · احسب',['x > 5 → true; x < 10 → false','true && false → <b>false</b>','x == 12 → true, so !(x == 12) → <b>false</b>','false || false → <b>false</b>; cout would print <b>0</b>']]};
+algo:['<span class="be">Trace the sum algorithm for N = 3.</span><span class="bs"><br></span><span class="ba">تتبّع خوارزمية الجمع عندما N = 3.</span>',['Start: Sum = 0, i = 1','i = 1 ≤ 3 → Sum = 1, i = 2','i = 2 ≤ 3 → Sum = 3, i = 3','i = 3 ≤ 3 → Sum = 6, i = 4; then 4 ≤ 3 is false → print <b>6</b>. Check: 3 × 4 / 2 = 6 ✓']],
+errors:['<span class="be">Find the 3 errors: cout << "Sum: " << a + b   then   avg = a + b / 2;   then   cout << a / 0;</span><span class="bs"><br></span><span class="ba">جد الأخطاء الثلاثة في: cout << "Sum: " << a + b   then   avg = a + b / 2;   then   cout << a / 0;</span>',['Line 1 has no <b>;</b> → <b>syntax</b> error, the compiler stops','Line 2 divides only b by 2 → <b>logic</b> error, use (a + b) / 2','Line 3 divides by zero → <b>run-time</b> error, crashes while running','Fix the syntax one first: later messages often disappear with it']],
+vars:['<span class="be">int a = 17, b = 5; find a / b, a % b, and (double)a / b.</span><span class="bs"><br></span><span class="ba">لدينا int a = 17, b = 5; أوجد a / b وa % b و(double)a / b.</span>',['a / b: both int, so 17 / 5 = 3.4 → decimals dropped → <b>3</b>','a % b: 17 = 5 × 3 + 2 → remainder <b>2</b>','Check: b × (a / b) + a % b = 5 × 3 + 2 = 17 ✓','(double)a / b = 17.0 / 5 = <b>3.4</b>: one double is enough to keep decimals']],
+incdec:['<span class="be">int x = 5; int y = x++ + 10; int z = --x; find x, y, z.</span><span class="bs"><br></span><span class="ba">لدينا int x = 5; int y = x++ + 10; int z = --x; أوجد قيم x وy وz.</span>',['y = x++ + 10 uses the OLD x: y = 5 + 10 = <b>15</b>, then x becomes 6','z = --x decrements FIRST: x becomes 5','then z gets the new value: z = <b>5</b>','Final: <b>x = 5, y = 15, z = 5</b>']],
+bits:['<span class="be">Find 12 &amp; 10, 12 | 10, 12 ^ 10.</span><span class="bs"><br></span><span class="ba">احسب 12 &amp; 10 و12 | 10 و12 ^ 10.</span>',['12 = 1100, 10 = 1010','AND (both 1): 1000 = <b>8</b>','OR (either 1): 1110 = <b>14</b>','XOR (different): 0110 = <b>6</b>. Check: AND + XOR = OR → 8 + 6 = 14 ✓']],
+logic:['<span class="be">int x = 12. Evaluate (x &gt; 5 &amp;&amp; x &lt; 10) || !(x == 12).</span><span class="bs"><br></span><span class="ba">لدينا int x = 12. احسب قيمة (x &gt; 5 &amp;&amp; x &lt; 10) || !(x == 12).</span>',['x > 5 → true; x < 10 → false','true && false → <b>false</b>','x == 12 → true, so !(x == 12) → <b>false</b>','false || false → <b>false</b>; cout would print <b>0</b>']]};
 
 /* 1 basics */
 $('bConv').onclick=()=>{$('bFlow').classList.remove('rev');$('bTxt').textContent='Conventional current: + → −';press([$('bConv'),$('bElec')],$('bConv'))};
@@ -2708,18 +2711,18 @@ $('fcs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b
 $('fShuf').onclick=()=>{fcO=shuf(fcO);fcDraw()};$('fAll').onclick=()=>{const all=[...$('fcs').children],on=!all.every(b=>b.classList.contains('on'));all.forEach(b=>{b.classList.toggle('on',on);b.querySelector('span').textContent=on?FC[+b.dataset.i][1]:'?'})};fcDraw();
 
 /* 12 quiz */
-const Q=[['12 Ω, 12 Ω and 6 Ω in parallel. R<sub>eq</sub>? · ثلاث مقاومات على التوازي',['30 Ω','3 Ω','6 Ω','4 Ω'],1,'1/12 + 1/12 + 1/6 = 4/12 → 3 Ω. Smaller than the smallest ✓'],
-['12 V across 2 kΩ and 4 kΩ in series. Voltage on the 4 kΩ? · الجهد على 4 كيلو أوم',['4 V','6 V','8 V','12 V'],2,'12 × 4/6 = 8 V'],
-['A 1150 W heater on 230 V. Current? · التيار',['5 A','0.2 A','46 A','10 A'],0,'I = P/V = 1150/230 = 5 A'],
-['5 A enters a node; 2 A and I leave. I? · قانون التيار',['7 A','3 A','2.5 A','10 A'],1,'5 = 2 + I → 3 A'],
-['In superposition, a voltage source you turn off becomes… · مصدر الجهد يصبح',['Open circuit','Short circuit','1 Ω','Unchanged'],1,'Voltage → short, current → open'],
-['V<sub>th</sub> = 10 V, R<sub>th</sub> = 5 Ω. Which R<sub>L</sub> gets max power? · أقصى قدرة',['1 Ω','5 Ω','10 Ω','∞'],1,'R<sub>L</sub> = R<sub>th</sub> = 5 Ω → P = 100/20 = 5 W'],
-['A delta of three 30 Ω becomes a star of… · تحويل دلتا',['90 Ω','10 Ω','15 Ω','30 Ω'],1,'Equal: R<sub>Y</sub> = 30/3 = 10 Ω'],
-['60 Hz. Period? · الزمن الدوري',['60 s','16.7 ms','6 ms','0.6 s'],1,'T = 1/60 ≈ 16.7 ms'],
-['V<sub>m</sub> = 100 V. rms? · القيمة الفعالة',['141 V','70.7 V','50 V','200 V'],1,'100/√2 ≈ 70.7 V'],
-['Series RLC: R = 3, X<sub>L</sub> = 8, X<sub>C</sub> = 4 (Ω). Z and type?',['5 Ω inductive','15 Ω inductive','5 Ω capacitive','7 Ω capacitive'],0,'√(9 + 16) = 5 Ω; X<sub>L</sub> > X<sub>C</sub> → inductive, cos φ = 0.6'],
-['In a pure capacitor the current… · في المتسعة التيار',['Lags 90°','Leads 90°','Is in phase','Is zero'],1,'ICE: I before E'],
-['V<sub>th</sub> = 6 V, R<sub>th</sub> = 13.2 Ω. I<sub>N</sub>? · تيار نورتن',['0.45 A','79 A','2.2 A','6 A'],0,'6/13.2 ≈ 0.45 A']];
+const Q=[['<span class="be">12 Ω, 12 Ω and 6 Ω in parallel. R<sub>eq</sub>?</span><span class="bs"><br></span><span class="ba">ثلاث مقاومات 12 Ω و12 Ω و6 Ω على التوازي. ما R<sub>eq</sub>؟</span>',['30 Ω','3 Ω','6 Ω','4 Ω'],1,'1/12 + 1/12 + 1/6 = 4/12 → 3 Ω. Smaller than the smallest ✓'],
+['<span class="be">12 V across 2 kΩ and 4 kΩ in series. Voltage on the 4 kΩ?</span><span class="bs"><br></span><span class="ba">جهد 12 V على مقاومتين 2 kΩ و4 kΩ على التوالي. ما الجهد على مقاومة 4 kΩ؟</span>',['4 V','6 V','8 V','12 V'],2,'12 × 4/6 = 8 V'],
+['<span class="be">A 1150 W heater on 230 V. Current?</span><span class="bs"><br></span><span class="ba">سخّان قدرته 1150 W يعمل على 230 V. ما التيار؟</span>',['5 A','0.2 A','46 A','10 A'],0,'I = P/V = 1150/230 = 5 A'],
+['<span class="be">5 A enters a node; 2 A and I leave. I?</span><span class="bs"><br></span><span class="ba">يدخل العقدة تيار 5 A ويخرج منها 2 A والتيار I. ما قيمة I؟</span>',['7 A','3 A','2.5 A','10 A'],1,'5 = 2 + I → 3 A'],
+['<span class="be">In superposition, a voltage source you turn off becomes…</span><span class="bs"><br></span><span class="ba">في التراكب، مصدر الجهد الذي تطفئه يصبح…</span>',['Open circuit','Short circuit','1 Ω','Unchanged'],1,'Voltage → short, current → open'],
+['<span class="be">V<sub>th</sub> = 10 V, R<sub>th</sub> = 5 Ω. Which R<sub>L</sub> gets max power?</span><span class="bs"><br></span><span class="ba">V<sub>th</sub> = 10 V وR<sub>th</sub> = 5 Ω. أي قيمة لـ R<sub>L</sub> تأخذ أقصى قدرة؟</span>',['1 Ω','5 Ω','10 Ω','∞'],1,'R<sub>L</sub> = R<sub>th</sub> = 5 Ω → P = 100/20 = 5 W'],
+['<span class="be">A delta of three 30 Ω becomes a star of…</span><span class="bs"><br></span><span class="ba">دلتا من ثلاث مقاومات 30 Ω تتحول إلى ستار قيمة كل ذراع فيها…</span>',['90 Ω','10 Ω','15 Ω','30 Ω'],1,'Equal: R<sub>Y</sub> = 30/3 = 10 Ω'],
+['<span class="be">60 Hz. Period?</span><span class="bs"><br></span><span class="ba">التردد 60 Hz. ما الزمن الدوري T؟</span>',['60 s','16.7 ms','6 ms','0.6 s'],1,'T = 1/60 ≈ 16.7 ms'],
+['<span class="be">V<sub>m</sub> = 100 V. rms?</span><span class="bs"><br></span><span class="ba">V<sub>m</sub> = 100 V. ما القيمة الفعالة rms؟</span>',['141 V','70.7 V','50 V','200 V'],1,'100/√2 ≈ 70.7 V'],
+['<span class="be">Series RLC: R = 3, X<sub>L</sub> = 8, X<sub>C</sub> = 4 (Ω). Z and type?</span><span class="bs"><br></span><span class="ba">دائرة RLC على التوالي: R = 3 وX<sub>L</sub> = 8 وX<sub>C</sub> = 4 (Ω). ما Z وما نوع الدائرة؟</span>',['5 Ω inductive','15 Ω inductive','5 Ω capacitive','7 Ω capacitive'],0,'√(9 + 16) = 5 Ω; X<sub>L</sub> > X<sub>C</sub> → inductive, cos φ = 0.6'],
+['<span class="be">In a pure capacitor the current…</span><span class="bs"><br></span><span class="ba">في المتسعة النقية يكون التيار…</span>',['Lags 90°','Leads 90°','Is in phase','Is zero'],1,'ICE: I before E'],
+['<span class="be">V<sub>th</sub> = 6 V, R<sub>th</sub> = 13.2 Ω. I<sub>N</sub>?</span><span class="bs"><br></span><span class="ba">V<sub>th</sub> = 6 V وR<sub>th</sub> = 13.2 Ω. ما تيار نورتن I<sub>N</sub>؟</span>',['0.45 A','79 A','2.2 A','6 A'],0,'6/13.2 ≈ 0.45 A']];
 S.q=S.q||{};
 const qDraw=()=>{$('qt').textContent=Q.length;$('qsc').textContent=Object.values(S.q).filter(x=>x.first).length;
  $('qs').innerHTML=Q.map((q,i)=>{const s=S.q[i];return`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${s&&s.tried.includes(j)?(j===q[2]?'ok':'no'):''}">${o}</button>`).join('')}</div>${s&&s.tried.includes(q[2])?`<div class="why">⚡ ${q[3]}</div>`:''}</div>`}).join('')};
@@ -3045,16 +3048,16 @@ LIDS.forEach(l=>{const pg=$('p-'+l),box=document.createElement('div');box.classN
 
 /* ===== worked problems ===== */
 const WP={
-basics:['Convert 0.0047 A to mA and 2200 Ω to kΩ. · حوّل الوحدات',['m = 10⁻³, so 1 A = 1000 mA.','0.0047 × 1000 = <b>4.7 mA</b>','k = 10³, so divide ohms by 1000.','2200 / 1000 = <b>2.2 kΩ</b>']],
-ohm:['A 24 V supply feeds a 6 Ω heater. Find the current and the power. · أوجد التيار والقدرة',['Write what you know: V = 24 V, R = 6 Ω.','Ohm: I = V/R = 24/6 = <b>4 A</b>','Power: P = V × I = 24 × 4 = <b>96 W</b>','Check with P = V²/R = 576/6 = 96 W ✓']],
-series:['R₁ = 4 Ω ∥ R₂ = 6 Ω, then in series with R₃ = 2.6 Ω, on 10 V. Find I. · أوجد التيار الكلي',['Start farthest from the source: the parallel pair.','4 ∥ 6 = (4×6)/(4+6) = 24/10 = 2.4 Ω','Add the series part: 2.4 + 2.6 = 5 Ω','I = 10/5 = <b>2 A</b>']],
-divider:['E = 24 V across R₁ = 2 kΩ and R₂ = 6 kΩ in series. Find V₁ and V₂. · أوجد الجهود',['Total: R_T = 2 + 6 = 8 kΩ','V₁ = 24 × 2/8 = <b>6 V</b>','V₂ = 24 × 6/8 = <b>18 V</b>','Check: 6 + 18 = 24 V ✓ (KVL)']],
-kirchhoff:['A loop has E = 20 V, R₁ = 3 Ω and R₂ = 7 Ω. Find I and each drop. · أوجد التيار والهبوط',['KVL around the loop: 20 − 3I − 7I = 0','10I = 20 → I = <b>2 A</b>','V₁ = 3 × 2 = <b>6 V</b>, V₂ = 7 × 2 = <b>14 V</b>','Check: 20 − 6 − 14 = 0 ✓']],
-transform:['Convert the delta Rab = 10, Rbc = 20, Rca = 30 Ω to a star. · حوّل إلى ستار',['Sum of all three: 10 + 20 + 30 = 60 Ω','Ra = Rab·Rca/60 = 300/60 = <b>5 Ω</b>','Rb = Rab·Rbc/60 = 200/60 = <b>3.33 Ω</b>','Rc = Rbc·Rca/60 = 600/60 = <b>10 Ω</b>']],
-super:['12 V with 4 Ω feeds node A; 4 Ω from A to ground; 3 A pushed into A. Find V_A. · أوجد جهد A',['12 V alone (3 A → open): divider 12 × 4/8 = 6 V','3 A alone (12 V → short): 4 ∥ 4 = 2 Ω → 3 × 2 = 6 V','Add: V_A = 6 + 6 = <b>12 V</b>','Check by KCL: (12−12)/4 + 12/4 = 3 A ✓']],
-thevenin:['E = 30 V, R₁ = 10 Ω series, R₂ = 15 Ω across A-B, load R_L = 6 Ω. Find I_L. · أوجد تيار الحمل',['Remove R_L. V_th = 30 × 15/25 = <b>18 V</b>','Sources off (30 V → short): R_th = 10 ∥ 15 = <b>6 Ω</b>','I_L = 18/(6 + 6) = <b>1.5 A</b>','Bonus: R_L = R_th, so this is max power: 18²/24 = 13.5 W']],
-ac:['v(t) = 170 sin(377t). Find V_m, V_rms, f and T. · أوجد القيم',['Compare with V_m sin(ωt): <b>V_m = 170 V</b>, ω = 377 rad/s','f = ω/2π = 377/6.283 ≈ <b>60 Hz</b>','T = 1/f ≈ <b>16.7 ms</b>','V_rms = 170/√2 ≈ <b>120 V</b>']],
-rlc:['Series R = 30 Ω, X_L = 60 Ω, X_C = 20 Ω, U = 100 V. Find Z, I, cos φ. · أوجد الممانعة والتيار',['X = X_L − X_C = 60 − 20 = 40 Ω','Z = √(30² + 40²) = √2500 = <b>50 Ω</b>','I = 100/50 = <b>2 A</b>, cos φ = 30/50 = <b>0.6</b>','X_L > X_C → inductive, current lags. U_R = 60 V, U_L = 120 V, U_C = 40 V']]};
+basics:['<span class="be">Convert 0.0047 A to mA and 2200 Ω to kΩ.</span><span class="bs"><br></span><span class="ba">حوّل 0.0047 A إلى ملّي أمبير و2200 Ω إلى كيلو أوم.</span>',['m = 10⁻³, so 1 A = 1000 mA.','0.0047 × 1000 = <b>4.7 mA</b>','k = 10³, so divide ohms by 1000.','2200 / 1000 = <b>2.2 kΩ</b>']],
+ohm:['<span class="be">A 24 V supply feeds a 6 Ω heater. Find the current and the power.</span><span class="bs"><br></span><span class="ba">مصدر 24 V يغذّي سخّاناً مقاومته 6 Ω. أوجد التيار والقدرة.</span>',['Write what you know: V = 24 V, R = 6 Ω.','Ohm: I = V/R = 24/6 = <b>4 A</b>','Power: P = V × I = 24 × 4 = <b>96 W</b>','Check with P = V²/R = 576/6 = 96 W ✓']],
+series:['<span class="be">R₁ = 4 Ω ∥ R₂ = 6 Ω, then in series with R₃ = 2.6 Ω, on 10 V. Find I.</span><span class="bs"><br></span><span class="ba">R₁ = 4 Ω على التوازي مع R₂ = 6 Ω، ثم على التوالي مع R₃ = 2.6 Ω، على جهد 10 V. أوجد التيار الكلي I.</span>',['Start farthest from the source: the parallel pair.','4 ∥ 6 = (4×6)/(4+6) = 24/10 = 2.4 Ω','Add the series part: 2.4 + 2.6 = 5 Ω','I = 10/5 = <b>2 A</b>']],
+divider:['<span class="be">E = 24 V across R₁ = 2 kΩ and R₂ = 6 kΩ in series. Find V₁ and V₂.</span><span class="bs"><br></span><span class="ba">جهد E = 24 V على R₁ = 2 kΩ وR₂ = 6 kΩ على التوالي. أوجد V₁ وV₂.</span>',['Total: R_T = 2 + 6 = 8 kΩ','V₁ = 24 × 2/8 = <b>6 V</b>','V₂ = 24 × 6/8 = <b>18 V</b>','Check: 6 + 18 = 24 V ✓ (KVL)']],
+kirchhoff:['<span class="be">A loop has E = 20 V, R₁ = 3 Ω and R₂ = 7 Ω. Find I and each drop.</span><span class="bs"><br></span><span class="ba">حلقة فيها E = 20 V وR₁ = 3 Ω وR₂ = 7 Ω. أوجد التيار وهبوط الجهد على كل مقاومة.</span>',['KVL around the loop: 20 − 3I − 7I = 0','10I = 20 → I = <b>2 A</b>','V₁ = 3 × 2 = <b>6 V</b>, V₂ = 7 × 2 = <b>14 V</b>','Check: 20 − 6 − 14 = 0 ✓']],
+transform:['<span class="be">Convert the delta Rab = 10, Rbc = 20, Rca = 30 Ω to a star.</span><span class="bs"><br></span><span class="ba">حوّل الدلتا Rab = 10 وRbc = 20 وRca = 30 Ω إلى ستار.</span>',['Sum of all three: 10 + 20 + 30 = 60 Ω','Ra = Rab·Rca/60 = 300/60 = <b>5 Ω</b>','Rb = Rab·Rbc/60 = 200/60 = <b>3.33 Ω</b>','Rc = Rbc·Rca/60 = 600/60 = <b>10 Ω</b>']],
+super:['<span class="be">12 V with 4 Ω feeds node A; 4 Ω from A to ground; 3 A pushed into A. Find V_A.</span><span class="bs"><br></span><span class="ba">مصدر 12 V مع 4 Ω يغذّي العقدة A، ومقاومة 4 Ω من A إلى الأرضي، وتيار 3 A يدخل إلى A. أوجد V_A.</span>',['12 V alone (3 A → open): divider 12 × 4/8 = 6 V','3 A alone (12 V → short): 4 ∥ 4 = 2 Ω → 3 × 2 = 6 V','Add: V_A = 6 + 6 = <b>12 V</b>','Check by KCL: (12−12)/4 + 12/4 = 3 A ✓']],
+thevenin:['<span class="be">E = 30 V, R₁ = 10 Ω series, R₂ = 15 Ω across A-B, load R_L = 6 Ω. Find I_L.</span><span class="bs"><br></span><span class="ba">E = 30 V وR₁ = 10 Ω على التوالي وR₂ = 15 Ω بين A وB، والحمل R_L = 6 Ω. أوجد تيار الحمل I_L.</span>',['Remove R_L. V_th = 30 × 15/25 = <b>18 V</b>','Sources off (30 V → short): R_th = 10 ∥ 15 = <b>6 Ω</b>','I_L = 18/(6 + 6) = <b>1.5 A</b>','Bonus: R_L = R_th, so this is max power: 18²/24 = 13.5 W']],
+ac:['<span class="be">v(t) = 170 sin(377t). Find V_m, V_rms, f and T.</span><span class="bs"><br></span><span class="ba">لدينا v(t) = 170 sin(377t). أوجد V_m وV_rms وf وT.</span>',['Compare with V_m sin(ωt): <b>V_m = 170 V</b>, ω = 377 rad/s','f = ω/2π = 377/6.283 ≈ <b>60 Hz</b>','T = 1/f ≈ <b>16.7 ms</b>','V_rms = 170/√2 ≈ <b>120 V</b>']],
+rlc:['<span class="be">Series R = 30 Ω, X_L = 60 Ω, X_C = 20 Ω, U = 100 V. Find Z, I, cos φ.</span><span class="bs"><br></span><span class="ba">على التوالي R = 30 Ω وX_L = 60 Ω وX_C = 20 Ω وU = 100 V. أوجد Z وI وcos φ.</span>',['X = X_L − X_C = 60 − 20 = 40 Ω','Z = √(30² + 40²) = √2500 = <b>50 Ω</b>','I = 100/50 = <b>2 A</b>, cos φ = 30/50 = <b>0.6</b>','X_L > X_C → inductive, current lags. U_R = 60 V, U_L = 120 V, U_C = 40 V']]};
 Object.assign(WP,CWP,MWP,EWP);Object.entries(WP).forEach(([l,w])=>{const box=document.createElement('div');box.className='card wp';box.style.marginTop='22px';let k=0;
  const draw=()=>{box.innerHTML=`<h3 style="margin-top:0">✎ Worked problem · مسألة محلولة</h3><p style="font-weight:600">${w[0]}</p><ol>${w[1].slice(0,k).map(s=>`<li style="margin:6px 0">${s}</li>`).join('')}</ol><div style="display:flex;gap:10px;flex-wrap:wrap">${k<w[1].length?`<button class="btn" data-n>${k?'Next step · الخطوة التالية':'Show step 1 · أظهر الخطوة 1'}</button>`:''}${k?'<button class="btn g" data-r>Hide · إخفاء</button>':''}</div>${k<w[1].length&&k===0?'<p style="font-size:14px;color:var(--mute);margin:8px 0 0">Try it on paper first, then check each step · حاول على الورق أولاً</p>':''}`};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-n'))k++;if(b.hasAttribute('data-r'))k=0;draw()};draw();
@@ -5033,7 +5036,12 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   else setTimeout(()=>apply(d),160)}}
 const AR=/[؀-ۿ]/;
 const splitBi=root=>{if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,option,.bi,.ba,.be'))return 2;const t=n.nodeValue;return t.indexOf(' · ')>=0&&AR.test(t)?1:2}});const ns=[];while(w.nextNode())ns.push(w.currentNode);
- ns.forEach(n=>{const t=n.nodeValue,i=t.lastIndexOf(' · ');const a=t.slice(0,i),b=t.slice(i+3);if(!AR.test(b)||AR.test(a))return;const sp=document.createElement('span');sp.className='bi';sp.innerHTML='<span class="be"></span><span class="bs"> · </span><span class="ba"></span>';sp.children[0].textContent=a;sp.children[2].textContent=b.trimEnd();const tr=b.slice(b.trimEnd().length);n.replaceWith(sp);if(tr)sp.after(document.createTextNode(tr))});
+ ns.forEach(n=>{const t=n.nodeValue,i=t.lastIndexOf(' · ');const a=t.slice(0,i),b=t.slice(i+3);if(!AR.test(b)||AR.test(a))return;
+  /* Safety net: if the Arabic half is only a short label and drops data (numbers)
+     that the English half carries, the question would be unanswerable in Arabic.
+     In that case keep the English visible in every language. */
+  const num=x=>(x.match(/\d+(?:[.,]\d+)?/g)||[]),na=num(a),nb=num(b),lost=na.filter(v=>nb.indexOf(v)<0).length>0;
+  const sp=document.createElement('span');sp.className='bi';sp.innerHTML='<span class="'+(lost?'bk':'be')+'"></span><span class="'+(lost?'bs2':'bs')+'"> · </span><span class="ba"></span>';sp.children[0].textContent=a;sp.children[2].textContent=b.trimEnd();const tr=b.slice(b.trimEnd().length);n.replaceWith(sp);if(tr)sp.after(document.createTextNode(tr))});
  root.querySelectorAll('[placeholder]').forEach(x=>{const o=x.dataset.ph||x.getAttribute('placeholder');if(o.indexOf(' · ')<0||!AR.test(o))return;x.dataset.ph=o;const k=o.lastIndexOf(' · '),l=document.documentElement.dataset.lang;x.placeholder=l==='ar'?o.slice(k+3):l==='en'?o.slice(0,k):o})};
 let spT=0;new MutationObserver(ms=>{if(spT)return;spT=requestAnimationFrame(()=>{spT=0;splitBi(document.body)})}).observe(document.body,{childList:true,subtree:true});
 splitBi(document.body);document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>splitBi(document.body)));
@@ -5438,5 +5446,407 @@ body.dark:is(.th-math,.th-ed,.th-hr) .stage .btn:not(.g){background:var(--e)!imp
 body:is(.th-ee,.th-cpp,.th-is) .stage .tr-ctl .btn:not(.g),body:is(.th-ee,.th-cpp,.th-is) .stage .btn:not(.g){background:var(--e)!important;border-color:var(--e)!important}
 body.dark .ins button{color:#1d1d1f;--mute:#6e6e73;--ink:#1d1d1f}
 </style>
+
+<style>
+/* ===== glossary word + card ===== */
+.gw{text-decoration:none;cursor:pointer;background-image:linear-gradient(90deg,color-mix(in srgb,var(--e) 55%,transparent) 0 2px,transparent 2px 4px);
+ background-repeat:repeat-x;background-position:0 1.08em;background-size:4px 1.5px;padding-bottom:.08em;
+ color:inherit;border-radius:3px;transition:background-color .15s}
+.gw:hover,.gw:focus-visible{background-color:color-mix(in srgb,var(--e) 16%,transparent);outline:none}
+.glsheet{position:fixed;inset:0;z-index:999;display:flex;align-items:flex-end;justify-content:center}
+.glsheet[hidden]{display:none}
+.glbd{position:absolute;inset:0;background:rgba(10,10,14,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .22s}
+.glsheet.on .glbd{opacity:1}
+.glcard{position:relative;width:100%;max-width:520px;max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch;
+ padding:10px 20px calc(20px + env(safe-area-inset-bottom)) 20px;
+ border-radius:26px 26px 0 0;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-bottom:0;
+ background:linear-gradient(170deg,color-mix(in srgb,var(--card) 92%,#fff) 0%,var(--card) 58%);
+ -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+ box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 70%,transparent),0 -24px 60px -20px rgba(0,0,0,.55);
+ transform:translateY(16px);opacity:0;transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .2s}
+.glsheet.on .glcard{transform:none;opacity:1}
+.glgrab{width:40px;height:4px;border-radius:99px;margin:0 auto 14px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.glhd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.glhd b{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--e)}
+.glar{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:20px;font-weight:700;direction:rtl;unicode-bidi:isolate}
+.gldef{margin:0 0 8px;font-size:15.5px;line-height:1.55;color:var(--ink)}
+.gldef.gla{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;direction:rtl;text-align:right;color:var(--mute)}
+[data-lang=ar] .gldef.gla{color:var(--ink)}
+.glact{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.glact button{flex:1;min-width:130px;padding:12px 14px;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;
+ border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);color:var(--ink);
+ background:linear-gradient(180deg,color-mix(in srgb,#fff 55%,transparent),color-mix(in srgb,#fff 6%,transparent));
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 65%,transparent),0 4px 12px -6px rgba(0,0,0,.4)}
+.glact button.pri{border-color:transparent;color:#fff;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--e) 82%,#fff),var(--e));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px -8px color-mix(in srgb,var(--e) 80%,transparent)}
+.glact button:active{transform:translateY(1px)}
+.glq{width:100%;padding:12px 14px;margin:0 0 12px;border-radius:14px;font:inherit;color:var(--ink);
+ border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.gllist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}
+.glrow{display:flex;flex-direction:column;gap:2px;text-align:start;padding:10px 12px;border-radius:12px;cursor:pointer;font:inherit;
+ border:1px solid transparent;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+.glrow:hover{background:color-mix(in srgb,var(--e) 12%,transparent)}
+.glrow b{font-weight:700}
+.glrow i{font-style:normal;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--e);unicode-bidi:isolate}
+.glrow small{color:var(--mute);font-size:12.5px;line-height:1.4}
+@media(min-width:620px){.glsheet{align-items:center}
+ .glcard{border-radius:26px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:18px;max-height:82vh}
+ .glgrab{display:none}}
+@media(prefers-reduced-motion:reduce){.glcard,.glbd{transition:none}}
+
+/* ===== glossy layer ======================================================
+   Depth and sheen on top of the flat themes. Gradients and shadows only on
+   cards (cheap to paint); real blur kept for the header and the word card. */
+body{background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(1000px 560px at 10% -10%,color-mix(in srgb,var(--e) 22%,transparent),transparent 62%),
+  radial-gradient(820px 520px at 95% 2%,color-mix(in srgb,var(--spark) 18%,transparent),transparent 60%),
+  radial-gradient(1000px 760px at 50% 110%,color-mix(in srgb,var(--e) 12%,transparent),transparent 62%)}
+body.dark::before{opacity:.6}
+
+/* --- surfaces --- */
+body :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.wp){
+ position:relative;
+ background-image:linear-gradient(165deg,#fff 0%,color-mix(in srgb,var(--e) 4%,#fff) 55%,color-mix(in srgb,var(--e) 8%,#fff) 100%)!important;
+ border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)!important;
+ box-shadow:
+  inset 0 1px 0 #fff,
+  inset 0 -1px 0 color-mix(in srgb,var(--ink) 4%,transparent),
+  0 1px 1.5px rgba(16,12,30,.05),
+  0 10px 20px -14px rgba(16,12,30,.26),
+  0 30px 52px -30px color-mix(in srgb,var(--e) 55%,transparent)!important}
+body.dark :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.wp){
+ background-image:linear-gradient(165deg,color-mix(in srgb,#fff 13%,transparent) 0%,color-mix(in srgb,#fff 4%,transparent) 46%,color-mix(in srgb,var(--e) 7%,transparent) 100%)!important;
+ border-color:color-mix(in srgb,#fff 12%,transparent)!important;
+ box-shadow:
+  inset 0 1px 0 color-mix(in srgb,#fff 20%,transparent),
+  0 18px 40px -22px rgba(0,0,0,.85),
+  0 30px 60px -34px color-mix(in srgb,var(--e) 50%,transparent)!important}
+/* specular sweep across the top of the big surfaces */
+body :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub)::after{
+ content:"";position:absolute;left:0;right:0;top:0;height:52%;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(103deg,color-mix(in srgb,#fff 90%,transparent) 0%,color-mix(in srgb,#fff 30%,transparent) 32%,transparent 60%);
+ mix-blend-mode:soft-light;opacity:.9}
+body.dark :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub)::after{
+ background:linear-gradient(103deg,color-mix(in srgb,#fff 26%,transparent) 0%,color-mix(in srgb,#fff 8%,transparent) 34%,transparent 62%);opacity:.7}
+body :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub)>*{position:relative;z-index:1}
+body :is(.hm-quick a,.pf-go,.cont,.hm-s,.sc-sub){transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s}
+body :is(.hm-quick a,.pf-go,.cont,.hm-s):hover{transform:translateY(-2px);
+ box-shadow:inset 0 1px 0 #fff,0 14px 26px -14px rgba(16,12,30,.3),0 36px 60px -30px color-mix(in srgb,var(--e) 65%,transparent)!important}
+
+/* --- header glass --- */
+body .top{background:color-mix(in srgb,var(--bg) 60%,transparent)!important;
+ -webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);
+ border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)!important;
+ box-shadow:inset 0 -1px 0 color-mix(in srgb,#fff 60%,transparent),0 12px 30px -24px rgba(16,12,30,.65)}
+body.dark .top{box-shadow:inset 0 -1px 0 color-mix(in srgb,#fff 10%,transparent),0 12px 30px -22px rgba(0,0,0,.9)}
+
+/* --- buttons --- */
+body .btn:not(.g),body .cont .go{
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 42%,transparent) 0%,color-mix(in srgb,#fff 12%,transparent) 46%,color-mix(in srgb,#000 4%,transparent) 52%,color-mix(in srgb,#000 12%,transparent) 100%)!important;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),inset 0 -2px 6px color-mix(in srgb,#000 10%,transparent),
+  0 2px 4px -2px rgba(16,12,30,.3),0 10px 22px -10px color-mix(in srgb,var(--e) 85%,transparent)!important;
+ transition:transform .14s,filter .14s,box-shadow .14s}
+body .btn:not(.g):hover{filter:saturate(1.1) brightness(1.05)}
+body .btn:active{transform:translateY(1px) scale(.994)}
+body .btn.g{background-image:linear-gradient(180deg,#fff,color-mix(in srgb,var(--e) 5%,#fff) 100%)!important;
+ box-shadow:inset 0 1px 0 #fff,0 2px 4px -2px rgba(16,12,30,.18),0 12px 24px -14px color-mix(in srgb,var(--e) 50%,transparent)!important}
+body.dark .btn.g{background-image:linear-gradient(180deg,color-mix(in srgb,#fff 12%,transparent),transparent 60%)!important;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 16%,transparent),0 10px 24px -14px rgba(0,0,0,.8)!important}
+
+/* --- pills, chips, options --- */
+body :is(.opts button,.chips button,.fcs button,.dhg button,.isg button,.seg button,.dkb){
+ background-image:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--e) 5%,#fff) 100%)!important;
+ box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(16,12,30,.04),0 8px 16px -12px rgba(16,12,30,.4)!important;
+ transition:transform .14s,box-shadow .14s,background-color .14s,filter .14s}
+body.dark :is(.opts button,.chips button,.fcs button,.dhg button,.isg button,.seg button,.dkb){
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 12%,transparent),transparent 58%)!important;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 15%,transparent),0 6px 16px -9px rgba(0,0,0,.75)!important}
+body .opts button:active{transform:scale(.985)}
+body .opts button:hover{filter:brightness(1.02)}
+
+/* --- progress, badges, tiles --- */
+body :is(.pbar i,.hm-course .pb i,.pb i){
+ background-image:linear-gradient(180deg,color-mix(in srgb,#fff 65%,transparent),color-mix(in srgb,#fff 0%,transparent) 58%,color-mix(in srgb,#000 10%,transparent))!important;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 70%,transparent),0 2px 10px -3px color-mix(in srgb,var(--e) 85%,transparent)}
+body :is(.hm-ic,.hm-course .ics span,.ph .n){
+ background-image:linear-gradient(170deg,#fff,color-mix(in srgb,var(--e) 14%,#fff))!important;
+ box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(16,12,30,.05),0 8px 16px -9px color-mix(in srgb,var(--e) 70%,transparent)}
+body.dark :is(.hm-ic,.hm-course .ics span,.ph .n){
+ background-image:linear-gradient(170deg,color-mix(in srgb,#fff 16%,transparent),color-mix(in srgb,var(--e) 12%,transparent))!important;
+ box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 18%,transparent),0 8px 18px -10px rgba(0,0,0,.7)}
+
+/* --- lesson stage --- */
+body .stage{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 30%,transparent),0 20px 46px -24px rgba(16,12,30,.65),0 40px 70px -40px color-mix(in srgb,var(--e) 55%,transparent)!important}
+body h1,body .hm-course h2{letter-spacing:-.022em}
+
+@media(prefers-reduced-motion:reduce){body *{transition:none!important}}
+
+</style>
+<script>
+/* term, arabic, plain english, plain arabic, extra match words (|) */
+const GT=[
+["voltage","الجهد","The push that makes current flow. Measured in volts (V).","الدفع الذي يجعل التيار يسري، ويقاس بالفولت."],
+["current","التيار","Moving electric charge. Measured in amperes (A).","شحنة كهربائية متحركة، وتقاس بالأمبير."],
+["charge","الشحنة","The “stuff” of electricity. Measured in coulombs (C).","أساس الكهرباء، ويقاس بالكولوم."],
+["resistance","المقاومة","How strongly a part slows the current down. Measured in ohms (Ω).","مقدار إعاقة العنصر لمرور التيار، وتقاس بالأوم."],
+["resistor","المقاومة (عنصر)","A part made on purpose to oppose current.","عنصر مصنوع خصيصاً ليعيق مرور التيار."],
+["capacitor","المتسعة","A part that stores energy in an electric field.","عنصر يخزن الطاقة في مجال كهربائي."],
+["inductor","الملف","A part that stores energy in a magnetic field.","عنصر يخزن الطاقة في مجال مغناطيسي.","coil"],
+["circuit","الدائرة","A closed path that current can travel around.","مسار مغلق يدور فيه التيار."],
+["node","العقدة","A point where two or more parts join.","نقطة يلتقي فيها عنصران أو أكثر."],
+["loop","الحلقة","Any closed path in a circuit.","أي مسار مغلق في الدائرة."],
+["mesh","العين","A loop with no smaller loop inside it.","حلقة لا تحوي حلقة أصغر داخلها."],
+["branch","الفرع","One path between two nodes.","مسار واحد بين عقدتين."],
+["series","التوالي","Parts joined one after another on a single path, so the same current passes through all of them.","عناصر متصلة واحداً بعد الآخر على مسار واحد، فيمر بها التيار نفسه."],
+["parallel","التوازي","In circuits: parts joined side by side across the same two points. In maths: two lines that never meet, so they have the same slope.","في الدوائر: عناصر جنباً إلى جنب بين النقطتين نفسيهما. في الرياضيات: مستقيمان لا يلتقيان أبداً، فميلهما واحد."],
+["ground","الأرضي","The reference point we agree to call 0 volts.","النقطة المرجعية التي نتفق على عدّها صفر فولت."],
+["short circuit","القصر","A bare wire path with no resistance, R = 0.","مسار سلك مباشر بلا مقاومة، R = 0."],
+["open circuit","الدائرة المفتوحة","A break in the path, so no current can flow.","قطع في المسار فلا يمر تيار."],
+["power","القدرة","How fast energy is used. Measured in watts (W).","سرعة استهلاك الطاقة، وتقاس بالواط."],
+["EMF","القوة الدافعة الكهربائية","The push a source gives before any loss inside it.","الدفع الذي يعطيه المصدر قبل أي فقد داخله."],
+["DC","التيار المستمر","Current that flows one way only, like a battery.","تيار يسري باتجاه واحد فقط مثل البطارية."],
+["AC","التيار المتناوب","Current that keeps flipping direction, like the wall socket.","تيار يغيّر اتجاهه باستمرار مثل كهرباء البيت."],
+["frequency","التردد","How many full cycles happen in one second. Measured in hertz (Hz).","عدد الدورات الكاملة في الثانية الواحدة، ويقاس بالهرتز."],
+["period","الزمن الدوري","The time one full cycle takes.","الزمن الذي تستغرقه دورة كاملة."],
+["RMS","القيمة الفعالة","The DC value that would give exactly the same heating.","قيمة التيار المستمر التي تعطي التسخين نفسه."],
+["phasor","المتجه الطوري","A spinning arrow used to represent a sine wave.","سهم دوّار يُستخدم لتمثيل الموجة الجيبية."],
+["phase","الطور","How far a wave is shifted to the left or right.","مقدار إزاحة الموجة يميناً أو يساراً."],
+["impedance","الممانعة","The total opposition to AC current. Its symbol is Z.","إجمالي إعاقة التيار المتناوب، ورمزها Z."],
+["reactance","المفاعلة","The opposition a coil or a capacitor gives to AC.","إعاقة الملف أو المتسعة للتيار المتناوب."],
+["resonance","الرنين","When XL and XC cancel each other, so the circuit acts like a pure resistor.","عندما يلغي XL وXC بعضهما فتتصرف الدائرة كمقاومة نقية."],
+["power factor","معامل القدرة","cos φ — how much of the current does useful work.","cos φ، أي نسبة التيار التي تؤدي شغلاً مفيداً."],
+["superposition","التراكب","Let each source work alone, find its effect, then add the results.","نترك كل مصدر يعمل وحده ونجد أثره ثم نجمع النتائج."],
+["equivalent","المكافئ","A simpler circuit that behaves exactly the same from outside.","دائرة أبسط تتصرف بالطريقة نفسها من الخارج."],
+["load","الحمل","The part that actually uses the power, like a lamp.","العنصر الذي يستهلك القدرة فعلاً مثل المصباح."],
+["terminal","الطرف","A point where you connect to a circuit.","نقطة التوصيل مع الدائرة."],
+["conductor","الموصل","A material that lets current pass easily.","مادة تسمح بمرور التيار بسهولة."],
+["insulator","العازل","A material that blocks current.","مادة تمنع مرور التيار."],
+["divider","المقسّم","A circuit that splits voltage or current into shares.","دائرة تقسم الجهد أو التيار إلى حصص."],
+["polarity","القطبية","Which side is + and which side is −.","أي طرف موجب وأي طرف سالب."],
+["slope","الميل","How steep a line is: the rise divided by the run.","مقدار انحدار المستقيم: التغير الرأسي مقسوماً على الأفقي."],
+["intercept","المقطع","The point where a line crosses an axis.","النقطة التي يقطع فيها المستقيم المحور."],
+["coordinate","الإحداثي","A pair of numbers (x, y) that fixes a point.","زوج من الأعداد (x, y) يحدد موقع نقطة."],
+["origin","نقطة الأصل","The point (0, 0), where the two axes meet.","النقطة (0, 0) حيث يتقاطع المحوران."],
+["axis","المحور","One of the two reference lines, x or y.","أحد الخطين المرجعيين x أو y.","axes"],
+["domain","المجال","All the x values a function will accept.","كل قيم x التي تقبلها الدالة."],
+["range","المدى","All the y values a function can give out.","كل قيم y التي يمكن أن تعطيها الدالة."],
+["function","الدالة","In maths: a rule that gives exactly one y for each x. In C++: a named block of code you can call.","في الرياضيات: قاعدة تعطي قيمة y واحدة فقط لكل x. في C++: كتلة شيفرة لها اسم يمكنك استدعاؤها."],
+["perpendicular","متعامد","Meeting at 90°. The two slopes multiply to −1.","يتقاطعان بزاوية 90°، وحاصل ضرب ميليهما −1."],
+["radius","نصف القطر","The distance from the centre of a circle to its edge.","المسافة من مركز الدائرة إلى محيطها."],
+["piecewise","متعددة القاعدة","A function with a different rule on each interval.","دالة لها قاعدة مختلفة في كل فترة."],
+["interval","الفترة","A stretch of the number line between two values.","جزء من خط الأعداد محصور بين قيمتين."],
+["increment","الزيادة","In maths: a change in a value, written Δ. In C++: ++ adds 1 to a variable.","في الرياضيات: مقدار التغير في قيمة ويُرمز له بـ Δ. في C++: ++ تزيد واحداً على المتغير."],
+["decrement","الإنقاص","In C++, -- takes 1 away from a variable.","في C++، تنقص -- واحداً من المتغير."],
+["program","البرنامج","A set of instructions the computer follows.","مجموعة تعليمات ينفذها الحاسوب."],
+["source code","الشيفرة المصدرية","The text you write in a programming language.","النص الذي تكتبه بلغة البرمجة."],
+["compile","الترجمة","Turn the code you wrote into something the computer can actually run.","تحويل الشيفرة التي كتبتها إلى صيغة ينفذها الحاسوب."],
+["compiler","المترجم","The tool that translates the whole program before it runs.","الأداة التي تترجم البرنامج كله قبل تشغيله."],
+["interpreter","المفسّر","A tool that translates and runs one statement at a time.","أداة تترجم وتنفذ تعليمة واحدة في كل مرة."],
+["linker","الرابط","Joins your code with library code to make one finished program.","يربط شيفرتك بشيفرة المكتبات ليصنع برنامجاً واحداً."],
+["syntax","قواعد الكتابة","The spelling and grammar rules of a programming language.","قواعد كتابة لغة البرمجة."],
+["syntax error","خطأ قواعدي","You broke a writing rule, so the program will not compile at all.","كسرت قاعدة كتابة فلا يُترجم البرنامج أصلاً."],
+["logic error","خطأ منطقي","The program runs fine, but the answer it gives is wrong.","يعمل البرنامج لكن النتيجة التي يعطيها خاطئة."],
+["runtime error","خطأ وقت التشغيل","The program crashes while running, like dividing by zero.","ينهار البرنامج أثناء التشغيل مثل القسمة على صفر."],
+["debug","تصحيح الأخطاء","Find the mistakes in your code and fix them.","البحث عن الأخطاء في شيفرتك وإصلاحها."],
+["variable","المتغير","A named box in memory that holds a value you can change.","صندوق مسمى في الذاكرة يحمل قيمة يمكنك تغييرها."],
+["constant","الثابت","A value that cannot be changed after it is set.","قيمة لا يمكن تغييرها بعد تحديدها."],
+["data type","نوع البيانات","What kind of value a variable holds: int, double, char…","نوع القيمة التي يحملها المتغير: int أو double أو char…"],
+["integer","العدد الصحيح","A whole number with no decimal part. Its type is int.","عدد صحيح بلا كسور، ونوعه int."],
+["boolean","القيمة المنطقية","A value that can only be true or false.","قيمة لا تكون إلا صحيحة أو خاطئة.","bool"],
+["declare","التصريح","Tell the compiler a variable's name and its type.","إخبار المترجم باسم المتغير ونوعه."],
+["initialize","التهيئة","Give a variable its first value.","إعطاء المتغير قيمته الأولى."],
+["assign","الإسناد","Put a value into a variable using =.","وضع قيمة في المتغير بعلامة =."],
+["operator","المعامل","A symbol that performs an action, like + or &&.","رمز ينفذ عملية مثل + أو &&."],
+["operand","المعمول","The value an operator works on.","القيمة التي يعمل عليها المعامل."],
+["statement","الجملة البرمجية","One complete instruction. In C++ it ends with a semicolon.","تعليمة كاملة، وتنتهي في C++ بفاصلة منقوطة."],
+["library","المكتبة","Ready-made code you can use inside your own program.","شيفرة جاهزة تستطيع استخدامها داخل برنامجك."],
+["header file","ملف الترويسة","A file you include so you can use a library, like <iostream>.","ملف تضمّنه لتتمكن من استخدام مكتبة مثل <iostream>."],
+["algorithm","الخوارزمية","A clear step-by-step plan for solving a problem.","خطة واضحة خطوة بخطوة لحل مسألة."],
+["flowchart","المخطط الانسيابي","A picture of an algorithm drawn with boxes and arrows.","رسم للخوارزمية بالمربعات والأسهم."],
+["pseudocode","الشيفرة الوصفية","The steps written in plain words instead of real code.","الخطوات مكتوبة بكلمات عادية بدل الشيفرة الحقيقية."],
+["truncate","البتر","Cut the decimals off without rounding.","قطع الكسور العشرية بلا تقريب."],
+["comment","التعليق","A note written for people; the computer ignores it.","ملاحظة تُكتب للقارئ ويتجاهلها الحاسوب."],
+["case-sensitive","حساس لحالة الأحرف","Capital and small letters count as different letters.","الأحرف الكبيرة والصغيرة تُعد مختلفة."],
+["binary","النظام الثنائي","Counting using only 0 and 1.","العد باستخدام 0 و1 فقط."],
+["bit","البت","A single 0 or 1 — the smallest piece of data.","رقم 0 أو 1 واحد، وهو أصغر وحدة بيانات."],
+["byte","البايت","Eight bits together.","ثمانية بتات معاً."],
+["console","نافذة الأوامر","The black window where your program prints its output.","النافذة السوداء التي يطبع فيها برنامجك مخرجاته."],
+["IDE","بيئة التطوير","The app where you write, compile and run your code.","البرنامج الذي تكتب فيه الشيفرة وتترجمها وتشغلها."],
+["hardware","العتاد","The parts of a computer you can actually touch.","أجزاء الحاسوب التي يمكنك لمسها."],
+["software","البرمجيات","The programs, which you cannot touch.","البرامج، وهي ما لا يمكن لمسه."],
+["CPU","المعالج","The brain of the computer; it runs the instructions.","عقل الحاسوب، وهو الذي ينفذ التعليمات."],
+["ALU","وحدة الحساب والمنطق","The part of the CPU that does the maths and the logic.","جزء المعالج الذي ينفذ العمليات الحسابية والمنطقية."],
+["control unit","وحدة التحكم","The part of the CPU that directs the work.","جزء المعالج الذي يوجه العمل."],
+["RAM","الذاكرة العشوائية","Fast temporary memory. It empties the moment the power goes off.","ذاكرة مؤقتة سريعة تُمسح فور انقطاع الكهرباء."],
+["ROM","ذاكرة القراءة فقط","Memory that keeps what is in it even with no power.","ذاكرة تحتفظ بمحتواها حتى بلا كهرباء."],
+["volatile","متطايرة","Loses everything when the power goes off.","تفقد كل شيء عند انقطاع الكهرباء."],
+["storage","التخزين","Where your files stay after you switch the computer off.","حيث تبقى ملفاتك بعد إطفاء الحاسوب."],
+["motherboard","اللوحة الأم","The big board that every other part plugs into.","اللوحة الكبيرة التي تتصل بها بقية الأجزاء."],
+["bus","الناقل","The set of wires that carries data between the parts.","مجموعة الأسلاك التي تنقل البيانات بين الأجزاء."],
+["port","المنفذ","A socket on the case where you plug a cable in.","مقبس في الصندوق تُدخل فيه الكابل."],
+["adapter","المحوّل","A piece that connects one kind of plug to another.","قطعة تصل نوع قابس بنوع آخر."],
+["driver","المشغّل","Small software that lets Windows talk to a device.","برنامج صغير يتيح لويندوز التحدث مع الجهاز."],
+["peripheral","الملحق","A device outside the main box, like a printer.","جهاز خارج الصندوق مثل الطابعة."],
+["operating system","نظام التشغيل","The main software that runs the whole computer, like Windows.","البرنامج الرئيس الذي يدير الحاسوب كله مثل ويندوز."],
+["file","الملف","One saved item: a document, a picture or a program.","عنصر محفوظ واحد: مستند أو صورة أو برنامج."],
+["folder","المجلد","A container that holds files and other folders.","حاوية تضم ملفات ومجلدات أخرى.","directory"],
+["icon","الأيقونة","The small picture you click to open something.","الصورة الصغيرة التي تضغطها لفتح شيء."],
+["desktop","سطح المكتب","The first screen you see once Windows has started.","أول شاشة تراها بعد تشغيل ويندوز."],
+["taskbar","شريط المهام","The bar along the bottom showing your open programs.","الشريط السفلي الذي يعرض برامجك المفتوحة."],
+["shortcut","الاختصار","A small link that opens a file kept somewhere else.","رابط صغير يفتح ملفاً محفوظاً في مكان آخر."],
+["double-click","النقر المزدوج","Press the button twice quickly to open something.","اضغط الزر مرتين بسرعة لفتح شيء."],
+["right-click","النقر بالزر الأيمن","Press the right button to see more choices.","اضغط الزر الأيمن لترى خيارات إضافية."],
+["install","التثبيت","Put a new program onto the computer so you can use it.","وضع برنامج جديد على الحاسوب لتتمكن من استخدامه."],
+["boot","الإقلاع","Everything the computer does while it is starting up.","كل ما يفعله الحاسوب أثناء بدء التشغيل."],
+["download","التنزيل","Bring a file from the internet onto your device.","جلب ملف من الإنترنت إلى جهازك."],
+["upload","الرفع","Send a file from your device out to the internet.","إرسال ملف من جهازك إلى الإنترنت."],
+["network","الشبكة","Computers joined together so they can share things.","حواسيب متصلة ببعضها لتتشارك الأشياء."],
+["server","الخادم","A computer that serves files or services to other computers.","حاسوب يقدم الملفات أو الخدمات لحواسيب أخرى."],
+["backup","النسخة الاحتياطية","A second copy kept in case the first one is lost.","نسخة ثانية تُحفظ تحسباً لضياع الأولى."],
+["information system","نظام المعلومات","People, data and machines working together to turn data into useful information.","أشخاص وبيانات وأجهزة تعمل معاً لتحويل البيانات إلى معلومات مفيدة."],
+["input","الإدخال","Data going into the computer.","بيانات تدخل إلى الحاسوب."],
+["output","الإخراج","Results coming out of the computer.","نتائج تخرج من الحاسوب."],
+["scale","المقياس","The ratio between the drawing and the real object.","النسبة بين الرسم والجسم الحقيقي."],
+["dimension","البُعد","A measurement written onto the drawing.","قياس يُكتب على الرسم."],
+["hatching","التظليل","Slanted lines that show a cut surface and what it is made of.","خطوط مائلة تبيّن سطح القطع ومادته."],
+["isometric","الأيزومتري","A 3D view drawn with the axes 120° apart.","منظور ثلاثي الأبعاد تُرسم محاوره بزوايا 120°."],
+["orthographic","الإسقاط العمودي","Flat views of an object: front, top and side.","مساقط مستوية للجسم: أمامي وعلوي وجانبي."],
+["projection","الإسقاط","Showing a 3D object as flat 2D views.","تمثيل جسم مجسم بمساقط مستوية."],
+["title block","خانة البيانات","The box holding the drawing's name, scale and date.","الإطار الذي يحمل اسم الرسم والمقياس والتاريخ."],
+["hidden line","الخط المخفي","A dashed line for an edge you cannot actually see.","خط متقطع يمثل حافة غير مرئية."],
+["section","المقطع","A view drawn as if the object had been cut open.","منظر يُرسم كأن الجسم قُطع ليُرى داخله."],
+["tolerance","التفاوت المسموح","How much bigger or smaller than the stated size is still accepted.","مقدار الزيادة أو النقصان المسموح به عن القياس المكتوب."],
+["democracy","الديمقراطية","Rule by the people, exercised through voting.","حكم الشعب، ويمارَس عن طريق التصويت."],
+["constitution","الدستور","The highest law; every other law must obey it.","أعلى قانون، وتخضع له بقية القوانين."],
+["legislature","السلطة التشريعية","The body that makes the laws.","الجهة التي تضع القوانين."],
+["executive","السلطة التنفيذية","The body that carries the laws out.","الجهة التي تنفذ القوانين."],
+["judiciary","السلطة القضائية","The courts, which judge according to the law.","المحاكم التي تحكم وفق القانون."],
+["referendum","الاستفتاء","A direct public vote on a single question.","تصويت شعبي مباشر على مسألة واحدة."],
+["suffrage","حق الاقتراع","The right to vote.","الحق في التصويت."],
+["sovereignty","السيادة","The highest authority inside a state.","السلطة العليا داخل الدولة."],
+["pluralism","التعددية","Many parties and many opinions are allowed to exist.","السماح بوجود أحزاب وآراء متعددة."],
+["accountability","المساءلة","People in power must answer for what they do.","محاسبة أصحاب السلطة على ما يفعلون."],
+["human rights","حقوق الإنسان","Rights that every person has simply for being human.","حقوق يملكها كل إنسان لمجرد كونه إنساناً."],
+["liberty","الحرية","Doing what you choose, within the law and the rights of others.","أن تفعل ما تختار ضمن حدود القانون وحقوق الآخرين."]
+];
+
+/* ===== Tap-a-word glossary ===============================================
+   Every hard term on the page gets a dotted underline. Tapping it opens a
+   small card with the Arabic word and a one-line meaning in plain words. */
+(function(){
+"use strict";
+var MAP={},KEYS=[];
+GT.forEach(function(g){
+ var alts=[g[0]].concat(g[4]?g[4].split('|'):[]);
+ alts.forEach(function(k){MAP[k.toLowerCase()]=g;KEYS.push(k)});
+});
+KEYS.sort(function(a,b){return b.length-a.length});
+var esc=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+var SRC='\\b('+KEYS.map(esc).join('|')+')(s|es)?\\b';
+var RX=new RegExp(SRC,'gi'),RXT=new RegExp(SRC,'i');
+var SKIP='script,style,svg,textarea,input,select,button,pre,code,option,h1,h2,.ph,a.lt,'+
+         '.gw,.glsheet,.top,.seg,.kbd,.cm,.ed,.cad,.ide,.code,.editor,.cons,[contenteditable]';
+var MAXPER=2;
+
+function gloss(root){
+ if(!root||root.getAttribute('data-glossed')==='1')return;
+ root.setAttribute('data-glossed','1');
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentElement;
+  if(!p||p.closest(SKIP))return 2;
+  var t=n.nodeValue;
+  return t.length>2&&RXT.test(t)?1:2;
+ }});
+ var ns=[];while(w.nextNode())ns.push(w.currentNode);
+ var used={};
+ ns.forEach(function(n){
+  var t=n.nodeValue,last=0,frag=null,m;RX.lastIndex=0;
+  while((m=RX.exec(t))){
+   var g=MAP[m[1].toLowerCase()];if(!g)continue;
+   used[g[0]]=(used[g[0]]||0)+1;if(used[g[0]]>MAXPER)continue;
+   frag=frag||document.createDocumentFragment();
+   if(m.index>last)frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+   var u=document.createElement('u');u.className='gw';u.setAttribute('data-g',g[0]);
+   u.setAttribute('role','button');u.setAttribute('tabindex','0');u.textContent=m[0];
+   frag.appendChild(u);last=m.index+m[0].length;
+  }
+  if(frag){if(last<t.length)frag.appendChild(document.createTextNode(t.slice(last)));n.replaceWith(frag)}
+ });
+}
+
+/* ---- the card ---- */
+var sheet=document.createElement('div');
+sheet.className='glsheet';sheet.hidden=true;
+sheet.innerHTML='<div class="glbd" data-glx></div><div class="glcard" role="dialog" aria-modal="true">'+
+ '<div class="glgrab"></div><div class="glbody"></div></div>';
+document.body.appendChild(sheet);
+var body=sheet.querySelector('.glbody');
+
+function open(html){body.innerHTML=html;sheet.hidden=false;requestAnimationFrame(function(){sheet.classList.add('on')})}
+function close(){sheet.classList.remove('on');setTimeout(function(){sheet.hidden=true},220)}
+
+function wordHTML(g){
+ return '<div class="glhd"><b>'+g[0]+'</b><span class="glar">'+g[1]+'</span></div>'+
+  '<p class="gldef gle">'+g[2]+'</p>'+
+  '<p class="gldef gla">'+g[3]+'</p>'+
+  '<div class="glact"><button type="button" data-glall>📖 All words · كل الكلمات</button>'+
+  '<button type="button" class="pri" data-glx>Got it · فهمت</button></div>';
+}
+function listHTML(q){
+ q=(q||'').trim().toLowerCase();
+ var hits=GT.filter(function(g){return !q||g[0].indexOf(q)>=0||g[1].indexOf(q)>=0||g[2].toLowerCase().indexOf(q)>=0||g[3].indexOf(q)>=0});
+ hits.sort(function(a,b){return a[0]<b[0]?-1:1});
+ return '<div class="glhd"><b>Dictionary</b><span class="glar">القاموس</span></div>'+
+  '<input class="glq" id="glQ" placeholder="Search a word · ابحث عن كلمة" value="'+(q?q.replace(/"/g,'&quot;'):'')+'">'+
+  '<div class="gllist">'+(hits.length?hits.map(function(g){
+   return '<button type="button" class="glrow" data-g="'+g[0]+'"><span><b>'+g[0]+'</b> <i>'+g[1]+'</i></span><small>'+g[2]+'</small></button>'
+  }).join(''):'<p class="gldef">No word found · لا توجد كلمة</p>')+'</div>'+
+  '<div class="glact"><button type="button" class="pri" data-glx>Close · إغلاق</button></div>';
+}
+function showList(q){
+ open(listHTML(q));
+ var i=document.getElementById('glQ');
+ if(i){i.addEventListener('input',function(){
+  var v=i.value,pos=i.selectionStart;open(listHTML(v));
+  var j=document.getElementById('glQ');if(j){j.focus();try{j.setSelectionRange(pos,pos)}catch(e){}}
+ })}
+}
+
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(t.closest('[data-glx]')){close();return}
+ var row=t.closest('.glrow');if(row){open(wordHTML(MAP[row.getAttribute('data-g').toLowerCase()]));return}
+ if(t.closest('[data-glall]')){showList('');return}
+ var w=t.closest('.gw');
+ if(w){e.preventDefault();var g=MAP[w.getAttribute('data-g').toLowerCase()];if(g)open(wordHTML(g));return}
+ if(t.closest('[data-gl-open]')){e.preventDefault();showList('');return}
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&!sheet.hidden)close();
+ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('gw')){e.preventDefault();e.target.click()}
+});
+
+/* ---- run on every page ---- */
+function now(){var p=document.querySelector('.page.on');if(p)gloss(p)}
+try{var _g=hooks._any;hooks._any=function(){if(_g)_g();setTimeout(now,0)}}catch(err){}
+addEventListener('hashchange',function(){setTimeout(now,80)});
+setTimeout(now,400);
+/* re-gloss panels that redraw themselves */
+setInterval(function(){var p=document.querySelector('.page.on');
+ if(p&&p.getAttribute('data-glossed')!=='1')gloss(p)},1500);
+
+/* ---- one-time hint ---- */
+try{
+ if(!localStorage.getItem('glHint2')){setTimeout(function(){
+  localStorage.setItem('glHint2','1');
+  if(window.EEB&&EEB.toast)EEB.toast('📖 Tap any underlined word · اضغط أي كلمة تحتها خط');
+ },2200)}
+}catch(err){}
+})();
+
+</script>
 </body>
 </html>
