@@ -173,6 +173,7 @@ body.th-home{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <h3 class="hm-first">This week's homework &amp; quizzes · واجبات واختبارات هذا الأسبوع</h3>
  <div class="hm-hw">
   <a href="#chw"><span class="em">C++</span><span class="t"><b><span class="be">Programming: Lecture 4 review</span><span class="bs"> · </span><span class="ba">البرمجة: مراجعة المحاضرة 4</span></b><small><span class="be">Answers to the 5 review questions</span><span class="bs"> · </span><span class="ba">أجوبة أسئلة المراجعة الخمسة</span></small></span><span class="go">→</span></a>
+  <a href="#mhw"><span class="em">lim</span><span class="t"><b><span class="be">Math 1: Limits and continuity</span><span class="bs"> · </span><span class="ba">الرياضيات 1: الغايات والاستمرارية</span></b><small><span class="be">Answer to the H.W: is f continuous at x = 1?</span><span class="bs"> · </span><span class="ba">جواب الواجب: هل f مستمرة عند x = 1؟</span></small></span><span class="go">→</span></a>
  </div>
  <div id="cont"></div>
  <h3>Your courses · كورساتك</h3>
@@ -1343,6 +1344,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
 .l1{stroke:#b04a26;stroke-width:3;fill:none}.l2{stroke:#24706b;stroke-width:3;fill:none}.l3{stroke:#7d5f0e;stroke-width:2.5;stroke-dasharray:7 5;fill:none}.l4{stroke:#6e6e73;stroke-width:2;stroke-dasharray:4 4;fill:none}
 .hd{fill:#b04a26;stroke:#fff8ef;stroke-width:2.5;cursor:grab}.hd2{fill:#24706b;stroke:#fff8ef;stroke-width:2.5;cursor:grab}.hd3{fill:#7d5f0e;stroke:#fff8ef;stroke-width:2}
 .glb{fill:#1d1d1f;font-size:13px;font-weight:600;font-family:Inter,sans-serif;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
+.hole{fill:#ffffff;stroke:#b04a26;stroke-width:2.5}.ck{padding:7px 12px;border-radius:10px;margin:5px 0;color:#1d1d1f;font-size:16px}.ck.y{background:#d7e6cd}.ck.n{background:#f0d2c8}
 .sh1{fill:#b04a26;opacity:.12}.sh2{fill:#24706b;opacity:.14}
 .mval{font-family:Lexend,Inter,sans-serif;font-size:20px;text-align:center;margin:8px 0 0}.mval b{color:var(--e)}
 .hint{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 0}
@@ -1360,7 +1362,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <h1 class="en">Math 1</h1><h1 class="ar">الرياضيات 1</h1>
  <div class="pbar" style="margin-top:14px"><i id="mtBar" style="width:0"></i></div>
  <p class="muted" id="mtProg" style="font-size:14px;margin:6px 0 0"></p>
- <div class="eq" style="margin-top:18px">y = mx + b &nbsp;·&nbsp; (x − h)² + (y − k)² = a² &nbsp;·&nbsp; y = f(x)<small>Lines, circles and functions. Drag, slide and play with every graph. · الخطوط والدوائر والدوال، اسحب وحرّك وجرّب كل رسم بياني.</small></div>
+ <div class="eq" style="margin-top:18px">y = mx + b &nbsp;·&nbsp; (x − h)² + (y − k)² = a² &nbsp;·&nbsp; y = f(x) &nbsp;·&nbsp; lim f(x)<small>Lines, circles, functions, limits and continuity. Drag, slide and play with every graph. · الخطوط والدوائر والدوال والغايات والاستمرارية، اسحب وحرّك وجرّب كل رسم بياني.</small></div>
  <h3>Topics · المواضيع</h3><div class="list" id="mtTop"></div>
  <h3>Practice · التدريب</h3><div class="list" id="mtTools"></div>
 </section>
@@ -1540,7 +1542,103 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
   <svg class="gsv" id="ngS" style="max-width:300px"></svg><div class="opts" id="ngO"></div><div class="msg" id="ngM"></div></div>
 </section>
 
+<!-- M12 LIMITS -->
+<section class="page" id="p-lim">
+ <div class="ph"><div class="n"></div><div><h2>Limits: the idea &amp; how to find them</h2><p class="ar"><b>الغايات: الفكرة وطرق إيجادها</b></p></div></div>
+ <p class="en">The <b>limit</b> of f(x) as x approaches a is the value f(x) gets closer and closer to as x gets close to a, from both sides. What happens <b>exactly at</b> x = a doesn't matter: f(a) can even be undefined.</p>
+ <p class="ar"><b>الغاية</b> للدالة f(x) عندما تقترب x من a هي القيمة التي تقترب منها f(x) كلما اقتربت x من a من الجهتين. لا يهم ما يحدث <b>عند</b> x = a بالضبط، فقد تكون f(a) غير معرّفة أصلاً.</p>
+ <div class="eq">lim<sub>x→a</sub> f(x) = L<small>"the limit of f(x) as x approaches a is L" · تُقرأ: غاية f(x) عندما x تؤول إلى a تساوي L</small></div>
+ <div class="stage"><div class="chips" id="liC" style="justify-content:center"></div><p class="mval" id="liF" style="margin-top:6px;font-size:17px"></p><svg class="gsv" id="lmS"></svg>
+  <label style="display:block;max-width:420px;margin:8px auto 0">x is <b id="liHL">1</b> away from a · بُعد x عن a<input type="range" id="liH" min="0" max="30" step="1" value="0" style="width:100%;min-height:36px"></label>
+  <div id="liT" style="max-width:420px;margin:8px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-family:Lexend,Inter,sans-serif;font-size:16px"></div><p class="mval" id="liV"></p>
+  <p class="hint">Slide right: x creeps towards a from the left (teal) and from the right (red) · حرّك المؤشر لليمين: تقترب x من a من اليسار (الأخضر) ومن اليمين (الأحمر)</p></div>
+ <h3>How to find a limit · طريقة إيجاد الغاية</h3>
+ <ol class="en"><li><b>Plug in</b> x = a. If you get a normal number, that's the limit.</li><li>If you get <b>0/0</b>, don't stop: it means "simplify first".</li><li><b>Factor and cancel</b> the part that gives 0. If there is a square root, multiply top and bottom by the <b>conjugate</b>.</li><li><b>Plug in again.</b></li></ol>
+ <ol class="ar"><li><b>عوّض</b> x = a. إذا ظهر عدد عادي فهو الغاية.</li><li>إذا ظهر <b>0/0</b> فلا تتوقف، فهذا يعني "بسّط أولاً".</li><li><b>حلّل واختصر</b> العامل الذي يعطي صفراً. وإذا وُجد جذر فاضرب البسط والمقام في <b>المرافق</b>.</li><li><b>عوّض مرة أخرى.</b></li></ol>
+ <div class="ex"><p class="en"><b>Factor (Ex 2):</b> lim<sub>x→2</sub> (x² − 3x + 2)/(x − 2) = lim (x − 2)(x − 1)/(x − 2) = lim (x − 1) = <b>1</b>.<br><b>Conjugate (Ex 3):</b> lim<sub>x→−1</sub> (√(2 + x) − 1)/(x + 1). Multiply by (√(2 + x) + 1): the top becomes x + 1, which cancels, leaving 1/(√(2 + x) + 1) = <b>1/2</b>.<br><b>Conjugate (Ex 4):</b> lim<sub>x→2</sub> (2 − x)/(2 − √(2x)). Multiply by 2 + √(2x): the bottom becomes 4 − 2x = 2(2 − x), leaving (2 + √(2x))/2 = (2 + 2)/2 = <b>2</b>.</p>
+  <p class="ar"><b>التحليل (مثال 2):</b> نحلل البسط إلى (x − 2)(x − 1) ونختصر (x − 2) فتبقى x − 1 = <b>1</b>.<br><b>المرافق (مثال 3):</b> نضرب في (√(2 + x) + 1) فيصبح البسط x + 1 ويُختصر، فتبقى 1/(√(2 + x) + 1) = <b>1/2</b>.<br><b>المرافق (مثال 4):</b> نضرب في 2 + √(2x) فيصبح المقام 4 − 2x = 2(2 − x)، فتبقى (2 + √(2x))/2 = <b>2</b>.</p></div>
+ <p class="en" style="font-size:15px">Why the conjugate works: (√a − b)(√a + b) = a − b², so the square root disappears.</p><p class="ar" style="font-size:15px">لماذا ينجح المرافق؟ لأن (√a − b)(√a + b) = a − b² فيختفي الجذر.</p>
+ <div class="game"><h3>Find the limit · أوجد الغاية <span class="score" id="mLiS"></span></h3>
+  <p id="lqQ" style="font-size:21px;font-family:Lexend,Inter,sans-serif;margin:6px 0;text-align:center"></p><div class="opts" id="lqO"></div><div class="msg" id="lqM"></div></div>
+</section>
+
+<!-- M13 LIMIT LAWS -->
+<section class="page" id="p-limlaw">
+ <div class="ph"><div class="n"></div><div><h2>Limit laws &amp; one-sided limits</h2><p class="ar"><b>قوانين الغايات والغايات من جهة واحدة</b></p></div></div>
+ <p class="en">These theorems let you split a hard limit into easy pieces. Suppose lim f(x) = L₁ and lim g(x) = L₂ as x → a.</p>
+ <p class="ar">هذه المبرهنات تسمح بتجزئة الغاية الصعبة إلى أجزاء سهلة. لنفرض أن غاية f(x) هي L₁ وغاية g(x) هي L₂ عندما x → a.</p>
+ <table class="stack"><tbody>
+  <tr><td><b>Uniqueness</b> · الوحدانية</td><td>if the limit exists, it is one number only · إذا وُجدت الغاية فهي وحيدة</td></tr>
+  <tr><td><b>Constant</b> · الثابت</td><td>lim c = c</td></tr>
+  <tr><td><b>Obvious limit</b> · الغاية البديهية</td><td>lim<sub>x→a</sub> x = a</td></tr>
+  <tr><td><b>Sum / difference</b> · المجموع والفرق</td><td>lim (f ± g) = L₁ ± L₂</td></tr>
+  <tr><td><b>Product</b> · الضرب</td><td>lim (f · g) = L₁ · L₂</td></tr>
+  <tr><td><b>Quotient</b> · القسمة</td><td>lim (f / g) = L₁ / L₂, only if L₂ ≠ 0 · بشرط L₂ ≠ 0</td></tr></tbody></table>
+ <div class="ex"><p class="en">Ex 5: lim<sub>x→1</sub> (x² + 3x − 2) = 1 + 3 − 2 = <b>2</b>. &nbsp; lim<sub>x→π/3</sub> (1 + sin x)/cos x = (1 + √3/2)/(1/2) = <b>2 + √3</b>.</p><p class="ar">مثال 5: عندما تكون الدالة معرّفة عند a (مثل كثيرات الحدود) يكفي التعويض المباشر.</p></div>
+ <h3>One-sided limits · الغايات من جهة واحدة</h3>
+ <p class="en"><b>x → a⁺</b> means x comes from the <b>right</b> (bigger than a). <b>x → a⁻</b> means from the <b>left</b> (smaller than a). The two-sided limit exists only when both sides agree:</p>
+ <p class="ar"><b>x → a⁺</b> تعني أن x تقترب من <b>اليمين</b> (أكبر من a)، و<b>x → a⁻</b> تعني من <b>اليسار</b> (أصغر من a). الغاية من الجهتين موجودة فقط إذا تساوت الغايتان:</p>
+ <div class="eq">lim<sub>x→a</sub> f(x) = L &nbsp;⟺&nbsp; lim<sub>x→a⁻</sub> f(x) = lim<sub>x→a⁺</sub> f(x) = L</div>
+ <div class="stage"><div class="chips" id="osC" style="justify-content:center"></div><p class="mval" id="osF" style="margin-top:6px;font-size:17px"></p><svg class="gsv" id="osS"></svg>
+  <label style="display:block;max-width:420px;margin:8px auto 0">x is <b id="osHL">1</b> away from a · بُعد x عن a<input type="range" id="osH" min="0" max="30" step="1" value="0" style="width:100%;min-height:36px"></label><p class="mval" id="osV" style="font-size:17px"></p></div>
+ <div class="ex"><p class="en">Ex 6: f(x) = |x − 1| is x − 1 for x ≥ 1 and 1 − x for x &lt; 1. From the right: lim (x − 1) = 0. From the left: lim (1 − x) = 0. Both are 0, so lim<sub>x→1</sub> |x − 1| = <b>0</b>.</p><p class="ar">مثال 6: الغاية من اليمين 0 والغاية من اليسار 0، إذن غاية |x − 1| عندما x → 1 تساوي <b>0</b>.</p></div>
+ <div class="game"><h3>Left, right or both? · يسار أم يمين أم الجهتين؟ <span class="score" id="mOsS"></span></h3>
+  <div class="eq" id="oqF" style="text-align:start;white-space:normal;font-size:18px"></div><p id="oqQ" style="font-size:20px;font-family:Lexend,Inter,sans-serif;margin:6px 0"></p><div class="opts" id="oqO"></div><div class="msg" id="oqM"></div></div>
+</section>
+
+<!-- M14 LIMITS AT INFINITY -->
+<section class="page" id="p-liminf">
+ <div class="ph"><div class="n"></div><div><h2>Limits at infinity</h2><p class="ar"><b>الغايات عند اللانهاية</b></p></div></div>
+ <p class="en">lim<sub>x→∞</sub> f(x) = L means f(x) settles near L as x grows without end. x → +∞ is for huge positive x, x → −∞ for huge negative x. We write lim<sub>x→∞</sub> f(x) = L when both give L.</p>
+ <p class="ar">الغاية عند اللانهاية تعني أن f(x) تستقر قرب L كلما كبرت x بلا حدود. x → +∞ للقيم الموجبة الكبيرة جداً، وx → −∞ للقيم السالبة الكبيرة جداً، ونكتب x → ∞ إذا أعطت الجهتان L نفسها.</p>
+ <table class="stack"><tbody>
+  <tr><td><b>Constant</b> · الثابت</td><td>lim<sub>x→±∞</sub> k = k</td></tr>
+  <tr><td><b>1/x far away</b> · بعيداً</td><td>lim<sub>x→±∞</sub> 1/x = 0 (1 split into a huge number of parts) · القسمة على عدد ضخم</td></tr>
+  <tr><td><b>1/x near 0</b> · قرب الصفر</td><td>x → 0⁺ gives +∞ &nbsp;·&nbsp; x → 0⁻ gives −∞</td></tr></tbody></table>
+ <h3>Divide by the highest power · القسمة على أعلى قوة</h3>
+ <p class="en">For a fraction of polynomials, divide every term on top and bottom by the <b>highest power of x in the denominator</b>. Every term like 3/x or 5/x² then goes to 0, and what's left is the answer.</p>
+ <p class="ar">في كسر من كثيرات الحدود نقسم كل حد في البسط والمقام على <b>أعلى قوة لـ x في المقام</b>، فتؤول الحدود مثل 3/x و5/x² إلى الصفر ويبقى الجواب.</p>
+ <div class="stage"><div class="chips" id="lfC" style="justify-content:center"></div><p class="mval" id="lfF" style="margin-top:6px;font-size:17px"></p><svg class="gsv" id="lfS"></svg>
+  <label style="display:block;max-width:420px;margin:8px auto 0">x = <b id="lfXL">10</b><input type="range" id="lfX" min="10" max="40" step="1" value="10" style="width:100%;min-height:36px"></label>
+  <div id="lfT" style="max-width:420px;margin:8px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-family:Lexend,Inter,sans-serif;font-size:16px"></div><p class="mval" id="lfV" style="font-size:17px"></p></div>
+ <h3>The degree shortcut · اختصار الدرجات</h3>
+ <table class="stack"><tbody>
+  <tr><td><b>top degree &lt; bottom</b> · درجة البسط أقل</td><td>limit = <b>0</b></td></tr>
+  <tr><td><b>top = bottom</b> · متساويتان</td><td>limit = ratio of the leading coefficients · نسبة المعاملات الرئيسية</td></tr>
+  <tr><td><b>top degree &gt; bottom</b> · درجة البسط أكبر</td><td>grows to ∞: no limit (not a number) · تكبر إلى ∞ فلا توجد غاية</td></tr></tbody></table>
+ <div class="ex"><p class="en">Ex 7.1: x/(2x + 3) → divide by x → 1/(2 + 3/x) → <b>1/2</b>.<br>Ex 7.2: (2x² + 3x + 5)/(5x² − 4x + 1) → divide by x² → (2 + 0 + 0)/(5 − 0 + 0) = <b>2/5</b>.<br>Ex 7.3: (2x³ + 2x − 1)/(x² − 5x + 1) → top degree 3 &gt; 2 → 2/0 = ∞, so <b>the limit does not exist</b>.</p><p class="ar">مثال 7.3: درجة البسط 3 أكبر من درجة المقام 2، فالدالة تكبر بلا حدود و<b>الغاية غير موجودة</b>.</p></div>
+ <div class="game"><h3>Degree race · سباق الدرجات <span class="score" id="mLfS"></span></h3>
+  <p id="fqQ" style="font-size:19px;font-family:Lexend,Inter,sans-serif;margin:6px 0;text-align:center"></p><div class="opts" id="fqO"></div><div class="msg" id="fqM"></div></div>
+</section>
+
+<!-- M15 CONTINUITY -->
+<section class="page" id="p-contin">
+ <div class="ph"><div class="n"></div><div><h2>Continuity</h2><p class="ar"><b>الاستمرارية</b></p></div></div>
+ <p class="en">A function is <b>continuous</b> at x = c if you can draw its graph through c without lifting your pen: no hole, no jump, no break. Formally, all three conditions must hold:</p>
+ <p class="ar">تكون الدالة <b>مستمرة</b> عند x = c إذا أمكن رسم منحناها عبر c دون رفع القلم: لا فجوة ولا قفزة ولا انقطاع. وبشكل دقيق يجب أن تتحقق الشروط الثلاثة:</p>
+ <div class="eq" style="text-align:start;white-space:normal;font-size:19px">1. f(c) is defined · f(c) معرّفة<br>2. lim<sub>x→c</sub> f(x) exists (left = right) · الغاية موجودة<br>3. lim<sub>x→c</sub> f(x) = f(c) · الغاية تساوي f(c)</div>
+ <div class="stage"><div class="chips" id="ctC" style="justify-content:center"></div><div class="pw" id="ctF" style="max-width:360px;margin:8px auto 0"></div><svg class="gsv" id="ctS"></svg>
+  <div id="ctL" style="max-width:420px;margin:6px auto 0"></div><p class="mval" id="ctV"></p></div>
+ <h3>Endpoints &amp; intervals · الأطراف والفترات</h3>
+ <p class="en">At a <b>left endpoint</b> a, we only need lim<sub>x→a⁺</sub> f(x) = f(a). At a <b>right endpoint</b> b, only lim<sub>x→b⁻</sub> f(x) = f(b). A function is continuous on an interval if it is continuous at every point of it.</p>
+ <p class="ar">عند <b>الطرف الأيسر</b> a يكفي أن تساوي الغاية من اليمين f(a)، وعند <b>الطرف الأيمن</b> b يكفي أن تساوي الغاية من اليسار f(b). وتكون الدالة مستمرة على فترة إذا كانت مستمرة عند كل نقطة فيها.</p>
+ <h3>Properties · الخواص</h3>
+ <p class="en">If f and g are continuous at c, so are: <b>f + g</b>, <b>f − g</b>, <b>f · g</b>, <b>k · f</b> and <b>f / g</b> (as long as g(c) ≠ 0). So polynomials are continuous everywhere, and a fraction is continuous everywhere except where its bottom is 0.</p>
+ <p class="ar">إذا كانت f و g مستمرتين عند c فإن f + g و f − g و f · g و k · f و f / g (بشرط g(c) ≠ 0) مستمرة أيضاً. لذلك كثيرات الحدود مستمرة دائماً، والكسر مستمر في كل مكان عدا أصفار المقام.</p>
+ <div class="ex"><p class="en"><b>Is f continuous on R? (Ex 4)</b> f(x) = x² + 2 for x ≥ 2, 8 − x for x &lt; 2. Each piece is a polynomial, so the only point to check is the join, x = 2: f(2) = 6, right limit 6, left limit 6. ✓ So f is continuous on all of R.</p><p class="ar">كل جزء كثيرة حدود فهو مستمر، فنفحص نقطة الالتقاء x = 2 فقط: f(2) = 6 والغايتان 6، إذن f مستمرة على R كلها.</p></div>
+ <div class="ex"><p class="en">📝 Watch out in the lecture slides: in Ex 3 the limit should read x → √2 (not x → 2), and in Ex 4 the case using 8 − a is for a &lt; 2. For a &gt; 2, f(a) = a² + 2, which is also continuous.</p><p class="ar">📝 انتبه في ملزمة المحاضرة: في مثال 3 الصحيح x → √2 وليس x → 2، وفي مثال 4 الحالة 8 − a تخص a &lt; 2، أما عندما a &gt; 2 فإن f(a) = a² + 2 وهي مستمرة أيضاً.</p></div>
+ <div class="game"><h3>Continuous or not? · مستمرة أم لا؟ <span class="score" id="mCtS"></span></h3>
+  <div class="pw" id="cnF" style="max-width:360px;margin:0 auto"></div><p id="cnQ" style="font-size:20px;font-family:Lexend,Inter,sans-serif;margin:8px 0;text-align:center"></p><div class="opts" id="cnO"></div><div class="msg" id="cnM"></div></div>
+</section>
+
 <!-- M PRACTICE -->
+<section class="page" id="p-mhw">
+ <div class="ph"><div class="n"></div><div><h2>Homework &amp; quizzes</h2><p class="ar"><b>الواجبات والاختبارات</b></p></div></div>
+ <h3>Limits and continuity · H.W · الغايات والاستمرارية</h3>
+ <div class="hwq"><div class="qh"><span class="qn">1</span><p>Ex(2): f(x) = 8 − x² if x ≥ 1, and 4x + 1 if x &lt; 1. Is f continuous at x = 1?<br><span class="ar" style="font-weight:500">مثال 2: هل الدالة f مستمرة عند x = 1؟</span></p></div>
+  <div class="hw-ans"><p class="en">1) f(1) = 8 − 1² = 7<br>2) lim<sub>x→1⁺</sub> (8 − x²) = 7 = L₁ &nbsp;·&nbsp; lim<sub>x→1⁻</sub> (4x + 1) = 5 = L₂<br>3) L₁ ≠ L₂, so lim<sub>x→1</sub> f(x) does not exist.<br><b>∴ f is not continuous at x = 1.</b></p><p class="ar">1) f(1) = 7<br>2) الغاية من اليمين 7 والغاية من اليسار 5<br>3) الغايتان غير متساويتين فالغاية غير موجودة.<br><b>∴ الدالة غير مستمرة عند x = 1.</b></p>
+  <p style="margin:6px 0 0"><a href="#contin"><span class="be">Explanation: Continuity topic →</span><span class="bs"> · </span><span class="ba">الشرح: موضوع الاستمرارية ←</span></a></p></div></div>
+</section>
 <section class="page" id="p-mflash">
  <div class="ph"><div class="n"></div><div><h2>Math flashcards</h2><p class="ar"><b>بطاقات الرياضيات</b></p></div></div>
  <p class="en">Say the answer out loud, then tap the card to check.</p><p class="ar">قل الإجابة بصوت عالٍ ثم اضغط البطاقة.</p>
@@ -2484,18 +2582,18 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset
 /* pages & routing */
 const P=[['home','Home','الرئيسية'],['prep','Exam prep video','فيديو التحضير للامتحان'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['course1','Course One','الكورس الأول'],['profile','Profile','الملف الشخصي'],['scores','Lesson scores','نتائج الدروس'],
  ['cpp','Programming (C++)','أساسيات البرمجة'],['chw','Homework & quizzes','الواجبات والاختبارات'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['types','Data types, size & range','أنواع البيانات'],['consts','Literals & constants','القيم الصريحة والثوابت'],['cast','Type conversion & casting','تحويل الأنواع'],['tern','The conditional operator ?:','العامل الشرطي'],['prec','Operator precedence','أولوية العوامل'],['strs','Strings','النصوص'],['cmath','Math functions','الدوال الرياضية'],['csolved','16 solved problems','16 مسألة محلولة'],['cplay','C++ playground','ملعب C++'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي'],
- ['math','Math 1','الرياضيات 1'],['plane','Coordinate plane & increments','المستوى الإحداثي'],['slope','Slope','الميل'],['lineq','Equations of a line','معادلة المستقيم'],['perp','Parallel & perpendicular','التوازي والتعامد'],['dist','Distance formula','قانون المسافة'],['circle','The circle','الدائرة'],['func','Functions, domain & range','الدوال والمجال والمدى'],['graphs','Graphs & vertical line test','الرسم واختبار الخط العمودي'],['piece','Piecewise & increasing','الدوال متعددة القواعد'],['sym','Even & odd functions','الدوال الزوجية والفردية'],['common','Common functions','الدوال الشائعة'],['mflash','Math flashcards','بطاقات الرياضيات'],['marc','Graph match','طابق المنحنى'],['mexam','Math mock exam','امتحان رياضيات تجريبي'],
+ ['math','Math 1','الرياضيات 1'],['plane','Coordinate plane & increments','المستوى الإحداثي'],['slope','Slope','الميل'],['lineq','Equations of a line','معادلة المستقيم'],['perp','Parallel & perpendicular','التوازي والتعامد'],['dist','Distance formula','قانون المسافة'],['circle','The circle','الدائرة'],['func','Functions, domain & range','الدوال والمجال والمدى'],['graphs','Graphs & vertical line test','الرسم واختبار الخط العمودي'],['piece','Piecewise & increasing','الدوال متعددة القواعد'],['sym','Even & odd functions','الدوال الزوجية والفردية'],['common','Common functions','الدوال الشائعة'],['lim','Limits: the idea','الغايات: الفكرة'],['limlaw','Limit laws & one-sided limits','قوانين الغايات والغايات من جهة واحدة'],['liminf','Limits at infinity','الغايات عند اللانهاية'],['contin','Continuity','الاستمرارية'],['mhw','Homework & quizzes','الواجبات والاختبارات'],['mflash','Math flashcards','بطاقات الرياضيات'],['marc','Graph match','طابق المنحنى'],['mexam','Math mock exam','امتحان رياضيات تجريبي'],
  ['draw','Engineering Drawing','الرسم الهندسي'],['edintro','What is engineering drawing?','ما هو الرسم الهندسي؟'],['tools','Drawing instruments','أدوات الرسم'],['sheet','Sheet sizes & layout','مقاسات اللوحة وتخطيطها'],['title','Title block & parts list','جدول البيانات وقائمة الأجزاء'],['lines','Line types A–K','أنواع الخطوط'],['drawlines','How to draw each line','كيف ترسم كل خط'],['materials','Materials (hatching)','تمثيل المواد'],['dims','Dimensioning','وضع الأبعاد'],['shapes2d','How to draw plane shapes','رسم الأشكال المستوية'],['shapes3d','How to draw 3D (isometric)','الرسم الأيزومتري'],['eflash','Drawing flashcards','بطاقات الرسم'],['ecad','CAD lab (AutoCAD)','مختبر الأوتوكاد'],['earc','Line & hatch rush','تحدي الخطوط'],['eexam','Drawing mock exam','امتحان رسم تجريبي'],
  ['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان'],['hrmean','What are human rights?','مفهوم حقوق الإنسان وخصائصها'],['hrgen','Generations & basic rights','أجيال الحقوق والحقوق الأساسية'],['hrhist','Roots: Mesopotamia','الجذور: وادي الرافدين'],['hrislam','Human rights in Islam','حقوق الإنسان في الإسلام'],['dmean','What is democracy?','مفهوم الديمقراطية'],['dforms','Forms of democracy','أشكال الديمقراطية'],['dmerits','Merits, components & criteria','المزايا والمكونات والمعايير'],['hrdem','Human rights & democracy','الحقوق والديمقراطية'],['govsys','Systems of government','أنظمة الحكم'],['liberty','Freedom & its limits','الحرية وتنظيمها'],['freedoms','Five key freedoms','الحريات الأساسية'],['hflash','Flashcards','بطاقات المراجعة'],['harc','Sort-it rush','تحدي التصنيف'],['hexam','Mock exam','امتحان تجريبي'],
  ['is','Information Systems','نظم المعلومات'],['iscomp','What is an information system?','مكونات نظام المعلومات'],['ishw','Hardware: inside the box','المكونات المادية'],['ismobo','The motherboard','اللوحة الأم'],['ismem','Memory: RAM & ROM','الذاكرة'],['iscards','Adapter cards & slots','بطاقات التوسعة'],['isstore','Storage devices','أجهزة التخزين'],['isports','Ports, cables & adapters','المنافذ والمحولات'],['isio','Input & output devices','الإدخال والإخراج'],['issw','Software & programs','البرمجيات والبرامج'],['iswin','The Windows 10 desktop','سطح مكتب ويندوز 10'],['isnet','Network basics','أساسيات الشبكات'],['isos','PC operating systems (lab)','أنظمة تشغيل الحاسوب (عملي)'],['isflash','Flashcards','بطاقات المراجعة'],['isrush','Overclock rush','تحدي السرعة'],['isexam','Mock exam','امتحان تجريبي']];
 const ids=P.map(p=>p[0]),PN=id=>P.find(p=>p[0]===id)||['','',''];
 const TOP=['basics','ohm','series','divider','kirchhoff','transform','super','thevenin','ac','rlc'],PRA=['prep','cheat','quiz','exam','sandbox'],SEQ=[...TOP,'cheat','quiz'];
 const CTOP=['comp','binary','langs','errors','algo','hello','io','vars','types','consts','incdec','logic','bits','cast','tern','prec','strs','cmath'],CPRA=['cplay','chw','csolved','cflash','cpredict','cexam'],CSEQ=[...CTOP],GL=['daily','mistakes'];
-const MTOP=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common'],MPRA=['mflash','marc','mexam'],MSEQ=[...MTOP];
+const MTOP=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common','lim','limlaw','liminf','contin'],MPRA=['mhw','mflash','marc','mexam'],MSEQ=[...MTOP];
 const DTOP=['edintro','tools','sheet','title','lines','drawlines','materials','dims','shapes2d','shapes3d'],DPRA=['ecad','eflash','earc','eexam'],DSEQ=[...DTOP];
 const HTOP=['hrmean','hrgen','hrhist','hrislam','dmean','dforms','dmerits','hrdem','govsys','liberty','freedoms'],HPRA=['hflash','harc','hexam'],HSEQ=[...HTOP];
 const ITOP=['iscomp','ishw','ismobo','ismem','iscards','isstore','isports','isio','issw','iswin','isnet','isos'],IPRA=['isflash','isrush','isexam'],ISEQ=[...ITOP];
-const PRD={prep:'Problems solved step by step + sample exam PDF · مسائل محلولة ونموذج امتحان',cheat:'Flip cards to memorise every formula · بطاقات لحفظ كل القوانين',quiz:'12 questions across all topics · 12 سؤالاً من كل المواضيع',exam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',daily:'One new problem every day · مسألة جديدة كل يوم',sandbox:'Build circuits and complete missions · ابنِ دوائر وأنجز المهام',mistakes:'Retry questions you got wrong · أعد الأسئلة التي أخطأت فيها',chw:'Lecture 4 review questions, answered · أجوبة أسئلة المحاضرة 4',csolved:'All 16 solved programs from the handout · كل البرامج المحلولة الستة عشر',cplay:'Write, compile and run real C++ with a console · اكتب وترجم وشغّل C++ حقيقي',cflash:'Flip cards for every key term and operator · بطاقات لكل مصطلح ومعامل',cpredict:'Read code, predict the output, beat the clock · اقرأ الشيفرة وتوقع الناتج قبل انتهاء الوقت',cexam:'12 random C++ questions in 15 minutes · 12 سؤال C++ عشوائياً خلال 15 دقيقة',mflash:'Flip cards for every formula and rule · بطاقات لكل قانون وقاعدة',marc:'Match equations to graphs against the clock · طابق المعادلات مع الرسوم بسرعة',mexam:'12 random math questions in 15 minutes · 12 سؤال رياضيات عشوائياً خلال 15 دقيقة',eflash:'Flip cards for sizes, lines and rules · بطاقات للمقاسات والخطوط والقواعد',ecad:'Draw like AutoCAD with the real commands · ارسم بأوامر الأوتوكاد الحقيقية',earc:'Identify lines and hatchings against the clock · تعرّف على الخطوط والتهشير بسرعة',eexam:'12 random drawing questions in 15 minutes · 12 سؤال رسم عشوائياً خلال 15 دقيقة',hflash:'Flip cards for every date, number and list · بطاقات لكل تاريخ ورقم وقائمة',harc:'Sort rights, laws and systems against the clock · صنّف الحقوق والقوانين والأنظمة بسرعة',hexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',isflash:'Flip cards for every part, port and acronym · بطاقات لكل قطعة ومنفذ واختصار',isrush:'Sort parts, ports and software against the clock · صنّف القطع والمنافذ والبرمجيات بسرعة',isexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة'};
+const PRD={prep:'Problems solved step by step + sample exam PDF · مسائل محلولة ونموذج امتحان',cheat:'Flip cards to memorise every formula · بطاقات لحفظ كل القوانين',quiz:'12 questions across all topics · 12 سؤالاً من كل المواضيع',exam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',daily:'One new problem every day · مسألة جديدة كل يوم',sandbox:'Build circuits and complete missions · ابنِ دوائر وأنجز المهام',mistakes:'Retry questions you got wrong · أعد الأسئلة التي أخطأت فيها',chw:'Lecture 4 review questions, answered · أجوبة أسئلة المحاضرة 4',csolved:'All 16 solved programs from the handout · كل البرامج المحلولة الستة عشر',cplay:'Write, compile and run real C++ with a console · اكتب وترجم وشغّل C++ حقيقي',cflash:'Flip cards for every key term and operator · بطاقات لكل مصطلح ومعامل',cpredict:'Read code, predict the output, beat the clock · اقرأ الشيفرة وتوقع الناتج قبل انتهاء الوقت',cexam:'12 random C++ questions in 15 minutes · 12 سؤال C++ عشوائياً خلال 15 دقيقة',mhw:'Limits & continuity H.W, answered · جواب واجب الغايات والاستمرارية',mflash:'Flip cards for every formula and rule · بطاقات لكل قانون وقاعدة',marc:'Match equations to graphs against the clock · طابق المعادلات مع الرسوم بسرعة',mexam:'12 random math questions in 15 minutes · 12 سؤال رياضيات عشوائياً خلال 15 دقيقة',eflash:'Flip cards for sizes, lines and rules · بطاقات للمقاسات والخطوط والقواعد',ecad:'Draw like AutoCAD with the real commands · ارسم بأوامر الأوتوكاد الحقيقية',earc:'Identify lines and hatchings against the clock · تعرّف على الخطوط والتهشير بسرعة',eexam:'12 random drawing questions in 15 minutes · 12 سؤال رسم عشوائياً خلال 15 دقيقة',hflash:'Flip cards for every date, number and list · بطاقات لكل تاريخ ورقم وقائمة',harc:'Sort rights, laws and systems against the clock · صنّف الحقوق والقوانين والأنظمة بسرعة',hexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',isflash:'Flip cards for every part, port and acronym · بطاقات لكل قطعة ومنفذ واختصار',isrush:'Sort parts, ports and software against the clock · صنّف القطع والمنافذ والبرمجيات بسرعة',isexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة'};
 const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'},math:{n:'Math 1',a:'الرياضيات 1',s:'Math 1',sa:'الرياضيات',top:MTOP,pr:[...MPRA,...GL],seq:MSEQ,px:'mt'},draw:{n:'Engineering Drawing',a:'الرسم الهندسي',s:'Eng. Drawing',sa:'الرسم الهندسي',top:DTOP,pr:[...DPRA,...GL],seq:DSEQ,px:'eg'},hr:{n:'Democracy & Human Rights',a:'الديمقراطية وحقوق الإنسان',s:'Democracy & HR',sa:'الديمقراطية',top:HTOP,pr:[...HPRA,...GL],seq:HSEQ,px:'hr'},is:{n:'Information Systems',a:'نظم المعلومات',s:'Info Systems',sa:'نظم المعلومات',top:ITOP,pr:[...IPRA,...GL],seq:ISEQ,px:'is'}};
 const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['math','Math 1','الرياضيات 1',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['is','Information Systems','نظم المعلومات',1],['draw','Engineering Drawing','الرسم الهندسي',1],['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان',1]];
 const bi=(en,ar)=>`<span class="be">${en}</span><span class="bs"> · </span><span class="ba">${ar}</span>`;
@@ -2505,7 +2603,7 @@ const inEE=h=>!!subjOf(h);
 /* page labels */
 TOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`Topic ${i+1} of ${TOP.length}`,`الموضوع ${i+1} من ${TOP.length}`)});
 CTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=`topic_${String(i+1).padStart(2,'0')}.cpp`});
-MTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`Topic ${i+1} of ${MTOP.length}`,`الموضوع ${i+1} من ${MTOP.length}`)});MPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('Practice','تدريب')});
+MTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`Topic ${i+1} of ${MTOP.length}`,`الموضوع ${i+1} من ${MTOP.length}`)});MPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=t==='mhw'?bi('Homework','الواجب'):bi('Practice','تدريب')});
 DTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`SHEET ${i+1} OF ${DTOP.length}`,`الموضوع ${i+1} من ${DTOP.length}`)});DPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('PRACTICE','تدريب')});
 HTOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`${i<4?'Human rights':'Democracy'} · lesson ${i+1} of ${HTOP.length}`,`${i<4?'حقوق الإنسان':'الديمقراطية'} · الدرس ${i+1} من ${HTOP.length}`)});HPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('Practice','تدريب')});
 ITOP.forEach((t,i)=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi(`> module ${String(i+1).padStart(2,'0')} / ${ITOP.length}`,`الموضوع ${i+1} من ${ITOP.length}`)});IPRA.forEach(t=>{const n=document.querySelector('#p-'+t+' .ph .n');if(n)n.innerHTML=bi('> practice','تدريب')});
@@ -2633,8 +2731,8 @@ dims:['<span class="be">Dimension a 60 × 30 mm plate with a Ø10 hole whose cen
 shapes3d:['<span class="be">Draw an isometric cube of side 40 mm.</span><span class="bs"><br></span><span class="ba">ارسم مكعباً أيزومترياً طول ضلعه 40 mm.</span>',['Draw a 40 mm vertical line: the front edge','From its bottom, draw two 40 mm lines at 30° (left and right)','Draw 40 mm verticals at their ends, then join the tops with 30° lines','Close the top face with two more 30° lines and darken the visible edges']]};
 
 /* ===== Math data ===== */
-const MIDS=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common'];
-const MLN={plane:'Coordinate plane · المستوى الإحداثي',slope:'Slope · الميل',lineq:'Line equations · معادلة المستقيم',perp:'Parallel & perpendicular · التوازي والتعامد',dist:'Distance · المسافة',circle:'Circle · الدائرة',func:'Domain & range · المجال والمدى',graphs:'Graphs & VLT · اختبار الخط العمودي',piece:'Piecewise · متعددة القواعد',sym:'Even & odd · الزوجية والفردية',common:'Common functions · الدوال الشائعة'};
+const MIDS=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common','lim','limlaw','liminf','contin'];
+const MLN={plane:'Coordinate plane · المستوى الإحداثي',slope:'Slope · الميل',lineq:'Line equations · معادلة المستقيم',perp:'Parallel & perpendicular · التوازي والتعامد',dist:'Distance · المسافة',circle:'Circle · الدائرة',func:'Domain & range · المجال والمدى',graphs:'Graphs & VLT · اختبار الخط العمودي',piece:'Piecewise · متعددة القواعد',sym:'Even & odd · الزوجية والفردية',common:'Common functions · الدوال الشائعة',lim:'Limits · الغايات',limlaw:'Limit laws & one-sided · قوانين الغايات',liminf:'Limits at infinity · الغايات عند اللانهاية',contin:'Continuity · الاستمرارية'};
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 const frac=(n,d)=>{if(d===0)return'undefined';if(n===0)return'0';const s=(n<0)!==(d<0)?'−':'',g=gcd(n,d),a=Math.abs(n)/g,b=Math.abs(d)/g;return s+(b===1?a:a+'/'+b)};
 const surd=n=>{if(n===0)return'0';let o=1,i=n;for(let k=Math.floor(Math.sqrt(n));k>1;k--)if(i%(k*k)===0){o*=k;i/=k*k;break}return i===1?String(o):(o===1?'':o)+'√'+i};
@@ -2644,6 +2742,23 @@ const lineS=(m,b)=>{let s='y = ';if(m===0)return s+String(b).replace('-','−');
 const sq=(v,c)=>v===0?c+'²':`(${c} ${v>0?'−':'+'} ${Math.abs(v)})²`;
 const circS=(h,k,a2)=>`${sq(h,'x')} + ${sq(k,'y')} = ${a2}`;
 const genS=(h,k,a)=>{const D=-2*h,E=-2*k,F=h*h+k*k-a*a;let s='x² + y²';if(D)s+=D<0?` − ${-D}x`:` + ${D}x`;if(E)s+=E<0?` − ${-E}y`:` + ${E}y`;if(F)s+=F<0?` − ${-F}`:` + ${F}`;return s+' = 0'};
+const N2=v=>String(+(+v).toFixed(2)).replace(/-/g,'−');
+const L5=v=>isFinite(v)?String(+(+v).toFixed(5)).replace(/-/g,'−'):(v>0?'+∞':'−∞');
+const subA=a=>a<0?`x + ${-a}`:a===0?'x':`x − ${a}`;
+const quadS=(sm,pr)=>{let t='x²';if(sm)t+=sm>0?` − ${sm===1?'':sm}x`:` + ${sm===-1?'':-sm}x`;if(pr)t+=pr>0?` + ${pr}`:` − ${-pr}`;return t};
+const polyS=cs=>{const d=cs.length-1;let t='';cs.forEach((c,i)=>{if(!c)return;const p=d-i,m=Math.abs(c),xp=p===0?'':p===1?'x':'x'+'⁰¹²³⁴'[p],u=(m===1&&p?'':m)+xp;t+=t?(c<0?' − ':' + ')+u:(c<0?'−':'')+u});return t||'0'};
+const DNE='does not exist · غير موجودة',INF='∞ (no limit) · لا توجد غاية';
+const limG={
+ fac:r=>{const a=1+Math.floor(r()*4);let b=-3+Math.floor(r()*7);if(b===a)b=-a;return[`lim<sub>x→${a}</sub> (${quadS(a+b,a*b)}) / (${subA(a)})`,N2(a-b),[N2(a+b),'0',N2(b-a),DNE],`Factor the top: (${subA(a)})(${subA(b)}). Cancel (${subA(a)}) and plug in: ${a} ${b<0?'+ '+(-b):'− '+b} = ${N2(a-b)}.`]},
+ sq:r=>{const a=2+Math.floor(r()*5);return[`lim<sub>x→${a}</sub> (x² − ${a*a}) / (x − ${a})`,N2(2*a),[N2(a),'0',N2(a*a),DNE],`x² − ${a*a} = (x − ${a})(x + ${a}). Cancel, then ${a} + ${a} = ${2*a}.`]},
+ cj1:r=>{const c=2+Math.floor(r()*4);return[`lim<sub>x→${c*c}</sub> (√x − ${c}) / (x − ${c*c})`,'1/'+2*c,['1/'+c,N2(2*c),'0',DNE],`Multiply by the conjugate √x + ${c}: the top becomes x − ${c*c}, which cancels. Left: 1/(√x + ${c}) = 1/${2*c}.`]},
+ cj2:r=>{const c=2+Math.floor(r()*4);return[`lim<sub>x→${c*c}</sub> (x − ${c*c}) / (√x − ${c})`,N2(2*c),['1/'+2*c,N2(c),'0',DNE],`Multiply by √x + ${c}: (x − ${c*c})(√x + ${c})/(x − ${c*c}) = √x + ${c} → ${c} + ${c} = ${2*c}.`]},
+ plug:r=>{const a=1+Math.floor(r()*4),b=1+Math.floor(r()*6);return[`lim<sub>x→${a}</sub> (x² + ${b})`,N2(a*a+b),[N2(a+b),N2(2*a+b),N2(b),DNE],`No 0/0 here, so just plug in: ${a}² + ${b} = ${a*a+b}.`]}};
+const infG=r=>{const R=(a,b)=>a+Math.floor(r()*(b-a+1)),dn=R(1,3),dd=R(1,3),a=R(1,6),b=R(1,6),N=[a,...Array.from({length:dn},()=>R(-5,5))],D=[b,...Array.from({length:dd},()=>R(-5,5))];
+ const ans=dn<dd?'0':dn===dd?frac(a,b):INF;return[`lim<sub>x→∞</sub> (${polyS(N)}) / (${polyS(D)})`,ans,['0',frac(a,b),INF,frac(b,a),'1'],`Top degree ${dn}, bottom degree ${dd}: `+(dn<dd?'the bottom wins, so the limit is 0.':dn===dd?`same degree, so take the leading coefficients: ${a}/${b} = ${frac(a,b)}.`:'the top wins, so it grows to ∞: no limit.')]};
+const pwG=(r,mode)=>{const R=(a,b)=>a+Math.floor(r()*(b-a+1)),P=a=>a[Math.floor(r()*a.length)],c=R(-1,3),m1=P([1,2,-1,3]),b1=R(-3,4),L1=m1*c+b1,m2=P([1,-1,2,-2].filter(m=>m!==m1)),t=mode==null?R(0,3):mode,L2=t===2?L1+P([-2,-1,1,2,3]):L1,b2=L2-m2*c,v=t===3?L1+P([-2,-1,1,2]):L1,ex=(m,b)=>lineS(m,b).slice(4);
+ return{c,L1,L2,v,t,ex1:ex(m1,b1),ex2:ex(m2,b2)}};
+const CTO=['Continuous · مستمرة','No: f(c) is undefined · f(c) غير معرّفة','No: left ≠ right · اليسار ≠ اليمين','No: limit ≠ f(c) · الغاية ≠ f(c)'];
 const MB={
 plane:[
  r=>{const p=rp(r,[[3,2,'I'],[-2,4,'II'],[-3,-1,'III'],[4,-5,'IV'],[-1,3,'II'],[2,-2,'IV']]);return mk(r,`(${p[0]}, ${p[1]}) lies in quadrant…`.replace(/-/g,'−'),p[2],['I','II','III','IV'],'Signs: I (+,+), II (−,+), III (−,−), IV (+,−).')},
@@ -2712,8 +2827,41 @@ common:[
  r=>mk(r,'The log function logₐ x is the inverse of…','aˣ',['xᵃ','sin x','1/x'],'Logs undo exponentials.'),
  r=>mk(r,'f(x) = √x, g(x) = √(1 − x). Domain of f + g?','[0, 1]',['[0, ∞)','(−∞, 1]','(0, 1)'],'D(f) ∩ D(g) = [0, ∞) ∩ (−∞, 1].'),
  r=>mk(r,'Same f and g: domain of f/g?','[0, 1)',['[0, 1]','(0, 1]','(0, 1)'],'Also remove x = 1, where g = 0.'),
- r=>mk(r,'Lines that a rational graph approaches are called…','asymptotes',['tangents','intercepts','vertices'],'The curve gets closer and closer.')]};
+ r=>mk(r,'Lines that a rational graph approaches are called…','asymptotes',['tangents','intercepts','vertices'],'The curve gets closer and closer.')],
+lim:[
+ r=>{const t=limG.fac(r);return mk(r,t[0]+' = ?',t[1],t[2],t[3])},
+ r=>{const t=limG.sq(r);return mk(r,t[0]+' = ?',t[1],t[2],t[3])},
+ r=>{const t=(r()<.5?limG.cj1:limG.cj2)(r);return mk(r,t[0]+' = ?',t[1],t[2],t[3])},
+ r=>{const t=limG.plug(r);return mk(r,t[0]+' = ?',t[1],t[2],t[3])},
+ r=>mk(r,'Plugging in x = a gives 0/0. The limit…','may still exist: simplify first',['is 0','does not exist','is 1'],'0/0 is a signal to factor or use the conjugate, then plug in again.'),
+ r=>mk(r,'lim<sub>x→a</sub> f(x) depends on…','the values of f near a, not f(a) itself',['only the value f(a)','the slope at a','the y-intercept'],'f(a) can even be undefined: Ex 2 has a hole at x = 2 but its limit is 1.'),
+ r=>mk(r,'To clear a square root from a 0/0 fraction, multiply top and bottom by…','the conjugate',['the reciprocal','x²','the denominator'],'(√a − b)(√a + b) = a − b²: the root disappears.')],
+limlaw:[
+ r=>mk(r,'lim<sub>x→3</sub> √2 = ?','√2',['3','0','3√2'],'The limit of a constant is the constant itself.'),
+ r=>{const p=2+Math.floor(r()*5),q=1+Math.floor(r()*5),k=Math.floor(r()*3);const op=[['f + g',p+q],['f − g',p-q],['f · g',p*q]][k];return mk(r,`lim f(x) = ${p} and lim g(x) = ${q} as x → a. lim (${op[0]}) = ?`,N2(op[1]),[N2(p+q+1),N2(p*q+1),N2(Math.abs(p-q)+2),N2(p),N2(q)],'Limit laws: the limit of a sum, difference or product is the sum, difference or product of the limits.')},
+ r=>mk(r,'The quotient law lim (f/g) = L₁/L₂ needs…','L₂ ≠ 0',['L₁ ≠ 0','L₁ = L₂','L₂ &gt; 1'],'You cannot divide by a zero limit.'),
+ r=>mk(r,'A two-sided limit exists only if…','the left and right limits are equal',['f(a) is defined','f is a polynomial','the left limit is 0'],'lim = L ⟺ lim⁻ = lim⁺ = L.'),
+ r=>mk(r,'lim<sub>x→0⁺</sub> 1/x = ?','+∞',['−∞','0','1'],'Tiny positive x makes 1/x huge and positive.'),
+ r=>{const t=pwG(r,r()<.5?0:2),s=r()<.5;return mk(r,`f(x) = ${t.ex1} if x &lt; ${N2(t.c)}, ${t.ex2} if x ≥ ${N2(t.c)}. lim<sub>x→${N2(t.c)}${s?'⁻':'⁺'}</sub> f(x) = ?`,N2(s?t.L1:t.L2),[N2(s?t.L2:t.L1),N2((s?t.L1:t.L2)+1),N2((s?t.L1:t.L2)-2),DNE],`${s?'Left: use the x &lt; '+N2(t.c)+' piece.':'Right: use the x ≥ '+N2(t.c)+' piece.'} Plug in x = ${N2(t.c)}.`)}],
+liminf:[
+ r=>{const t=infG(r);return mk(r,t[0]+' = ?',t[1],t[2],t[3])},
+ r=>{const t=infG(r);return mk(r,t[0]+' = ?',t[1],t[2],t[3])},
+ r=>mk(r,'lim<sub>x→∞</sub> 1/x = ?','0',['∞','1','−1'],'1 divided by a huge number is almost 0.'),
+ r=>mk(r,'lim<sub>x→−∞</sub> k (k a constant) = ?','k',['0','−∞','−k'],'A constant never changes, wherever x goes.'),
+ r=>mk(r,'For lim<sub>x→∞</sub> of a fraction of polynomials, divide every term by…','the highest power of x in the denominator',['x only','the constant term','the numerator'],'Then terms like 3/x and 5/x² go to 0.'),
+ r=>{const a=2+Math.floor(r()*5),b=1+Math.floor(r()*7);return mk(r,`lim<sub>x→∞</sub> x / (${a}x + ${b}) = ?`,'1/'+a,['0','1/'+b,N2(a),INF],`Divide by x: 1/(${a} + ${b}/x) → 1/${a}.`)}],
+contin:[
+ r=>mk(r,'f is continuous at c when f(c) is defined, lim<sub>x→c</sub> f(x) exists, and…','lim<sub>x→c</sub> f(x) = f(c)',['f(c) = 0','f is a polynomial','f(c) &gt; 0'],'All three conditions must hold.'),
+ r=>{const t=pwG(r);return mk(r,`f(x) = ${t.ex1} if x &lt; ${N2(t.c)}, ${t.ex2} if x &gt; ${N2(t.c)}${t.t===1?'':', '+N2(t.v)+' if x = '+N2(t.c)}. At x = ${N2(t.c)}, f is…`,CTO[t.t],CTO.filter((_,i)=>i!==t.t),`f(${N2(t.c)}) = ${t.t===1?'undefined':N2(t.v)}; left → ${N2(t.L1)}; right → ${N2(t.L2)}.`)},
+ r=>{const a=2+Math.floor(r()*4);return mk(r,`f(x) = x / (x² − ${a*a}) is not continuous at…`,`x = ±${a}`,[`x = ${a} only`,'x = 0',`x = ${a*a}`],`x² − ${a*a} = 0 at x = ±${a}: f is undefined there.`)},
+ r=>mk(r,'f and g are continuous at c. Which one might NOT be continuous at c?','f / g, if g(c) = 0',['f + g','f · g','5 · f'],'Sum, difference, product and constant multiples stay continuous; a quotient needs g(c) ≠ 0.'),
+ r=>mk(r,'f is continuous on an interval if…','it is continuous at every point of it',['it is continuous at the endpoints only','it is defined at one point','its graph is a straight line'],'Every single point counts.'),
+ r=>mk(r,'f(√2) = 4 but lim<sub>x→√2</sub> f(x) = 3. At √2, f is…','not continuous: limit ≠ f(c)',['continuous','not continuous: f(c) undefined','not continuous: no limit'],'Ex 3: conditions 1 and 2 hold, but 3 ≠ 4.')]};
 const MWP={
+lim:['<span class="be">Find lim (x → 9) of (x − 9)/(√x − 3).</span><span class="bs"><br></span><span class="ba">أوجد غاية (x − 9)/(√x − 3) عندما x → 9.</span>',['Plug in: (9 − 9)/(3 − 3) = 0/0, so simplify first','Multiply top and bottom by the conjugate √x + 3','Bottom: (√x − 3)(√x + 3) = x − 9, which cancels with the top','Left: √x + 3 → √9 + 3 = <b>6</b>']],
+limlaw:['<span class="be">Use the limit laws: lim (x → 2) of (x² + 3x − 1)/(x + 1).</span><span class="bs"><br></span><span class="ba">استخدم قوانين الغايات لإيجاد غاية (x² + 3x − 1)/(x + 1) عندما x → 2.</span>',['Top (sum law): lim x² + lim 3x − lim 1 = 4 + 6 − 1 = 9','Bottom: lim x + lim 1 = 2 + 1 = 3','Bottom limit is 3 ≠ 0, so the quotient law works','Limit = 9/3 = <b>3</b>']],
+liminf:['<span class="be">Find lim (x → ∞) of (3x² − x + 2)/(6x² + 5).</span><span class="bs"><br></span><span class="ba">أوجد غاية (3x² − x + 2)/(6x² + 5) عندما x → ∞.</span>',['Highest power in the bottom: x²','Divide every term by x²: (3 − 1/x + 2/x²)/(6 + 5/x²)','As x → ∞: 1/x, 2/x² and 5/x² all go to 0','Limit = 3/6 = <b>1/2</b> (same degree → ratio of leading coefficients)']],
+contin:['<span class="be">f(x) = x² − 2 if x ≥ 3, and 2x + 1 if x &lt; 3. Is f continuous at x = 3?</span><span class="bs"><br></span><span class="ba">هل الدالة f مستمرة عند x = 3؟</span>',['1. f(3) = 3² − 2 = 7 ✓ defined','2. Right: lim (x² − 2) = 7. Left: lim (2x + 1) = 7. Equal ✓','3. lim f(x) = 7 = f(3) ✓','<b>∴ f is continuous at x = 3</b>']],
 lineq:['<span class="be">Find the line through (2, 3) with slope −3/2.</span><span class="bs"><br></span><span class="ba">أوجد معادلة المستقيم المار بالنقطة (2, 3) وميله −3/2.</span>',['Point-slope: y = y₁ + m(x − x₁)','y = 3 + (−3/2)(x − 2)','Expand: y = 3 − (3/2)x + 3','<b>y = −(3/2)x + 6</b>: slope −3/2, y-intercept 6']],
 perp:['<span class="be">Line through (0, 1) perpendicular to 8x − 13y = −13.</span><span class="bs"><br></span><span class="ba">أوجد معادلة المستقيم المار بـ (0, 1) والعمودي على 8x − 13y = −13.</span>',['Solve for y: 13y = 8x + 13 → y = (8/13)x + 1','So m₁ = 8/13','Perpendicular: m₂ = −13/8 (flip and change sign)','<b>y = −(13/8)x + 1</b>']],
 dist:['<span class="be">Distance between P(−1, 2) and Q(3, 4).</span><span class="bs"><br></span><span class="ba">أوجد المسافة بين النقطتين P(−1, 2) وQ(3, 4).</span>',['Δx = 3 − (−1) = 4, Δy = 4 − 2 = 2','d = √(4² + 2²) = √(16 + 4)','= √20 = √(4 · 5)','<b>d = 2√5 ≈ 4.47</b>']],
@@ -4197,8 +4345,71 @@ const quad=(x,y)=>x>0&&y>0?'Quadrant I (+, +)':x<0&&y>0?'Quadrant II (−, +)':x
  let q;const n=()=>{q=pick(NG);$('ngS').innerHTML=g.grid()+g.path(q[1](),'l1',-4,4,600);$('ngO').innerHTML=shuf([q[0],...shuf(NG.filter(x=>x!==q).map(x=>x[0])).slice(0,3)]).map(o=>`<button data-v="${o}">${o}</button>`).join('');$('ngM').textContent=''};
  $('ngO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q[0];b.classList.add(ok?'ok':'no');msg('ngM',ok,ok?'⚡ Spot on!':`✗ That's ${q[0]}.`);score('mCm',ok);setTimeout(n,ok?1000:2200)};n();showSc('mCm')}
 
+/* M12–M15 limits & continuity */
+const grd=(g,v,sx,sy)=>{let t='';for(let x=Math.ceil(v.x0/sx)*sx;x<=v.x1+1e-9;x+=sx){t+=`<line x1="${g.X(x)}" y1="0" x2="${g.X(x)}" y2="360" class="gg"/>`;if(Math.abs(x)>1e-9)t+=`<text x="${g.X(x)}" y="${Math.min(352,Math.max(12,g.Y(0)+14))}" class="gl" text-anchor="middle">${P2(x)}</text>`}
+ for(let y=Math.ceil(v.y0/sy)*sy;y<=v.y1+1e-9;y+=sy){const z=Math.abs(y)<1e-9;t+=`<line x1="0" y1="${g.Y(y)}" x2="360" y2="${g.Y(y)}" class="${z?'ga':'gg'}"/>`;if(!z)t+=`<text x="${Math.max(4,g.X(0)+4)}" y="${g.Y(y)-3}" class="gl">${P2(y)}</text>`}
+ if(v.x0<=0&&v.x1>=0)t+=`<line x1="${g.X(0)}" y1="0" x2="${g.X(0)}" y2="360" class="ga"/>`;return t};
+const chipsOn=(id,list,cur,cb)=>{$(id).innerHTML=list.map((f,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${f.n}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(+b.dataset.i)}};
+const clampY=(v,y)=>Math.max(v.y0,Math.min(v.y1,y));
+{const LF=[{n:'Ex 1',f:x=>2*x+5,s:'f(x) = 2x + 5',a:1,L:7,v:{x0:-2,x1:3,y0:-1,y1:12,lab:2},def:1},
+ {n:'Ex 2',f:x=>(x*x-3*x+2)/(x-2),s:'f(x) = (x² − 3x + 2)/(x − 2)',a:2,L:1,v:{x0:-1,x1:5,y0:-2,y1:4,lab:1}},
+ {n:'Ex 3',f:x=>(Math.sqrt(2+x)-1)/(x+1),s:'f(x) = (√(2 + x) − 1)/(x + 1)',a:-1,L:.5,v:{x0:-2.5,x1:3,y0:-.5,y1:1.5,lab:1}},
+ {n:'Ex 4',f:x=>(2-x)/(2-Math.sqrt(2*x)),s:'f(x) = (2 − x)/(2 − √(2x))',a:2,L:2,v:{x0:-.5,x1:5,y0:-.5,y1:3.5,lab:1}}];
+ let li=1,g;const d=()=>{const F=LF[li],h=10**(-$('liH').value/10),a=F.a,xl=a-h,xr=a+h,yl=F.f(xl),yr=F.f(xr);$('liHL').textContent=L5(h);
+  $('liF').innerHTML=F.s+` &nbsp;·&nbsp; a = ${P2(a)}`;
+  $('lmS').innerHTML=g.grid()+g.seg(a,F.v.y0,a,F.v.y1,'l4')+g.path(F.f,'l1',F.v.x0,F.v.x1,600)+g.pt(a,F.L,F.def?'hd3':'hole',6)+g.pt(xl,clampY(F.v,yl),'hd2',7)+g.pt(xr,clampY(F.v,yr),'hd',7);
+  $('liT').innerHTML=`<span style="color:#24706b">x = ${L5(xl)}</span><span>f(x) = <b>${L5(yl)}</b></span><span style="color:#b04a26">x = ${L5(xr)}</span><span>f(x) = <b>${L5(yr)}</b></span>`;
+  $('liV').innerHTML=`f(x) → <b>${P2(F.L)}</b><br><span style="font-size:15px;color:var(--mute)">${F.def?bi('Here f(1) = 7 too, so plugging in works straight away.','وهنا f(1) = 7 أيضاً، فالتعويض المباشر يكفي.'):bi(`f(${P2(a)}) itself is 0/0 (the hole), but the limit still exists.`,`f(${P2(a)}) نفسها 0/0 (الفجوة)، لكن الغاية موجودة.`)}</span>`};
+ const sel=i=>{li=i;g=mkG($('lmS'),LF[li].v);d()};chipsOn('liC',LF,li,sel);$('liH').oninput=d;sel(li)}
+{let q;const n=()=>{const t=pick(Object.values(limG))(Math.random);q={a:t[1],w:t[3]};$('lqQ').innerHTML=t[0]+' = ?';$('lqO').innerHTML=shuf([...new Set([t[1],...t[2]])].slice(0,4)).map(v=>`<button data-v="${v}">${v}</button>`).join('');$('lqM').textContent=''};
+ $('lqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q.a;b.classList.add(ok?'ok':'no');msg('lqM',ok,(ok?'⚡ ':'✗ ')+q.w);score('mLi',ok);setTimeout(n,ok?1500:3500)};n();showSc('mLi')}
+{const OS=[{n:'|x − 1|',s:'f(x) = |x − 1|, a = 1',a:1,v:{x0:-2,x1:4,y0:-1,y1:3,lab:1},P:[[x=>Math.abs(x-1),-2,4]],f:x=>Math.abs(x-1),Lm:0,Lp:0,dots:[]},
+ {n:'Jump · قفزة',s:'f(x) = x + 1 if x &lt; 1 &nbsp;;&nbsp; 4 − x if x ≥ 1',a:1,v:{x0:-2,x1:4,y0:-1,y1:5,lab:1},P:[[x=>x+1,-2,1],[x=>4-x,1,4]],f:x=>x<1?x+1:4-x,Lm:2,Lp:3,dots:[[1,2,'hole'],[1,3,'hd3']]},
+ {n:'1/x',s:'f(x) = 1/x, a = 0',a:0,v:{x0:-3,x1:3,y0:-5,y1:5,lab:1},P:[[x=>1/x,-3,-.01],[x=>1/x,.01,3]],f:x=>1/x,Lm:-Infinity,Lp:Infinity,dots:[]}];
+ let oi=0,g;const d=()=>{const F=OS[oi],h=10**(-$('osH').value/10),a=F.a,yl=F.f(a-h),yr=F.f(a+h),ok=isFinite(F.Lm)&&F.Lm===F.Lp;$('osHL').textContent=L5(h);$('osF').innerHTML=F.s;
+  $('osS').innerHTML=g.grid()+g.seg(a,F.v.y0,a,F.v.y1,'l4')+F.P.map(p=>g.path(p[0],'l1',p[1],p[2],400)).join('')+F.dots.map(t=>g.pt(t[0],t[1],t[2],6)).join('')+g.pt(a-h,clampY(F.v,yl),'hd2',7)+g.pt(a+h,clampY(F.v,yr),'hd',7);
+  $('osV').innerHTML=`${bi('From the left','من اليسار')}: f(${L5(a-h)}) = ${L5(yl)} → <b>${L5(F.Lm)}</b><br>${bi('From the right','من اليمين')}: f(${L5(a+h)}) = ${L5(yr)} → <b>${L5(F.Lp)}</b><br>`+(ok?bi(`Both sides agree: lim = ${L5(F.Lm)} ✓`,`الجهتان متساويتان: الغاية = ${L5(F.Lm)} ✓`):bi('Left ≠ right: the limit does not exist ✗','اليسار ≠ اليمين: الغاية غير موجودة ✗'))};
+ const sel=i=>{oi=i;g=mkG($('osS'),OS[oi].v);d()};chipsOn('osC',OS,oi,sel);$('osH').oninput=d;sel(oi)}
+{let q;const n=()=>{const t=pwG(Math.random,Math.random()<.5?0:2),k=rp(Math.random,['two','two','left','right']),c=P2(t.c);
+  $('oqF').innerHTML=`f(x) = { ${t.ex1} &nbsp; if x &lt; ${c} &nbsp;;&nbsp; ${t.ex2} &nbsp; if x ≥ ${c} }`;
+  $('oqQ').innerHTML=(k==='left'?`lim<sub>x→${c}⁻</sub>`:k==='right'?`lim<sub>x→${c}⁺</sub>`:`lim<sub>x→${c}</sub>`)+' f(x) = ?';
+  const ans=k==='left'?P2(t.L1):k==='right'?P2(t.L2):t.L1===t.L2?P2(t.L1):DNE;
+  q={a:ans,w:`Left (x &lt; ${c}): ${t.ex1} → ${P2(t.L1)}. Right: ${t.ex2} → ${P2(t.L2)}.`+(k==='two'?(t.L1===t.L2?` Equal, so the limit is ${P2(t.L1)}.`:' Not equal, so the two-sided limit does not exist.'):'')};
+  $('oqO').innerHTML=shuf([...new Set([ans,P2(t.L1),P2(t.L2),DNE,P2(t.L1+1),P2(t.L2-1)])].slice(0,4)).map(v=>`<button data-v="${v}">${v}</button>`).join('');$('oqM').textContent=''};
+ $('oqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q.a;b.classList.add(ok?'ok':'no');msg('oqM',ok,(ok?'⚡ ':'✗ ')+q.w);score('mOs',ok);setTimeout(n,ok?1500:3500)};n();showSc('mOs')}
+{const LI=[{n:'Ex 7.1',s:'x / (2x + 3)',f:x=>x/(2*x+3),L:.5,Ls:'1/2',v:{x0:-2,x1:40,y0:-.25,y1:1.25},sy:.25},
+ {n:'Ex 7.2',s:'(2x² + 3x + 5) / (5x² − 4x + 1)',f:x=>(2*x*x+3*x+5)/(5*x*x-4*x+1),L:.4,Ls:'2/5',v:{x0:-2,x1:40,y0:-.5,y1:3},sy:.5},
+ {n:'Ex 7.3',s:'(2x³ + 2x − 1) / (x² − 5x + 1)',f:x=>(2*x**3+2*x-1)/(x*x-5*x+1),L:Infinity,Ls:'∞',v:{x0:-2,x1:40,y0:-20,y1:100},sy:20},
+ {n:'1/x',s:'1 / x',f:x=>1/x,L:0,Ls:'0',v:{x0:-2,x1:40,y0:-.5,y1:2},sy:.5}];
+ let fi=0,g;const d=()=>{const F=LI[fi],x=10**($('lfX').value/10),y=F.f(x);$('lfXL').textContent=x<100?P2(x):Math.round(x).toLocaleString('en');$('lfF').innerHTML='f(x) = '+F.s;
+  $('lfS').innerHTML=grd(g,F.v,5,F.sy)+(isFinite(F.L)?g.seg(F.v.x0,F.L,F.v.x1,F.L,'l3')+g.lab(30,F.L,'y = '+F.Ls,0,-8):'')+g.path(F.f,'l1',F.v.x0,F.v.x1,800)+(x<=40?g.pt(x,clampY(F.v,y),'hd',7):g.lab(36,clampY(F.v,isFinite(F.L)?F.L:F.v.y1-10),'x = '+Math.round(x)+' →',-20,isFinite(F.L)?22:0,'end'));
+  $('lfT').innerHTML=[10,100,1000,10000].map(t=>`<span>x = ${t.toLocaleString('en')}</span><span>f(x) = <b>${L5(F.f(t))}</b></span>`).join('');
+  $('lfV').innerHTML=`f(${x<100?P2(x):Math.round(x)}) = <b>${L5(y)}</b><br>`+(isFinite(F.L)?bi(`Settles at ${F.Ls}: lim = ${F.Ls}`,`تستقر عند ${F.Ls}: الغاية = ${F.Ls}`):bi('Keeps growing: no limit (∞)','تكبر باستمرار: لا توجد غاية (∞)'))};
+ const sel=i=>{fi=i;g=mkG($('lfS'),LI[fi].v);d()};chipsOn('lfC',LI,fi,sel);$('lfX').oninput=d;sel(fi)}
+{let q;const n=()=>{const t=infG(Math.random);q={a:t[1],w:t[3]};$('fqQ').innerHTML=t[0]+' = ?';$('fqO').innerHTML=shuf([...new Set([t[1],...t[2]])].slice(0,4)).map(v=>`<button data-v="${v}">${v}</button>`).join('');$('fqM').textContent=''};
+ $('fqO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.v===q.a;b.classList.add(ok?'ok':'no');msg('fqM',ok,(ok?'⚡ ':'✗ ')+q.w);score('mLf',ok);setTimeout(n,ok?1500:3500)};n();showSc('mLf')}
+{const R2=Math.SQRT2,CT=[{n:'Ex 1',c:2,cs:'2',s:['x² + 1 &nbsp; if x ≥ 2','2x + 1 &nbsp; if x &lt; 2'],P:[[x=>x*x+1,2,3.2],[x=>2*x+1,-1,2]],fc:5,Lm:5,Lp:5,v:{x0:-1,x1:3.5,y0:-1,y1:11,lab:2}},
+ {n:'Ex 3',c:R2,cs:'√2',s:['5 − x² &nbsp; if x &lt; √2','x² + 1 &nbsp; if x &gt; √2','4 &nbsp; if x = √2'],P:[[x=>5-x*x,-1,R2],[x=>x*x+1,R2,2.6]],fc:4,Lm:3,Lp:3,v:{x0:-1,x1:3,y0:-1,y1:8,lab:1}},
+ {n:'Ex 4',c:2,cs:'2',s:['x² + 2 &nbsp; if x ≥ 2','8 − x &nbsp; if x &lt; 2'],P:[[x=>x*x+2,2,3.1],[x=>8-x,-1,2]],fc:6,Lm:6,Lp:6,v:{x0:-1,x1:3.5,y0:-1,y1:11,lab:2}},
+ {n:'Ex 5 · x = 3',c:3,cs:'3',s:['x / (x² − 9)'],P:[[x=>x/(x*x-9),-6,6]],fc:null,Lm:-Infinity,Lp:Infinity,v:{x0:-6,x1:6,y0:-4,y1:4,lab:2},asy:[-3,3]},
+ {n:'Ex 5 · x = 1',c:1,cs:'1',s:['x / (x² − 9)'],P:[[x=>x/(x*x-9),-6,6]],fc:-1/8,fs:'−1/8',Lm:-1/8,Lp:-1/8,v:{x0:-6,x1:6,y0:-4,y1:4,lab:2},asy:[-3,3]}];
+ let ci=0,g;const d=()=>{const F=CT[ci],c=F.c,ok1=F.fc!==null,ok2=isFinite(F.Lm)&&F.Lm===F.Lp,ok3=ok1&&ok2&&Math.abs(F.Lm-F.fc)<1e-9,fv=F.fs||P2(F.fc),lv=v=>F.fs&&isFinite(v)?F.fs:L5(v);
+  $('ctF').innerHTML=F.s.map((t,i)=>`<div>${i?'<span style="visibility:hidden">f(x) = </span>':'f(x) = '}${t}</div>`).join('');
+  let h=g.grid()+(F.asy||[]).map(a=>g.seg(a,F.v.y0,a,F.v.y1,'l4')).join('')+g.seg(c,F.v.y0,c,F.v.y1,'l3')+F.P.map(p=>g.path(p[0],'l1',p[1],p[2],600)).join('');
+  if(isFinite(F.Lm)&&(!ok1||Math.abs(F.Lm-F.fc)>1e-9))h+=g.pt(c,F.Lm,'hole',6);if(isFinite(F.Lp)&&F.Lp!==F.Lm&&(!ok1||Math.abs(F.Lp-F.fc)>1e-9))h+=g.pt(c,F.Lp,'hole',6);if(ok1)h+=g.pt(c,F.fc,'hd3',6);$('ctS').innerHTML=h;
+  const row=(y,t)=>`<div class="ck ${y?'y':'n'}">${y?'✓':'✗'} ${t}</div>`;
+  $('ctL').innerHTML=row(ok1,bi(`1. f(${F.cs}) ${ok1?'= '+fv:'is undefined: the bottom is 0'}`,`1. f(${F.cs}) ${ok1?'= '+fv:'غير معرّفة لأن المقام صفر'}`))
+   +row(ok2,bi(`2. left → ${lv(F.Lm)}, right → ${lv(F.Lp)}: ${ok2?'the limit exists':'no limit'}`,`2. من اليسار ${lv(F.Lm)} ومن اليمين ${lv(F.Lp)}: ${ok2?'الغاية موجودة':'لا توجد غاية'}`))
+   +row(ok3,ok1&&ok2?bi(`3. limit ${ok3?'=':'≠'} f(${F.cs})`,`3. الغاية ${ok3?'=':'≠'} f(${F.cs})`):bi('3. can’t hold, since 1 or 2 failed','3. لا يتحقق لأن الشرط 1 أو 2 فشل'));
+  $('ctV').innerHTML=ok3?bi(`<b>Continuous at x = ${F.cs}</b>`,`<b>مستمرة عند x = ${F.cs}</b>`):bi(`<b>Not continuous at x = ${F.cs}</b>`,`<b>غير مستمرة عند x = ${F.cs}</b>`)};
+ const sel=i=>{ci=i;g=mkG($('ctS'),CT[ci].v);d()};chipsOn('ctC',CT,ci,sel);sel(ci)}
+{let q;$('cnO').innerHTML=CTO.map((o,i)=>`<button data-v="${i}">${o}</button>`).join('');
+ const n=()=>{const t=pwG(Math.random),c=P2(t.c);$('cnF').innerHTML=`<div>f(x) = ${t.ex1} &nbsp; if x &lt; ${c}</div><div>f(x) = ${t.ex2} &nbsp; if x &gt; ${c}</div>`+(t.t===1?'':`<div>f(x) = ${P2(t.v)} &nbsp; if x = ${c}</div>`);
+  $('cnQ').innerHTML=bi(`Is f continuous at x = ${c}?`,`هل f مستمرة عند x = ${c}؟`);q={a:t.t,w:`f(${c}) = ${t.t===1?'undefined':P2(t.v)}; left → ${P2(t.L1)}; right → ${P2(t.L2)}.`};$('cnM').textContent='';$('cnO').querySelectorAll('button').forEach(b=>b.className='')};
+ $('cnO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.v===q.a;b.classList.add(ok?'ok':'no');msg('cnM',ok,(ok?'⚡ ':'✗ ')+q.w+' → '+CTO[q.a]);score('mCt',ok);setTimeout(n,ok?1500:3500)};n();showSc('mCt')}
+
 /* Math flashcards */
-{const MF=[['Δx','x₂ − x₁ (end − start)'],['Quadrant II signs','(−, +)'],['Slope m','Δy/Δx = rise/run'],['m and angle φ','m = tan φ'],['Vertical line slope','undefined'],['Point-slope form','y = y₁ + m(x − x₁)'],['Slope-intercept','y = mx + b'],['Parallel lines','same slope'],['Perpendicular lines','m₁·m₂ = −1'],['Distance','√[(x₂−x₁)² + (y₂−y₁)²]'],['Circle (standard)','(x − h)² + (y − k)² = a²'],['Centre of x²+y²+Dx+Ey+F=0','(−D/2, −E/2)'],['Domain','all allowed inputs'],['Range','all outputs'],['Domain rules','no ÷ 0, no √ of a negative'],['Vertical line test','hits at most once → function'],['|x|','x if x ≥ 0, −x if x < 0'],['Even','f(−x) = f(x), y-axis mirror'],['Odd','f(−x) = −f(x), origin half-turn'],['Exponential','aˣ, a > 0, a ≠ 1'],['Log','logₐ x, inverse of aˣ'],['Domain of f + g','D(f) ∩ D(g)']];
+{const MF=[['Δx','x₂ − x₁ (end − start)'],['Quadrant II signs','(−, +)'],['Slope m','Δy/Δx = rise/run'],['m and angle φ','m = tan φ'],['Vertical line slope','undefined'],['Point-slope form','y = y₁ + m(x − x₁)'],['Slope-intercept','y = mx + b'],['Parallel lines','same slope'],['Perpendicular lines','m₁·m₂ = −1'],['Distance','√[(x₂−x₁)² + (y₂−y₁)²]'],['Circle (standard)','(x − h)² + (y − k)² = a²'],['Centre of x²+y²+Dx+Ey+F=0','(−D/2, −E/2)'],['Domain','all allowed inputs'],['Range','all outputs'],['Domain rules','no ÷ 0, no √ of a negative'],['Vertical line test','hits at most once → function'],['|x|','x if x ≥ 0, −x if x < 0'],['Even','f(−x) = f(x), y-axis mirror'],['Odd','f(−x) = −f(x), origin half-turn'],['Exponential','aˣ, a > 0, a ≠ 1'],['Log','logₐ x, inverse of aˣ'],['Domain of f + g','D(f) ∩ D(g)'],['lim x→a f(x) = L','f(x) gets close to L as x gets close to a'],['0/0 after plugging in','factor & cancel, or use the conjugate'],['Conjugate of √x − 3','√x + 3'],['Two-sided limit exists','left limit = right limit'],['lim x→∞ 1/x','0'],['x→∞: top degree < bottom','limit = 0'],['x→∞: same degree','ratio of leading coefficients'],['x→∞: top degree > bottom','∞, no limit'],['Continuous at c','f(c) defined, limit exists, limit = f(c)'],['f / g continuous at c','if f, g continuous and g(c) ≠ 0']];
  let o=MF.map((_,i)=>i);const d=()=>{$('mfs').innerHTML=o.map(i=>`<button data-i="${i}"><b>${MF[i][0]}</b><span>?</span></button>`).join('')};
  $('mfs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('span').textContent=on?MF[+b.dataset.i][1]:'?'};
  $('mfShuf').onclick=()=>{o=shuf(o);d()};$('mfAll').onclick=()=>{const all=[...$('mfs').children],on=!all.every(b=>b.classList.contains('on'));all.forEach(b=>{b.classList.toggle('on',on);b.querySelector('span').textContent=on?MF[+b.dataset.i][1]:'?'})};d()}
@@ -6583,6 +6794,8 @@ const GT=[
 ["origin","نقطة الأصل","The point (0, 0), where the two axes meet.","النقطة (0, 0) حيث يتقاطع المحوران."],
 ["axis","المحور","One of the two reference lines, x or y.","أحد الخطين المرجعيين x أو y.","axes"],
 ["domain","المجال","All the x values a function will accept.","كل قيم x التي تقبلها الدالة."],
+["conjugate","المرافق","The same two terms with the sign between them flipped, like √x + 3 for √x − 3.","نفس الحدين مع عكس الإشارة بينهما، مثل √x + 3 للمقدار √x − 3."],
+["continuity","الاستمرارية","Having no hole, jump or break: you can draw the graph without lifting your pen.","عدم وجود فجوة أو قفزة أو انقطاع، أي يمكن رسم المنحنى دون رفع القلم."],
 ["range","المدى","All the y values a function can give out.","كل قيم y التي يمكن أن تعطيها الدالة."],
 ["function","الدالة","In maths: a rule that gives exactly one y for each x. In C++: a named block of code you can call.","في الرياضيات: قاعدة تعطي قيمة y واحدة فقط لكل x. في C++: كتلة شيفرة لها اسم يمكنك استدعاؤها."],
 ["perpendicular","متعامد","Meeting at 90°. The two slopes multiply to −1.","يتقاطعان بزاوية 90°، وحاصل ضرب ميليهما −1."],
