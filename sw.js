@@ -1,7 +1,7 @@
 /* Study Guide offline helper.
    Pages: try the network first (so updates arrive), fall back to the saved copy when offline.
    Fonts and libraries: use the saved copy, refresh it in the background. */
-const V='sg-v6';
+const V='sg-v7';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
