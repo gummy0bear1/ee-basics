@@ -49,21 +49,29 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 .mn{width:22px;color:var(--mute);font-size:14px;flex:none}.ck{margin-inline-start:auto;color:var(--ok)}
 .mh{font-size:12px;color:var(--mute);padding:10px 12px 4px;font-weight:600}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:600;z-index:50;transition:.3s;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.4)}#toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:560px){.brand span{display:none}.seg button{padding:4px 8px}.seg button[data-l=both]{display:none}.top.inee #subjB,.top.inee .sl{display:none}.mi.allS{display:flex}}
+@media(max-width:560px){.brand span{display:none}.seg button{padding:4px 8px}.top.inee #subjB,.top.inee .sl{display:none}.mi.allS{display:flex}}
 .mi.allS{display:none;color:var(--mute)}
 </style>
 <header class="top"><div class="bar">
  <a class="brand" href="#home" aria-label="Home"><svg width="18" height="22" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#ff9a3c"/></svg><span>Study Guide</span></a>
  <nav class="crumbs"><button class="dd" id="subjB" aria-expanded="false"></button><span class="sl" id="tSl" hidden>/</span><button class="dd" id="topB" aria-expanded="false" hidden></button></nav>
- <div class="right"><button class="dkb" id="srB" aria-label="Search" title="Search">🔍</button><button class="tgl" id="dkB" data-m="light" aria-label="Appearance: Light" title="Light / Dim / Dark"><span class="ti s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="ti d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg></span><span class="ti m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="th"><svg class="orb" viewBox="0 0 24 24"><defs><mask id="tglM"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="bite" cx="16.5" cy="8" r="5.2" fill="#000"/></mask></defs><circle class="core" cx="12" cy="12" r="4.6" mask="url(#tglM)"/><g class="rays"><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(0 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(45 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(90 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(135 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(180 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(225 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(270 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(315 12 12)"/></g></svg></span></button><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span></div>
-</div><div class="menu" id="menu" hidden></div></header>
+ <div class="right"><button class="dkb" id="srB" aria-label="Search" title="Search">🔍</button><button class="tgl" id="dkB" data-m="light" aria-label="Appearance: Light" title="Light / Dim / Dark"><span class="ti s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="ti d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg></span><span class="ti m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="th"><svg class="orb" viewBox="0 0 24 24"><defs><mask id="tglM"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="bite" cx="16.5" cy="8" r="5.2" fill="#000"/></mask></defs><circle class="core" cx="12" cy="12" r="4.6" mask="url(#tglM)"/><g class="rays"><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(0 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(45 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(90 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(135 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(180 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(225 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(270 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(315 12 12)"/></g></svg></span></button><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><button class="dkb" id="mnB" aria-expanded="false" aria-controls="setM" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span></div>
+</div><div class="menu" id="menu" hidden></div>
+<div class="setm" id="setM" hidden><div>
+ <p class="sml">Language · اللغة</p>
+ <div class="seg big" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ar">العربية</button><button data-l="both">EN + ع</button></div>
+ <p class="smh"><b>EN + ع</b> <span class="be">shows both languages together, so you can learn the English words little by little.</span><span class="ba" dir="rtl">يعرض اللغتين معاً لتتعلم الكلمات الإنكليزية شيئاً فشيئاً.</span></p>
+ <p class="sml">Appearance · المظهر</p>
+ <div class="mseg" role="group" aria-label="Appearance"><button data-md="light">Light · فاتح</button><button data-md="dim">Dim · متوسط</button><button data-md="dark">Dark · داكن</button></div>
+ <div class="sma"><button data-go="search">🔍 <span class="be">Search</span><span class="ba">بحث</span></button><a href="#home">🏠 <span class="be">Home</span><span class="ba">الرئيسية</span></a><a href="#profile">👤 <span class="be">Profile</span><span class="ba">الملف الشخصي</span></a></div>
+</div></div></header>
 
 <style>.app{max-width:760px;margin:0 auto;padding:28px 18px 80px}</style>
 <div class="app">
 <main>
 
 <style>
-.page{display:none;animation:in .35s ease}.page.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.page{display:none}.page.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 .vid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:0 0 20px}
 .vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000}
 .vid .vh{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font-weight:600;font-size:15px}.vid .vh .ar{color:inherit;direction:ltr}
@@ -426,6 +434,28 @@ body.th-home{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <p class="en">The worked examples from the lecture slides, redrawn as real circuits. Solve one on paper, type your answers, and check them. Then turn on the currents, change any part, or press 🎲 for the same circuit with new numbers.</p>
  <p class="ar">أمثلة شرائح المحاضرات مرسومة كدوائر حقيقية. حلّ المثال على الورق ثم اكتب إجاباتك وتحقق منها. بعدها أظهر التيارات أو غيّر أي قيمة أو اضغط 🎲 للحصول على نفس الدائرة بأرقام جديدة.</p>
  <div id="lecW"></div>
+</section>
+
+<section class="page" id="p-guided">
+ <div class="ph"><div class="n"></div><div><h2>Guided solving</h2><p class="ar"><b>حل موجّه</b></p></div></div>
+ <p class="en">You choose each step. The site tells you why it works or what went wrong, and the drawing gets simpler as you go.</p><p class="ar">أنت تختار كل خطوة، والموقع يشرح لك لماذا هي صحيحة أو أين الخطأ، والرسم يتبسط مع كل خطوة.</p>
+ <div id="gdW"></div>
+</section>
+<section class="page" id="p-cmem">
+ <div class="ph"><div class="n"></div><div><h2>C++ memory view</h2><p class="ar"><b>عرض الذاكرة</b></p></div></div>
+ <p class="en">Run a program line by line and see every variable as a box. A pointer is a box that holds an address, so it gets an arrow.</p><p class="ar">نفّذ البرنامج سطراً سطراً وشاهد كل متغير كصندوق. المؤشر صندوق يحمل عنواناً، لذلك له سهم.</p>
+ <div id="cmW"></div>
+ <p class="en muted">The 🐞 Step button in the <a href="#cplay">C++ playground</a> shows the same picture for your own programs.</p><p class="ar muted">زر 🐞 خطوة في <a href="#cplay">ملعب C++</a> يعرض الصورة نفسها لبرامجك أنت.</p>
+</section>
+<section class="page" id="p-eviews">
+ <div class="ph"><div class="n"></div><div><h2>3D to 2D views</h2><p class="ar"><b>من المجسم إلى المساقط</b></p></div></div>
+ <p class="en">Drag the solid to turn it. Change its shape and watch the front, top and left-side views redraw themselves.</p><p class="ar">اسحب المجسم لتدويره. غيّر شكله وشاهد المسقط الأمامي والعلوي والجانبي يُرسم من جديد.</p>
+ <div id="vwW"></div>
+</section>
+<section class="page" id="p-isbuild">
+ <div class="ph"><div class="n"></div><div><h2>Build a PC</h2><p class="ar"><b>ركّب الحاسوب</b></p></div></div>
+ <p class="en">Drag the parts into the workspace in the right order. You can also just tap them.</p><p class="ar">اسحب القطع إلى مساحة العمل بالترتيب الصحيح، أو اضغط عليها فقط.</p>
+ <div id="bpW"></div>
 </section>
 
 <!-- 6 TRANSFORM -->
@@ -1309,7 +1339,7 @@ int main() {
  <div class="chb" id="cpC" hidden></div>
  <div class="ide-ed"><div class="gut" id="cpG" aria-hidden="true"></div><div class="edw"><div class="curl" id="cpCur" hidden></div><pre id="cpH" aria-hidden="true"></pre><textarea id="cpT" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="C++ code editor"></textarea></div></div>
  <div class="kbar" id="cpK"><button data-key="{" data-b="0">{</button><button data-key="}" data-b="0">}</button><button data-key="()" data-b="1">(</button><button data-key=")" data-b="0">)</button><button data-key=";" data-b="0">;</button><button data-key=" << " data-b="0">&lt;&lt;</button><button data-key=" >> " data-b="0">&gt;&gt;</button><button data-key="&quot;&quot;" data-b="1">"</button><button data-key="''" data-b="1">'</button><button data-key="=" data-b="0">=</button><button data-key="+" data-b="0">+</button><button data-key="-" data-b="0">-</button><button data-key="*" data-b="0">*</button><button data-key="/" data-b="0">/</button><button data-key="%" data-b="0">%</button><button data-key="<" data-b="0">&lt;</button><button data-key=">" data-b="0">&gt;</button><button data-key="&" data-b="0">&amp;</button><button data-key="|" data-b="0">|</button><button data-key="!" data-b="0">!</button><button data-key="[]" data-b="1">[</button><button data-key="#" data-b="0">#</button><button data-key=":" data-b="0">:</button><button data-key="_" data-b="0">_</button><button data-key="tab">Tab</button><button data-key="left">←</button><button data-key="right">→</button></div>
- <div class="dbg" id="cpD" hidden><div class="db"><button data-d="into" title="F7 or F11"><span class="be">↓ Next step</span><span class="ba">↓ الخطوة التالية</span></button><button data-d="over" title="F10"><span class="be">↷ Over function</span><span class="ba">↷ تجاوز الدالة</span></button><button data-d="cont" title="F5"><span class="be">▶ Continue</span><span class="ba">▶ متابعة</span></button><button data-d="stop" title="Stop"><span class="be">■ Stop</span><span class="ba">■ إيقاف</span></button></div><div class="dl"></div><div class="dv"></div></div>
+ <div class="dbg" id="cpD" hidden><div class="db"><button data-d="into" title="F7 or F11"><span class="be">↓ Next step</span><span class="ba">↓ الخطوة التالية</span></button><button data-d="over" title="F10"><span class="be">↷ Over function</span><span class="ba">↷ تجاوز الدالة</span></button><button data-d="cont" title="F5"><span class="be">▶ Continue</span><span class="ba">▶ متابعة</span></button><button data-d="stop" title="Stop"><span class="be">■ Stop</span><span class="ba">■ إيقاف</span></button><button data-d="mem" aria-pressed="true"><span class="be">Memory boxes</span><span class="ba">صناديق الذاكرة</span></button></div><div class="dl"></div><div class="dv"></div></div>
  <div class="cons"><div class="cbar"><span class="ct">C:\Users\Student\main.exe</span><span class="cst" id="cpSt"></span></div><div class="cout" id="cpO" aria-live="polite"></div></div>
 </div></div>
  <p class="en cadh">🐞 <b>Step</b> (F5) runs your program one line at a time and shows every variable changing. Tap a line number to set a breakpoint, then Continue jumps to it.</p><p class="ar cadh">🐞 زر <b>خطوة</b> (F5) يشغّل برنامجك سطراً سطراً ويعرض تغيّر كل متغير. اضغط رقم سطر لوضع نقطة توقف، ثم «متابعة» تنتقل إليها.</p>
@@ -2642,24 +2672,24 @@ const IS=(x,y,lab,up=true)=>`<circle cx="${x}" cy="${y}" r="17" class="fc si" st
 const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" class="fe"/>`;
 
 /* language */
-const setL=l=>{document.documentElement.dataset.lang=l;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));S.lang=l;save()};
+const LANGF=[];const setL=l=>{document.documentElement.dataset.lang=l;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));S.lang=l;save();LANGF.forEach(f=>{try{f()}catch(e){console.error(e)}})};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));setL(S.lang||'en');
 
 /* pages & routing */
-const P=[['home','Home','الرئيسية'],['ehw','Homework & quizzes','الواجبات والاختبارات'],['elec','Lecture circuits, live','دوائر المحاضرات التفاعلية'],['prep','Exam prep video','فيديو التحضير للامتحان'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['course1','Course One','الكورس الأول'],['profile','Profile','الملف الشخصي'],['scores','Lesson scores','نتائج الدروس'],
- ['cpp','Programming (C++)','أساسيات البرمجة'],['chw','Homework & quizzes','الواجبات والاختبارات'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['types','Data types, size & range','أنواع البيانات'],['consts','Literals & constants','القيم الصريحة والثوابت'],['cast','Type conversion & casting','تحويل الأنواع'],['tern','The conditional operator ?:','العامل الشرطي'],['prec','Operator precedence','أولوية العوامل'],['strs','Strings','النصوص'],['cmath','Math functions','الدوال الرياضية'],['csolved','16 solved problems','16 مسألة محلولة'],['cplay','C++ playground','ملعب C++'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي'],
+const P=[['home','Home','الرئيسية'],['ehw','Homework & quizzes','الواجبات والاختبارات'],['elec','Lecture circuits, live','دوائر المحاضرات التفاعلية'],['guided','Guided solving','حل موجّه'],['prep','Exam prep video','فيديو التحضير للامتحان'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['course1','Course One','الكورس الأول'],['profile','Profile','الملف الشخصي'],['scores','Lesson scores','نتائج الدروس'],
+ ['cpp','Programming (C++)','أساسيات البرمجة'],['chw','Homework & quizzes','الواجبات والاختبارات'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['types','Data types, size & range','أنواع البيانات'],['consts','Literals & constants','القيم الصريحة والثوابت'],['cast','Type conversion & casting','تحويل الأنواع'],['tern','The conditional operator ?:','العامل الشرطي'],['prec','Operator precedence','أولوية العوامل'],['strs','Strings','النصوص'],['cmath','Math functions','الدوال الرياضية'],['csolved','16 solved problems','16 مسألة محلولة'],['cplay','C++ playground','ملعب C++'],['cmem','C++ memory view','عرض الذاكرة'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي'],
  ['math','Math 1','الرياضيات 1'],['plane','Coordinate plane & increments','المستوى الإحداثي'],['slope','Slope','الميل'],['lineq','Equations of a line','معادلة المستقيم'],['perp','Parallel & perpendicular','التوازي والتعامد'],['dist','Distance formula','قانون المسافة'],['circle','The circle','الدائرة'],['func','Functions, domain & range','الدوال والمجال والمدى'],['graphs','Graphs & vertical line test','الرسم واختبار الخط العمودي'],['piece','Piecewise & increasing','الدوال متعددة القواعد'],['sym','Even & odd functions','الدوال الزوجية والفردية'],['common','Common functions','الدوال الشائعة'],['lim','Limits: the idea','الغايات: الفكرة'],['limlaw','Limit laws & one-sided limits','قوانين الغايات والغايات من جهة واحدة'],['liminf','Limits at infinity','الغايات عند اللانهاية'],['contin','Continuity','الاستمرارية'],['mhw','Homework & quizzes','الواجبات والاختبارات'],['mflash','Math flashcards','بطاقات الرياضيات'],['marc','Graph match','طابق المنحنى'],['mexam','Math mock exam','امتحان رياضيات تجريبي'],
- ['draw','Engineering Drawing','الرسم الهندسي'],['edintro','What is engineering drawing?','ما هو الرسم الهندسي؟'],['tools','Drawing instruments','أدوات الرسم'],['sheet','Sheet sizes & layout','مقاسات اللوحة وتخطيطها'],['title','Title block & parts list','جدول البيانات وقائمة الأجزاء'],['lines','Line types A–K','أنواع الخطوط'],['drawlines','How to draw each line','كيف ترسم كل خط'],['materials','Materials (hatching)','تمثيل المواد'],['dims','Dimensioning','وضع الأبعاد'],['shapes2d','How to draw plane shapes','رسم الأشكال المستوية'],['shapes3d','How to draw 3D (isometric)','الرسم الأيزومتري'],['eflash','Drawing flashcards','بطاقات الرسم'],['ecad','CAD lab (AutoCAD)','مختبر الأوتوكاد'],['earc','Line & hatch rush','تحدي الخطوط'],['eexam','Drawing mock exam','امتحان رسم تجريبي'],
+ ['draw','Engineering Drawing','الرسم الهندسي'],['edintro','What is engineering drawing?','ما هو الرسم الهندسي؟'],['tools','Drawing instruments','أدوات الرسم'],['sheet','Sheet sizes & layout','مقاسات اللوحة وتخطيطها'],['title','Title block & parts list','جدول البيانات وقائمة الأجزاء'],['lines','Line types A–K','أنواع الخطوط'],['drawlines','How to draw each line','كيف ترسم كل خط'],['materials','Materials (hatching)','تمثيل المواد'],['dims','Dimensioning','وضع الأبعاد'],['shapes2d','How to draw plane shapes','رسم الأشكال المستوية'],['shapes3d','How to draw 3D (isometric)','الرسم الأيزومتري'],['eflash','Drawing flashcards','بطاقات الرسم'],['ecad','CAD lab (AutoCAD)','مختبر الأوتوكاد'],['eviews','3D to 2D views','من المجسم إلى المساقط'],['earc','Line & hatch rush','تحدي الخطوط'],['eexam','Drawing mock exam','امتحان رسم تجريبي'],
  ['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان'],['hrmean','What are human rights?','مفهوم حقوق الإنسان وخصائصها'],['hrgen','Generations & basic rights','أجيال الحقوق والحقوق الأساسية'],['hrhist','Roots: Mesopotamia','الجذور: وادي الرافدين'],['hrislam','Human rights in Islam','حقوق الإنسان في الإسلام'],['dmean','What is democracy?','مفهوم الديمقراطية'],['dforms','Forms of democracy','أشكال الديمقراطية'],['dmerits','Merits, components & criteria','المزايا والمكونات والمعايير'],['hrdem','Human rights & democracy','الحقوق والديمقراطية'],['govsys','Systems of government','أنظمة الحكم'],['liberty','Freedom & its limits','الحرية وتنظيمها'],['freedoms','Five key freedoms','الحريات الأساسية'],['hflash','Flashcards','بطاقات المراجعة'],['harc','Sort-it rush','تحدي التصنيف'],['hexam','Mock exam','امتحان تجريبي'],
- ['is','Information Systems','نظم المعلومات'],['iscomp','What is an information system?','مكونات نظام المعلومات'],['ishw','Hardware: inside the box','المكونات المادية'],['ismobo','The motherboard','اللوحة الأم'],['ismem','Memory: RAM & ROM','الذاكرة'],['iscards','Adapter cards & slots','بطاقات التوسعة'],['isstore','Storage devices','أجهزة التخزين'],['isports','Ports, cables & adapters','المنافذ والمحولات'],['isio','Input & output devices','الإدخال والإخراج'],['issw','Software & programs','البرمجيات والبرامج'],['iswin','The Windows 10 desktop','سطح مكتب ويندوز 10'],['isnet','Network basics','أساسيات الشبكات'],['isos','PC operating systems (lab)','أنظمة تشغيل الحاسوب (عملي)'],['isflash','Flashcards','بطاقات المراجعة'],['isrush','Overclock rush','تحدي السرعة'],['isexam','Mock exam','امتحان تجريبي']];
+ ['is','Information Systems','نظم المعلومات'],['iscomp','What is an information system?','مكونات نظام المعلومات'],['ishw','Hardware: inside the box','المكونات المادية'],['ismobo','The motherboard','اللوحة الأم'],['ismem','Memory: RAM & ROM','الذاكرة'],['iscards','Adapter cards & slots','بطاقات التوسعة'],['isstore','Storage devices','أجهزة التخزين'],['isports','Ports, cables & adapters','المنافذ والمحولات'],['isio','Input & output devices','الإدخال والإخراج'],['issw','Software & programs','البرمجيات والبرامج'],['iswin','The Windows 10 desktop','سطح مكتب ويندوز 10'],['isnet','Network basics','أساسيات الشبكات'],['isos','PC operating systems (lab)','أنظمة تشغيل الحاسوب (عملي)'],['isflash','Flashcards','بطاقات المراجعة'],['isbuild','Build a PC','ركّب الحاسوب'],['isrush','Overclock rush','تحدي السرعة'],['isexam','Mock exam','امتحان تجريبي']];
 const ids=P.map(p=>p[0]),PN=id=>P.find(p=>p[0]===id)||['','',''];
-const TOP=['basics','ohm','series','divider','kirchhoff','transform','super','thevenin','ac','rlc'],PRA=['elec','ehw','prep','cheat','quiz','exam','sandbox'],SEQ=[...TOP,'cheat','quiz'];
-const CTOP=['comp','binary','langs','errors','algo','hello','io','vars','types','consts','incdec','logic','bits','cast','tern','prec','strs','cmath'],CPRA=['cplay','chw','csolved','cflash','cpredict','cexam'],CSEQ=[...CTOP],GL=['daily','mistakes'];
+const TOP=['basics','ohm','series','divider','kirchhoff','transform','super','thevenin','ac','rlc'],PRA=['elec','guided','ehw','prep','cheat','quiz','exam','sandbox'],SEQ=[...TOP,'cheat','quiz'];
+const CTOP=['comp','binary','langs','errors','algo','hello','io','vars','types','consts','incdec','logic','bits','cast','tern','prec','strs','cmath'],CPRA=['cplay','cmem','chw','csolved','cflash','cpredict','cexam'],CSEQ=[...CTOP],GL=['daily','mistakes'];
 const MTOP=['plane','slope','lineq','perp','dist','circle','func','graphs','piece','sym','common','lim','limlaw','liminf','contin'],MPRA=['mhw','mflash','marc','mexam'],MSEQ=[...MTOP];
-const DTOP=['edintro','tools','sheet','title','lines','drawlines','materials','dims','shapes2d','shapes3d'],DPRA=['ecad','eflash','earc','eexam'],DSEQ=[...DTOP];
+const DTOP=['edintro','tools','sheet','title','lines','drawlines','materials','dims','shapes2d','shapes3d'],DPRA=['ecad','eviews','eflash','earc','eexam'],DSEQ=[...DTOP];
 const HTOP=['hrmean','hrgen','hrhist','hrislam','dmean','dforms','dmerits','hrdem','govsys','liberty','freedoms'],HPRA=['hflash','harc','hexam'],HSEQ=[...HTOP];
-const ITOP=['iscomp','ishw','ismobo','ismem','iscards','isstore','isports','isio','issw','iswin','isnet','isos'],IPRA=['isflash','isrush','isexam'],ISEQ=[...ITOP];
-const PRD={elec:'The slide examples as live circuits: solve, check, change the numbers · أمثلة الشرائح كدوائر حية',ehw:'Home work 2: R_ab and total current, solved · الواجب 2 محلول',prep:'Problems solved step by step + sample exam PDF · مسائل محلولة ونموذج امتحان',cheat:'Flip cards to memorise every formula · بطاقات لحفظ كل القوانين',quiz:'12 questions across all topics · 12 سؤالاً من كل المواضيع',exam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',daily:'One new problem every day · مسألة جديدة كل يوم',sandbox:'Build circuits and complete missions · ابنِ دوائر وأنجز المهام',mistakes:'Retry questions you got wrong · أعد الأسئلة التي أخطأت فيها',chw:'Control structures Example (3), solved · مثال البُنى الشرطية 3 محلول',csolved:'All 16 solved programs from the handout · كل البرامج المحلولة الستة عشر',cplay:'Write, compile and run real C++ with a console · اكتب وترجم وشغّل C++ حقيقي',cflash:'Flip cards for every key term and operator · بطاقات لكل مصطلح ومعامل',cpredict:'Read code, predict the output, beat the clock · اقرأ الشيفرة وتوقع الناتج قبل انتهاء الوقت',cexam:'12 random C++ questions in 15 minutes · 12 سؤال C++ عشوائياً خلال 15 دقيقة',mhw:'Limits & continuity H.W, answered · جواب واجب الغايات والاستمرارية',mflash:'Flip cards for every formula and rule · بطاقات لكل قانون وقاعدة',marc:'Match equations to graphs against the clock · طابق المعادلات مع الرسوم بسرعة',mexam:'12 random math questions in 15 minutes · 12 سؤال رياضيات عشوائياً خلال 15 دقيقة',eflash:'Flip cards for sizes, lines and rules · بطاقات للمقاسات والخطوط والقواعد',ecad:'Draw like AutoCAD with the real commands · ارسم بأوامر الأوتوكاد الحقيقية',earc:'Identify lines and hatchings against the clock · تعرّف على الخطوط والتهشير بسرعة',eexam:'12 random drawing questions in 15 minutes · 12 سؤال رسم عشوائياً خلال 15 دقيقة',hflash:'Flip cards for every date, number and list · بطاقات لكل تاريخ ورقم وقائمة',harc:'Sort rights, laws and systems against the clock · صنّف الحقوق والقوانين والأنظمة بسرعة',hexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',isflash:'Flip cards for every part, port and acronym · بطاقات لكل قطعة ومنفذ واختصار',isrush:'Sort parts, ports and software against the clock · صنّف القطع والمنافذ والبرمجيات بسرعة',isexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة'};
+const ITOP=['iscomp','ishw','ismobo','ismem','iscards','isstore','isports','isio','issw','iswin','isnet','isos'],IPRA=['isbuild','isflash','isrush','isexam'],ISEQ=[...ITOP];
+const PRD={elec:'Lecture circuits you can touch: drag a value, watch the current, measure · دوائر المحاضرات باللمس: غيّر القيم وشاهد التيار وقِس الجهد',guided:'You choose each step and learn why · تختار كل خطوة وتعرف السبب',cmem:'See variables as boxes and pointers as arrows · شاهد المتغيرات كصناديق والمؤشرات كأسهم',eviews:'Turn a solid, change it, match its views · أدر المجسم وغيّره وطابق مساقطه',isbuild:'Put the parts in, in the right order · ركّب القطع بالترتيب الصحيح',ehw:'Home work 2: R_ab and total current, solved · الواجب 2 محلول',prep:'Problems solved step by step + sample exam PDF · مسائل محلولة ونموذج امتحان',cheat:'Flip cards to memorise every formula · بطاقات لحفظ كل القوانين',quiz:'12 questions across all topics · 12 سؤالاً من كل المواضيع',exam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',daily:'One new problem every day · مسألة جديدة كل يوم',sandbox:'Build circuits and complete missions · ابنِ دوائر وأنجز المهام',mistakes:'Retry questions you got wrong · أعد الأسئلة التي أخطأت فيها',chw:'Control structures Example (3), solved · مثال البُنى الشرطية 3 محلول',csolved:'All 16 solved programs from the handout · كل البرامج المحلولة الستة عشر',cplay:'Write, compile and run real C++ with a console · اكتب وترجم وشغّل C++ حقيقي',cflash:'Flip cards for every key term and operator · بطاقات لكل مصطلح ومعامل',cpredict:'Read code, predict the output, beat the clock · اقرأ الشيفرة وتوقع الناتج قبل انتهاء الوقت',cexam:'12 random C++ questions in 15 minutes · 12 سؤال C++ عشوائياً خلال 15 دقيقة',mhw:'Limits & continuity H.W, answered · جواب واجب الغايات والاستمرارية',mflash:'Flip cards for every formula and rule · بطاقات لكل قانون وقاعدة',marc:'Match equations to graphs against the clock · طابق المعادلات مع الرسوم بسرعة',mexam:'12 random math questions in 15 minutes · 12 سؤال رياضيات عشوائياً خلال 15 دقيقة',eflash:'Flip cards for sizes, lines and rules · بطاقات للمقاسات والخطوط والقواعد',ecad:'Draw like AutoCAD with the real commands · ارسم بأوامر الأوتوكاد الحقيقية',earc:'Identify lines and hatchings against the clock · تعرّف على الخطوط والتهشير بسرعة',eexam:'12 random drawing questions in 15 minutes · 12 سؤال رسم عشوائياً خلال 15 دقيقة',hflash:'Flip cards for every date, number and list · بطاقات لكل تاريخ ورقم وقائمة',harc:'Sort rights, laws and systems against the clock · صنّف الحقوق والقوانين والأنظمة بسرعة',hexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة',isflash:'Flip cards for every part, port and acronym · بطاقات لكل قطعة ومنفذ واختصار',isrush:'Sort parts, ports and software against the clock · صنّف القطع والمنافذ والبرمجيات بسرعة',isexam:'12 random questions in 15 minutes · 12 سؤالاً عشوائياً خلال 15 دقيقة'};
 const SJ={ee:{n:'Electrical Engineering',a:'أسس الهندسة الكهربائية',s:'Electrical Eng.',sa:'الهندسة الكهربائية',top:TOP,pr:[...PRA,...GL],seq:SEQ,px:'ee'},cpp:{n:'Programming (C++)',a:'أساسيات البرمجة',s:'Programming',sa:'البرمجة',top:CTOP,pr:[...CPRA,...GL],seq:CSEQ,px:'cp'},math:{n:'Math 1',a:'الرياضيات 1',s:'Math 1',sa:'الرياضيات',top:MTOP,pr:[...MPRA,...GL],seq:MSEQ,px:'mt'},draw:{n:'Engineering Drawing',a:'الرسم الهندسي',s:'Eng. Drawing',sa:'الرسم الهندسي',top:DTOP,pr:[...DPRA,...GL],seq:DSEQ,px:'eg'},hr:{n:'Democracy & Human Rights',a:'الديمقراطية وحقوق الإنسان',s:'Democracy & HR',sa:'الديمقراطية',top:HTOP,pr:[...HPRA,...GL],seq:HSEQ,px:'hr'},is:{n:'Information Systems',a:'نظم المعلومات',s:'Info Systems',sa:'نظم المعلومات',top:ITOP,pr:[...IPRA,...GL],seq:ISEQ,px:'is'}};
 const SUBJ=[['ee','Electrical Engineering','أسس الهندسة الكهربائية',1],['math','Math 1','الرياضيات 1',1],['cpp','Programming (C++)','أساسيات البرمجة',1],['is','Information Systems','نظم المعلومات',1],['draw','Engineering Drawing','الرسم الهندسي',1],['hr','Democracy & Human Rights','الديمقراطية وحقوق الإنسان',1]];
 const bi=(en,ar)=>`<span class="be">${en}</span><span class="bs"> · </span><span class="ba">${ar}</span>`;
@@ -2677,7 +2707,7 @@ PRA.concat(GL,CPRA,['friends']).forEach(t=>{const n=document.querySelector('#p-'
 /* bottom bars */
 Object.entries(SJ).forEach(([sid,sj])=>sj.seq.forEach((p,k)=>{const pg=$('p-'+p),pr=sj.seq[k-1],nx=sj.seq[k+1];
  pg.insertAdjacentHTML('beforeend',`<div class="got"><label><input type="checkbox" data-s="${p}"> ${bi('I understand this topic','فهمت هذا الموضوع')}</label><div class="pn">${pr?`<a class="btn g" href="#${pr}">← ${bi('Back','السابق')}</a>`:`<a class="btn g" href="#${sid}">← ${bi('Topics','المواضيع')}</a>`}${nx?`<a class="btn" href="#${nx}">${bi('Next','التالي')} →</a>`:`<a class="btn" href="#${sid}">${bi('Done','انتهى')} ✓</a>`}</div></div>`)}));
-['elec','prep','exam','sandbox'].forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#ee">← ${bi('Back to Electrical Engineering','العودة للمادة')}</a></div>`));
+['elec','guided','prep','exam','sandbox'].forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#ee">← ${bi('Back to Electrical Engineering','العودة للمادة')}</a></div>`));
 CPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#cpp">← ${bi('Back to Programming','العودة للمادة')}</a></div>`));
 DPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#draw">← ${bi('Back to Engineering Drawing','العودة للمادة')}</a></div>`));
 MPRA.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span></span><a class="btn g" href="#math">← ${bi('Back to Math 1','العودة للمادة')}</a></div>`));
@@ -2687,14 +2717,21 @@ GL.forEach(p=>$('p-'+p).insertAdjacentHTML('beforeend',`<div class="got"><span><
 const boxes=[...document.querySelectorAll('[data-s]')];
 let cur='';const hooks={};
 const subjDraw=sid=>{const sj=SJ[sid],px=sj.px,done=sj.seq.filter(t=>S.done[t]).length;$(px+'Bar').style.width=done/sj.seq.length*100+'%';$(px+'Prog').innerHTML=bi(`${done} of ${sj.seq.length} understood`,`${done} من ${sj.seq.length} مفهومة`);
- $(px+'Top').innerHTML=sj.top.map((t,i)=>{const b=S.best&&S.best[t];return`<a class="li" href="#${t}"><span class="nn">${S.done[t]?'<span style="color:var(--ok)">✓</span>':i+1}</span><span class="tt">${bi(PN(t)[1],PN(t)[2])}</span><span class="rt">${b!=null?b+'/100':''}</span></a>`}).join('');
+ {const el=$(px+'Top'),N=innerWidth<620?2:4,T=sj.top,nx=T.find(t=>!S.done[t]);el.className='smap';el.style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;
+  el.innerHTML=T.map((t,i)=>{const b=S.best&&S.best[t],r=i/N|0,c=i%N,rev=r%2,last=i===T.length-1,dir=last?'':c===N-1?'dw':rev?'l':'r';return`<a href="#${t}" class="${dir}${S.done[t]?' dn':''}${t===nx?' nx':''}" style="grid-row:${r+1};grid-column:${(rev?N-1-c:c)+1}"><span class="c">${S.done[t]?'✓':i+1}</span><span class="t">${bi(PN(t)[1],PN(t)[2])}${b!=null?`<small dir="ltr">${b}/100</small>`:''}</span></a>`}).join('');
+  let m=$(px+'Nx');if(!m){m=document.createElement('div');m.id=px+'Nx';m.className='mapn';el.after(m)}
+  m.innerHTML=nx?`<span class="muted">${bi('Tick “I understand this topic” at the end of a lesson to fill in the path.','ضع علامة «فهمت هذا الموضوع» في نهاية الدرس ليكتمل المسار.')}</span><a class="btn" href="#${nx}">${T.some(t=>S.done[t])?bi('Next topic','الموضوع التالي'):bi('Start here','ابدأ من هنا')}</a>`:`<b>${bi('All topics finished. Try the practice below.','أكملت كل المواضيع. جرّب التدريب في الأسفل.')}</b>`}
  $(px+'Tools').innerHTML=sj.pr.map(t=>`<a class="li" href="#${t}"><span class="tt">${bi(PN(t)[1],PN(t)[2])}<small>${PRD[t]}</small></span><span class="rt">→</span></a>`).join('')};
 const eeDraw=()=>{subjDraw('ee');subjDraw('cpp');subjDraw('math');subjDraw('draw');subjDraw('hr');subjDraw('is')};
-const prog=()=>{eeDraw()};
+const prog=()=>{eeDraw()};{let w=innerWidth<620;addEventListener('resize',()=>{const x=innerWidth<620;if(x!==w){w=x;eeDraw()}})}
 boxes.forEach(b=>{b.checked=!!S.done[b.dataset.s];b.onchange=()=>{S.done[b.dataset.s]=b.checked;save();prog()}});
 /* menus */
 const menu=$('menu');let mOpen='';
-const closeMenu=()=>{menu.hidden=true;mOpen='';$('subjB').setAttribute('aria-expanded','false');$('topB').setAttribute('aria-expanded','false')};
+const setM=$('setM'),mnB=$('mnB'),setOpen=o=>{setM.hidden=!o;mnB.setAttribute('aria-expanded',o)};
+mnB.onclick=e=>{e.stopPropagation();const o=setM.hidden;closeMenu();setOpen(o)};
+document.addEventListener('click',e=>{if(!setM.hidden&&!e.target.closest('#setM'))setOpen(false)});
+setM.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.dataset.md)window.sgMode(b.dataset.md);else{setOpen(false);if(b.dataset.go)$('srB').click()}});
+const closeMenu=()=>{setOpen(false);menu.hidden=true;mOpen='';$('subjB').setAttribute('aria-expanded','false');$('topB').setAttribute('aria-expanded','false')};
 const openMenu=k=>{if(mOpen===k){closeMenu();return}closeMenu();mOpen=k;let h='';const sid=subjOf(cur)||curS,sj=SJ[sid];
  if(k==='s')h=`<div class="mh">${bi('Subjects','المواد')}</div>`+SUBJ.map(x=>x[3]?`<a class="mi ${subjOf(cur)===x[0]?'cur':''}" href="#${x[0]}">${bi(x[1],x[2])}</a>`:`<span class="mi off">${bi(x[1],x[2])}<small>${bi('Soon','قريباً')}</small></span>`).join('');
  else h=`<a class="mi allS" href="#home">← ${bi('All subjects','كل المواد')}</a><a class="mi ${cur===sid?'cur':''}" href="#${sid}">${bi(sj.n+' overview','نظرة عامة على المادة')}</a><div class="mh">${bi('Topics','المواضيع')}</div>`+sj.top.map((t,i)=>`<a class="mi ${t===cur?'cur':''}" href="#${t}"><span class="mn">${i+1}</span>${bi(PN(t)[1],PN(t)[2])}${S.done[t]?'<span class="ck">✓</span>':''}</a>`).join('')+`<div class="mh">${bi('Practice','التدريب')}</div>`+sj.pr.map(t=>`<a class="mi ${t===cur?'cur':''}" href="#${t}">${bi(PN(t)[1],PN(t)[2])}</a>`).join('');
@@ -2705,7 +2742,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const CHIP='<rect x="4" y="6" width="14" height="14" rx="2" fill="none" stroke="#f5a524" stroke-width="2.2"/><rect x="8" y="10" width="6" height="6" fill="#f5a524"/><path d="M8 2v4M14 2v4M8 20v4M14 20v4M0 10h4M0 16h4M18 10h4M18 16h4" stroke="#f5a524" stroke-width="2"/>',SUN='<circle cx="11" cy="13" r="5.5" fill="#e2572b"/><g stroke="#f59e4c" stroke-width="2.2" stroke-linecap="round"><path d="M11 2.5v3M11 20.5v3M.5 13h3M18.5 13h3M3.6 5.6l2.1 2.1M16.3 18.3l2.1 2.1M3.6 20.4l2.1-2.1M16.3 7.7l2.1-2.1"/></g>',SCALE='<path d="M11 4v19M5 24h12M2 8h18" stroke="#c2410c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M2 8-1 16h6zM20 8l-3 8h6z" fill="#c2410c"/><circle cx="11" cy="4" r="2.4" fill="#c2410c"/>',SQR='<path d="M3 23 L3 3 L21 23 Z M7 19 L7 13 L13 19 Z" fill="none" stroke="#8a2541" stroke-width="2.2" stroke-linejoin="round"/>',PI='<text x="11" y="21" text-anchor="middle" font-size="22" font-weight="700" fill="#b04a26" font-family="Lexend,serif">π</text>',BOLT='<path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#ff9a3c"/>',CODE='<path d="M7 6 1 13l6 7M15 6l6 7-6 7" fill="none" stroke="#7ee787" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
 const hdr=h=>{const sid=subjOf(h),ee=!!sid;$('subjB').innerHTML='<span class="lb">'+(ee?bi(SJ[sid].s,SJ[sid].sa):bi('Subjects','المواد'))+'</span><span class="cv">▾</span>';document.querySelector('.top').classList.toggle('inee',ee);
  $('topB').hidden=$('tSl').hidden=!ee;if(ee)$('topB').innerHTML='<span class="lb">'+(h===sid?bi(SJ[sid].n,SJ[sid].a):bi(PN(h)[1],PN(h)[2]))+'</span><span class="cv">▾</span>';
- document.body.classList.toggle('th-ee',sid==='ee');document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.body.classList.toggle('th-ed',sid==='draw');document.body.classList.toggle('th-hr',sid==='hr');document.body.classList.toggle('th-home',!sid);document.body.classList.toggle('th-is',sid==='is');document.querySelector('meta[name=theme-color]').content=document.body.classList.contains('dark')?'#000000':'#f5f5f7';if(document.body.classList.contains('dark')&&sid!=='is')document.querySelector('meta[name=theme-color]').content='#1b1410';document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:sid==='math'?PI:sid==='draw'?SQR:sid==='hr'?SCALE:sid==='is'?CHIP:!sid?SUN:BOLT;
+ document.body.classList.toggle('th-ee',sid==='ee');document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.body.classList.toggle('th-ed',sid==='draw');document.body.classList.toggle('th-hr',sid==='hr');document.body.classList.toggle('th-home',!sid);document.body.classList.toggle('th-is',sid==='is');{const c=document.body.classList;document.querySelector('meta[name=theme-color]').content=c.contains('dim')?'#2f333a':c.contains('dark')?'#1e2126':'#ffffff'}document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:sid==='math'?PI:sid==='draw'?SQR:sid==='hr'?SCALE:sid==='is'?CHIP:!sid?SUN:BOLT;
  document.querySelectorAll('.backS').forEach(a=>{a.href='#'+curS;a.innerHTML='← '+bi('Back to '+SJ[curS].s,'العودة للمادة')})};
 const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';closeMenu();if(h===cur)return;cur=h;
  const sid=subjOf(h);if(sid&&!GL.includes(h)){curS=sid;S.lastS=sid}
@@ -5220,40 +5257,227 @@ const AT=[['Series: R =','التوالي: R ='],[', smaller than the smallest on
 ['alone (current source → open):','وحده (مصدر التيار ← دائرة مفتوحة):'],['alone (E₂ → wire):','وحده (E₂ ← سلك):'],['alone (E₁ → wire), and it is reversed:','وحده (E₁ ← سلك) وهو معكوس:'],['alone (E → wire):','وحده (E ← سلك):'],['alone (I₂ → open): all of it goes through R₁:','وحده (I₂ ← مفتوح)، ويمر كله في R₁:'],['alone (I₁ → open): it pulls its current <b>up</b> through R₁:','وحده (I₁ ← مفتوح)، ويسحب تياره <b>للأعلى</b> عبر R₁:'],['Add with signs:','اجمع مع الإشارات:'],['Add:','اجمع:'],['Total:','المجموع:'],['Same units first:','وحّد الوحدات أولاً:'],
 ['Remove R_L. No current flows in R₃, so','انزع R_L. لا يمر تيار في R₃، إذن'],['Remove R_L.','انزع R_L.'],['Remove the meter.','انزع المقياس.'],['Current source → open:','مصدر التيار ← مفتوح:'],['E → wire:','E ← سلك:'],['Sources off:','أطفئ المصادر:'],['Let I₁ come up through R₃.','افرض أن I₁ يصعد عبر R₃.'],['(no current in R₄)','(لا تيار في R₄)'],['Mesh 2 carries','الحلقة 2 تيارها'],['Mesh 1:','الحلقة 1:'],['Short the load.','اقصر الحمل.'],[', then the current divider gives',' ثم يعطي مقسّم التيار'],['Take R₂ out and short its ends for','انزع R₂ واقصر طرفيها لإيجاد'],['I total','التيار الكلي'],['Put the load back:','أعد الحمل:'],[', when the load equals R_th',' عندما يساوي الحمل R_th'],['I in R','تيار R'],['V on R','جهد R'],[', then ',' ثم '],[' and ',' و']];
 const wrap=m=>{let a='',b='',x;const un=()=>(m.match(/\)/g)||[]).length-(m.match(/\(/g)||[]).length;while(x=/^[\s.,)]/.exec(m)){a+=x[0];m=m.slice(1)}while((x=/[\s.,(]$/.exec(m))||(x=/\)$/.exec(m))&&un()>0){b=x[0]+b;m=m.slice(0,-1)}return a+'\u2066'+m+'\u2069'+b};
-const iso=s=>s.replace(/(?:<\/?(?:b|sub)>|[A-Za-z0-9₀-₉_ΩΔΣφω′″·−+×=∥()\[\]\/.,|²≠≈ -])+/g,m=>/[A-Za-z0-9ΩΔ]/.test(m.replace(/<[^>]+>/g,''))?wrap(m):m);
+const iso=s=>s.replace(/(?:<\/?(?:b|sub)>|[A-Za-z0-9₀-₉_ΩΔΣφω′″·−+×=∥()\[\]\/.,|²³≠≈√⁻¹°*& -])+/g,m=>/[A-Za-z0-9ΩΔ]/.test(m.replace(/<[^>]+>/g,''))?wrap(m):m);
 const ar=s=>{for(const[a,b]of AT)s=s.split(a).join(b);return iso(s)};
-return{E,G,tools,num,f,q,solve,ar,iso}})();
-{const{E,G,tools,num,f,q,ar,iso}=LEC,box=$('lecW');let k=0,V={},step=0,live=false,res=[];let D={};try{D=JSON.parse(localStorage.getItem('sgLec')||'{}')}catch(e){}
-const nm=id=>id.replace(/^([A-Za-z]+)(\d|L|G|a|b|o|x|s)$/,(m,a,b)=>`${a}<tspan dy="3" font-size="9">${b}</tspan>`),hs=id=>id.replace(/^([A-Za-z]+)(\d|L|G|a|b|o|x|s)$/,'$1<sub>$2</sub>'),UN={V:'V',I:'A',R:'Ω'};
-function svg(e,s){const U=88,P=e.C.flatMap(c=>c.b?[c.a,c.b]:[c.a]),x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1])),ox=58-x0*U,oy=42-y0*U,w=(x1-x0)*U+146,h=(y1-y0)*U+92,X=p=>[ox+p[0]*U,oy+p[1]*U];let o='',dots={};
+return{E,G,tools,num,f,q,solve,ar,iso,read}})();
+{const{E,G,tools,num,f,q,ar,iso}=LEC,box=$('lecW');let k=0,V={},step=0,live=false,res=[],sel='',met=false,pr=[],base=1;let D={};try{D=JSON.parse(localStorage.getItem('sgLec')||'{}')}catch(e){}
+const W_V=()=>V,nm=id=>id.replace(/^([A-Za-z]+)(\d|L|G|a|b|o|x|s)$/,(m,a,b)=>`${a}<tspan dy="3" font-size="9">${b}</tspan>`),hs=id=>id.replace(/^([A-Za-z]+)(\d|L|G|a|b|o|x|s)$/,'$1<sub>$2</sub>'),UN={V:'V',I:'A',R:'Ω'};
+const r2=x=>+x.toPrecision(x<10?2:3),clampV=(id,x)=>r2(Math.max(E[k].V0[id]/20,Math.min(E[k].V0[id]*20,x)));
+function svg(e,s,o1={}){const V=o1.V||W_V(),U=88,P=e.C.flatMap(c=>c.b?[c.a,c.b]:[c.a]),x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1])),ox=58-x0*U,oy=42-y0*U,w=(x1-x0)*U+146,h=(y1-y0)*U+92,X=p=>[ox+p[0]*U,oy+p[1]*U];let o='',dots={};
  for(const c of e.C){if(c.t==='T')continue;const a=X(c.a),b=X(c.b);[c.a,c.b].forEach(p=>dots[p]=(dots[p]||0)+1);if(c.t==='W'){o+=`<path d="M${a}L${b}" class="si" stroke-width="2"/>`;continue}
   const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),an=Math.atan2(dy,dx)*180/Math.PI,m=[(a[0]+b[0])/2,(a[1]+b[1])/2],r=c.t==='R'?20:16,ld=c.id===e.L;let g='';
   if(c.t==='R')g=`<path d="M${-r} 0l3-7 6 14 6-14 6 14 6-14 6 14 6-14 1 7" fill="none" class="${ld?'se':'ss'}" stroke-width="2.4" stroke-linejoin="round"/>`;
   else if(c.t==='V')g=`<circle r="16" class="fc se" stroke-width="2.2"/><path d="M-11 0h7M-7.5 -3.5v7M4.500 -3.500v7" class="si" stroke-width="1.8"/>`;else g=`<circle r="16" class="fc se" stroke-width="2.2"/><path d="M-10 0H8M3-5l6 5-6 5" fill="none" class="si" stroke-width="2"/>`;
   const I=s?s.i(c.id)*(c.t==='V'?-1:1):0;
-  o+=`<g transform="translate(${m}) rotate(${an})"><path d="M${-l/2} 0H${-r}M${r} 0H${l/2}" class="si" stroke-width="2"/>${s&&Math.abs(I)>1e-7?`<path d="M${-l/2} 0H${l/2}" class="lflow${I<0?' rv':''}" stroke-width="3"/>`:''}${g}</g>`;
+  o+=`<g transform="translate(${m}) rotate(${an})"><path d="M${-l/2} 0H${-r}M${r} 0H${l/2}" class="si" stroke-width="2"/>${s&&Math.abs(I)>1e-7?`<path d="M${-l/2} 0H${l/2}" class="lflow${I<0?' rv':''}" stroke-width="3" style="animation-duration:${Math.max(.18,Math.min(9,.9*(o1.base||base)/Math.abs(I))).toFixed(2)}s"/>`:''}${o1.fix?'':`<rect x="-30" y="-22" width="60" height="44" rx="9" class="lp${sel===c.id?' on':''}" data-p="${c.id}"/>`}<g pointer-events="none">${g}</g></g>`;
   const H=Math.abs(dy)<4,Z=!H&&Math.abs(dx)>4,rt=dx*dy>0!==(c.f==='x'),lx=H?m[0]:m[0]+(Z?(rt?16:-16):c.t==='R'?13:22),ly=H?m[1]-(c.t==='R'?13:22):m[1]-(s?6:-1)-(Z?6:0),A=H?'middle':Z&&!rt?'end':'start';
   o+=`<text x="${lx}" y="${ly}" text-anchor="${A}" class="fi lt" font-size="12.5" font-weight="700">${nm(c.id)} <tspan dy="${/\d|[LGaboxs]$/.test(c.id)&&c.id.length>1?-3:0}" class="fs">${q(V[c.id],UN[c.t])}</tspan></text>`;
   if(s&&c.t==='R')o+=`<text x="${lx}" y="${H?m[1]+20:ly+14}" text-anchor="${A}" font-size="11" fill="#7fe0a5" class="lt">${q(Math.abs(I),'A',3)}<tspan x="${lx}" dy="13">${q(Math.abs(s.v(c.id)),'V',3)}</tspan></text>`}
  for(const p in dots)if(dots[p]>2){const z=X(p.split(',').map(Number));o+=`<circle cx="${z[0]}" cy="${z[1]}" r="3.5" class="fi"/>`}
  for(const c of e.C)if(c.t==='T'){const z=X(c.a);o+=`<circle cx="${z[0]}" cy="${z[1]}" r="4.5" class="fc se" stroke-width="2"/><text x="${z[0]-9}" y="${z[1]-8}" text-anchor="end" class="fe" font-size="14" font-weight="700">${c.id}</text>`}
+ if(!o1.fix&&met&&s){const seen={};for(const c of e.C)for(const p of [c.a,c.b])if(p){const K=String(p);if(seen[K])continue;seen[K]=1;const z=X(p),j=pr.indexOf(K);o+=`<g class="lpt" data-n="${K}" tabindex="0" role="button" aria-label="Probe point"><circle cx="${z[0]}" cy="${z[1]}" r="19" fill="transparent"/><circle cx="${z[0]}" cy="${z[1]}" r="${j<0?6:9}" fill="${j<0?'#1e2126':j?'#111':'#e5383b'}" stroke="${j<0?'#8fc7ff':'#fff'}" stroke-width="2.4"/>${j<0?'':`<text x="${z[0]}" y="${z[1]+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${j?'−':'+'}</text>`}</g>`}}
  return`<svg viewBox="0 0 ${w} ${h}" style="max-width:${Math.min(660,w*1.35)}px;width:100%;height:auto;display:block;margin:0 auto" role="img" aria-label="${e.n[0]}">${o}</svg>`}
-const sb=s=>s.replace(/([A-Za-z])_([A-Za-z]+)/g,'$1<sub>$2</sub>');
+const lx=a=>{const l=document.documentElement.dataset.lang;return l==='ar'?a[1]:l==='both'?a[0]+' | '+a[1]:a[0]},sb=s=>s.replace(/([A-Za-z])_([A-Za-z]+)/g,'$1<sub>$2</sub>');
 const orig=e=>Object.keys(V).every(i=>Math.abs(V[i]-e.V0[i])<1e-9);
+LEC.pic=(c,v,cur,alt)=>{const e={C:LEC.read(c),n:[alt||'Circuit']};return svg(e,cur?LEC.solve(e.C,v):null,{V:v,fix:1,base:cur||1})};
+const src=e=>e.C.some(c=>c.t==='V'||c.t==='I'),kind=id=>E[k].C.find(c=>c.id===id).t;
+const panel=()=>{const e=E[k],T=tools(e.C,V),lo=Math.log(e.V0[sel]/20),hi=Math.log(e.V0[sel]*20),u=UN[kind(sel)];
+ const mt=met?`<div class="lmt" aria-live="polite">${pr.length===2?`<b dir="ltr">${q(T.vn(pr[0].split(',').map(Number))-T.vn(pr[1].split(',').map(Number)),'V',4)}</b><span>${bi('from the red (+) probe to the black (−) one','من المجس الأحمر (+) إلى الأسود (−)')}</span>`:`<b>– – –</b><span>${pr.length?bi('Now tap a second point','اضغط الآن على نقطة ثانية'):bi('Tap two blue points to measure between them','اضغط على نقطتين زرقاوين للقياس بينهما')}</span>`}</div>`:'';
+ return`<label class="lsl"><span><b>${hs(sel)}</b> <output dir="ltr">${q(V[sel],u)}</output></span><input type="range" data-sl="${sel}" min="0" max="200" value="${Math.round((Math.log(V[sel])-lo)/(hi-lo)*200)}" aria-label="${sel}"></label>${mt}`};
+const fresh=()=>{const e=E[k];box.querySelector('#lecP').innerHTML=svg(e,live?tools(e.C,V):null);const L=box.querySelector('.lsl');L.querySelector('output').textContent=q(V[sel],UN[kind(sel)]);const m=box.querySelector('.lmt');if(m){const t=document.createElement('div');t.innerHTML=panel();m.replaceWith(t.querySelector('.lmt'))}};
+const setP=(id,x)=>{V[id]=clampV(id,x);res=[];if(src(E[k]))live=true};
+let dr=null;
+box.addEventListener('pointerdown',e=>{const g=e.target.closest('.lp');if(!g)return;const id=g.dataset.p;dr={id,x:e.clientX,v:V[id],m:0};if(sel!==id){sel=id;const o=box.querySelector('#lecS');o.innerHTML=panel();fresh()}try{box.querySelector('#lecP').setPointerCapture(e.pointerId)}catch(_){}});
+box.addEventListener('pointermove',e=>{if(!dr)return;const x=e.clientX-dr.x;if(!dr.m&&Math.abs(x)<4)return;dr.m=1;setP(dr.id,dr.v*2**(x/70));fresh();const i=box.querySelector('[data-sl]'),v0=E[k].V0[sel];i.value=Math.round(Math.log(V[sel]/v0*20)/Math.log(400)*200)});
+const drop=()=>{if(dr&&dr.m)draw();dr=null};box.addEventListener('pointerup',drop);box.addEventListener('pointercancel',drop);
+box.addEventListener('input',e=>{const t=e.target;if(t.dataset.sl){const v0=E[k].V0[sel];setP(sel,v0/20*400**(t.value/200));if(+t.value===100)V[sel]=v0;fresh()}});
+const probe=g=>{const n=g.dataset.n;pr=pr.length>1||pr.includes(n)?[n]:[...pr,n];draw();const f=box.querySelector(`[data-n="${n}"]`);f&&f.focus({preventScroll:true})};
+box.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.lpt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();probe(g)}});
+box.addEventListener('click',e=>{const g=e.target.closest('.lpt');if(g)probe(g)});
 function draw(){const e=E[k],T=tools(e.C,V),st=e.s(V,T),O=orig(e);
- box.innerHTML=`<div class="lecn"><button class="btn g" data-l="p" aria-label="Previous">←</button><select id="lecSel" aria-label="Example">${Object.keys(G).map(g=>`<optgroup label="${G[g][document.documentElement.dataset.lang==='ar'?1:0]}">${E.map((x,i)=>x.g===g?`<option value="${i}" ${i===k?'selected':''}>${D[x.id]?'✓ ':''}${x.n[document.documentElement.dataset.lang==='ar'?1:0]}</option>`:'').join('')}</optgroup>`).join('')}</select><button class="btn g" data-l="n" aria-label="Next">→</button><span class="score">${Object.keys(D).length} / ${E.length}</span></div>
- <div class="stage"><p style="margin:0 0 6px;font-weight:700">${bi(e.n[0],`<bdi dir="rtl">${iso(e.n[1])}</bdi>`)}</p>${svg(e,live?T:null)}<div class="chips" style="justify-content:center;margin-top:8px">${e.C.some(c=>c.t==='V'||c.t==='I')?`<button data-l="live" aria-pressed="${live}">⚡ ${bi('Show the currents','أظهر التيارات')}</button>`:''}<button data-l="new">🎲 ${bi('New numbers','أرقام جديدة')}</button>${O?'':`<button data-l="org">↺ ${bi('Lecture numbers','أرقام المحاضرة')}</button>`}</div></div>
+ box.innerHTML=`<div class="lecn"><button class="btn g" data-l="p" aria-label="Previous">←</button><select id="lecSel" aria-label="Example">${Object.keys(G).map(g=>`<optgroup label="${lx(G[g])}">${E.map((x,i)=>x.g===g?`<option value="${i}" ${i===k?'selected':''}>${D[x.id]?'✓ ':''}${lx(x.n)}</option>`:'').join('')}</optgroup>`).join('')}</select><button class="btn g" data-l="n" aria-label="Next">→</button><span class="score">${Object.keys(D).length} / ${E.length}</span></div>
+ <div class="stage"><p style="margin:0 0 6px;font-weight:700">${bi(e.n[0],`<bdi dir="rtl">${iso(e.n[1])}</bdi>`)}</p><div id="lecP">${svg(e,live?T:null)}</div><p class="lhint">${bi('Drag any part sideways to change its value.','اسحب أي عنصر يميناً أو يساراً لتغيير قيمته.')}</p><div id="lecS">${panel()}</div><div class="chips" style="justify-content:center;margin-top:8px">${e.C.some(c=>c.t==='V'||c.t==='I')?`<button data-l="live" aria-pressed="${live}">⚡ ${bi('Show the currents','أظهر التيارات')}</button><button data-l="met" aria-pressed="${met}">${bi('Voltmeter','مقياس الجهد')}</button>`:''}<button data-l="new">🎲 ${bi('New numbers','أرقام جديدة')}</button>${O?'':`<button data-l="org">↺ ${bi('Lecture numbers','أرقام المحاضرة')}</button>`}</div></div>
  <div class="two"><div class="calc card"><h3>${bi('Your answers','إجاباتك')}</h3><div class="row">${e.a.map((x,i)=>`<div><label>${(ar(x[0])===iso(x[0])?sb(x[0]):bi(sb(x[0]),sb(ar(x[0]))))} (${x[1]})</label><input data-q="${i}" inputmode="text" autocomplete="off" class="${res[i]==null?'':res[i]?'okb':'nob'}" value="${escH(res['v'+i]||'')}" placeholder="?"></div>`).join('')}</div><button class="btn" data-l="chk" style="margin-top:12px">${bi('Check','تحقق')}</button><div class="msg" id="lecM"></div><p style="font-size:14px;color:var(--mute);margin:8px 0 0">${bi('You can type 5m for 5 milli and 2k for 2 kilo. 2% off is still right.','<bdi dir="rtl" style="display:block">يمكنك كتابة \u20665m\u2069 أي 5 ملّي و\u20662k\u2069 أي 2 كيلو. الفرق حتى 2% مقبول.</bdi>')}</p></div>
  <div class="calc card"><h3>${bi('Change the parts','غيّر القيم')}</h3><div class="row">${e.C.filter(c=>c.v!=null).map(c=>`<div><label>${hs(c.id)} (${UN[c.t]})</label><input data-v="${c.id}" inputmode="text" autocomplete="off" value="${String(+(V[c.id]>=1e3?V[c.id]/1e3:V[c.id]<.1?V[c.id]*1e3:V[c.id]).toPrecision(6))}${V[c.id]>=1e3?'k':V[c.id]<.1?'m':''}"></div>`).join('')}</div></div></div>
  <div class="card"><h3 style="margin-top:0">✎ ${bi('Step by step','خطوة بخطوة')}</h3><ol>${st.slice(0,step).map(x=>`<li style="margin:6px 0"><div class="be">${sb(x)}</div><div class="ba" dir="rtl">${sb(ar(x))}</div></li>`).join('')}</ol><div style="display:flex;gap:10px;flex-wrap:wrap">${step<st.length?`<button class="btn" data-l="st">${step?bi('Next step','الخطوة التالية'):bi('Show step 1','أظهر الخطوة 1')}</button>`:''}${step?`<button class="btn g" data-l="hd">${bi('Hide','إخفاء')}</button>`:''}</div>${e.w&&O&&step>=st.length?`<div class="ex" style="margin-top:12px"><p class="en">⚠️ ${sb(e.w[0])}</p><p class="ar">⚠️ ${sb(iso(e.w[1]))}</p></div>`:''}</div>`}
-const pickE=i=>{k=(i+E.length)%E.length;V=Object.assign({},E[k].V0);step=0;live=false;res=[];draw()};
-box.addEventListener('change',e=>{const t=e.target;if(t.id==='lecSel')pickE(+t.value);else if(t.dataset.v){const x=num(t.value);if(x>0||x===0&&!t.dataset.v.startsWith('R'))V[t.dataset.v]=x;res=[];draw()}});
+const pickE=i=>{k=(i+E.length)%E.length;V=Object.assign({},E[k].V0);step=0;live=false;res=[];met=false;pr=[];const C=E[k].C;sel=(C.find(c=>c.t==='R')||{}).id;{const T=LEC.solve(C,V);base=Math.max(1e-9,...C.filter(c=>c.v!=null).map(c=>Math.abs(T.i(c.id))||0))}draw()};
+box.addEventListener('change',e=>{const t=e.target;if(t.id==='lecSel')pickE(+t.value);else if(t.dataset.sl){draw();box.querySelector('[data-sl]').focus({preventScroll:true})}else if(t.dataset.v){const x=num(t.value);if(x>0||x===0&&!t.dataset.v.startsWith('R'))V[t.dataset.v]=x;res=[];draw()}});
 box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.q!=null)box.querySelector('[data-l=chk]').click()});
-box.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=b.dataset.l,x=E[k];if(l==='p')pickE(k-1);else if(l==='n')pickE(k+1);else if(l==='live'){live=!live;draw()}else if(l==='st'){step++;draw()}else if(l==='hd'){step=0;draw()}else if(l==='org'){V=Object.assign({},x.V0);res=[];step=0;draw()}
+box.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=b.dataset.l,x=E[k];if(l==='p')pickE(k-1);else if(l==='n')pickE(k+1);else if(l==='live'){live=!live;if(!live)met=false;draw()}else if(l==='met'){met=!met;pr=[];if(met)live=true;draw()}else if(l==='st'){step++;draw()}else if(l==='hd'){step=0;draw()}else if(l==='org'){V=Object.assign({},x.V0);res=[];step=0;draw()}
  else if(l==='new'){for(const i in V){const v=x.V0[i],m=pick([.5,1,1.5,2,3]),z=v*m;V[i]=v>=1&&v<1e3?Math.max(1,Math.round(z)):+z.toPrecision(3)}res=[];step=0;live=false;draw()}
  else if(l==='chk'){const T=tools(x.C,V);res=[];let ok=0,blank=0;x.a.forEach((a,i)=>{const s=box.querySelector(`[data-q="${i}"]`).value,g=num(s.replace('−','-')),t=a[2](T,V);res['v'+i]=s;if(!s.trim()){blank++;return}res[i]=Math.abs(g-t)<=Math.max(Math.abs(t)*.02,1e-6);if(res[i])ok++});draw();const all=ok===x.a.length;if(all&&!D[x.id]){D[x.id]=1;try{localStorage.setItem('sgLec',JSON.stringify(D))}catch(_){}addXP(10,x.n[document.documentElement.dataset.lang==='ar'?1:0]);draw()}
   const sg=x.a.some((a,i)=>res[i]===false&&Math.abs(num(res['v'+i].replace('−','-'))+a[2](T,V))<=Math.abs(a[2](T,V))*.02);msg('lecM',all,all?'✓ '+bi('All correct!','كلها صحيحة!'):blank===x.a.length?bi('Type an answer first.','اكتب إجابة أولاً.'):`${ok} / ${x.a.length} ${bi('correct','صحيحة')}${sg?' · '+bi('check the sign','تحقق من الإشارة'):''}`)}};
-hooks.elec=draw;pickE(0);box._t={E,tools,pickE}}
+hooks.elec=draw;LANGF.push(draw);pickE(0);box._t={E,tools,pickE}}
+/* ===== interactive parts: guided solving, memory view, 3D views, PC building ===== */
+const bp=(en,ar)=>`<span class="be">${en}</span><span class="ba bab" dir="rtl">${/<\w+ /.test(ar)?ar:LEC.iso(ar)}</span>`;
+const LG=()=>document.documentElement.dataset.lang;
+/* svg label in the chosen language; in "both" the Arabic goes on a second line */
+const T2=(x,y,en,ar,sz=13,a='middle',c='')=>{const l=LG(),t=(s,y,z,o='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" ${c} ${o}>${s}</text>`;return l==='en'?t(en,y,sz):l==='ar'?t(ar,y,sz,'direction="rtl"'):t(en,y-sz*.45,sz)+t(ar,y+sz*.75,sz-1,'direction="rtl" opacity=".8"')};
+
+/* ---------- guided solving ---------- */
+{const box=$('gdW'),q=LEC.q,f=LEC.f,O=q=>q+' Ω',near=(a,b)=>Math.abs(a-b)<=Math.abs(b)*.004+1e-9;
+/* every maker returns {n:[en,ar], t:[en,ar] the task, s:[steps]}; a step has a picture, a question and options [label, right?, why en, why ar] */
+const M={
+mix(){const[a,b]=pick([[12,6],[6,3],[20,5],[30,15],[12,4],[24,8],[10,15],[40,10]]),p=a*b/(a+b),r1=pick([2,3,4,5,6,8,10].filter(x=>x!==p)),I=pick([.5,1,1.5,2,3]),R=r1+p,E=I*R,v={E,R1:r1,R2:a,R3:b,Rp:p,R:R};
+ const c0='V E 0,0 0,2 1;R R1 0,0 2,0 1;W 2,0 4,0;R R2 2,0 2,2 1;R R3 4,0 4,2 1;W 0,2 2,2;W 2,2 4,2',c1='V E 0,0 0,2 1;R R1 0,0 2,0 1;R Rp 2,0 2,2 1;W 2,2 0,2',c2='V E 0,0 0,2 1;W 0,0 2,0;R R 2,0 2,2 1;W 2,2 0,2';
+ return{n:['Series and parallel together','توالٍ وتوازٍ معاً'],t:['Find the battery current, then the current in R₂.','أوجد تيار البطارية ثم التيار في R₂.'],s:[
+ {p:[c0,v],q:['What would you do first?','ماذا تفعل أولاً؟'],o:[[['Combine R₂ and R₃','اجمع R₂ مع R₃'],1,'Right. They share both ends, so they are in parallel. Start farthest from the battery.','صحيح. يشتركان في الطرفين، إذن هما على التوازي. ابدأ من الأبعد عن البطارية.'],[['Add R₁ + R₂ + R₃','اجمع R₁ + R₂ + R₃'],0,'That works only when one current passes through all three. Here it splits after R₁.','يصح هذا فقط عندما يمر التيار نفسه في الثلاث. هنا يتفرع التيار بعد R₁.'],[['Use I = E / R₁','استخدم I = E / R₁'],0,'R₁ does not get the whole battery voltage. You need the total resistance first.','لا تأخذ R₁ جهد البطارية كله. تحتاج المقاومة الكلية أولاً.']]},
+ {p:[c0,v],q:[`What is ${a} Ω in parallel with ${b} Ω?`,`كم تساوي ${a} Ω على التوازي مع ${b} Ω؟`],o:[[O(f(p)),1,`Right: (${a} × ${b}) / (${a} + ${b}) = ${f(p)} Ω.`,`صحيح: (${a} × ${b}) / (${a} + ${b}) = ${f(p)} Ω.`],[O(a+b),0,'That is the series answer. In parallel the result is smaller than the smallest one.','هذا جواب التوالي. في التوازي يكون الناتج أصغر من أصغر مقاومة.'],[O(f((a+b)/2)),0,'That is the average. Use product over sum.','هذا هو المعدل. استخدم حاصل الضرب على المجموع.']]},
+ {p:[c1,v],q:[`Now R₁ = ${r1} Ω and Rp = ${f(p)} Ω are in one line. Total?`,`الآن R₁ = ${r1} Ω وRp = ${f(p)} Ω في خط واحد. ما المجموع؟`],o:[[O(f(R)),1,`Right: in series you just add. ${r1} + ${f(p)} = ${f(R)} Ω.`,`صحيح: في التوالي نجمع فقط. ${r1} + ${f(p)} = ${f(R)} Ω.`],[O(f(r1*p/R)),0,'That is the parallel rule. Here the same current passes through both.','هذه قاعدة التوازي. هنا يمر التيار نفسه في الاثنتين.'],[O(f(r1*p)),0,'Add them, do not multiply.','اجمعهما ولا تضربهما.']]},
+ {p:[c2,v],q:[`What is the current from the ${f(E)} V battery?`,`ما تيار البطارية ذات ${f(E)} V؟`],o:[[q(I,'A'),1,`Right: I = E / R = ${f(E)} / ${f(R)} = ${f(I)} A.`,`صحيح: I = E / R = ${f(E)} / ${f(R)} = ${f(I)} A.`],[q(E*R,'A'),0,"You multiplied. Ohm's law gives I = E / R.",'لقد ضربت. قانون أوم يعطي I = E / R.'],[q(R/E,'A'),0,'That is R / E, upside down.','هذا R / E أي مقلوب.'],[q(E/r1,'A'),0,'That uses only R₁. The current has to pass the whole circuit.','هذا يستخدم R₁ فقط. التيار يمر في الدائرة كلها.']]},
+ {p:[c0,v,I],q:['How much of it goes through R₂?','كم يمر منه في R₂؟'],o:[[q(I*b/(a+b),'A'),1,`Right: I₂ = I·R₃ / (R₂ + R₃). The other resistor is on top. Solved!`,`صحيح: I₂ = I·R₃ / (R₂ + R₃). المقاومة الأخرى في البسط. انتهى الحل!`],[q(I*a/(a+b),'A'),0,'That is the current in R₃. The smaller resistor takes the bigger share.','هذا تيار R₃. المقاومة الأصغر تأخذ الحصة الأكبر.'],[q(I/2,'A'),0,'It splits in half only when the two resistors are equal.','ينقسم بالتساوي فقط إذا تساوت المقاومتان.'],[q(I,'A'),0,'That is the total. Part of it goes through R₃.','هذا هو التيار الكلي، وجزء منه يمر في R₃.']]}]}},
+div(){const r1=rnd(2,12),r2=pick([2,3,4,5,6,8,10,12,15].filter(x=>x!==r1)),I=pick([.5,1,2,3]),R=r1+r2,E=I*R,v={E,R1:r1,R2:r2,R};const c='V E 0,0 0,2 1;W 0,0 2,0;R R1 2,0 2,1 1;R R2 2,1 2,2 1;W 2,2 0,2',c2='V E 0,0 0,2 1;W 0,0 2,0;R R 2,0 2,2 1;W 2,2 0,2';
+ return{n:['Voltage divider','مقسّم الجهد'],t:['Find the voltage on R₂.','أوجد الجهد على R₂.'],s:[
+ {p:[c,v],q:['How are R₁ and R₂ connected?','كيف رُبطت R₁ وR₂؟'],o:[[['In series','على التوالي'],1,'Right. There is only one path, so the same current passes through both.','صحيح. يوجد مسار واحد فقط، فيمر التيار نفسه في الاثنتين.'],[['In parallel','على التوازي'],0,'In parallel they would share both ends. Here they share only the middle point.','في التوازي تشتركان في الطرفين. هنا تشتركان في النقطة الوسطى فقط.']]},
+ {p:[c,v],q:['What is the total resistance?','ما المقاومة الكلية؟'],o:[[O(R),1,`Right: ${r1} + ${r2} = ${R} Ω.`,`صحيح: ${r1} + ${r2} = ${R} Ω.`],[O(f(r1*r2/R)),0,'That is product over sum, the parallel rule.','هذا حاصل الضرب على المجموع، أي قاعدة التوازي.'],[O(r1*r2),0,'In series you add, not multiply.','في التوالي نجمع ولا نضرب.']]},
+ {p:[c2,v],q:['What current flows?','ما التيار المار؟'],o:[[q(I,'A'),1,`Right: ${f(E)} / ${R} = ${f(I)} A.`,`صحيح: ${f(E)} / ${R} = ${f(I)} A.`],[q(E/r2,'A'),0,'You used only R₂. The current passes through both.','استخدمت R₂ فقط. التيار يمر في الاثنتين.'],[q(E/r1,'A'),0,'You used only R₁. The current passes through both.','استخدمت R₁ فقط. التيار يمر في الاثنتين.']]},
+ {p:[c,v,I],q:['So what is the voltage on R₂?','إذن ما الجهد على R₂؟'],o:[[q(I*r2,'V'),1,`Right: V₂ = I·R₂ = ${f(I)} × ${r2} = ${f(I*r2)} V. In one line: V₂ = E·R₂ / (R₁ + R₂).`,`صحيح: V₂ = I·R₂ = ${f(I)} × ${r2} = ${f(I*r2)} V. وبخطوة واحدة: V₂ = E·R₂ / (R₁ + R₂).`],[q(I*r1,'V'),0,'That is the voltage on R₁. The bigger resistor takes the bigger voltage.','هذا هو الجهد على R₁. المقاومة الأكبر تأخذ الجهد الأكبر.'],[q(E/2,'V'),0,'It splits in half only when the resistors are equal.','ينقسم بالتساوي فقط إذا تساوت المقاومتان.'],[q(E,'V'),0,'That is the whole battery. R₁ uses some of it.','هذا جهد البطارية كله. جزء منه يُستهلك في R₁.']]}]}},
+kvl(){const I=pick([.5,1,2]),r1=rnd(1,6),r2=rnd(1,6),e2=pick([2,3,4,6]),e1=e2+I*(r1+r2),v={E1:e1,E2:e2,R1:r1,R2:r2},R=r1+r2;const c='V E1 0,0 0,2 1;R R1 0,0 2.4,0 1;V E2 2.4,0 2.4,2 1;R R2 2.4,2 0,2 1';
+ return{n:['One loop, two batteries (KVL)','حلقة واحدة وبطاريتان (KVL)'],t:['Go around the loop clockwise and find the current.','دُر حول الحلقة مع عقارب الساعة وأوجد التيار.'],s:[
+ {p:[c,v],q:['Both batteries have + on top. Do they help each other?','القطب الموجب للبطاريتين في الأعلى. هل تساعدان بعضهما؟'],o:[[['No, they push against each other','لا، تدفعان بعكس بعضهما'],1,'Right. Going clockwise you go up through E₁ but down through E₂.','صحيح. مع عقارب الساعة تصعد عبر E₁ وتنزل عبر E₂.'],[['Yes, they add up','نعم، يُجمع جهدهما'],0,'They would add only if you met − then + in both on the way around.','يُجمعان فقط إذا مررت بالسالب ثم الموجب في كلتيهما أثناء الدوران.']]},
+ {p:[c,v],q:['Which loop equation is right?','أي معادلة للحلقة صحيحة؟'],o:[['E₁ − I·R₁ − E₂ − I·R₂ = 0',1,'Right. A rise at E₁, then three drops, and back to where you started.','صحيح. ارتفاع عند E₁ ثم ثلاثة انخفاضات وتعود إلى نقطة البداية.'],['E₁ − I·R₁ + E₂ − I·R₂ = 0',0,'You enter E₂ at its +, so it is a drop: −E₂.','تدخل E₂ من القطب الموجب، إذن هو انخفاض: −E₂.'],['E₁ + I·R₁ − E₂ + I·R₂ = 0',0,'Moving with the current through a resistor is always a drop: −I·R.','التحرك مع التيار عبر مقاومة هو انخفاض دائماً: −I·R.']]},
+ {p:[c,v],q:['Solve it for I.','حلّها لإيجاد I.'],o:[[`I = (${f(e1)} − ${e2}) / ${R} = ${f(I)} A`,1,'Right. The voltage left over pushes the current through both resistors.','صحيح. فرق الجهد المتبقي يدفع التيار عبر المقاومتين.'],[`I = (${f(e1)} + ${e2}) / ${R} = ${f((e1+e2)/R)} A`,0,'E₂ works against E₁, so subtract it.','تعمل E₂ عكس E₁ لذلك اطرحها.'],[`I = ${f(e1)} / ${R} = ${f(e1/R)} A`,0,'You left E₂ out of the loop.','نسيت E₂ في الحلقة.']]},
+ {p:[c,v,I],q:['Which way does it flow?','ما اتجاه التيار؟'],o:[[['Clockwise, pushed by E₁','مع عقارب الساعة، بدفع E₁'],1,'Right. The answer is positive, so your guess of clockwise was good. Solved!','صحيح. الناتج موجب، إذن فرض الاتجاه مع عقارب الساعة صحيح. انتهى الحل!'],[['Anticlockwise, pushed by E₂','عكس عقارب الساعة، بدفع E₂'],0,'That would happen if E₂ were the stronger one, and I would come out negative.','يحدث هذا لو كانت E₂ أقوى، وعندها يظهر I سالباً.']]}]}},
+the(){const[a,b]=pick([[6,3],[12,6],[4,12],[20,5],[30,15],[10,10]]),rt=a*b/(a+b),vt=pick([4,6,8,9,12]),E=vt*(a+b)/b,rl=pick([1,2,4,5,6,8].filter(x=>x!==rt)),I=vt/(rt+rl),v={E,R1:a,R2:b,RL:rl,Eth:vt,Rth:rt};const c0='V E 0,0 0,2 1;R R1 0,0 2,0 1;R R2 2,0 2,2 1;W 2,0 4,0;R RL 4,0 4,2 1;W 4,2 2,2;W 2,2 0,2',c1='V E 0,0 0,2 1;R R1 0,0 2,0 1;R R2 2,0 2,2 1;W 2,0 3.4,0;T a 3.4,0;W 3.4,2 2,2;T b 3.4,2;W 2,2 0,2',c2='W 0,0 0,2;R R1 0,0 2,0 1;R R2 2,0 2,2 1;W 2,0 3.4,0;T a 3.4,0;W 3.4,2 2,2;T b 3.4,2;W 2,2 0,2',c3='V Eth 0,0 0,2 1;R Rth 0,0 2,0 1;R RL 2,0 2,2 1;W 2,2 0,2';
+ return{n:['Thevenin, step by step','ثفنن خطوة بخطوة'],t:['Find the current in the load R_L.','أوجد التيار في الحمل R_L.'],s:[
+ {p:[c0,v],q:['What is the first move in Thevenin’s method?','ما أول خطوة في طريقة ثفنن؟'],o:[[['Take R_L out','انزع R_L'],1,'Right. Everything that is left becomes one battery and one resistor.','صحيح. كل ما يتبقى يصبح بطارية واحدة ومقاومة واحدة.'],[['Turn the battery off','أطفئ البطارية'],0,'That comes later, for R_th. First remove the load.','هذا يأتي لاحقاً لإيجاد R_th. انزع الحمل أولاً.'],[['Add R₂ and R_L','اجمع R₂ وR_L'],0,'They are not in series. And the load must leave the circuit first.','ليستا على التوالي، ويجب نزع الحمل أولاً.']]},
+ {p:[c1,v],q:['V_th is the voltage between a and b. How much is it?','V_th هو الجهد بين a وb. كم يساوي؟'],o:[[q(vt,'V'),1,`Right: the open ends sit across R₂, so V_th = E·R₂ / (R₁ + R₂) = ${f(vt)} V.`,`صحيح: الطرفان المفتوحان على R₂، إذن V_th = E·R₂ / (R₁ + R₂) = ${f(vt)} V.`],[q(E*a/(a+b),'V'),0,'That is the voltage on R₁. The points a and b are across R₂.','هذا الجهد على R₁. النقطتان a وb على طرفي R₂.'],[q(E,'V'),0,'R₁ still carries current, so it uses part of E.','ما زال التيار يمر في R₁ فتأخذ جزءاً من E.']]},
+ {p:[c2,v],q:['The battery is now a plain wire. What is R_th seen from a and b?','أصبحت البطارية سلكاً. ما R_th من جهة a وb؟'],o:[[O(f(rt)),1,`Right: from a you can reach b through R₁ or through R₂, so they are in parallel: ${f(rt)} Ω.`,`صحيح: من a تصل إلى b عبر R₁ أو عبر R₂، إذن هما على التوازي: ${f(rt)} Ω.`],[O(a+b),0,'They look like one line, but with the wire both join a to b. That is parallel.','تبدوان في خط واحد، لكن مع السلك كلتاهما تصل a بـ b، وهذا توازٍ.'],[O(b),0,'R₁ counts too: the wire connects its left end to b.','تُحسب R₁ أيضاً: السلك يصل طرفها الأيسر بـ b.']]},
+ {p:[c3,v,I],q:['Put the load back. What is its current?','أعد الحمل. ما تياره؟'],o:[[q(I,'A'),1,`Right: I = V_th / (R_th + R_L) = ${f(vt)} / ${f(rt+rl)} = ${f(I)} A. Solved!`,`صحيح: I = V_th / (R_th + R_L) = ${f(vt)} / ${f(rt+rl)} = ${f(I)} A. انتهى الحل!`],[q(vt/rl,'A'),0,'You forgot R_th. It is in series with the load.','نسيت R_th وهي على التوالي مع الحمل.'],[q(vt/rt,'A'),0,'That is the short-circuit current (Norton). The load adds its own resistance.','هذا تيار القصر (نورتن). الحمل يضيف مقاومته.']]}]}},
+rlc(){const[R,X,Z]=pick([[3,4,5],[6,8,10],[4,3,5],[8,6,10],[12,5,13],[5,12,13],[9,12,15]]),ind=Math.random()<.5,sm=rnd(2,8),XL=ind?sm+X:sm,XC=ind?sm:sm+X,I=pick([2,4,5,10]),U=I*Z,ph=Math.atan(X/R)*180/Math.PI;
+ const pic=k=>{const B=(x,t,w)=>`<rect x="${x-34}" y="24" width="68" height="32" rx="6" class="fc se" stroke-width="2.2"/><text x="${x}" y="45" text-anchor="middle" class="fi" font-size="14" font-weight="700">${t}</text><text x="${x}" y="78" text-anchor="middle" class="fs" font-size="14" font-weight="700">${w}</text>`,arr=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=t=>`${(x2-9*Math.cos(a+t)).toFixed(1)} ${(y2-9*Math.sin(a+t)).toFixed(1)}`;return`<path d="M${x1} ${y1}L${x2} ${y2}M${h(.45)}L${x2} ${y2}L${h(-.45)}" fill="none" class="${c}" stroke-width="3"/>`},u=Math.min(150/R,84/X),d=ind?-1:1;
+  return`<svg viewBox="0 0 440 ${k?262:150}" style="max-width:600px;margin:0 auto"><path d="M60 118V40H400V118H60" class="si" stroke-width="2.2" fill="none"/><circle cx="60" cy="86" r="17" class="fc se" stroke-width="2.2"/><path d="M51 86q4.500-9 9 0t9 0" class="si" fill="none" stroke-width="2"/><text x="84" y="104" class="fs" font-size="14" font-weight="700">${f(U)} V</text>${B(150,'R',O(R))}${B(245,'X_L',O(XL)).replace('X_L','X<tspan dy="3" font-size="10">L</tspan>')}${B(340,'X_C',O(XC)).replace('X_C','X<tspan dy="3" font-size="10">C</tspan>')}${k?`<g transform="translate(150 ${ind?240:158})">${arr(0,0,R*u,0,'si')}${arr(R*u,0,R*u,d*X*u,'ss')}${k>1?arr(0,0,R*u,d*X*u,'se'):''}<text x="${R*u/2}" y="${ind?17:-8}" text-anchor="middle" class="fi" font-size="13">R = ${R}</text><text x="${R*u+9}" y="${d*X*u/2+4}" class="fs" font-size="13">X = ${X}</text>${k>1?`<text x="${R*u/2-8}" y="${d*X*u/2+(ind?-8:20)}" text-anchor="end" class="fe" font-size="13" font-weight="700">Z = ${Z}</text>`:''}</g>`:''}</svg>`};
+ return{n:['AC: R, L and C in series','تيار متناوب: R وL وC على التوالي'],t:['Find the impedance, the current and the phase.','أوجد الممانعة والتيار وزاوية الطور.'],s:[
+ {h:pic(0),q:['What is the total reactance X?','ما المفاعلة الكلية X؟'],o:[[`X = |${XL} − ${XC}| = ${X} Ω`,1,'Right. Coil and capacitor work against each other, so subtract.','صحيح. الملف والمتسعة يعملان بعكس بعضهما، لذلك نطرح.'],[`X = ${XL} + ${XC} = ${XL+XC} Ω`,0,'They point in opposite directions, so they subtract.','اتجاهاهما متعاكسان، لذلك نطرح.']]},
+ {h:pic(1),q:['Now combine R and X. What is Z?','الآن اجمع R وX. كم تساوي Z؟'],o:[[`Z = √(${R}² + ${X}²) = ${Z} Ω`,1,'Right. R and X are at 90° to each other, so use Pythagoras.','صحيح. بين R وX زاوية 90° لذلك نستخدم فيثاغورس.'],[`Z = ${R} + ${X} = ${R+X} Ω`,0,'You cannot add them straight: there are 90° between them.','لا يمكن جمعهما مباشرة لأن بينهما 90°.'],[`Z = ${R}² + ${X}² = ${R*R+X*X} Ω`,0,'You forgot the square root.','نسيت الجذر التربيعي.']]},
+ {h:pic(2),q:['What is the current?','ما التيار؟'],o:[[q(I,'A'),1,`Right: I = U / Z = ${U} / ${Z} = ${I} A.`,`صحيح: I = U / Z = ${U} / ${Z} = ${I} A.`],[q(U/R,'A'),0,'Use Z, not only R. The coil and capacitor also hold the current back.','استخدم Z وليس R فقط. الملف والمتسعة يعيقان التيار أيضاً.'],[q(U*Z,'A'),0,'Divide, do not multiply.','اقسم ولا تضرب.']]},
+ {h:pic(2),q:['Which comes first, the current or the voltage?','أيهما يسبق: التيار أم الجهد؟'],o:[[ind?['The voltage leads','الجهد يسبق']:['The current leads','التيار يسبق'],1,ind?`Right. X_L is bigger, so the circuit acts like a coil. φ = tan⁻¹(${X}/${R}) = ${f(ph)}°. Solved!`:`Right. X_C is bigger, so the circuit acts like a capacitor. φ = tan⁻¹(${X}/${R}) = ${f(ph)}°. Solved!`,ind?`صحيح. X_L أكبر، فتتصرف الدائرة كملف. φ = tan⁻¹(${X}/${R}) = ${f(ph)}°. انتهى الحل!`:`صحيح. X_C أكبر، فتتصرف الدائرة كمتسعة. φ = tan⁻¹(${X}/${R}) = ${f(ph)}°. انتهى الحل!`],[ind?['The current leads','التيار يسبق']:['The voltage leads','الجهد يسبق'],0,ind?'That is for a capacitor. Here X_L is bigger than X_C.':'That is for a coil. Here X_C is bigger than X_L.',ind?'هذا للمتسعة. هنا X_L أكبر من X_C.':'هذا للملف. هنا X_C أكبر من X_L.'],[['They move together','يتحركان معاً'],0,'Only when X_L = X_C, which is called resonance.','فقط عندما X_L = X_C وهذا يسمى الرنين.']]}]}}};
+const K=Object.keys(M);let kd='mix',Q,s,miss,say,right;
+const sb=t=>String(t).replace(/([A-Za-z])_(th|L|C|N)/g,'$1<sub>$2</sub>'),lab=l=>typeof l==='string'?`<bdi dir="ltr">${sb(l)}</bdi>`:bp(sb(l[0]),sb(l[1]));
+const make=k=>{kd=k;Q=M[k]();Q.s.forEach(st=>{const seen=[];st.o=shuf(st.o.filter(o=>{const t=JSON.stringify(o[0]),z=o[1]?0:st.o.some(x=>x[1]&&JSON.stringify(x[0])===t);if(z||seen.includes(t))return false;seen.push(t);return true})).map(o=>({l:o[0],ok:o[1],w:[o[2],o[3]],st:''}))});s=0;miss=0;say=null;right=false;draw()};
+function draw(){const st=Q.s[s],end=right&&s===Q.s.length-1;
+ box.innerHTML=`<div class="chips">${K.map(k=>`<button data-k="${k}" aria-pressed="${k===kd}">${bi(...NM[k])}</button>`).join('')}</div>
+ <div class="stage"><div class="gpic">${st.h||LEC.pic(st.p[0],st.p[1],st.p[2],Q.n[0])}</div></div>
+ <div class="card"><p class="gtask">${bp(sb(Q.t[0]),sb(Q.t[1]))}</p><div class="gdots" aria-hidden="true">${Q.s.map((_,i)=>`<i class="${i<s||right&&i===s?'d':i===s?'n':''}"></i>`).join('')}</div>
+ <h3>${bi(`Step ${s+1} of ${Q.s.length}`,`الخطوة ${s+1} من ${Q.s.length}`)}</h3><p class="gq">${bp(sb(st.q[0]),sb(st.q[1]))}</p>
+ <div class="opts gx">${st.o.map((o,i)=>`<button data-i="${i}" class="${o.st}" ${right||o.st?'disabled':''}>${lab(o.l)}</button>`).join('')}</div>
+ <div class="msg ${say?(say[2]?'ok':'no'):''}" aria-live="polite">${say?bp(sb(say[0]),sb(say[1])):''}</div>
+ ${right?end?`<p>${miss?bi(`Finished. Wrong tries: ${miss}`,`انتهيت. المحاولات الخاطئة: ${miss}`):bi('Finished with no mistakes!','انتهيت بدون أخطاء!')}</p><button class="btn" data-n="r">${bi('New numbers','أرقام جديدة')}</button>`:`<button class="btn" data-n="n">${bi('Next step','الخطوة التالية')}</button>`:''}</div>`}
+const NM={mix:['Series + parallel','توالٍ + توازٍ'],div:['Voltage divider','مقسّم الجهد'],kvl:['KVL loop','حلقة KVL'],the:['Thevenin','ثفنن'],rlc:['AC: RLC','متناوب: RLC']};
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)return make(b.dataset.k);if(b.dataset.n==='r')return make(kd);if(b.dataset.n){s++;say=null;right=false;draw();box.querySelector('.gq').scrollIntoView({block:'nearest'});return}
+ const o=Q.s[s].o[+b.dataset.i];if(!o||o.st||right)return;o.st=o.ok?'ok':'no';say=[...o.w,o.ok];if(o.ok){right=true;if(s===Q.s.length-1)addXP(miss?5:10,LG()==='ar'?Q.n[1]:Q.n[0])}else miss++;draw();const n=box.querySelector('[data-n]');n&&n.focus({preventScroll:true})};
+LANGF.push(()=>Q&&draw());make('mix');box._t={M,make,get:()=>({Q,s,right}),near}}
+
+/* ---------- memory boxes: shared by the page below and by the C++ debugger ---------- */
+const MEM=(()=>{const ids=new WeakMap();let nid=0;const id=c=>{let i=ids.get(c);if(!i)ids.set(c,i=++nid);return i},isP=t=>typeof t==='string'&&t.startsWith('ptr:'),isV=t=>typeof t==='string'&&t.startsWith('vec:');
+/* plain-data picture of the memory at a pause d */
+function model(d){const seen=new Set(),heap=[],todo=[],leaf=c=>{seen.add(c);const o={id:id(c)};if(isP(c.t)){const p=c.v;if(!c.init)o.v='?';else if(!p)o.v='nullptr';else if(p.a.freed){o.v=d.addr(p);o.bad=1}else{o.v=d.addr(p);const q=p.a[p.i];if(q){o.to=id(q.arr&&q.v[0]||q);todo.push([p.a,p.i])}else o.end=1}}else o.v=CPPI.show(c);return o};
+ const box=(nm,c)=>{const T=CPPI.tname(c.t).replace(/std::/g,'');if(c.arr||isV(c.t)){const n=c.v.length,first=c.v[0];if(first&&(first.arr||first.f||isV(first.t))||c.arr&&c.t==='char'||n>16){c.v.forEach(x=>seen.add(x));return{nm,ty:T+(c.arr?'['+n+']':''),ad:n?d.addr({a:c.v,i:0}):'',id:id(first||c),v:CPPI.show(c)}}return{nm,ty:T+(c.arr?'['+n+']':''),ad:n?d.addr({a:c.v,i:0}):'',id:id(c),els:c.v.map(leaf)}}
+  if(c.f)return seen.add(c),{nm,ty:T,ad:d.addr({a:[c],i:0}),id:id(c),fl:Object.entries(c.f).map(([k,x])=>({k,...(x.f||x.arr||isV(x.t)?{id:id(x),v:CPPI.show(x)}:leaf(x))}))};
+  return{nm,ty:T,ad:d.addr({a:[c],i:0}),...leaf(c)}};
+ const names=env=>{let o=[],e=env;while(e){const q=Object.keys(e).filter(k=>!k.startsWith('__')&&!o.some(x=>x[0]===k)).map(k=>[k,e[k]]);o=[...q,...o];e=e.__p}return o};
+ const frames=[],G=Object.entries(d.globals||{});if(G.length)frames.push({n:'',boxes:G.map(([k,c])=>box(k,c))});
+ d.frames.forEach(f=>{const bs=[];for(const[k,c]of names(f.env)){if(!c||!c.t)continue;if(seen.has(c)||c.arr&&c.v[0]&&seen.has(c.v[0]))bs.push({nm:k,ty:CPPI.tname(c.t).replace(/std::/g,'')+'&',al:id(c.arr?c.v[0]:c)});else bs.push(box(k,c))}frames.push({n:f.n,boxes:bs})});
+ while(todo.length){const[a,i]=todo.pop(),c=a[i];if(seen.has(c)||c.arr||c.f&&seen.has(c))continue;if(a.heap||!seen.has(a[0])){const arr=a.heap===2||a.length>1&&!c.f;heap.push(arr&&!c.f?{nm:'',ty:CPPI.tname(c.t).replace(/std::/g,'')+'['+a.length+']',ad:d.addr({a,i:0}),id:'h'+id(a[0]),els:a.slice(0,16).map(leaf)}:{...box('',c),nm:''})}}
+ return{frames,heap,line:d.line}}
+const flat=m=>{const o={};if(m)[...m.frames.flatMap((f,i)=>f.boxes.map(b=>[f.n+i,b])),...m.heap.map(b=>['new',b])].forEach(([k,b])=>{if(b.al)return;const add=(x,nm)=>o[x.id]={nm:nm||'new',v:x.v,to:x.to,bad:x.bad,f:k};if(b.els)b.els.forEach((x,i)=>add(x,(b.nm||'new')+'['+i+']'));else if(b.fl)b.fl.forEach(x=>add(x,b.nm+'.'+x.k));else add(b,b.nm)});return o};
+/* what happened between two pictures, in words */
+function diff(a,b){const A=flat(a),B=flat(b),out=[],c=x=>`<code dir="ltr">${escH(x)}</code>`,nw=(x,i,h)=>/^new/.test(x)?(i?'الصندوق المُنشأ بـ new':h?'The box made with new':'the box made with new')+escH(x.slice(3)):c(x),nm=(t,i)=>B[t]?nw(B[t].nm,i):'?';if(a&&b.frames.length>a.frames.length){const f=b.frames[b.frames.length-1].n;out.push([`The computer enters ${c(f+'()')} and gives it its own boxes.`,`يدخل الحاسوب إلى ${c(f+'()')} ويعطيها صناديقها الخاصة.`])}if(a&&b.frames.length<a.frames.length){const f=a.frames[a.frames.length-1].n;out.push([`${c(f+'()')} is finished, so its boxes disappear.`,`انتهت ${c(f+'()')} فاختفت صناديقها.`])}
+ for(const k in B){const x=B[k],o=A[k];if(o&&o.v===x.v&&o.to===x.to)continue;if(o&&o.v===x.v&&!x.to){if(x.bad)out.push([`The box is deleted, but ${c(x.nm)} still holds its old address. Do not use ${c('*'+x.nm)} now.`,`حُذف الصندوق، لكن ${c(x.nm)} ما زال يحمل عنوانه القديم. لا تستخدم ${c('*'+x.nm)} الآن.`]);continue}if(x.to)out.push(o&&o.v!=='?'?[`${nw(x.nm,0,1)} now points to ${nm(x.to,0)}.`,`أصبح ${nw(x.nm,1)} يشير إلى ${nm(x.to,1)}.`]:[`${nw(x.nm,0,1)} holds the address of ${nm(x.to,0)}, so its arrow points there.`,`يحمل ${nw(x.nm,1)} عنوان ${nm(x.to,1)} لذلك يشير سهمه إليه.`]);else if(!o)out.push(/^new/.test(x.nm)?['A new box without a name is made. Only its address can reach it.','أُنشئ صندوق جديد بلا اسم، ولا يمكن الوصول إليه إلا بعنوانه.']:x.v==='?'?[`A box named ${c(x.nm)} is made. It has no value yet.`,`أُنشئ صندوق اسمه ${c(x.nm)} وليست فيه قيمة بعد.`]:[`A box named ${c(x.nm)} is made. It holds ${c(x.v)}.`,`أُنشئ صندوق اسمه ${c(x.nm)} وفيه ${c(x.v)}.`]);else out.push(o.v==='?'?[`${nw(x.nm,0,1)} gets its first value, ${c(x.v)}.`,`أخذ ${nw(x.nm,1)} أول قيمة له ${c(x.v)}.`]:[`${nw(x.nm,0,1)} changes from ${c(o.v)} to ${c(x.v)}.`,`تغيّر ${nw(x.nm,1)} من ${c(o.v)} إلى ${c(x.v)}.`])}
+ return out.slice(0,5)}
+function draw(el,m,prev){const P=flat(prev),N=flat(m),ch=x=>{const o=P[x.id];return prev&&(!o||o.v!==x.v||o.to!==x.to)?' ch':''},val=x=>`<span class="mv${x.to||x.v==='nullptr'||x.bad?' mp':''}${ch(x)}" data-m="${x.id}" ${x.to?`data-to="${x.to}"`:''}>${escH(x.v)}${x.bad?' ✗':''}</span>`;
+ const B=b=>b.al?`<div class="mb al"><div class="mn"><b>${escH(b.nm)}</b><i>${escH(b.ty)}</i></div><span class="mal">${bi(`another name for ${escH((N[b.al]||{nm:'?'}).nm)}`,`اسم آخر لـ ${escH((N[b.al]||{nm:'?'}).nm)}`)}</span></div>`:`<div class="mb${b.els?' wide':''}"><div class="mn"><b>${escH(b.nm)}</b><i>${escH(b.ty)}</i></div>${b.els?`<div class="mels">${b.els.map((x,i)=>`<div>${val(x)}<small>${i}</small></div>`).join('')||'<small>empty</small>'}</div>`:b.fl?`<div class="mfl">${b.fl.map(x=>`<div><small>${escH(x.k)}</small>${val(x)}</div>`).join('')}</div>`:val(b)}<small class="ma">${b.ad}</small></div>`;
+ el.innerHTML=`<div class="mem" dir="ltr">${m.frames.map(f=>`<section class="mf"><h5>${f.n?escH(f.n)+'()':bi('global','عام')}</h5><div class="mbs">${f.boxes.map(B).join('')||`<span class="mno">${bi('No variables yet','لا توجد متغيرات بعد')}</span>`}</div></section>`).join('')}${m.heap.length?`<section class="mf"><h5>${bi('made with new','أُنشئ بـ new')}</h5><div class="mbs">${m.heap.map(B).join('')}</div></section>`:''}<svg class="mar" aria-hidden="true"></svg></div>`;arrows(el)}
+function arrows(el){const w=el.querySelector('.mem');if(!w)return;const s=w.querySelector('.mar'),R=w.getBoundingClientRect(),k=R.width/w.offsetWidth||1;if(!R.width)return;s.setAttribute('viewBox',`0 0 ${w.offsetWidth} ${w.scrollHeight}`);s.style.height=w.scrollHeight+'px';let o='';w.querySelectorAll('[data-to]').forEach(a=>{const b=w.querySelector(`[data-m="${a.dataset.to}"]`);if(!b)return;const r=e=>{const q=e.getBoundingClientRect();return{l:(q.left-R.left)/k,r:(q.right-R.left)/k,t:(q.top-R.top)/k,b:(q.bottom-R.top)/k,x:(q.left+q.width/2-R.left)/k,y:(q.top+q.height/2-R.top)/k}},A=r(a),T=r(b);let p,h;
+  if(Math.abs(A.y-T.y)<20){const rt=T.x>A.x,x1=rt?A.r:A.l,x2=rt?T.l:T.r;if(Math.abs(x2-x1)<70){p=`M${x1} ${A.y}L${x2} ${T.y}`;h=rt?0:180}else{const y=Math.min(A.t,T.t)-16;p=`M${A.x} ${A.t}C${A.x} ${y-12} ${T.x} ${y-12} ${T.x} ${T.t}`;h=90}}
+  else if(T.y<A.y&&!b.closest('.mels')){const q=Math.max(A.r,T.r)+34;p=`M${A.r} ${A.y}C${q} ${A.y} ${q} ${T.y} ${T.r} ${T.y}`;h=180}
+  else{const dn=T.y>A.y,y1=dn?A.b:A.t,y2=dn?T.t:T.b,d=Math.max(18,Math.abs(y2-y1)*.45)*(dn?1:-1);p=`M${A.x} ${y1}C${A.x} ${y1+d} ${T.x} ${y2-d} ${T.x} ${y2}`;h=dn?90:-90}
+  const e=p.match(/([\d.-]+) ([\d.-]+)$/);o+=`<path d="${p}" class="mrl"/><path d="M-9-5.500L0 0-9 5.500z" class="mrh" transform="translate(${e[1]} ${e[2]}) rotate(${h})"/>`});s.innerHTML=o}
+addEventListener('resize',()=>document.querySelectorAll('.memh').forEach(e=>e.offsetParent&&arrows(e)));
+/* run a program to the end and keep a picture before every line */
+function film(src){const P=CPPI.parse(src);CPPI.check(P);let out='';const shots=[],g=CPPI.run(P,{write:(t,c)=>{if(!c)out+=t},dbg:1,limit:2e4,quiet:1});let v;while(shots.length<200){const r=g.next(v);if(r.done)break;if(r.value.dbg)shots.push({m:model(r.value),line:r.value.line,out});else if(r.value.need)v=''}shots.push({m:shots[shots.length-1].m,line:0,out});return shots}
+return{model,draw,diff,film,arrows}})();
+
+/* ---------- C++ memory page ---------- */
+{const box=$('cmW'),X=[
+{n:['Two variables','متغيران'],c:`int main() {\n    int a = 5;\n    int b = a;\n    a = 9;\n    double avg = (a + b) / 2.0;\n    char grade = 'A';\n    return 0;\n}`,q:['After a = 9, what is in b?','بعد a = 9 ماذا يوجد في b؟'],o:['5','9','14'],a:0,w:['b got a copy of the value. Changing a later does not touch b.','أخذ b نسخة من القيمة، وتغيير a لاحقاً لا يؤثر عليه.']},
+{n:['Swap','التبديل'],c:`int main() {\n    int x = 3;\n    int y = 8;\n    int t = x;\n    x = y;\n    y = t;\n    return 0;\n}`,q:['Why do we need the third box t?','لماذا نحتاج الصندوق الثالث t؟'],o:[['x would be lost','ستضيع قيمة x'],['To add x and y','لجمع x وy'],['C++ requires it','لأن C++ تشترط ذلك']],a:0,w:['x = y writes over the old x. The copy in t saves it.','الأمر x = y يكتب فوق قيمة x القديمة، والنسخة في t تحفظها.']},
+{n:['A pointer','المؤشر'],c:`int main() {\n    int x = 5;\n    int y = 8;\n    int* p = &x;\n    *p = 20;\n    p = &y;\n    *p = *p + 1;\n    return 0;\n}`,q:['At the end, what are x and y?','في النهاية كم تساوي x وy؟'],o:['x = 20, y = 9','x = 21, y = 8','x = 5, y = 9'],a:0,w:['*p changes the box that p points to at that moment: first x, then y.','تغيّر *p الصندوق الذي يشير إليه p في تلك اللحظة: x أولاً ثم y.']},
+{n:['Copy or address?','نسخة أم عنوان؟'],c:`void addCopy(int n) {\n    n = n + 10;\n}\nvoid addReal(int* p) {\n    *p = *p + 10;\n}\nint main() {\n    int x = 5;\n    addCopy(x);\n    addReal(&x);\n    return 0;\n}`,q:['What is x at the end?','كم تساوي x في النهاية؟'],o:['15','25','5'],a:0,w:['addCopy changes only its own box n. addReal gets the address, so it changes x itself.','تغيّر addCopy صندوقها n فقط. أما addReal فتأخذ العنوان فتغيّر x نفسها.']},
+{n:['Array and pointer','المصفوفة والمؤشر'],c:`#include <iostream>\nusing namespace std;\nint main() {\n    int a[4] = {10, 20, 30, 40};\n    int* q = a;\n    int sum = 0;\n    for (int i = 0; i < 4; i++) {\n        sum = sum + *q;\n        q++;\n    }\n    cout << sum;\n    return 0;\n}`,q:['What does q++ do?','ماذا يفعل q++؟'],o:[['Moves to the next box','ينتقل إلى الصندوق التالي'],['Adds 1 to a[0]','يضيف 1 إلى a[0]'],['Makes the array longer','يطيل المصفوفة']],a:0,w:['It moves the arrow one int along. The numbers in the array stay the same.','يحرّك السهم بمقدار int واحد، وتبقى أرقام المصفوفة كما هي.']},
+{n:['new and delete','new و delete'],c:`int main() {\n    int* p = new int;\n    *p = 7;\n    int* q = p;\n    *q = 8;\n    delete p;\n    p = nullptr;\n    return 0;\n}`,q:['After *q = 8, what is *p?','بعد *q = 8 كم تساوي *p؟'],o:['8','7','nullptr'],a:0,w:['p and q hold the same address, so there is only one box.','يحمل p وq العنوان نفسه، فالصندوق واحد.']}];
+let k=0,s=0,F=[],ans=null,ord=[];const lb=o=>typeof o==='string'?`<bdi dir="ltr">${o}</bdi>`:bi(o[0],o[1]);
+const load=i=>{k=i;s=0;ans=null;ord=shuf([0,1,2]);F=MEM.film(X[i].c);draw()};
+function draw(){const x=X[k],cur=F[s],ran=s?F[s-1].line:0,d=s?MEM.diff(F[s-1].m,cur.m):[],last=s===F.length-1,out=cur.out!==(s?F[s-1].out:'');
+ box.innerHTML=`<div class="chips">${X.map((e,i)=>`<button data-k="${i}" aria-pressed="${i===k}">${bi(...e.n)}</button>`).join('')}</div>
+ <div class="cmg"><div class="card"><div class="memh"></div><div class="cmsay" aria-live="polite">${!s?bp('Press Next line to run the first line.','اضغط «السطر التالي» لتنفيذ أول سطر.'):last?bp('The program is finished.','انتهى البرنامج.'):d.length?d.map(z=>`<p>${bp(...z)}</p>`).join(''):out?bp('The line prints on the screen. No box changes.','يطبع هذا السطر على الشاشة ولا يتغير أي صندوق.'):bp('The computer checks and moves on. No box changes.','يفحص الحاسوب ويكمل دون تغيير أي صندوق.')}</div></div>
+ <div class="card"><div class="cmc" dir="ltr">${x.c.split('\n').map((l,i)=>`<div class="${i+1===ran?'ran':''}${i+1===cur.line?' nxt':''}"><i>${i+1}</i><span>${escH(l)||' '}</span></div>`).join('')}</div>${cur.out?`<div class="cmo" dir="ltr">${escH(cur.out)}</div>`:''}
+ <div class="cmb"><button class="btn g" data-s="-1" ${s?'':'disabled'}>${bi('Back','رجوع')}</button><button class="btn" data-s="1" ${last?'disabled':''}>${bi('Next line','السطر التالي')}</button></div><p class="muted cml">${bi('Green: just ran. Arrow: runs next.','الأخضر: نُفّذ الآن. السهم: التالي.')}</p></div></div>
+ <div class="card"><h3>${bi('Check yourself','اختبر نفسك')}</h3><p>${bp(...x.q)}</p><div class="opts gx">${ord.map(i=>`<button data-a="${i}" class="${ans===null?'':i===x.a?'ok':i===ans?'no':''}" ${ans===null?'':'disabled'}>${lb(x.o[i])}</button>`).join('')}</div><div class="msg ${ans===null?'':ans===x.a?'ok':'no'}">${ans===null?'':bp(...x.w)}</div></div>`;MEM.draw(box.querySelector('.memh'),cur.m,s?F[s-1].m:null)}
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)load(+b.dataset.k);else if(b.dataset.s){s+=+b.dataset.s;const q=b.dataset.s;draw();const f=box.querySelector(`[data-s="${q}"]`);f.disabled||f.focus({preventScroll:true})}else if(b.dataset.a){ans=+b.dataset.a;score('cm',ans===X[k].a);if(ans===X[k].a)addXP(5,LG()==='ar'?X[k].n[1]:X[k].n[0]);draw()}};
+hooks.cmem=()=>F.length?draw():load(0);LANGF.push(()=>cur==='cmem'&&F.length&&draw());box._t={X,load,get:()=>({F,s})}}
+
+/* ---------- drawing: solid and its three views ---------- */
+{const box=$('vwW');let H=[[3,3,1],[2,2,1],[1,1,1]],yaw=-.65,pit=.6,Q=null,run=0;
+const occ=(h,x,y,z)=>x>=0&&y>=0&&z>=0&&x<3&&y<3&&h[y][x]>z;
+function solid(cv,h,yw,pt){const w=cv.clientWidth||150,ht=w*(+cv.dataset.a||.9),dp=devicePixelRatio||1;cv.width=w*dp;cv.height=ht*dp;cv.style.height=ht+'px';const c=cv.getContext('2d');c.scale(dp,dp);const S=Math.min(w/4.9,ht/5.4),cs=getComputedStyle(cv),ac=cs.getPropertyValue('--e').trim(),bg=cs.getPropertyValue('--card').trim(),cy=Math.cos(yw),sy=Math.sin(yw),cp=Math.cos(pt),sp=Math.sin(pt);
+ const pj=(x,y,z)=>{x-=1.5;y-=1.5;z-=1.5;const X=x*cy-y*sy,Y=x*sy+y*cy;return[w/2+X*S,ht/2-(z*cp-Y*sp)*S,Y*cp+z*sp]};
+ const F=[[[1,0,0],[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]],[[-1,0,0],[[0,0,0],[0,1,0],[0,1,1],[0,0,1]]],[[0,1,0],[[0,1,0],[1,1,0],[1,1,1],[0,1,1]]],[[0,-1,0],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]],[[0,0,1],[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]]],L=[];
+ for(let y=0;y<3;y++)for(let x=0;x<3;x++)for(let z=0;z<h[y][x];z++)for(const[n,q]of F){if(occ(h,x+n[0],y+n[1],z+n[2]))continue;if((n[0]*sy+n[1]*cy)*cp+n[2]*sp<=0)continue;const p=q.map(v=>pj(x+v[0],y+v[1],z+v[2]));const m=[0,1,2].map(j=>q.reduce((s,v)=>s+v[j],0)/4),ed=q.map((v,i)=>{const w=q[(i+1)%4],t=[0,1,2].map(j=>Math.round(((v[j]+w[j])/2-m[j])*2));return!occ(h,x+t[0],y+t[1],z+t[2])||occ(h,x+t[0]+n[0],y+t[1]+n[1],z+t[2]+n[2])});L.push([p.reduce((s,v)=>s+v[2],0),p,n[2]?.16:n[1]>0?.4:n[1]<0?.3:.64,ed])}
+ L.sort((a,b)=>a[0]-b[0]);for(const[,p,s,ed]of L){c.beginPath();p.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();const mx='color-mix(in srgb,'+ac+' '+Math.round(s*100)+'%,'+bg+')';c.fillStyle=c.strokeStyle=mx;c.lineWidth=.8;c.fill();c.stroke();c.strokeStyle=ac;c.lineWidth=2;c.lineCap='round';ed.forEach((on,i)=>{if(!on)return;const a=p[i],b=p[(i+1)%4];c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()})}
+ if(cv.dataset.f){const g=pj(1.5,3.9,0);c.fillStyle=cs.getPropertyValue('--mute').trim();c.font='600 13px system-ui,sans-serif';c.textAlign='center';if(cy>.15)c.fillText(LG()==='ar'?'الأمام':LG()==='both'?'Front · الأمام':'Front',g[0],Math.min(ht-6,g[1]))}}
+/* which lines to draw. Full line: the visible depth changes. Dashed: a real edge lies behind. */
+function lines(h,k){const at=(a,b,d)=>k==='top'?occ(h,a,b,2-d):k==='front'?occ(h,a,2-d,2-b):occ(h,d,a,2-b);/* a: across, b: down the paper, d: depth into it */
+ const D=(a,b)=>{if(a<0||b<0||a>2||b>2)return-1;for(let d=0;d<3;d++)if(at(a,b,d))return d;return-1},O=(a,b,d)=>a>=0&&b>=0&&d>=0&&a<3&&b<3&&d<3&&at(a,b,d);
+ const edge=(c1,c2)=>{for(let d=0;d<=3;d++){const p=[O(...c1,d-1),O(...c1,d),O(...c2,d-1),O(...c2,d)],n=p.filter(Boolean).length;if(n===1||n===3||n===2&&p[0]===p[3])return true}return false};
+ const F=[],B=[];for(let b=0;b<=3;b++)for(let a=0;a<=3;a++){if(b<3){const s=[a,b,0];if(D(a-1,b)!==D(a,b))F.push(s);else if(D(a,b)>=0&&edge([a-1,b],[a,b]))B.push(s)}if(a<3){const s=[a,b,1];if(D(a,b-1)!==D(a,b))F.push(s);else if(D(a,b)>=0&&edge([a,b-1],[a,b]))B.push(s)}}return{F,B}}
+const key=(h,k)=>{const l=lines(h,k);return JSON.stringify(l)},NMV={front:['Front','الأمامي'],top:['Top','العلوي'],side:['Left side','الجانبي الأيسر']};
+const view=(h,k)=>{const l=lines(h,k),p=a=>a.map(([x,y,t])=>`M${x*30+9} ${y*30+9}${t?'h':'v'}30`).join('');return`<svg viewBox="0 0 108 108" role="img" aria-label="${NMV[k][0]} view"><path d="${p(l.B)}" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/><path d="${p(l.F)}" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="square" fill="none"/></svg>`};
+const fig=(h,k)=>`<figure class="v-${k}">${view(h,k)}<figcaption>${bi(...NMV[k])}</figcaption></figure>`,tri=h=>`<div class="v3">${['front','side','top'].map(k=>fig(h,k)).join('')}</div>`;
+const SH=[[['Steps','درجات'],[[3,3,3],[2,2,2],[1,1,1]]],[['Corner','زاوية'],[[3,3,3],[3,1,1],[3,1,1]]],[['Hidden notch','تجويف مخفي'],[[3,1,3],[3,3,3],[3,3,3]]],[['Channel','مجرى'],[[3,1,3],[3,1,3],[3,1,3]]],[['Tower','برج'],[[1,1,1],[1,3,1],[1,1,1]]]];
+const rs=()=>{const h=[0,1,2].map(()=>[0,1,2].map(()=>rnd(1,3)));const t=rnd(0,3);if(t===0){const r=h[0];return[r,r.slice(),r.slice()]}if(t===1)return h.map(r=>[r[0],r[0],r[0]]);if(t===2){h[2]=[1,1,1];h[1]=[h[1][0],h[1][0],1]}return h},trip=h=>['front','side','top'].map(k=>key(h,k)).join('|');
+const quiz=()=>{const t=rnd(0,1);let a;do a=rs();while(new Set(a.flat()).size<2);if(t){/* which view is this? */const k=pick(['front','side','top']),ops=[a];let n=0;while(ops.length<3&&n++<400){const b=n<150?a.map(r=>r.slice()):rs();if(n<150)b[rnd(0,2)][rnd(0,2)]=rnd(1,3);if(ops.every(o=>key(o,k)!==key(b,k)))ops.push(b)}Q={t,k,a,ops:shuf(ops),pk:null}}else{const ops=[a];let n=0;while(ops.length<3&&n++<400){const b=n<150?a.map(r=>r.slice()):rs();if(n<150)b[rnd(0,2)][rnd(0,2)]=rnd(1,3);if(ops.every(o=>trip(o)!==trip(b)))ops.push(b)}Q={t,a,ops:shuf(ops),pk:null}}};
+function qd(){const g=box.querySelector('#vwQ'),ok=Q.pk!==null&&Q.ops[Q.pk]===Q.a;let why='';if(Q.pk!==null){if(ok)why=bp('Right. All the lines match.','صحيح. كل الخطوط متطابقة.');else{const b=Q.ops[Q.pk],k=Q.t?Q.k:['front','side','top'].find(k=>key(b,k)!==key(Q.a,k)),i=Q.ops.indexOf(Q.a)+1;why=Q.t?bp(`Not this one. The ${NMV[k][0].toLowerCase()} view is number ${i}.`,`ليس هذا. المسقط ${NMV[k][1]} هو رقم ${i}.`):bp(`Not this one: its ${NMV[k][0].toLowerCase()} view is different. The answer is number ${i}. This is the ${NMV[k][0].toLowerCase()} view of the one you picked:`,`ليس هذا: مسقطه ${NMV[k][1]} مختلف. الجواب رقم ${i}. وهذا المسقط ${NMV[k][1]} للشكل الذي اخترته:`)+`<div class="vone">${view(b,k)}</div>`}}
+ g.innerHTML=`<h3>${bi('Match them','طابق بينهما')} <span class="score" id="vwS"></span></h3><p>${Q.t?bp(`Which one is the <b>${NMV[Q.k][0].toLowerCase()}</b> view of this solid?`,`أي منها هو المسقط <b>${NMV[Q.k][1]}</b> لهذا المجسم؟`):bp('Which solid gives these three views?','أي مجسم يعطي هذه المساقط الثلاثة؟')}</p><div class="vq">${Q.t?`<div class="vbig"><canvas data-q="a" data-f="1"></canvas></div>`:tri(Q.a)}<div class="vops">${Q.ops.map((o,i)=>`<button data-o="${i}" class="${Q.pk===null?'':o===Q.a?'ok':i===Q.pk?'no':''}" ${Q.pk===null?'':'disabled'} aria-label="${i+1}"><b>${i+1}</b>${Q.t?view(o,Q.k):`<canvas data-q="${i}" data-a="1"></canvas>`}</button>`).join('')}</div></div><div class="msg ${Q.pk===null?'':ok?'ok':'no'}" aria-live="polite">${why}</div>${Q.pk===null?'':`<button class="btn" data-nq="1">${bi('Next question','السؤال التالي')}</button>`}`;showSc('vw');paintQ()}
+const paintQ=()=>box.querySelectorAll('[data-q]').forEach(c=>solid(c,c.dataset.q==='a'?Q.a:Q.ops[+c.dataset.q],-.65,.6));
+const up=()=>{solid(box.querySelector('#vwC'),H,yaw,pit);box.querySelector('#vw3').innerHTML=tri(H);box.querySelector('#vwG').innerHTML=H.flatMap((r,y)=>r.map((v,x)=>`<button data-g="${y}${x}" aria-label="Height ${v}">${v}</button>`)).join('')};
+function draw(){box.innerHTML=`<div class="cmg"><div class="card"><canvas id="vwC" data-f="1" aria-label="Solid you can turn"></canvas><div class="cmb"><button class="btn g" data-t="-.4">⟲ ${bi('Turn','أدر')}</button><button class="btn g" data-t="0">${bi('Reset','إعادة')}</button><button class="btn g" data-t=".4">${bi('Turn','أدر')} ⟳</button></div></div>
+ <div class="card"><h3>${bi('Its three views','مساقطه الثلاثة')}</h3><div id="vw3"></div><p class="muted">${bp('First-angle layout: the top view goes under the front view, and the view from the left goes on the right. Dashed lines are edges you cannot see from that side.','ترتيب الزاوية الأولى: المسقط العلوي تحت الأمامي، والمسقط من اليسار يوضع على اليمين. الخطوط المتقطعة حافات لا تُرى من تلك الجهة.')}</p></div></div>
+ <div class="card"><h3>${bi('Change the shape','غيّر الشكل')}</h3><div class="vsh"><div id="vwG" class="vgr" dir="ltr"></div><div><p>${bp('This grid is the solid seen from above, with the front at the bottom. Tap a square to change its height.','هذه الشبكة هي المجسم من الأعلى، والأمام في الأسفل. اضغط على مربع لتغيير ارتفاعه.')}</p><div class="chips">${SH.map((x,i)=>`<button data-h="${i}">${bi(...x[0])}</button>`).join('')}</div></div></div></div><div class="card" id="vwQ"></div>`;up();if(!Q)quiz();qd();
+ const cv=box.querySelector('#vwC');let d;cv.onpointerdown=e=>{d=[e.clientX,e.clientY,yaw,pit];try{cv.setPointerCapture(e.pointerId)}catch(_){}};cv.onpointermove=e=>{if(!d)return;yaw=d[2]-(e.clientX-d[0])/110;pit=Math.max(.05,Math.min(1.5,d[3]+(e.clientY-d[1])/140));solid(cv,H,yaw,pit)};cv.onpointerup=cv.onpointercancel=()=>d=0}
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.g){const[y,x]=D.g;H[y][x]=H[y][x]%3+1;up();box.querySelector(`[data-g="${D.g}"]`).focus({preventScroll:true})}else if(D.t){if(D.t==='0'){yaw=-.65;pit=.6}else yaw-=+D.t;solid(box.querySelector('#vwC'),H,yaw,pit)}else if(D.h){H=SH[D.h][1].map(r=>r.slice());up()}else if(D.nq){quiz();qd()}else if(D.o&&Q.pk===null){Q.pk=+D.o;const ok=Q.ops[Q.pk]===Q.a;score('vw',ok);run=ok?run+1:0;if(ok)addXP(run%5===0?10:3,LG()==='ar'?'المساقط':'Views');qd();box.querySelector('[data-nq]').focus({preventScroll:true})}};
+hooks.eviews=draw;LANGF.push(()=>cur==='eviews'&&draw());const again=()=>{if(cur==='eviews'&&box.firstChild){solid(box.querySelector('#vwC'),H,yaw,pit);paintQ()}};addEventListener('resize',again);new MutationObserver(again).observe(document.body,{attributes:true,attributeFilter:['class']});
+box._t={lines,quiz,qd,get:()=>Q}}
+
+/* ---------- information systems: build a PC ---------- */
+{const box=$('bpW'),A={
+psu:[['Power supply','مجهّز القدرة'],[],['Power supply fitted. It goes in first, while the case is still empty.','رُكّب مجهّز القدرة. يوضع أولاً والصندوق ما زال فارغاً.'],['Start with the power supply: it goes into the empty case.','ابدأ بمجهّز القدرة: يوضع في الصندوق الفارغ.']],
+cpu:[['CPU','المعالج'],['psu'],['The CPU sits in its socket. Line up the small triangle, and never press hard.','استقر المعالج في مقبسه. طابق المثلث الصغير ولا تضغط بقوة أبداً.'],['The CPU must go in first.','يجب تركيب المعالج أولاً.']],
+fan:[['Cooler','المبرّد'],['cpu'],['Thermal paste, then the cooler, then plug in its fan cable.','المعجون الحراري ثم المبرّد ثم وصّل سلك مروحته.'],['The cooler has to be on the CPU before the board goes in.','يجب تثبيت المبرّد على المعالج قبل إدخال اللوحة.']],
+ram:[['RAM','الذاكرة RAM'],['psu'],['RAM clicked in. The notch makes sure it fits only one way.','ثُبّتت الذاكرة. الشق يضمن دخولها باتجاه واحد فقط.'],['Put the RAM in while the board is still on the table.','ركّب الذاكرة واللوحة ما زالت على الطاولة.']],
+mb:[['Motherboard','اللوحة الأم'],['cpu','fan','ram'],['The loaded motherboard is screwed into the case.','ثُبّتت اللوحة الأم مع قطعها داخل الصندوق.'],['The motherboard must be in the case first.','يجب أن تكون اللوحة الأم في الصندوق أولاً.']],
+hdd:[['Internal drive','القرص الداخلي'],['mb'],['Drive installed in its bay.','رُكّب القرص في مكانه.'],['The internal drive comes before this.','القرص الداخلي يأتي قبل هذا.']],
+card:[['Graphics card','بطاقة الشاشة'],['mb','hdd'],['The adapter card is pushed into its PCIe slot and screwed down.','أُدخلت البطاقة في شق PCIe وثُبّتت بالبرغي.'],['The adapter card goes in before the cables.','تُركّب البطاقة قبل الأسلاك.']],
+cab:[['Internal cables','الأسلاك الداخلية'],['card'],['Power and data cables connected. Close the case and turn it on!','وُصلت أسلاك الطاقة والبيانات. أغلق الصندوق وشغّله!'],['','']]};
+const K=Object.keys(A);let done=new Set(),ord=shuf(K),say,cl,miss=0,on=false;const start=()=>{done=new Set();ord=shuf(K);miss=0;on=false;cl='';say=['The case is open and empty. What goes in first?','الصندوق مفتوح وفارغ. ما الذي يوضع أولاً؟'];draw()};
+const h=k=>done.has(k),C='var(--e)',gh='stroke="var(--mute)" stroke-dasharray="6 6" fill="none"',so='stroke="var(--ink)" stroke-width="2.4" fill="var(--card)"';
+function pic(){const mbd=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="150" height="170" rx="8" fill="var(--acs)" stroke="${C}" stroke-width="2.4"/><rect x="22" y="22" width="50" height="50" rx="5" stroke="${C}" stroke-width="2" ${h('cpu')?`fill="${C}"`:'fill="none" stroke-dasharray="4 4"'}/>${h('fan')?`<g transform="translate(47 47)"><circle r="33" fill="var(--card)" stroke="var(--ink)" stroke-width="2.4"/><g class="${on?'spin':''}">${[0,72,144,216,288].map(a=>`<path d="M0 0C6-10 18-16 24-10 18-4 8 2 0 0" transform="rotate(${a})" fill="var(--ink)"/>`).join('')}</g><circle r="5" fill="${C}"/></g>`:''}${[96,114].map(q=>`<rect x="${q}" y="16" width="10" height="72" rx="2" stroke="${C}" stroke-width="2" ${h('ram')?`fill="${C}"`:'fill="none"'}/>`).join('')}<path d="M16 112H116M16 134H116" stroke="${C}" stroke-width="5"/>${h('card')?`<rect x="8" y="124" width="118" height="26" rx="4" ${so}/><circle cx="42" cy="137" r="8" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="82" cy="137" r="8" fill="none" stroke="var(--ink)" stroke-width="2"/>`:''}</g>`,inn=h('mb');
+ return`<svg viewBox="0 0 620 400" role="img" aria-label="Workspace">${T2(95,28,'Table','الطاولة',19,'middle','fill="var(--mute)"')}${T2(390,28,'Case','الصندوق',19,'middle','fill="var(--mute)"')}<rect x="200" y="46" width="390" height="338" rx="12" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/><circle cx="560" cy="76" r="11" fill="${on?'var(--ok)':'none'}" stroke="var(--ink)" stroke-width="2.4"/>${inn?mbd(224,64):mbd(20,90)}${inn?'':`<rect x="224" y="64" width="150" height="170" rx="8" ${gh}/>`}
+ <rect x="224" y="290" width="150" height="76" rx="7" ${h('psu')?so:gh}/>${h('psu')?`<circle cx="262" cy="328" r="24" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="262" cy="328" r="8" fill="none" stroke="var(--ink)" stroke-width="2"/>`+T2(330,333,'Power','القدرة',18,'middle','fill="var(--ink)"'):''}
+ <rect x="470" y="196" width="100" height="62" rx="6" ${h('hdd')?so:gh}/>${h('hdd')?T2(520,232,'Drive','القرص',18,'middle','fill="var(--ink)"'):''}
+ ${h('cab')?`<g fill="none" stroke="${C}" stroke-width="5" stroke-linecap="round"><path d="M374 308C430 308 420 170 374 170"/><path d="M374 340C500 350 530 320 530 258"/><path d="M470 222C430 222 420 120 374 120"/></g>`:''}
+ ${on?`<g><rect x="408" y="70" width="128" height="84" rx="6" fill="#111418" stroke="var(--ink)" stroke-width="3"/><text x="418" y="92" font-size="11" fill="#7ee787" font-family="monospace">CPU .... OK</text><text x="418" y="108" font-size="11" fill="#7ee787" font-family="monospace">RAM .... OK</text><text x="418" y="124" font-size="11" fill="#7ee787" font-family="monospace">DISK ... OK</text><text x="418" y="142" font-size="11" fill="#fff" font-family="monospace">Booting_</text></g>`:''}</svg>`}
+function draw(){const all=done.size===K.length;box.innerHTML=`<div class="bpg"><div class="card" id="bpS">${pic()}<div class="msg ${cl}" aria-live="polite">${bp(...say)}</div>${all?`<div class="cmb">${on?'':`<button class="btn" data-on="1">⏻ ${bi('Turn it on','شغّله')}</button>`}<button class="btn g" data-ag="1">${bi('Build again','ركّب من جديد')}</button></div>`:''}</div>
+ <div class="card"><h3>${bi('Parts','القطع')} <small class="muted">${done.size} / ${K.length}</small></h3><div class="bpp">${ord.map(k=>`<button class="part${h(k)?' gone':''}" data-k="${k}" ${h(k)?'disabled':''}><svg viewBox="0 0 32 32" aria-hidden="true">${IC[k]}</svg><span>${bi(...A[k][0])}</span>${h(k)?'<b>✓</b>':''}</button>`).join('')}</div></div></div>`}
+const st='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"',IC={psu:`<rect x="3" y="7" width="26" height="18" rx="2" ${st}/><circle cx="12" cy="16" r="5" ${st}/>`,cpu:`<rect x="8" y="8" width="16" height="16" rx="2" ${st}/><path d="M12 3v5M20 3v5M12 24v5M20 24v5M3 12h5M3 20h5M24 12h5M24 20h5" ${st}/>`,fan:`<circle cx="16" cy="16" r="12" ${st}/><path d="M16 16c-1-7 5-9 7-6M16 16c7-1 9 5 6 7M16 16c1 7-5 9-7 6M16 16c-7 1-9-5-6-7" ${st}/>`,ram:`<path d="M3 10h26v10h-4v3H7v-3H3zM9 13v4M14 13v4M19 13v4M24 13v4" ${st}/>`,mb:`<rect x="4" y="3" width="24" height="26" rx="2" ${st}/><rect x="8" y="7" width="8" height="8" ${st}/><path d="M20 7v9M24 7v9M8 20h14M8 24h14" ${st}/>`,hdd:`<rect x="6" y="3" width="20" height="26" rx="2" ${st}/><circle cx="16" cy="13" r="6" ${st}/><path d="M11 24h10" ${st}/>`,card:`<path d="M3 8h26v13H3zM7 21v4h10v-4" ${st}/><circle cx="11" cy="14" r="3" ${st}/><circle cx="21" cy="14" r="3" ${st}/>`,cab:`<path d="M5 6v6c0 8 22 4 22 12v3M3 3h4v4H3zM25 25h4v4h-4z" ${st}/>`};
+const put=k=>{if(h(k))return;const need=A[k][1].find(x=>!h(x));if(need){miss++;cl='no';say=['Not yet. '+A[need][3][0],'ليس بعد. '+A[need][3][1]]}else{done.add(k);cl='ok';say=A[k][2];if(done.size===K.length){score('bp',miss===0);addXP(miss?8:15,LG()==='ar'?'تركيب الحاسوب':'PC built')}}draw()};
+let d=null,skip=0;const inside=e=>{const r=box.querySelector('#bpS').getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom};
+box.addEventListener('pointerdown',e=>{const b=e.target.closest('.part:not(.gone)');if(b){d={b,x:e.clientX,y:e.clientY,m:0};try{b.setPointerCapture(e.pointerId)}catch(_){}}});
+box.addEventListener('pointermove',e=>{if(!d)return;const x=e.clientX-d.x,y=e.clientY-d.y;if(Math.hypot(x,y)>6)d.m=1;if(d.m){d.b.classList.add('mv');d.b.style.transform=`translate(${x}px,${y}px)`;box.querySelector('#bpS').classList.toggle('over',inside(e))}});
+box.addEventListener('pointerup',e=>{if(!d)return;const q=d;d=null;if(q.m){skip=1;setTimeout(()=>skip=0,60);inside(e)?put(q.b.dataset.k):draw()}});box.addEventListener('pointercancel',()=>{if(d){d=null;draw()}});
+box.onclick=e=>{if(skip)return;const b=e.target.closest('button');if(!b)return;if(b.dataset.ag)start();else if(b.dataset.on){on=true;cl='ok';say=['It works! The fan spins and the first check (POST) passes.','يعمل! المروحة تدور والفحص الأول (POST) ناجح.'];draw()}else if(b.dataset.k)put(b.dataset.k)};
+LANGF.push(()=>cur==='isbuild'&&draw());hooks.isbuild=draw;start();box._t={A,put,start,get:()=>[...done]}}
+
 /* mini C++ interpreter — subset for first-year courses */
 const CPPI=(()=>{
 const HDR={iostream:['io'],cmath:['math'],'math.h':['math'],string:['str'],iomanip:['iom'],cstdlib:['lib'],'stdlib.h':['lib'],ctime:['time'],'time.h':['time'],cstdio:['cio'],'stdio.h':['cio'],
@@ -5653,7 +5877,7 @@ function run(P,io){/* io: write(text,cls), done(code,ms), hooks for input; retur
   f.ps.forEach((p,i)=>{const a=args[i];if(!p.name)return;if(a.c)fe[p.name]=a.c;else{const c=mkCell(p.ty.t,p.name,[],line);store(c,a.r,line);fe[p.name]=c}});const prev=cur;cur=f;fe.__fn=f.name;stack.push(f.name);
   const r=yield*block(f.body.b,{__p:fe});depth--;cur=prev;stack.pop();if(r&&r.k==='ret')return r.v?r.v.f||isV(r.v.t)?dup(r.v):isP(f.ty.t)?val(f.ty.t,dec(r.v).v||0):f.ty.t==='cstr'?val('cstr',txt(r.v)):val(f.ty.t,f.ty.t==='string'?(r.v.t==='char'?String.fromCharCode(r.v.v):txt(r.v)):cv(r.v.v,f.ty.t)):val('void',0);
   if(f.ty.t!=='void'&&f.name!=='main')io.write(`warning: function '${f.name}' ended without return — the value is garbage\n`,'warn');if(isS(f.ty.t)||isV(f.ty.t))return zero(mkCell(f.ty.t,'',[]));return val(f.ty.t,f.ty.t==='string'?'':cv(0,f.ty.t))}
- let depth=0;const D=(line,env)=>({dbg:1,line,env,depth,stack:stack.slice(),globals});
+ let depth=0;const fE=[],D=(line,env)=>{fE.length=stack.length;fE[stack.length-1]=env;return{dbg:1,line,env,depth,stack:stack.slice(),globals,addr,frames:stack.map((n,i)=>({n,env:fE[i]}))}};
  function* block(b,env){for(const s of b){const r=yield*exec(s,env);if(r)return r}}
  function* tick(){if(++steps%4000===0)yield{tick:1};if(steps>LIMIT)throw new RErr('the program ran too long and was stopped (is there an infinite loop?)',0,1,'hint.loop')}
  function* exec(s,env){if(!s)return;if(io.dbg&&s.line&&!['block','empty','while','for','do','break','continue'].includes(s.k))yield D(s.line,env);switch(s.k){
@@ -5815,10 +6039,11 @@ function gccErr(e,src){const L=src.split('\n');let s='';if(e.link){s+=`C:\\Users
  if(e.h&&e.h.note)W_(`main.cpp:${e.line}:${e.col||1}: note: ${e.h.note}\n`,'cdim')}
 let pausd=null;
 function vars(env,globals){const S=[];let e=env;while(e){for(const k of Object.keys(e))if(!k.startsWith('__')&&!S.some(x=>x[0]===k))S.push([k,e[k]]);e=e.__p}for(const k in globals)if(!S.some(x=>x[0]===k))S.push([k,globals[k],1]);return S}
-let lastV={};function watch(d){const V=vars(d.env,d.globals),src=T.value.split('\n')[d.line-1]||'',nv={};let h='';for(const[k,c,g]of V){const s=CPPI.show(c);nv[k]=s;const ch=lastV[k]!==s,A=c.arr||String(c.t).startsWith('vec:'),ty=(c.arr?CPPI.tname(c.t)+'['+c.n+']':CPPI.tname(c.t)).replace(/std::/g,'');h+=`<div class="vr${ch?' ch':''}"><b>${esc(k)}</b><i>${esc(ty)}${g?' · global':''}</i>${A&&c.v.length&&c.v.length<=20&&!c.v[0].arr&&!c.v[0].f&&c.t!=='char'?'<span class="bx">'+c.v.map((x,i)=>`<u><small>${i}</small>${esc(CPPI.show(x))}</u>`).join('')+'</span>':`<code>${esc(s)}</code>`}</div>`}lastV=nv;
+let lastV={},memOn=localStorage.getItem('sgMem')!=='0',memP=null,memD=null;function watch(d){memD=d;let M=null;try{M=MEM.model(d)}catch(e){console.error(e)}DP.querySelector('[data-d=mem]').setAttribute('aria-pressed',memOn);watch0(d);if(memOn&&M){const v=DP.querySelector('.dv');v.classList.add('memh');const w=MEM.diff(memP,M).slice(0,3);MEM.draw(v,M,memP);if(memP&&w.length)v.insertAdjacentHTML('beforeend','<div class="mwhy">'+w.map(x=>'<p>'+bp(...x)+'</p>').join('')+'</div>')}else DP.querySelector('.dv').classList.remove('memh');if(M)memP=M}
+function watch0(d){const V=vars(d.env,d.globals),src=T.value.split('\n')[d.line-1]||'',nv={};let h='';for(const[k,c,g]of V){const s=CPPI.show(c);nv[k]=s;const ch=lastV[k]!==s,A=c.arr||String(c.t).startsWith('vec:'),ty=(c.arr?CPPI.tname(c.t)+'['+c.n+']':CPPI.tname(c.t)).replace(/std::/g,'');h+=`<div class="vr${ch?' ch':''}"><b>${esc(k)}</b><i>${esc(ty)}${g?' · global':''}</i>${A&&c.v.length&&c.v.length<=20&&!c.v[0].arr&&!c.v[0].f&&c.t!=='char'?'<span class="bx">'+c.v.map((x,i)=>`<u><small>${i}</small>${esc(CPPI.show(x))}</u>`).join('')+'</span>':`<code>${esc(s)}</code>`}</div>`}lastV=nv;
  DP.querySelector('.dl').innerHTML=`<b>${AR()?'السطر':'Line'} ${d.line}</b> <code>${esc(src.trim())}</code>${d.stack.length>1?' <i>'+esc(d.stack.join('() → '))+'()</i>':''}`;DP.querySelector('.dv').innerHTML=h||`<span class="dn">${AR()?'لا توجد متغيرات بعد':'No variables yet'}</span>`}
 function pause(d){return new Promise(res=>{curLine=d.line;const lh=parseFloat(getComputedStyle(T).lineHeight)||21,y=(d.line-1)*lh;if(y<T.scrollTop+lh||y>T.scrollTop+T.clientHeight-3*lh)T.scrollTop=Math.max(0,y-4*lh);paint();watch(d);ST.className='cst wait';ST.textContent=AR()?'متوقف. اضغط الخطوة التالية':'Paused. Press Next step';scrollO();pausd=m=>{pausd=null;res(m)}})}
-DB.onclick=()=>{if(pausd)pausd('into');else go('dbg')};DP.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.d==='stop')stop();else if(pausd)pausd(b.dataset.d)};
+DB.onclick=()=>{if(pausd)pausd('into');else go('dbg')};DP.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.d==='mem'){memOn=!memOn;try{localStorage.setItem('sgMem',memOn?'1':'0')}catch(_){}const p=memP;memP=null;watch(memD);memP=p;return}if(b.dataset.d==='stop')stop();else if(pausd)pausd(b.dataset.d)};
 W.addEventListener('keydown',e=>{const m={F5:'cont',F10:'over',F11:'into',F7:'into'}[e.key];if(pausd&&m){e.preventDefault();e.stopPropagation();pausd(m)}else if(!running&&e.key==='F5'){e.preventDefault();go('dbg')}},true);
 async function go(dbg){dbg=dbg==='dbg';if(running){stop();return}const src=T.value;O.textContent='';delete O.dataset.cut;tx=null;lastErrLine=0;W.classList.add('ran');paint();
  const t0=performance.now();ST.className='cst run';ST.textContent=AR()?'جارٍ الترجمة…':'Compiling…';
@@ -5828,7 +6053,7 @@ async function go(dbg){dbg=dbg==='dbg';if(running){stop();return}const src=T.val
   const h=hint(errs[0].h);if(h)W_('\n💡 '+h+'\n','chint');lastErrLine=errs[0].line||0;paint();ST.className='cst bad';ST.textContent=AR()?`فشلت الترجمة: ${errs.length} خطأ`:`Build failed: ${errs.length} error${errs.length>1?'s':''}`;
   if(lastErrLine){const lh=parseFloat(getComputedStyle(T).lineHeight)||21;T.scrollTop=Math.max(0,(lastErrLine-4)*lh);sync()}return}
  if(P.warns&&P.warns.length){P.warns.slice(0,5).forEach(e=>gccErr(e,src));W_('\n')}
- ST.textContent=AR()?'يعمل…':'Running…';if(dbg){DP.hidden=false;lastV={};T.readOnly=true}RUN.classList.add('stop');RUN.querySelector('.be').textContent='Stop';RUN.querySelector('.ba').textContent='إيقاف';
+ ST.textContent=AR()?'يعمل…':'Running…';if(dbg){DP.hidden=false;lastV={};memP=null;T.readOnly=true}RUN.classList.add('stop');RUN.querySelector('.be').textContent='Stop';RUN.querySelector('.ba').textContent='إيقاف';
  const me={stop:false};running=me;let code=0,rerr=null;const g=CPPI.run(P,{write:W_,dbg});let mode=BP.size?'cont':'into',d0=0;let r,v;let last=performance.now();
  try{while(true){r=g.next(v);v=undefined;if(r.done){code=r.value;break}if(me.stop)throw'stop';
    if(r.value.dbg){const d=r.value;if(mode==='into'||mode==='over'&&d.depth<=d0||BP.has(d.line)){mode=await pause(d);d0=d.depth;if(me.stop)throw'stop';ST.className='cst run'}else if(performance.now()-last>30){await new Promise(res=>setTimeout(res,0));last=performance.now();if(me.stop)throw'stop'}}else if(r.value.need){scrollO();const line=await ask(r.value.key);if(me.stop)throw'stop';v=line}else if(r.value.tick&&performance.now()-last>30){scrollO();await new Promise(res=>setTimeout(res,0));last=performance.now();if(me.stop)throw'stop'}}}
@@ -6518,17 +6743,18 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 /* dark mode */
 {const b=$('dkB'),MODES=['light','dim','dark'],
   LBL={light:['Light','فاتح'],dim:['Dim','متوسط'],dark:['Dark','داكن']},
-  TC={light:null,dim:'#2d2d33',dark:'#000000'};
+  TC={light:'#ffffff',dim:'#2f333a',dark:'#1e2126'};
  const read=()=>{try{const m=localStorage.getItem('sgMode');if(MODES.indexOf(m)>=0)return m;
    return localStorage.getItem('sgDark')==='1'?'dark':'light'}catch(e){return 'light'}};
  const apply=m=>{document.body.classList.toggle('dark',m!=='light');
   document.body.classList.toggle('dim',m==='dim');
+  document.querySelectorAll('[data-md]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.md===m));
   b.dataset.m=m;b.classList.toggle('on',m==='dark');b.classList.toggle('dm',m==='dim');
   b.setAttribute('aria-label','Appearance: '+LBL[m][0]+' \u00b7 \u0627\u0644\u0645\u0638\u0647\u0631: '+LBL[m][1]);
   try{localStorage.setItem('sgMode',m);localStorage.setItem('sgDark',m==='dark'?'1':'0')}catch(e){}
   const t=document.querySelector('meta[name=theme-color]');
   if(TC[m])t.content=TC[m];else hdr(location.hash.slice(1)||'home')};
- apply(read());let busy=0;
+ window.sgMode=apply;apply(read());let busy=0;
  b.onclick=()=>{if(busy)return;busy=1;const next=MODES[(MODES.indexOf(b.dataset.m)+1)%MODES.length];
   b.classList.remove('go');void b.offsetWidth;b.classList.add('go','mid');
   b.dataset.m=next;b.classList.toggle('on',next==='dark');b.classList.toggle('dm',next==='dim');
@@ -6718,32 +6944,6 @@ body.dark .hm-ic{background:color-mix(in srgb,var(--c) 22%,#261c16)}body.dark .h
 body.dark .hm-hero{box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
 </style>
 <style>
-/* ===== glossy look ===== */
-body.glossy{background-attachment:fixed}
-body.glossy::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:
- radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--e) 55%,transparent),transparent 34%),
- radial-gradient(circle at 88% 30%,rgba(255,196,110,.8),transparent 36%),
- radial-gradient(circle at 30% 62%,rgba(255,140,150,.45),transparent 34%),
- radial-gradient(circle at 80% 88%,color-mix(in srgb,var(--spark) 45%,transparent),transparent 40%);filter:blur(20px)}
-body.glossy :is(.hm-course,.cont,.hm-s,.hm-quick a,.list,.card,.dhg button,.isg button,.game,.pf-go,.pf-sj a,.pf-bd div,.hs div,.sc-sub,.dhq,.dhtip,.dhd,table.stack,.fcs button,.opts button,.chips button,.tr-ctl button){
- background:linear-gradient(160deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.24) 55%,rgba(255,255,255,.12) 100%)!important;
- -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
- border:1px solid rgba(255,255,255,.65)!important;
- box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -3px 10px rgba(255,255,255,.45),0 20px 40px -18px rgba(110,45,10,.6)!important;position:relative}
-body.glossy :is(.hm-course,.cont,.hm-s,.card,.game,.pf-go,.list,.sc-sub,.hm-quick a,.dhg button,.isg button,.pf-sj a)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(172deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.4) 26%,rgba(255,255,255,.06) 44%,rgba(255,255,255,0) 50%),radial-gradient(120% 60% at 85% 100%,rgba(255,255,255,.28),transparent 60%);z-index:0}
-body.glossy .top{-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);background:color-mix(in srgb,var(--bg) 55%,transparent)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.6),0 6px 20px -12px rgba(110,45,10,.35)}
-body.glossy :is(.btn:not(.g),.cont .go,.dkb,.seg){background-image:linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.2) 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.1) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 18px -8px color-mix(in srgb,var(--e) 70%,transparent)!important}
-body.glossy .btn:not(.g){border:1px solid color-mix(in srgb,var(--e) 70%,#fff)}
-body.glossy .pbar i,body.glossy .hm-course .pb i{background-image:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 60%)!important;background-color:var(--e)}
-body.glossy .stage{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 36px -18px rgba(0,0,0,.5)!important}
-body.glossy .hm-ic,body.glossy .hm-course .ics span{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 10px -4px rgba(0,0,0,.2)}
-body.glossy.dark :is(.hm-course,.cont,.hm-s,.hm-quick a,.list,.card,.dhg button,.isg button,.game,.pf-go,.pf-sj a,.pf-bd div,.hs div,.sc-sub,.dhq,.dhtip,.dhd,table.stack,.fcs button,.opts button,.chips button){background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02))!important;border-color:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px -16px rgba(0,0,0,.7)!important}
-body.glossy.dark :is(.hm-course,.cont,.hm-s,.card,.game,.pf-go,.list,.sc-sub)::after{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%)}
-body.glossy :is(.hm-course,.hm-s,.pf-go,.cont,.hm-quick a,.dhg button,.isg button,.pf-sj a)>*{position:relative;z-index:1}
-body.glossy .dhq{border-inline-start:4px solid var(--e)!important}
-body.glossy .hm-course::before{z-index:2}
-body.glossy .hm-ic,body.glossy .hm-course .ics span{background-image:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 55%)!important}
-body.glossy h1,body.glossy .hm-course h2{text-shadow:0 1px 0 rgba(255,255,255,.6)}
 </style>
 <style>
 /* ===== liquid-glass theme switch ===== */
@@ -6815,13 +7015,13 @@ html.cadfs,html.cadfs body{overflow:hidden}
 .ctk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}.ctk summary{display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:start;padding:12px 0;cursor:pointer;font-weight:600;list-style:none}.ctk summary::-webkit-details-marker{display:none}
 .ctk .tkc{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
 .ctk.done .tkc{background:var(--ok);border-color:var(--ok)}.ctk.done .tkc::after{content:"✓"}.ctk.done summary{color:var(--ok)}
-.ctk p{margin:0 0 12px;font-size:14.5px;line-height:1.6}.ctk code,.cadc code,.dhtip code,.cadtb code{background:rgba(138,37,65,.1);color:var(--e);padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.ctk p{margin:0 0 12px;font-size:14.5px;line-height:1.6}.ctk code,.cadc code,.dhtip code,.cadtb code{background:var(--acs);color:var(--e);padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.92em}
 .cadtn{font-size:14px;color:var(--e);font-family:ui-monospace,monospace;margin-inline-start:6px}
 .cadc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0}
 .cadc>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.5}
 .cadc b{font:700 20px ui-monospace,Menlo,monospace;color:var(--e);direction:ltr;text-align:start}
 .cadtb td:first-child{font-weight:600;font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.trybox{margin:22px 0 8px}.trybox code{background:rgba(138,37,65,.1);color:var(--e);padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.92em;white-space:nowrap}.trymore{font-size:14px;margin:4px 0 0}.trymore a{color:var(--e);font-weight:600}
+.trybox{margin:22px 0 8px}.trybox code{background:var(--acs);color:var(--e);padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.92em;white-space:nowrap}.trymore{font-size:14px;margin:4px 0 0}.trymore a{color:var(--e);font-weight:600}
 .cadgo{display:flex;align-items:center;gap:12px;margin:18px 0;padding:14px 16px;border-radius:16px;background:#1d1814;color:#f4ede4;text-decoration:none;border:1px solid #3a3a3c}
 .cadgo .i{font-size:26px}.cadgo b{display:block;font-size:16px}.cadgo small{color:#a1a1a6;font-size:13px}.cadgo .ar2{margin-inline-start:auto;color:#ff8a5c;font-weight:700}
 </style>
@@ -6978,21 +7178,6 @@ body.dark .ins button{color:#1d1d1f;--mute:#6e6e73;--ink:#1d1d1f}
    A third setting between light and dark. Dim reuses every dark rule (the
    body carries .dark too) and then lifts the surfaces to a soft charcoal
    tinted with the subject's own colour, so it stays warm rather than grey. */
-body.dim[class][class]{
- --bg:color-mix(in srgb,var(--e) 10%,#2c2c33);
- --card:color-mix(in srgb,var(--e) 9%,#3a3a43);
- --soft:color-mix(in srgb,var(--e) 11%,#46464f);
- --line:color-mix(in srgb,var(--e) 14%,#52525d);
- --ink:#f3f3f7;
- --mute:#b4b4c0}
-/* some dark themes paint an explicit near-black background; lift those too */
-body.dim[class][class][class]{
- background-color:color-mix(in srgb,var(--e) 9%,#2c2c33)!important}
-/* the glass sits a little more solid here, so text stays easy to read */
-body.dim[class][class] :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.wp,.trybox,.calc,.vid,.ex,.q){
- background-color:color-mix(in srgb,var(--card) 72%,transparent)!important}
-body.dim[class][class] .top{background:color-mix(in srgb,var(--bg) 62%,transparent)!important}
-
 /* ===== three-position switch ===== */
 .tgl[data-m]{width:102px}
 .tgl[data-m] .th{width:30px}
@@ -7059,190 +7244,6 @@ body.dim[class][class] .top{background:color-mix(in srgb,var(--bg) 62%,transpare
  .glcard{border-radius:26px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:18px;max-height:82vh}
  .glgrab{display:none}}
 @media(prefers-reduced-motion:reduce){.glcard,.glbd{transition:none}}
-
-/* ===== liquid glass layer ================================================
-   Real gloss needs translucency: the surfaces are tinted glass sitting over
-   a slow-moving coloured background, with a bright rim along the top edge,
-   an inner shade along the bottom, and a coloured ambient shadow beneath. */
-body{background-attachment:fixed}
-body:not(.dark){background-color:color-mix(in srgb,var(--e) 9%,var(--bg))!important}
-body.dark{background-color:color-mix(in srgb,var(--e) 7%,var(--bg))!important}
-body::before,body::after{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none}
-body::before{
- background:
-  radial-gradient(42% 38% at 18% 14%,color-mix(in srgb,var(--e) 68%,transparent),transparent 70%),
-  radial-gradient(38% 34% at 86% 10%,color-mix(in srgb,var(--spark) 62%,transparent),transparent 70%),
-  radial-gradient(46% 40% at 72% 88%,color-mix(in srgb,var(--e) 52%,transparent),transparent 72%);
- filter:blur(40px);animation:glDrift 34s ease-in-out infinite alternate}
-body::after{
- background:
-  radial-gradient(34% 30% at 8% 70%,color-mix(in srgb,var(--spark) 52%,transparent),transparent 72%),
-  radial-gradient(30% 28% at 50% 36%,color-mix(in srgb,var(--e) 38%,transparent),transparent 74%);
- filter:blur(52px);animation:glDrift2 46s ease-in-out infinite alternate;opacity:.9}
-@keyframes glDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(3%,-2.5%,0) scale(1.12)}}
-@keyframes glDrift2{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-3.5%,3%,0) scale(1)}}
-body.dark::before{opacity:.5}body.dark::after{opacity:.4}
-
-/* --- glass surfaces --- */
-body[class][class] :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.wp,.trybox,.calc,.vid,.ex,.q){
- position:relative;isolation:isolate;
- background-color:color-mix(in srgb,var(--card) 60%,transparent)!important;
- background-image:linear-gradient(158deg,color-mix(in srgb,#fff 60%,transparent) 0%,color-mix(in srgb,#fff 10%,transparent) 34%,transparent 62%,color-mix(in srgb,var(--e) 9%,transparent) 100%)!important;
- -webkit-backdrop-filter:blur(16px) saturate(185%)!important;backdrop-filter:blur(16px) saturate(185%)!important;
- border:1px solid color-mix(in srgb,#fff 70%,transparent)!important;
- box-shadow:
-  inset 0 1.5px 0 color-mix(in srgb,#fff 95%,transparent),
-  inset 0 -2px 6px color-mix(in srgb,var(--ink) 7%,transparent),
-  inset 1px 0 0 color-mix(in srgb,#fff 45%,transparent),
-  0 2px 4px -2px rgba(18,14,32,.14),
-  0 14px 28px -16px rgba(18,14,32,.3),
-  0 34px 60px -32px color-mix(in srgb,var(--e) 72%,transparent)!important}
-body.dark[class][class] :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.wp,.trybox,.calc,.vid,.ex,.q){
- background-color:color-mix(in srgb,var(--card) 52%,transparent)!important;
- background-image:linear-gradient(158deg,color-mix(in srgb,#fff 17%,transparent) 0%,color-mix(in srgb,#fff 5%,transparent) 36%,transparent 64%,color-mix(in srgb,var(--e) 13%,transparent) 100%)!important;
- border-color:color-mix(in srgb,#fff 17%,transparent)!important;
- box-shadow:
-  inset 0 1.5px 0 color-mix(in srgb,#fff 28%,transparent),
-  inset 0 -2px 8px rgba(0,0,0,.4),
-  0 16px 34px -18px rgba(0,0,0,.85),
-  0 40px 70px -36px color-mix(in srgb,var(--e) 58%,transparent)!important}
-
-/* specular sweep across the top-left */
-body[class][class] :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub,.trybox,.calc,.vid,.ex,.q)::after{
- content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
- background:linear-gradient(118deg,color-mix(in srgb,#fff 85%,transparent) 0%,color-mix(in srgb,#fff 28%,transparent) 22%,transparent 46%)}
-body.dark[class][class] :is(.card,.cont,.hm-course,.hm-s,.game,.pf-go,.hm-quick a,.sc-sub,.trybox,.calc,.vid,.ex,.q)::after{
- background:linear-gradient(118deg,color-mix(in srgb,#fff 24%,transparent) 0%,color-mix(in srgb,#fff 8%,transparent) 24%,transparent 48%)}
-
-/* lift on touch/hover */
-body[class][class] :is(.hm-quick a,.pf-go,.cont,.hm-s,.pf-sj a){transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s}
-body[class][class] :is(.hm-quick a,.pf-go,.cont,.hm-s):hover{transform:translateY(-3px);
- box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 6px color-mix(in srgb,var(--ink) 7%,transparent),
-  0 18px 32px -16px rgba(18,14,32,.34),0 48px 80px -36px color-mix(in srgb,var(--e) 85%,transparent)!important}
-body[class][class] :is(.hm-quick a,.pf-go,.cont,.hm-s):active{transform:translateY(-1px) scale(.995)}
-
-/* --- header --- */
-body[class][class] .top{background:color-mix(in srgb,var(--bg) 46%,transparent)!important;
- -webkit-backdrop-filter:saturate(200%) blur(26px)!important;backdrop-filter:saturate(200%) blur(26px)!important;
- border-bottom:1px solid color-mix(in srgb,#fff 40%,transparent)!important;
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 85%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--ink) 7%,transparent),0 14px 34px -26px rgba(18,14,32,.7)}
-body.dark[class][class] .top{border-bottom-color:color-mix(in srgb,#fff 12%,transparent)!important;
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 14%,transparent),0 14px 34px -24px rgba(0,0,0,.95)}
-
-/* --- buttons: domed glass --- */
-body[class][class] .btn:not(.g),body[class][class] .cont .go{position:relative;overflow:hidden;
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 55%,transparent) 0%,color-mix(in srgb,#fff 16%,transparent) 44%,color-mix(in srgb,#000 3%,transparent) 52%,color-mix(in srgb,#000 16%,transparent) 100%)!important;
- box-shadow:
-  inset 0 1.5px 0 color-mix(in srgb,#fff 80%,transparent),
-  inset 0 -3px 8px color-mix(in srgb,#000 18%,transparent),
-  inset 0 0 0 1px color-mix(in srgb,#fff 22%,transparent),
-  0 2px 4px -2px rgba(18,14,32,.35),
-  0 12px 26px -10px color-mix(in srgb,var(--e) 92%,transparent)!important;
- transition:transform .16s,filter .16s,box-shadow .16s}
-body[class][class] .btn:not(.g)::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-45%;pointer-events:none;
- background:linear-gradient(100deg,transparent,color-mix(in srgb,#fff 60%,transparent),transparent);transform:skewX(-18deg)}
-body[class][class] .btn:not(.g):hover::after{animation:glShine .75s ease-out}
-@keyframes glShine{to{left:120%}}
-body[class][class] .btn:not(.g):hover{filter:saturate(1.14) brightness(1.06)}
-body[class][class] .btn:active{transform:translateY(1.5px) scale(.99)}
-body[class][class] .btn.g{background-color:color-mix(in srgb,var(--card) 72%,transparent)!important;
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 72%,transparent),color-mix(in srgb,var(--e) 7%,transparent))!important;
- -webkit-backdrop-filter:blur(10px) saturate(180%)!important;backdrop-filter:blur(10px) saturate(180%)!important;
- border:1px solid color-mix(in srgb,#fff 75%,transparent)!important;
- box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 5px color-mix(in srgb,var(--ink) 8%,transparent),0 10px 22px -12px color-mix(in srgb,var(--e) 60%,transparent)!important}
-body.dark[class][class] .btn.g{background-color:color-mix(in srgb,var(--card) 60%,transparent)!important;
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 16%,transparent),transparent 62%)!important;
- border-color:color-mix(in srgb,#fff 18%,transparent)!important;
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 24%,transparent),0 12px 26px -14px rgba(0,0,0,.85)!important}
-
-/* --- glass pills --- */
-body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button,.seg button,.dkb,.tgl){
- background-color:color-mix(in srgb,var(--card) 88%,transparent)!important;
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 82%,transparent) 0%,color-mix(in srgb,#fff 16%,transparent) 52%,color-mix(in srgb,var(--e) 10%,transparent) 100%)!important;
- border:1px solid color-mix(in srgb,#fff 72%,transparent)!important;
- box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 5px color-mix(in srgb,var(--ink) 8%,transparent),0 6px 14px -8px rgba(18,14,32,.4)!important;
- transition:transform .16s,box-shadow .16s,filter .16s}
-body.dark[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button,.seg button,.dkb,.tgl){
- background-color:color-mix(in srgb,var(--card) 82%,transparent)!important;
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 20%,transparent),transparent 58%)!important;
- border-color:color-mix(in srgb,#fff 16%,transparent)!important;
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 22%,transparent),0 8px 18px -10px rgba(0,0,0,.8)!important}
-body[class][class] .opts button:hover{filter:brightness(1.04);transform:translateY(-1px)}
-body[class][class] .opts button:active{transform:scale(.98)}
-
-/* --- progress: glass capsule --- */
-body[class][class] :is(.pbar,.hm-course .pb,.pb){box-shadow:inset 0 1px 3px color-mix(in srgb,var(--ink) 20%,transparent),inset 0 -1px 0 color-mix(in srgb,#fff 60%,transparent)}
-body[class][class] :is(.pbar i,.hm-course .pb i,.pb i){position:relative;overflow:hidden;
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 78%,transparent) 0%,color-mix(in srgb,#fff 10%,transparent) 48%,color-mix(in srgb,#000 14%,transparent) 100%)!important;
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 85%,transparent),0 0 14px -2px color-mix(in srgb,var(--e) 90%,transparent)}
-
-/* --- domed icon tiles --- */
-body[class][class] :is(.hm-ic,.hm-course .ics span,.ph .n,.em){
- background-image:radial-gradient(120% 100% at 30% 8%,color-mix(in srgb,#fff 95%,transparent),color-mix(in srgb,#fff 25%,transparent) 48%,color-mix(in srgb,var(--e) 20%,transparent) 100%)!important;
- box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 5px color-mix(in srgb,var(--ink) 12%,transparent),0 7px 16px -7px color-mix(in srgb,var(--e) 80%,transparent)}
-body.dark[class][class] :is(.hm-ic,.hm-course .ics span,.ph .n,.em){
- background-image:radial-gradient(120% 100% at 30% 8%,color-mix(in srgb,#fff 30%,transparent),color-mix(in srgb,#fff 8%,transparent) 50%,color-mix(in srgb,var(--e) 18%,transparent) 100%)!important;
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 26%,transparent),0 8px 18px -8px rgba(0,0,0,.7)}
-
-/* --- code + stage keep their own dark look, just add the glass edge --- */
-body[class][class] .code{border:1px solid color-mix(in srgb,#fff 16%,transparent);
- box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 22%,transparent),0 16px 34px -20px rgba(18,14,32,.6)}
-body[class][class] .stage{border:1px solid color-mix(in srgb,#fff 14%,transparent);
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 20%,transparent),0 20px 44px -22px rgba(18,14,32,.68),0 44px 76px -42px color-mix(in srgb,var(--e) 62%,transparent)!important}
-
-/* --- the word card gets the same glass --- */
-body[class][class] .glcard{background-color:color-mix(in srgb,var(--card) 76%,transparent);
- -webkit-backdrop-filter:blur(26px) saturate(190%)!important;backdrop-filter:blur(26px) saturate(190%)!important;
- border-color:color-mix(in srgb,#fff 70%,transparent);
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 95%,transparent),0 -26px 64px -22px rgba(18,14,32,.6)}
-body.dark[class][class] .glcard{border-color:color-mix(in srgb,#fff 16%,transparent);
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 22%,transparent),0 -26px 64px -20px rgba(0,0,0,.9)}
-
-body[class][class] h1,body[class][class] .hm-course h2{letter-spacing:-.024em;text-shadow:0 1px 0 color-mix(in srgb,#fff 55%,transparent)}
-body.dark[class][class] h1,body.dark[class][class] .hm-course h2{text-shadow:0 1px 0 rgba(0,0,0,.4)}
-
-/* selected pills keep their accent, with gloss on top */
-body[class][class] :is(.chips button,.tr-ctl button,.fcs button,.dhg button,.isg button,.opts button)[aria-pressed=true],
-body[class][class] :is(.chips button,.fcs button,.dhg button,.opts button).on{
- background-color:var(--e)!important;
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 44%,transparent) 0%,color-mix(in srgb,#fff 8%,transparent) 48%,color-mix(in srgb,#000 6%,transparent) 54%,color-mix(in srgb,#000 16%,transparent) 100%)!important;
- border-color:color-mix(in srgb,var(--e) 55%,#fff)!important;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 70%,transparent),inset 0 -2px 6px color-mix(in srgb,#000 18%,transparent),0 8px 18px -8px color-mix(in srgb,var(--e) 92%,transparent)!important}
-/* right / wrong answers keep their own colour */
-body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).ok,
-body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).no{
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 55%,transparent),transparent 62%)!important;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).ok{
- background-color:color-mix(in srgb,var(--ok) 26%,var(--card))!important;
- border-color:var(--ok)!important;
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 70%,transparent),0 8px 18px -10px color-mix(in srgb,var(--ok) 85%,transparent)!important}
-body[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).no{
- background-color:color-mix(in srgb,var(--bad) 24%,var(--card))!important;
- border-color:var(--bad)!important;
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 70%,transparent),0 8px 18px -10px color-mix(in srgb,var(--bad) 85%,transparent)!important}
-body.dark[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).ok{
- background-color:color-mix(in srgb,var(--ok) 30%,var(--card))!important;
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 20%,transparent),0 8px 18px -10px rgba(0,0,0,.6)!important}
-body.dark[class][class] :is(.opts button,.chips button,.fcs button,.dhg button,.isg button).no{
- background-color:color-mix(in srgb,var(--bad) 28%,var(--card))!important;
- box-shadow:inset 0 1.5px 0 color-mix(in srgb,#fff 20%,transparent),0 8px 18px -10px rgba(0,0,0,.6)!important}
-/* the language switch stays a plain solid pill */
-body[class][class] .seg button[aria-pressed=true]{
- background-image:linear-gradient(180deg,color-mix(in srgb,#fff 70%,transparent),transparent 70%)!important;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-
-/* respect the reader's settings */
-@media(prefers-reduced-motion:reduce){
- body::before,body::after{animation:none}
- body[class][class] *{transition:none!important}
- body[class][class] .btn:not(.g):hover::after{animation:none}}
-@media(prefers-reduced-transparency:reduce){
- body[class][class] :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,table.stack,.hm-hw,.wp,.trybox,.calc,.vid,.ex,.q,.top,.glcard,.opts button,.chips button,.btn.g){
-  background-color:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
- body::before,body::after{opacity:.25}}
-
 
 </style>
 <script>
@@ -7583,5 +7584,128 @@ kbd{font:600 .85em ui-monospace,Menlo,monospace;background:var(--card);border:1p
 .vtk .tkc,.vas .tkc{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:inline-grid;place-items:center;font-size:12px;color:#fff;vertical-align:middle}.vtk.done .tkc,.vas tr.done .tkc{background:var(--ok);border-color:var(--ok)}.vtk.done .tkc::after,.vas tr.done .tkc::after{content:"✓"}
 .vas tr.done td{color:var(--ok)}.vprog{color:var(--mute);font-size:14px;margin:4px 0}.vram{margin-top:8px;color:var(--ink)}.vram input{width:110px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}.vreset{margin-top:10px}
 </style>
+<style>
+/* ===== calm flat theme (final word on colours, surfaces and buttons) ===== */
+body[class][class][class]{--bg:#f6f6f4;--card:#fff;--soft:#eef0f2;--ink:#1b1e23;--mute:#59616c;--line:#dcdfe3;--ok:#14733f;--bad:#b3261e;--okb:#e4f3ea;--badb:#fbe9e7;background:var(--bg)!important;color:var(--ink)}
+body.dark[class][class][class]{--bg:#15171b;--card:#1e2126;--soft:#282c33;--ink:#eceef1;--mute:#a4acb7;--line:#353a42;--ok:#6fd49b;--bad:#ff8f86;--okb:#1b3226;--badb:#3c2020}
+body.dim[class][class][class]{--bg:#25282e;--card:#2f333a;--soft:#3a3f48;--ink:#f0f2f4;--mute:#b9c0ca;--line:#4a505b;--okb:#284234;--badb:#4a2c2c}
+body.th-home[class][class]{--el:#2f56b0;--ed:#9db8ff;--e:#2f56b0;--spark:#2f56b0;--act:#fff;--acs:#e9eefa}body.dark.th-home[class][class]{--e:#9db8ff;--spark:#9db8ff;--act:#14171b;--acs:#232c42}
+body.th-ee[class][class]{--el:#b84a08;--ed:#ff9b57;--e:#b84a08;--spark:#b84a08;--act:#fff;--acs:#fbeee4}body.dark.th-ee[class][class]{--e:#ff9b57;--spark:#ff9b57;--act:#14171b;--acs:#33251a}
+body.th-math[class][class]{--el:#0b6b70;--ed:#5cc9cc;--e:#0b6b70;--spark:#0b6b70;--act:#fff;--acs:#e2f2f2}body.dark.th-math[class][class]{--e:#5cc9cc;--spark:#5cc9cc;--act:#14171b;--acs:#173133}
+body.th-cpp[class][class]{--el:#14733f;--ed:#6fd49b;--e:#14733f;--spark:#14733f;--act:#fff;--acs:#e5f4ec}body.dark.th-cpp[class][class]{--e:#6fd49b;--spark:#6fd49b;--act:#14171b;--acs:#1b3226}
+body.th-ed[class][class]{--el:#6a3cc0;--ed:#bfa2ff;--e:#6a3cc0;--spark:#6a3cc0;--act:#fff;--acs:#f0eafb}body.dark.th-ed[class][class]{--e:#bfa2ff;--spark:#bfa2ff;--act:#14171b;--acs:#2b2440}
+body.th-hr[class][class]{--el:#8a5a00;--ed:#e3b85a;--e:#8a5a00;--spark:#8a5a00;--act:#fff;--acs:#f8f0dd}body.dark.th-hr[class][class]{--e:#e3b85a;--spark:#e3b85a;--act:#14171b;--acs:#352b17}
+body.th-is[class][class]{--el:#1a62a3;--ed:#82bdf2;--e:#1a62a3;--spark:#1a62a3;--act:#fff;--acs:#e6f0f9}body.dark.th-is[class][class]{--e:#82bdf2;--spark:#82bdf2;--act:#14171b;--acs:#1c2d3d}
+body[class][class][class] :is(h1,h2,h3){text-shadow:none}
+/* surfaces */
+body[class][class][class] :is(.card,.cont,.list,.game,.hm-course,.hm-s,.hm-quick a,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.trybox,.vid,.pf-bd div,.hs div,.ctk,.cadc>div,.nsshare>div,.nsdev>div,.istip,.bpl button){background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body[class][class][class] .dhq{border-inline-start:4px solid var(--e)!important}
+body[class][class][class] :is(.hm-quick a,.pf-go,.hm-s,.hm-course,.pf-sj a,.cont):hover{border-color:var(--e)!important;transform:none!important;box-shadow:none!important}
+body[class][class][class] .hm-hw{border-style:solid!important}
+body[class][class][class] .out{background:var(--acs);border-color:var(--e)}
+body[class][class][class] .pf-hero{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:none!important;border-radius:14px}body[class][class][class] .pf-hero::before{display:none}body[class][class][class] .pf-hero .muted{color:var(--mute)!important}
+body[class][class][class] .pf-hero :is(h1,h2,b,button,label,.lvb,span:not(.muted span):not(.av)){color:var(--ink)!important}body[class][class][class] .pf-hero button{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:9px}
+body[class][class][class] .hwq>.qh .qn{color:var(--act)}body[class][class][class] #kvB>div{color:var(--act)!important}body[class][class][class] #kvB>div+div{background:var(--acs)!important;color:var(--ink)!important}body[class][class][class] .pv span{color:var(--mute)}
+#hier>div>i{flex:0 1 auto;min-width:8px}#hier>div>.muted{white-space:normal!important;flex:0 0 auto;max-width:46%}
+table.mono{display:block;overflow-x:auto;max-width:100%}
+/* first heading in a card sits at the top */
+body[class][class][class] :is(.card,.game,.calc,.stage,.trybox,.ex,.q)>:is(h1,h2,h3,h4):first-child,html[data-lang=ar] body[class][class][class] :is(.card,.game,.calc,.stage,.trybox)>.en:first-child+:is(h2,h3,h4){margin-top:0}
+/* dark drawing screens */
+body[class][class][class]:is(.th-ee,.th-cpp,.th-is) .stage{background:#1e2126!important;border:1px solid #353a42!important;box-shadow:none!important;border-radius:14px!important;--card:#2a2e35;--line:#434954;--ink:#eceef1;--mute:#a9b1bc;--soft:#333842;--e:var(--ed);--act:#14171b;--ok:#6fd49b;--bad:#ff8f86;--okb:#1b3226;--badb:#3c2020}
+body.dim[class][class][class]:is(.th-ee,.th-cpp,.th-is) .stage{background:#1f2227!important}
+body[class][class][class]:is(.th-math,.th-ed,.th-hr) .stage{border:1px solid #dcdfe3!important;box-shadow:none!important;border-radius:14px!important;--e:var(--el);--act:#fff;--acs:#f0f1f3;--ink:#1b1e23;--mute:#59616c;--line:#dcdfe3;--okb:#e4f3ea;--badb:#fbe9e7;--ok:#14733f;--bad:#b3261e;--card:#fff;--soft:#eef0f2}
+/* buttons */
+body[class][class][class] .btn{border-radius:9px!important;box-shadow:none!important;transform:none!important}
+body[class][class][class] .btn:not(.g),body[class][class][class] .stage .btn:not(.g),body[class][class][class] .cont .go{background:var(--e)!important;color:var(--act)!important;border:1px solid var(--e)!important}
+body[class][class][class] .btn:not(.g) *,body[class][class][class] .stage button.btn:not(.g) *,body[class][class][class] .cont .go *{color:var(--act)!important;background:none!important}
+body[class][class][class] .btn.g{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+@media(hover:hover){body[class][class][class] .btn:not(.g):hover{filter:brightness(1.08)}body[class][class][class] .btn.g:hover{border-color:var(--e)!important}}
+body[class][class][class] .btn:disabled{opacity:.45;cursor:default}
+body[class][class][class] .cont .go{border-radius:9px!important}
+body[class][class][class] :is(.opts button,.chips button,.fcs button,.tr-ctl button,.dhg button,.isg button){background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important}
+@media(hover:hover){body[class][class][class] :is(.opts button,.chips button,.fcs button,.tr-ctl button,.dhg button,.isg button):not(:disabled):hover{border-color:var(--e)!important}}
+body[class][class][class] :is(.opts button,.chips button,.fcs button,.tr-ctl button,.dhg button,.isg button)[aria-pressed=true],body[class][class][class] :is(.chips button,.fcs button,.dhg button,.opts button,.isg button).on{background:var(--e)!important;border-color:var(--e)!important;color:var(--act)!important}
+body[class][class][class] :is(.opts button,.chips button,.fcs button,.tr-ctl button,.dhg button,.isg button)[aria-pressed=true] *,body[class][class][class] :is(.chips button,.fcs button,.dhg button,.isg button).on *{color:var(--act)!important}
+body[class][class][class] :is(.opts button,.chips button,.fcs button,.tr-ctl button,.dhg button,.isg button).ok{background:var(--okb)!important;border-color:var(--ok)!important;color:var(--ink)!important}
+body[class][class][class] :is(.opts button,.chips button,.fcs button,.tr-ctl button,.dhg button,.isg button).no{background:var(--badb)!important;border-color:var(--bad)!important;color:var(--ink)!important}
+body[class][class][class] .vid .vt button{border-radius:9px}body[class][class][class] .vid .vt button[aria-pressed=true]{color:var(--act)}
+/* progress, icon tiles, page label */
+body[class][class][class] :is(.pbar,.hm-course .pb,.pb){background:var(--soft)!important;box-shadow:none!important}body[class][class][class] :is(.pbar i,.hm-course .pb i,.pb i){background:var(--e)!important;box-shadow:none!important}
+body[class][class][class] :is(.hm-ic,.hm-course .ics span,.hm-hw .em){background:var(--soft)!important;color:var(--ink)!important;box-shadow:none!important}
+body[class][class][class] .ph{display:block}body[class][class][class] .ph .n{display:block;margin-bottom:4px;background:none!important;box-shadow:none!important;color:var(--e)!important;text-transform:none!important;letter-spacing:0!important}body[class][class][class] .ph .n:empty{display:none}
+body[class][class][class] .ph h2{font-size:clamp(26px,4.2vw,36px)!important}
+/* word card */
+body[class][class][class] .glcard{background:var(--card);border-color:var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.2);-webkit-backdrop-filter:none;backdrop-filter:none}
+body[class][class][class] .glact button{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:9px}body[class][class][class] .glact button.pri{background:var(--e);color:var(--act);border-color:var(--e)}
+.glbd{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* header */
+body[class][class][class] .top{background:var(--card)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#dkB{display:none!important}
+body[class][class][class] .dkb{width:44px;height:44px;min-width:44px;padding:0;border-radius:9px;background:var(--card);border:1px solid var(--line)}body[class][class][class] .dkb[aria-expanded=true]{background:var(--soft)}
+.avs{width:40px;height:40px}
+body[class][class][class] :is(.seg,.mseg){display:flex;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:0;overflow:hidden}
+body[class][class][class] :is(.seg,.mseg) button{flex:1;background:none!important;border:0!important;border-radius:0;color:var(--mute);min-height:42px;padding:4px 12px;box-shadow:none!important;font-size:15px;font-weight:500;white-space:nowrap}
+body[class][class][class] :is(.seg,.mseg) button[aria-pressed=true]{background:var(--e)!important;color:var(--act)!important;font-weight:600}
+body[class][class][class] :is(.seg,.mseg) button[aria-pressed=true] *{color:var(--act)!important}
+.setm{position:absolute;left:0;right:0;top:100%;max-width:960px;margin:0 auto;padding:6px 16px;pointer-events:none}.setm[hidden]{display:none}
+.setm>div{pointer-events:auto;margin-inline-start:auto;width:min(360px,100%);max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.sml{margin:0 0 6px;font-weight:600;font-size:15px}.smh{margin:8px 0 18px;font-size:14px;line-height:1.5;color:var(--mute)}.smh .ba{display:block}.smh .ba[dir]{unicode-bidi:isolate}html[data-lang=en] .smh .ba{display:none}
+.sma{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.sma>*{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+body[class][class][class] .menu>div{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+body[class][class][class] .bar .seg button{flex:none;padding:4px 10px}.bar .dd{text-align:start}.bar .dd .lb{line-height:1.2}html[data-lang=both] .bar .dd .bs{display:none}html[data-lang=both] .bar .dd .ba{display:block;font-size:13px;font-weight:500}
+@media(max-width:720px){.bar{padding:6px 12px;gap:6px}.bar .seg{display:none!important}.bar .dd{padding:4px 6px;text-align:start}.bar .dd .lb{white-space:normal;line-height:1.2;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+ #srB{display:none}.top.inee #subjB,.top.inee .sl{display:none}.mi.allS{display:flex}.app{padding:20px 14px 60px}}
+/* both languages on screen: English first, Arabic right under it, both easy to read */
+html[data-lang=both] .ar{color:var(--ink);opacity:.82}
+html[data-lang=both] .sma>*{flex-wrap:wrap;gap:0 6px}html[data-lang=both] .sma .ba{flex-basis:100%;text-align:center;font-size:13px;line-height:1.3}
+.ba:not([dir]){unicode-bidi:plaintext}
+/* subject map */
+.smap{display:grid;margin:12px 0 4px;padding:18px 8px 6px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.smap a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6px 20px;color:var(--ink);text-decoration:none;min-width:0}
+.smap .c{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);border:3px solid var(--line);flex:none}
+.smap .dn .c{background:var(--e);border-color:var(--e);color:var(--act)}.smap .nx .c{border-color:var(--e);border-width:4px}
+.smap .t{position:relative;z-index:1;background:var(--card);padding:5px 6px 2px;font-size:14.5px;line-height:1.3;max-width:100%;overflow-wrap:break-word}.smap .nx .t{font-weight:700}.smap .t .ba{display:block;color:var(--mute);font-size:13.5px}html[data-lang=ar] .smap .t .ba{color:inherit;font-size:15px}html[data-lang=en] .smap .t .ba{display:none}.smap .t .bs{display:none}
+.smap .t small{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
+.smap a::before,.smap .dw::after{content:"";position:absolute;background:var(--line)}
+.smap a::before{height:6px;top:20px;width:100%;display:none}.smap .r::before{display:block;left:50%}.smap .l::before{display:block;right:50%}
+.smap .dw::after{width:6px;left:calc(50% - 3px);top:23px;height:100%}
+.smap .dn::before,.smap .dn.dw::after{background:var(--e)}
+@media(hover:hover){.smap a:hover .c{border-color:var(--e)}}
+.mapn{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}.mapn .btn{text-decoration:none;display:inline-flex;align-items:center}
+</style>
+<style>
+.bab{display:none}html[data-lang=both] .bab,html[data-lang=ar] .bab{display:block;unicode-bidi:isolate;text-align:right}html[data-lang=both] .bab{color:var(--mute);font-size:.95em}
+.gx{grid-template-columns:1fr!important}.gx button{text-align:start!important;min-height:46px;padding:10px 14px!important}.gx button:disabled{cursor:default}
+html[data-lang=both] .gx button:not(:disabled) .bab{color:var(--mute)}
+.gpic svg{max-height:none!important}.gtask{margin:0 0 10px;font-weight:600}.gq{margin:0 0 10px}.gdots{display:flex;gap:6px;margin-bottom:14px}.gdots i{flex:1;height:6px;border-radius:6px;background:var(--soft)}.gdots .d{background:var(--e)}.gdots .n{background:color-mix(in srgb,var(--e) 45%,var(--soft))}
+#gdW .card,#cmW .card,#vwW .card{margin-bottom:16px}#gdW .card .msg{font-weight:500}#cmW .msg,#vwW .msg,#bpW .msg{font-weight:500}
+html[data-lang=ar] :is(h2,h3,h4):has(.ba){direction:rtl;text-align:right}html[data-lang=ar] :is(#gdW,#cmW,#vwW,#bpW) :is(.chips,.gx button,.cmb,.part,.cml,.gdots),html[data-lang=ar] .mapn,html[data-lang=ar] .lsl{direction:rtl}html[data-lang=ar] .gx button{text-align:right!important}
+/* touchable circuit */
+.lp{fill:transparent;cursor:ew-resize;touch-action:pan-y}.lp.on{stroke:#7fe0a5;stroke-width:1.5;stroke-dasharray:4 4}@media(hover:hover){.lp:hover{fill:rgba(255,255,255,.07)}}#lecP{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lpt{cursor:pointer;outline-offset:0}.lhint{margin:4px 0 8px;text-align:center;font-size:14px;color:var(--mute)}.lsl{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;max-width:460px;margin:0 auto}.lsl span{min-width:112px}.lsl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--spark);margin-inline-start:6px}.lsl input{width:100%;min-height:44px;accent-color:var(--e)}
+.lmt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:center;margin:8px auto;padding:10px 14px;border-radius:10px;background:#12151a;border:1px solid var(--line);max-width:460px}.lmt b{font:700 25px ui-monospace,Consolas,monospace;color:#7fe0a5}.lmt span{font-size:14px;color:var(--mute)}
+/* memory boxes */
+.mem{position:relative;display:grid;gap:26px}.mem .mf{border:1px dashed var(--line);border-radius:12px;padding:10px 12px 14px;margin:0}.mem h5{margin:0 0 10px;font:600 13px ui-monospace,Consolas,monospace;color:var(--mute)}.mbs{display:flex;flex-wrap:wrap;gap:24px 26px;align-items:flex-start}
+.mb{min-width:92px;max-width:100%}.mb .mn{width:auto;display:flex;justify-content:space-between;gap:10px;font:700 15px ui-monospace,Consolas,monospace;color:var(--ink)}.mb .mn i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--mute)}
+.mv{display:block;border:2px solid var(--ink);border-radius:9px;padding:8px 10px;margin-top:4px;text-align:center;font:700 19px ui-monospace,Consolas,monospace;background:var(--card);color:var(--ink);overflow-wrap:anywhere}.mv.mp{font-size:14px;padding:11px 8px;border-style:solid;color:var(--e)}.mv.ch{border-color:var(--e);background:var(--acs)}
+.ma{display:block;text-align:center;font:11.5px ui-monospace,Consolas,monospace;color:var(--mute);margin-top:3px}.mels{display:flex;flex-wrap:wrap}.mels>div{text-align:center}.mels .mv{border-radius:0;min-width:46px;margin-inline-end:-2px;font-size:16px;padding:8px 6px}.mels small,.mfl small{font-size:11.5px;color:var(--mute)}.mfl{display:flex;gap:6px;flex-wrap:wrap}.mal{display:block;margin-top:6px;font-size:13px;color:var(--mute);max-width:150px}.mno{font-size:14px;color:var(--mute)}
+.mar{position:absolute;inset:0;width:100%;pointer-events:none;overflow:visible;max-height:none!important}.mrl{fill:none;stroke:var(--e);stroke-width:2.4}.mrh{fill:var(--e)}
+.ide{--mute:#a3acb8;--ink:#eceef1}html[data-lang=both] .ide :is(.db,.ide-bar) .ba{margin-inline-start:6px;color:inherit;opacity:.85}
+.ide .memh{display:block;--card:#1e1e1e;--ink:#eceef1;--mute:#9aa3ae;--line:#4a4a4a;--e:#ffb36b;--acs:#3a2c1a;padding-top:4px}.mwhy{margin-top:10px;font-size:14px;color:#dbe1e8}.mwhy p{margin:3px 0}.ide .mwhy code{background:none;color:#9cdcfe;padding:0}.ide .db [data-d=mem][aria-pressed=true]{background:#5a3f1c;border-color:#c98a3f}
+.cmg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.cmg .card{overflow:hidden}.cmsay{margin-top:14px;min-height:3.2em}.cmsay p{margin:4px 0}.cmsay code{white-space:nowrap}
+.cmc{font:14px/1.55 ui-monospace,Consolas,monospace;overflow-x:auto}.cmc div{display:flex;gap:8px;white-space:pre;padding:2px 4px;border-inline-start:3px solid transparent}.cmc i{font-style:normal;color:var(--mute);width:26px;text-align:end;flex:none}.cmc .ran{background:var(--acs);border-color:var(--e)}.cmc .nxt i::before{content:"➤";color:var(--e);margin-inline-end:2px;font-size:11px}
+.cmo{margin-top:10px;background:#0f1114;color:#e6e6e6;border-radius:8px;padding:8px 12px;font:14px ui-monospace,Consolas,monospace;white-space:pre-wrap}.cmb{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.cml{font-size:14px;margin:10px 0 0}
+/* views */
+#vwC{width:100%;display:block;touch-action:none;cursor:grab}.v3{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;max-width:300px;margin:0 auto}.v3 figure,.v3 .v-top{margin:0;text-align:center}.v3 .v-front{order:1}.v3 .v-side{order:2}.v3 .v-top{order:3}.v3 figcaption{font-size:13.5px;color:var(--mute)}.v3 svg{width:100%;height:auto;display:block}
+.vsh{display:flex;gap:20px;flex-wrap:wrap;align-items:center}.vsh>div:last-child{flex:1;min-width:230px}.vgr{display:grid;grid-template-columns:repeat(3,52px);gap:5px}.vgr button{height:52px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font-weight:700}
+.vq{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:center}.vops{direction:ltr;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.vops button{position:relative;padding:20px 6px 6px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}.vops b{position:absolute;top:3px;inset-inline-start:8px;font-size:14px;color:var(--mute)}.vops .ok{border-color:var(--ok)}.vops .no{border-color:var(--bad)}.vops canvas,.vops svg,.vbig canvas{width:100%;display:block}.vone{width:110px}@media(hover:hover){.vops button:not(:disabled):hover{border-color:var(--e)}}
+/* build a pc */
+html[data-lang=both] .part .bs{display:none}html[data-lang=both] .part .ba{display:block;font-size:.9em;line-height:1.3}html[data-lang=both] .part .be{display:block;line-height:1.3}
+.bpg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}.bpg svg{display:block;width:100%;height:auto}.bpp{display:grid;gap:8px}.part{display:flex;gap:12px;align-items:center;width:100%;min-height:50px;padding:7px 12px;text-align:start;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}.part svg{width:28px;height:28px;flex:none;color:var(--e)}.part.gone{opacity:.45;cursor:default}.part b{margin-inline-start:auto;color:var(--ok)}.part.mv{position:relative;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.3)}#bpS.over{outline:3px dashed var(--e);outline-offset:-3px}
+.spin{animation:bpsp 1s linear infinite}@keyframes bpsp{to{transform:rotate(360deg)}}
+@media(max-width:680px){.cmg,.bpg,.vq{grid-template-columns:minmax(0,1fr)}.bpp{grid-template-columns:1fr 1fr}.part{gap:8px;padding:7px 8px;font-size:15px;touch-action:none}.card .v3{max-width:280px}}
+</style>
+
+
 </body>
 </html>
