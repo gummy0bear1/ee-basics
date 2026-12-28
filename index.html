@@ -699,7 +699,6 @@ body.th-home{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <p class="en">Everything drawn on a chalkboard, first in English, then in Arabic.</p><p class="ar">كل شيء مرسوم على السبورة، بالإنكليزية أولاً ثم بالعربية.</p>
  <h3>Lessons · الدروس</h3><div class="vgrid" id="vidL"></div>
  <h3>Solved examples · أمثلة محلولة</h3><div class="vgrid" id="vidE"></div>
- <h3>More topics (Arabic only) · مواضيع أخرى (بالعربية فقط)</h3><div class="vgrid" id="vidO"></div>
 </section>
 <section class="page" id="p-prep">
  <div class="ph"><div class="n">📄</div><div><h2>Problems & sample exam</h2><p class="ar"><b>المسائل ونموذج الامتحان</b></p></div></div>
@@ -2931,7 +2930,7 @@ simple:{f:'chalk-1-examples',t:'5:25',e:'Simple examples + all the rules',a:'أ�
 hard:{f:'chalk-1-hard',t:'7:13',e:'Harder examples',a:'أمثلة أصعب',de:'Seven bigger circuits solved step by step, like the exam questions.',da:'سبع دوائر أكبر محلولة خطوة بخطوة، مثل أسئلة الامتحان.',to:['ohm','series','kirchhoff']},
 divider:{f:'chalk-2-dividers',t:'3:30',e:'Dividers and delta to star',a:'المقسّمات وتحويل دلتا إلى ستار',de:'Voltage divider, current divider, and turning a delta into a star.',da:'مقسّم الجهد ومقسّم التيار وتحويل الدلتا إلى ستار.',to:['divider','transform']},
 super:{f:'chalk-3-super',t:'3:27',e:'Superposition theorem',a:'نظرية التراكب',de:'Two sources? Solve with one at a time, then add the answers.',da:'مصدران؟ حلّ بمصدر واحد في كل مرة ثم اجمع النتائج.',to:['super']}};
-const OLD={thevenin:['Thevenin & Norton','ثفنن ونورتن'],ac:['AC circuits','دوائر التيار المتناوب'],rlc:['RLC circuits','دوائر RLC'],cheat:['All the formulas','كل القوانين']};
+const OLD={};
 const TP={basics:['Charge, current, voltage','الشحنة والتيار والجهد'],ohm:["Ohm's law",'قانون أوم'],series:['Series & parallel','التوالي والتوازي'],kirchhoff:['Kirchhoff','كيرشوف'],divider:['Dividers','المقسّمات'],transform:['Δ–Y','Δ–Y'],super:['Superposition','التراكب'],thevenin:['Thevenin','ثفنن'],ac:['AC','التيار المتناوب'],rlc:['RLC','RLC'],cheat:['Formulas','القوانين']};
 const b2=(e,a)=>'<span class="be">'+e+'</span><span class="bs"> · </span><span class="ba">'+a+'</span>';
 const card=(src,poster,e,a,lang,extra)=>{const x=document.createElement('div');x.className='vid';
@@ -2947,10 +2946,9 @@ Object.keys(OLD).forEach(t=>put(t,[arab(t)]));
 /* the Videos tab */
 const go2=ts=>'<div class="vgo">'+ts.map(t=>'<a href="#'+t+'">'+b2(TP[t][0],TP[t][1])+' →</a>').join('')+'</div>';
 const ex=c=>'<p class="en">'+c.de+'</p><p class="ar">'+c.da+'</p>'+go2(c.to);
-const L=document.getElementById('vidL'),E=document.getElementById('vidE'),O=document.getElementById('vidO');
+const L=document.getElementById('vidL'),E=document.getElementById('vidE');
 ['lesson','divider','super'].forEach(k=>L.append(chalk(k,ex(CH[k]))));
 ['simple','hard'].forEach(k=>E.append(chalk(k,ex(CH[k]))));
-Object.keys(OLD).forEach(k=>O.append(arab(k,go2([k]))));
 /* one video at a time, and pause when leaving a page */
 const all=[...document.querySelectorAll('.vid video')];
 all.forEach(v=>v.addEventListener('play',()=>all.forEach(o=>{if(o!==v)o.pause()})));
