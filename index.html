@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#1d1d1f">
+<meta name="theme-color" content="#181818">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Study Guide"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Study Guide</title>
 <meta name="claude:search" content="A minimalist study guide site for first-year university subjects, starting with Electrical Engineering, in English or Arabic. Students pick a subject, then a topic, and learn with interactive circuit diagrams, calculators, worked problems, lesson checks, a mock exam and a circuit sandbox. Includes accounts with profile photos, friends, streaks and leaderboards. Calm dark design with a faint circuit pattern.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lexend:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Space+Grotesk:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lexend:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Space+Grotesk:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Figtree:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1d1d1f;--ink:#f5f5f7;--mute:#a1a1a6;--card:#2c2c2e;--line:#3a3a3c;--e:#ff9a3c;--soft:#2c2c2e;--spark:#e8c872;--ok:#6fcf97;--bad:#f08a8a}
 *{box-sizing:border-box;min-width:0}
@@ -26,7 +26,8 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 </style>
 </head>
 <body class="">
-<script>try{var _m=localStorage.getItem('sgMode');if(!_m)_m=localStorage.getItem('sgDark')==='1'?'dark':'light';if(_m==='dark')document.body.classList.add('dark');else if(_m==='dim')document.body.classList.add('dark','dim');}catch(e){}</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .9  0 1.5 0 0 -.7" result="w"/><feComposite in="w" in2="d" operator="in" result="x"/><feMerge><feMergeNode in="d"/><feMergeNode in="x"/></feMerge></filter><symbol id="m-ee" viewBox="0 0 64 64" overflow="visible"><path d="M37 5L17 37h13l-5 22 22-32H33z"/></symbol><symbol id="m-cpp" viewBox="0 0 64 64" overflow="visible"><path d="M20 18L6 32l14 14M44 18l14 14-14 14M37 12L27 52"/></symbol><symbol id="m-math" viewBox="0 0 64 64" overflow="visible"><path d="M9 25c1-7 5-9 11-9h27c4 0 7-1 8-3M26 16c0 14-3 27-12 34M41 16c-1 12-3 22-2 28 1 8 11 8 13-2"/></symbol><symbol id="m-draw" viewBox="0 0 64 64" overflow="visible"><path d="M54 8v46H8zM44 32v12H32z"/></symbol><symbol id="m-is" viewBox="0 0 64 64" overflow="visible"><ellipse cx="32" cy="16" rx="21" ry="8"/><path d="M11 16v32c0 4 9 8 21 8s21-4 21-8V16M11 32c0 4 9 8 21 8s21-4 21-8"/></symbol><symbol id="m-hr" viewBox="0 0 64 64" overflow="visible"><path d="M32 6v48M12 14h40M22 56h20M12 14L3 36h18zM52 14l-9 22h18zM3 36c1 9 17 9 18 0M43 36c1 9 17 9 18 0"/></symbol><symbol id="m-homework" viewBox="0 0 64 64" overflow="visible"><path d="M46 34v20H10V12h24M22 42l3-11L49 7l8 8-24 24zM43 13l8 8"/></symbol><symbol id="m-quizzes" viewBox="0 0 64 64" overflow="visible"><circle cx="32" cy="32" r="25"/><path d="M24 25c0-11 17-11 17 0 0 7-9 7-9 14M32 47v.5"/></symbol><symbol id="m-home" viewBox="0 0 64 64" overflow="visible"><path d="M32 16c-6-6-15-7-25-6v40c10-1 19 0 25 6 6-6 15-7 25-6V10c-10-1-19 0-25 6zM32 16v40"/></symbol><symbol id="m-daily" viewBox="0 0 64 64" overflow="visible"><circle cx="32" cy="32" r="11"/><path d="M32 7v6M32 51v6M7 32h6M51 32h6M14 14l4 4M46 46l4 4M50 14l-4 4M18 46l-4 4"/></symbol><symbol id="m-mistakes" viewBox="0 0 64 64" overflow="visible"><path d="M14 7h32a5 5 0 0 1 5 5v40a5 5 0 0 1-5 5H14zM22 7v50M30 24l12 12M42 24L30 36"/></symbol><symbol id="m-dict" viewBox="0 0 64 64" overflow="visible"><path d="M15 57a7 7 0 0 1 0-14h36V7H15a7 7 0 0 0-7 7v36M22 36l8-20 8 20M25 29h10"/></symbol><symbol id="m-friends" viewBox="0 0 64 64" overflow="visible"><circle cx="24" cy="21" r="10"/><path d="M6 54c0-12 8-18 18-18s18 6 18 18M42 12a10 10 0 0 1 0 18M47 38c7 2 11 8 11 16"/></symbol><symbol id="g-ee" viewBox="0 0 140 110" overflow="visible"><g filter="url(#inkf)"><path d="M34.0 42.0L26.0 42.0" stroke="#d99a2b" stroke-width="2"/><path d="M37.4 26.8L30.1 23.4" stroke="#d99a2b" stroke-width="2"/><path d="M47.8 13.6L42.9 7.3" stroke="#d99a2b" stroke-width="2"/><path d="M92.2 13.6L97.1 7.3" stroke="#d99a2b" stroke-width="2"/><path d="M102.6 26.8L109.9 23.4" stroke="#d99a2b" stroke-width="2"/><path d="M106.0 42.0L114.0 42.0" stroke="#d99a2b" stroke-width="2"/><path d="M37.4 57.2L30.1 60.6" stroke="#d99a2b" stroke-width="2"/><path d="M102.6 57.2L109.9 60.6" stroke="#d99a2b" stroke-width="2"/><path d="M70 12c-18 0-29 13-29 28 0 11 6 17 11 24 3 4 4 8 4 11h28c0-3 1-7 4-11 5-7 11-13 11-24 0-15-11-28-29-28z" fill="#fbe08a"/><path d="M48 38c0-11 6-18 14-20" stroke="#fffdf0" stroke-width="4"/><path d="M75 25L61 46h9l-4 18 16-23h-9z" fill="#e79b32"/><path d="M57 77h26v6H57zM58 84h24v6H58zM61 91h18c-2 7-16 7-18 0z" fill="#b9b2a6"/><g transform="translate(70 77) scale(0.72)"><path d="M-2 3C-6 12-12 18-18 21l7 1 2 6C-3 20 1 12 1 4zM2 3C6 12 12 18 18 21l-7 1-2 6C3 20-1 12-1 4z" fill="#cf7f88"/><path d="M0 0C-8-13-25-14-24-3S-8 9 0 0zM0 0C8-13 25-14 24-3S8 9 0 0z" fill="#e39aa0"/><path d="M-6-1c-5-4-10-5-13-4M6-1c5-4 10-5 13-4" stroke-width="1"/><ellipse rx="4.500" ry="4" fill="#cf7f88"/></g></g></symbol><symbol id="g-cpp" viewBox="0 0 140 110" overflow="visible"><g filter="url(#inkf)"><path d="M32 46h76l3 38H29z" fill="#b8c6dc"/><path d="M37 51h66l2 28H35z" fill="#fdf8ee"/><path d="M44 59l-6 6 6 6M96 59l6 6-6 6" stroke-width="2.200"/><path d="M20 85h100l5 8c0 4-4 5-7 5H22c-3 0-7-1-7-5z" fill="#d6dfeb"/><path d="M60 93h20" stroke-width="1.200"/><path d="M42 47C38 28 54 20 70 21c12 0 20 4 25 10l2-9 8 7c7 3 11 8 10 13-1 8-12 10-20 9H52c-9 1-12-3-8-6" fill="#e59a57"/><path d="M97 22l-2 10M105 29c-3-1-7-1-10 2" /><path d="M89 25l-4-7c-3 4-4 8-3 12" fill="#e59a57"/><path d="M54 25l4 7M63 22l3 7M73 21l1 7" stroke="#b9682d" stroke-width="2.200"/><path d="M84 49c2-7 10-9 16-7 6 1 10 3 14 1-1 6-11 8-19 7z" fill="#fff3e0" stroke-width="1"/><path d="M89 38c2 2 5 2 6 0M103 38c2 2 5 2 6 0" stroke-width="1.700"/><path d="M98 42h3l-1.500 2z" fill="#d9777f" stroke-width=".9"/><path d="M42 47c-9 3-12-6-6-10 5-3 10 1 16 3 9 3 21 2 27 5 4 3 1 6-4 6H52" fill="#eba868"/><path d="M42 38l-2 7M51 40l-2 8M61 43l-1 7" stroke="#b9682d" stroke-width="1.800"/><path d="M118 20.1C111.2 15.6 114.4 11.5 118 14.7C121.6 11.5 124.8 15.6 118 20.1z" fill="#c8414b"/><path d="M128 29.7C123.5 26.7 125.6 24.0 128 26.1C130.4 24.0 132.5 26.7 128 29.7z" fill="#e39aa0"/></g></symbol><symbol id="g-math" viewBox="0 0 140 110" overflow="visible"><g filter="url(#inkf)"><path d="M52 20c-6-6 5-8 0-15M70 17c-6-6 5-8 0-15M88 20c-6-6 5-8 0-15" stroke="#b69b86"/><path d="M22 58h96L106 90c-2 5-6 7-11 7H45c-5 0-9-2-11-7z" fill="#cfdcea"/><path d="M35 66l5 23M50 67l3 24M70 67v24M90 67l-3 24M105 66l-5 23" stroke="#7f98b8" stroke-width="1.300"/><path d="M18 56c0-20 22-31 52-31s52 11 52 31z" fill="#e9b065"/><path d="M27 50c4-12 18-19 36-20" stroke="#f8d79f" stroke-width="4"/><path d="M15 58c0-6 6-8 9-5 3-5 10-5 12 0 3-5 10-5 13 0 3-5 10-5 13 0 3-5 11-5 14 0 3-5 10-5 13 0 3-5 10-5 13 0 3-5 10-5 12 0 3-3 9-1 9 5-3 6-9 6-13 3-5 4-10 3-12 0-4 4-10 4-12 0-4 4-10 4-13 0-4 4-10 4-13 0-4 4-10 4-13 0-3 3-8 4-12 0-6 4-15 3-14-3z" fill="#dc9a4c"/><path d="M53 40c1-5 4-6 8-6h26M64 35c0 6-1 11-5 15M78 35c-1 6-2 13 2 14 3 1 5-1 5-3" stroke="#8d3134" stroke-width="3.600"/><path d="M108 92c-3-9 1-15 7-20M122 92c0-9-2-15-7-20" stroke="#6c7d48"/><path transform="translate(115 72) rotate(-160) scale(0.8)" d="M0 0C4-7 13-9 20-5 15 3 7 5 0 0zM2-.5C8-3 13-4 17-4" fill="#8fa36b" stroke-width="1"/><circle cx="107" cy="96" r="8" fill="#c8414b"/><circle cx="122" cy="96" r="8" fill="#b83440"/><path d="M103 93c1-2 2-3 4-3M118 93c1-2 2-3 4-3" stroke="#f6c9c6"/></g></symbol><symbol id="g-draw" viewBox="0 0 140 110" overflow="visible"><g filter="url(#inkf)"><path d="M28 95V20l78 75zM44 81V56l27 25z" fill="#cfe0d8" fill-rule="evenodd"/><path d="M28 32h6M28 42h9M28 52h6M28 62h9M28 72h6M28 82h9M42 95v-6M54 95v-9M66 95v-6M78 95v-9" stroke-width="1.100"/><g transform="rotate(38 82 52)"><path d="M75 12h14v66H75z" fill="#f0c04f"/><path d="M80 12v66M84.500 12v66" stroke="#b9822a" stroke-width="1"/><path d="M75 78h14l-7 18z" fill="#f6dfba"/><path d="M79.500 89h5L82 96z" fill="#4d3528"/><path d="M75 5h14v8H75z" fill="#c5bdb0"/><path d="M75 5c0-8 14-8 14 0z" fill="#e39aa0"/></g><g transform="translate(84 50) scale(0.8)"><path d="M-2 3C-6 12-12 18-18 21l7 1 2 6C-3 20 1 12 1 4zM2 3C6 12 12 18 18 21l-7 1-2 6C3 20-1 12-1 4z" fill="#cf7f88"/><path d="M0 0C-8-13-25-14-24-3S-8 9 0 0zM0 0C8-13 25-14 24-3S8 9 0 0z" fill="#e39aa0"/><path d="M-6-1c-5-4-10-5-13-4M6-1c5-4 10-5 13-4" stroke-width="1"/><ellipse rx="4.500" ry="4" fill="#cf7f88"/></g></g></symbol><symbol id="g-is" viewBox="0 0 140 110" overflow="visible"><g filter="url(#inkf)"><path d="M33 16h66c4 0 6 2 6 6v46c0 4-2 6-6 6H33c-4 0-6-2-6-6V22c0-4 2-6 6-6z" fill="#eadcc2"/><path d="M38 24h56c2 0 3 1 3 3v32c0 2-1 3-3 3H38c-2 0-3-1-3-3V27c0-2 1-3 3-3z" fill="#a9c3dc"/><path d="M40 33c0-3 2-5 5-5" stroke="#f3f8fc" stroke-width="2.500"/><path d="M66 49.6C53.2 41.1 59.2 33.5 66 39.5C72.8 33.5 78.8 41.1 66 49.6z" fill="#c8414b"/><path d="M56 74h20l3 10H53zM89 68h9" fill="#d8c7a8"/><path d="M22 84h88l5 13H17z" fill="#eadcc2"/><path d="M27 88.500h62M25 92.500h65M96 88.500h10M97 92.500h11" stroke-width="1.200" stroke-dasharray="4 2.500"/><path d="M116 84c0-14 3-22 9-30M116 80c-3-8-3-14-1-20" stroke="#6c7d48"/><path d="M107 82h18l-2 16h-14z" fill="#e39aa0"/><path transform="translate(117 74) rotate(-30) scale(0.6)" d="M0 0C4-7 13-9 20-5 15 3 7 5 0 0zM2-.5C8-3 13-4 17-4" fill="#8fa36b" stroke-width="1"/><ellipse cx="125" cy="43.2" rx="3.0" ry="5.0" fill="#fffdf6" stroke-width=".8" transform="rotate(0 125 50)"/><ellipse cx="125" cy="43.2" rx="3.0" ry="5.0" fill="#fffdf6" stroke-width=".8" transform="rotate(45 125 50)"/><ellipse cx="125" cy="43.2" rx="3.0" ry="5.0" fill="#fffdf6" stroke-width=".8" transform="rotate(90 125 50)"/><ellipse cx="125" cy="43.2" rx="3.0" ry="5.0" fill="#fffdf6" stroke-width=".8" transform="rotate(135 125 50)"/><ellipse cx="125" cy="43.2" rx="3.0" ry="5.0" fill="#fffdf6" stroke-width=".8" transform="rotate(180 125 50)"/><ellipse cx="125" cy="43.2" rx="3.0" ry="5.0" fill="#fffdf6" stroke-width=".8" transform="rotate(225 125 50)"/><ellipse cx="125" cy="43.2" rx="3.0" ry="5.0" fill="#fffdf6" stroke-width=".8" transform="rotate(270 125 50)"/><ellipse cx="125" cy="43.2" rx="3.0" ry="5.0" fill="#fffdf6" stroke-width=".8" transform="rotate(315 125 50)"/><circle cx="125" cy="50" r="3.3" fill="#eab543" stroke-width=".8"/><ellipse cx="113" cy="52.4" rx="2.4" ry="4.0" fill="#fffdf6" stroke-width=".8" transform="rotate(0 113 58)"/><ellipse cx="113" cy="52.4" rx="2.4" ry="4.0" fill="#fffdf6" stroke-width=".8" transform="rotate(45 113 58)"/><ellipse cx="113" cy="52.4" rx="2.4" ry="4.0" fill="#fffdf6" stroke-width=".8" transform="rotate(90 113 58)"/><ellipse cx="113" cy="52.4" rx="2.4" ry="4.0" fill="#fffdf6" stroke-width=".8" transform="rotate(135 113 58)"/><ellipse cx="113" cy="52.4" rx="2.4" ry="4.0" fill="#fffdf6" stroke-width=".8" transform="rotate(180 113 58)"/><ellipse cx="113" cy="52.4" rx="2.4" ry="4.0" fill="#fffdf6" stroke-width=".8" transform="rotate(225 113 58)"/><ellipse cx="113" cy="52.4" rx="2.4" ry="4.0" fill="#fffdf6" stroke-width=".8" transform="rotate(270 113 58)"/><ellipse cx="113" cy="52.4" rx="2.4" ry="4.0" fill="#fffdf6" stroke-width=".8" transform="rotate(315 113 58)"/><circle cx="113" cy="58" r="2.7" fill="#eab543" stroke-width=".8"/></g></symbol><symbol id="g-hr" viewBox="0 0 140 110" overflow="visible"><g filter="url(#inkf)"><path d="M67 22h6v62h-6z" fill="#dfb25b"/><path d="M48 92c0-6 10-9 22-9s22 3 22 9zM42 92h56v6H42z" fill="#dfb25b"/><path d="M26 30c14 0 30-2 44-9 14 7 30 9 44 9-14 4-30 3-44-2-14 5-30 6-44 2z" fill="#ecc777"/><circle cx="70" cy="17" r="6" fill="#dfb25b"/><path d="M28 32L12 62M28 32l16 30M112 32L96 62M112 32l16 30" stroke-width="1.200"/><ellipse cx="21" cy="49.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(0 21 56)"/><ellipse cx="21" cy="49.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(45 21 56)"/><ellipse cx="21" cy="49.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(90 21 56)"/><ellipse cx="21" cy="49.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(135 21 56)"/><ellipse cx="21" cy="49.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(180 21 56)"/><ellipse cx="21" cy="49.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(225 21 56)"/><ellipse cx="21" cy="49.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(270 21 56)"/><ellipse cx="21" cy="49.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(315 21 56)"/><circle cx="21" cy="56" r="3.0" fill="#eab543" stroke-width=".8"/><ellipse cx="35" cy="50.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(0 35 57)"/><ellipse cx="35" cy="50.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(45 35 57)"/><ellipse cx="35" cy="50.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(90 35 57)"/><ellipse cx="35" cy="50.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(135 35 57)"/><ellipse cx="35" cy="50.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(180 35 57)"/><ellipse cx="35" cy="50.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(225 35 57)"/><ellipse cx="35" cy="50.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(270 35 57)"/><ellipse cx="35" cy="50.8" rx="2.7" ry="4.5" fill="#fffdf6" stroke-width=".8" transform="rotate(315 35 57)"/><circle cx="35" cy="57" r="3.0" fill="#eab543" stroke-width=".8"/><path transform="translate(27 62) rotate(-60) scale(0.7)" d="M0 0C4-7 13-9 20-5 15 3 7 5 0 0zM2-.5C8-3 13-4 17-4" fill="#8fa36b" stroke-width="1"/><path d="M112 60.2C100.0 52.2 105.6 45.0 112 50.6C118.4 45.0 124.0 52.2 112 60.2z" fill="#c8414b"/><path d="M9 62h38c-2 11-10 14-19 14S11 73 9 62zM93 62h38c-2 11-10 14-19 14s-17-3-19-14z" fill="#ecc777"/><path d="M15 66c2 4 6 6 10 6M99 66c2 4 6 6 10 6" stroke="#fbe9c0" stroke-width="2"/></g></symbol><symbol id="g-homework" viewBox="0 0 140 110" overflow="visible"><g filter="url(#inkf)"><path d="M61 12c-6-5 5-7 0-12M74 12c-6-5 5-7 0-12" stroke="#b69b86"/><path d="M44 15h48c1 18-8 29-18 30H62c-10-1-19-12-18-30z" fill="#fdf8ee"/><ellipse cx="68" cy="15" rx="24" ry="4.500" fill="#a8683e"/><path d="M91 19c13-4 15 13-4 14" stroke-width="3"/><path d="M57 30c5-6 8 4 13-2s6 3 11-1" stroke="#6f8fc4" stroke-width="1.800"/><circle cx="62" cy="33" r="2.500" fill="#6f8fc4" stroke="none"/><circle cx="75" cy="33" r="2.500" fill="#6f8fc4" stroke="none"/><path d="M42 46h52c-3 5-49 5-52 0z" fill="#e4e9f1"/><path d="M26 51h84c-4 5-4 11 0 16H26c-6-3-6-13 0-16z" fill="#d98b92"/><path d="M30 54h78c-2 3-2 7 0 10H30c-4-2-4-8 0-10z" fill="#fff6e3" stroke-width="1"/><path d="M34 67h86c4 3 4 12 0 15H34c4-5 4-10 0-15z" fill="#9db287"/><path d="M38 70h79c3 2 3 7 0 9H38c2-3 2-6 0-9z" fill="#fff6e3" stroke-width="1"/><path d="M22 82h92c-4 5-4 11 0 16H22c-6-3-6-13 0-16z" fill="#93abca"/><path d="M26 85h86c-2 3-2 7 0 10H26c-4-2-4-8 0-10z" fill="#fff6e3" stroke-width="1"/><path d="M84 82h9v24l-4.500-4-4.500 4z" fill="#c8414b"/></g></symbol><symbol id="g-quizzes" viewBox="0 0 140 110" overflow="visible"><g filter="url(#inkf)"><path d="M36 8h50l16 15v75H36z" fill="#fffaf0"/><path d="M86 8v15h16z" fill="#eadcc2"/><path d="M43 40l4 4 8-9" stroke="#6f8a4c" stroke-width="2.800"/><path d="M62 41h27" stroke="#a98c74" stroke-width="2"/><path d="M43 56l4 4 8-9" stroke="#6f8a4c" stroke-width="2.800"/><path d="M62 57h27" stroke="#a98c74" stroke-width="2"/><path d="M43 72l4 4 8-9" stroke="#6f8a4c" stroke-width="2.800"/><path d="M62 73h27" stroke="#a98c74" stroke-width="2"/><path d="M50 29.4C41.0 23.4 45.2 18.0 50 22.2C54.8 18.0 59.0 23.4 50 29.4z" fill="#c8414b"/><path d="M61 25h18" stroke="#a98c74" stroke-width="2"/><path d="M102.0 65.0L106.6 77.4L119.0 82.0L106.6 86.6L102.0 99.0L97.4 86.6L85.0 82.0L97.4 77.4z" fill="#eab543" stroke-width=".9"/><path d="M22.0 18.0L24.1 23.9L30.0 26.0L24.1 28.1L22.0 34.0L19.9 28.1L14.0 26.0L19.9 23.9z" fill="#eab543" stroke-width=".9"/><path d="M118.0 34.0L119.6 38.4L124.0 40.0L119.6 41.6L118.0 46.0L116.4 41.6L112.0 40.0L116.4 38.4z" fill="#eab543" stroke-width=".9"/><path d="M24.0 69.0L25.3 72.7L29.0 74.0L25.3 75.3L24.0 79.0L22.7 75.3L19.0 74.0L22.7 72.7z" fill="#eab543" stroke-width=".9"/><path d="M97 82c1 1.500 2.500 1.500 3 0M104 82c1 1.500 2.500 1.500 3 0M100 86c1 2 3.500 2 4.500 0" stroke-width="1.200"/></g></symbol><symbol id="g-daisy" viewBox="0 0 34 34" overflow="visible"><ellipse cx="17" cy="7.7" rx="4.1" ry="6.8" fill="#fffdf6" stroke-width=".8" transform="rotate(0 17 17)"/><ellipse cx="17" cy="7.7" rx="4.1" ry="6.8" fill="#fffdf6" stroke-width=".8" transform="rotate(45 17 17)"/><ellipse cx="17" cy="7.7" rx="4.1" ry="6.8" fill="#fffdf6" stroke-width=".8" transform="rotate(90 17 17)"/><ellipse cx="17" cy="7.7" rx="4.1" ry="6.8" fill="#fffdf6" stroke-width=".8" transform="rotate(135 17 17)"/><ellipse cx="17" cy="7.7" rx="4.1" ry="6.8" fill="#fffdf6" stroke-width=".8" transform="rotate(180 17 17)"/><ellipse cx="17" cy="7.7" rx="4.1" ry="6.8" fill="#fffdf6" stroke-width=".8" transform="rotate(225 17 17)"/><ellipse cx="17" cy="7.7" rx="4.1" ry="6.8" fill="#fffdf6" stroke-width=".8" transform="rotate(270 17 17)"/><ellipse cx="17" cy="7.7" rx="4.1" ry="6.8" fill="#fffdf6" stroke-width=".8" transform="rotate(315 17 17)"/><circle cx="17" cy="17" r="4.5" fill="#eab543" stroke-width=".8"/></symbol></defs></svg>
+<script>{let m='dark',s='m';try{const a=localStorage.getItem('sgMode');if(a==='light')m='light';if(localStorage.getItem('sgSty')==='g')s='g'}catch(e){}document.body.classList.toggle('dark',m==='dark');document.body.classList.add('sk'+s)}</script>
 
 <style>
 .top{background:rgba(15,17,21,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
@@ -53,16 +54,18 @@ a{color:var(--e)}input,select,button{font:inherit;font-size:16px}button{cursor:p
 .mi.allS{display:none;color:var(--mute)}
 </style>
 <header class="top"><div class="bar">
- <a class="brand" href="#home" aria-label="Home"><svg width="18" height="22" viewBox="0 0 22 26"><path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#ff9a3c"/></svg><span>Study Guide</span></a>
+ <a class="brand" href="#home" aria-label="Home"><svg class="am" aria-hidden="true"><use id="brM" href="#m-home"/></svg><svg class="ag" aria-hidden="true"><use href="#g-daisy"/></svg><span>Study Guide</span></a>
  <nav class="crumbs"><button class="dd" id="subjB" aria-expanded="false"></button><span class="sl" id="tSl" hidden>/</span><button class="dd" id="topB" aria-expanded="false" hidden></button></nav>
- <div class="right"><button class="dkb" id="srB" aria-label="Search" title="Search">🔍</button><button class="tgl" id="dkB" data-m="light" aria-label="Appearance: Light" title="Light / Dim / Dark"><span class="ti s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="ti d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg></span><span class="ti m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="th"><svg class="orb" viewBox="0 0 24 24"><defs><mask id="tglM"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="bite" cx="16.5" cy="8" r="5.2" fill="#000"/></mask></defs><circle class="core" cx="12" cy="12" r="4.6" mask="url(#tglM)"/><g class="rays"><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(0 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(45 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(90 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(135 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(180 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(225 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(270 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(315 12 12)"/></g></svg></span></button><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><button class="dkb" id="mnB" aria-expanded="false" aria-controls="setM" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span></div>
+ <div class="right"><button class="dkb" id="srB" aria-label="Search" title="Search">🔍</button><button class="dkb skb" id="stB"><svg class="toG" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 22C16 10 6 10 6 18s10 10 18 4c8 6 18 4 18-4s-10-8-18 4zM22 24l-8 14M26 24l8 14"/></svg><svg class="toM" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5L13 27h10l-3 16 16-23H25z"/></svg></button><button class="dkb skb" id="moB"><svg class="toW" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M11 11l3 3M34 34l3 3M37 11l-3 3M14 34l-3 3"/></svg><svg class="toD" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 29A17 17 0 1 1 20 9a14 14 0 0 0 18 20z"/></svg></button><div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="both" aria-pressed="false">EN+ع</button></div><button class="dkb" id="mnB" aria-expanded="false" aria-controls="setM" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="#profile" class="avs" id="avB" aria-label="Profile"></a><span id="accB" hidden></span></div>
 </div><div class="menu" id="menu" hidden></div>
 <div class="setm" id="setM" hidden><div>
  <p class="sml">Language · اللغة</p>
  <div class="seg big" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ar">العربية</button><button data-l="both">EN + ع</button></div>
  <p class="smh"><b>EN + ع</b> <span class="be">shows both languages together, so you can learn the English words little by little.</span><span class="ba" dir="rtl">يعرض اللغتين معاً لتتعلم الكلمات الإنكليزية شيئاً فشيئاً.</span></p>
- <p class="sml">Appearance · المظهر</p>
- <div class="mseg" role="group" aria-label="Appearance"><button data-md="light">Light · فاتح</button><button data-md="dim">Dim · متوسط</button><button data-md="dark">Dark · داكن</button></div>
+ <p class="sml">Style · الستايل</p>
+ <div class="mseg" role="group" aria-label="Style"><button data-sty="m">Manly · رجالي</button><button data-sty="g">Girly · بناتي</button></div>
+ <p class="sml" style="margin-top:16px">Appearance · المظهر</p>
+ <div class="mseg" role="group" aria-label="Appearance"><button data-md="light">Warm · دافئ</button><button data-md="dark">Dark · داكن</button></div>
  <div class="sma"><button data-go="search">🔍 <span class="be">Search</span><span class="ba">بحث</span></button><a href="#home">🏠 <span class="be">Home</span><span class="ba">الرئيسية</span></a><a href="#profile">👤 <span class="be">Profile</span><span class="ba">الملف الشخصي</span></a></div>
 </div></div></header>
 
@@ -132,7 +135,7 @@ body.th-home{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  background:#f5f5f7 radial-gradient(ellipse 90% 560px at 50% -80px,#ffb27a 0%,rgba(255,178,122,0) 72%) no-repeat}
 .th-home .top{background:rgba(250,200,165,.92);border-color:#d2d2d7}.th-home .menu>div{box-shadow:0 12px 40px rgba(140,70,20,.18)}
 .th-home .seg button[aria-pressed=true]{background:#ffffff}.th-home .btn:not(.g){background:#e2572b;color:#fff8f0}
-.th-home h1,.th-home h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.th-home h1,.th-home h3{font-family:var(--fh);font-weight:600;letter-spacing:-.01em}
 .th-home .pf .avx::after{color:#fff8f0}.th-home .ph .n{-webkit-text-stroke:0;text-shadow:none}
 .hm-hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 22px 20px;color:#fff8f0;background:linear-gradient(140deg,#f59e4c 0%,#e2572b 52%,#b83a4b 100%);box-shadow:0 18px 40px -18px rgba(184,58,75,.55)}
 .hm-hero::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-70px;top:-90px;background:radial-gradient(circle,#ffe2a8 0%,rgba(255,226,168,.35) 45%,rgba(255,226,168,0) 70%)}
@@ -166,7 +169,7 @@ body.th-home{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  .hm-course:hover{transform:translateY(-3px);box-shadow:0 18px 34px -18px rgba(140,60,20,.6)}
  .hm-course::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#e0a800,#b04a26,#d9343f,#d98a0b,#8a2541,#c2410c)}
  .hm-course .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--e)}
- .hm-course h2{font-family:Fraunces,Georgia,serif;font-size:28px;margin:4px 0 2px;font-weight:600}
+ .hm-course h2{font-family:var(--fh);font-size:28px;margin:4px 0 2px;font-weight:600}
  .hm-course .sub{color:var(--mute);font-size:14px;margin:0}
  .hm-course .ics{display:flex;gap:8px;margin:16px 0 14px;flex-wrap:wrap}.hm-course .ics span{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff)}.hm-course .ics svg{width:18px;height:22px}
  .hm-course .pb{height:10px;border-radius:5px;background:#e8e8ed;overflow:hidden}.hm-course .pb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#f59e4c,#e2572b)}
@@ -178,30 +181,60 @@ body.th-home{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  .hm-hw .t{flex:1}.hm-hw .t b{display:block;font-size:16px}.hm-hw .t small{color:var(--mute);font-size:13px}.hm-hw .go{color:var(--e);font-weight:800}
  body.dark .hm-hw{background:var(--card);border-color:var(--e)}body.dark .hm-hw a{border-color:var(--line)}
  </style>
- <h3 class="hm-first">This week's homework &amp; quizzes · واجبات واختبارات هذا الأسبوع</h3>
+ <div class="perch"><span class="say" id="say"><span class="be">pet me</span><span class="bs"> · </span><span class="ba">دلّلني</span></span><button class="pet" id="pet" aria-label="Pet the kitten"><svg class="kit" viewBox="0 0 200 130" aria-hidden="true">
+<g class="tail"><path d="M158 90C188 82 190 104 181 122" stroke-width="15"/><path d="M158 90C188 82 190 104 181 122" stroke-width="11.500" style="stroke:#e59a57"/><path d="M179.500 124.500l1.500-4" stroke-width="11.500" style="stroke:#fff3e0"/></g>
+<g class="bod"><path class="a" d="M56 100C54 62 92 44 126 49c34 4 48 27 45 51z"/><path d="M116 49l-2 13M131 50l-1 14M146 55l-3 12M159 65l-5 9" style="stroke:#b9682d" stroke-width="3"/><path class="a" d="M132 100c0-20 30-22 36 0z"/><path class="b" d="M126 100c0-9 24-9 26 0z"/></g>
+<path class="b" d="M47 88v12c0 11 18 11 18 0V88z"/><path d="M53 103v4M59 103v4" stroke-width="1.4"/><path class="b" d="M79 88v12c0 11 18 11 18 0V88z"/><path d="M85 103v4M91 103v4" stroke-width="1.4"/>
+<g class="head"><g class="earL"><path class="a" d="M41 42L36 9l27 16z"/><path class="p" d="M44 32l-3-15 13 9z"/></g><g class="earR"><path class="a" d="M103 42l5-33-27 16z"/><path class="p" d="M100 32l3-15-13 9z"/></g>
+<path class="a" d="M72 20c24 0 39 14 39 33S95 84 72 84 33 72 33 53s15-33 39-33z"/><path d="M72 21v11M62 23l2 9M82 23l-2 9M34 50l9 2M35 59l8 0M110 50l-9 2M109 59l-8 0" style="stroke:#b9682d" stroke-width="3"/>
+<ellipse class="b n" cx="72" cy="66" rx="18" ry="13"/><ellipse class="p n" cx="46" cy="65" rx="6" ry="3.500" opacity=".75"/><ellipse class="p n" cx="98" cy="65" rx="6" ry="3.500" opacity=".75"/>
+<g class="open"><g class="look"><ellipse class="ey" cx="57" cy="51" rx="5.5" ry="6.8"/><ellipse class="ey" cx="87" cy="51" rx="5.5" ry="6.8"/><circle class="gl" cx="59" cy="48.500" r="1.900"/><circle class="gl" cx="89" cy="48.500" r="1.900"/></g></g><path class="shut" d="M50 53q7-8 14 0M80 53q7-8 14 0"/><path d="M68.500 59h7L72 63z" style="fill:#d9777f"/><path d="M72 63v3c-1 5-8 5-9 1M72 66c1 5 8 5 9 1M36 66l-15-2M37 71l-14 4M108 66l15-2M107 71l14 4" stroke-width="1.500"/>
+</g><g class="bw"><g transform="translate(72 87) scale(0.62)"><path d="M-2 3C-6 12-12 18-18 21l7 1 2 6C-3 20 1 12 1 4zM2 3C6 12 12 18 18 21l-7 1-2 6C3 20-1 12-1 4z" fill="#cf7f88"/><path d="M0 0C-8-13-25-14-24-3S-8 9 0 0zM0 0C8-13 25-14 24-3S8 9 0 0z" fill="#e39aa0"/><path d="M-6-1c-5-4-10-5-13-4M6-1c5-4 10-5 13-4" stroke-width="1"/><ellipse rx="4.500" ry="4" fill="#cf7f88"/></g></g></svg></button></div>
+ <nav class="hb2" aria-label="Homework and quizzes"><a class="hb cR tp" href="#hwall"><i class="tape p0 t1" style="--r:-5deg"></i><span class="hbi"><svg class="am" aria-hidden="true"><use href="#m-homework"/></svg><svg class="ag" aria-hidden="true"><use href="#g-homework"/></svg><span class="hbn"><span class="be">Homework</span><span class="bs"> · </span><span class="ba">الواجبات</span></span></span></a><a class="hb cG tp" href="#quizzes"><i class="tape p1 t2" style="--r:4deg"></i><span class="hbi"><svg class="am" aria-hidden="true"><use href="#m-quizzes"/></svg><svg class="ag" aria-hidden="true"><use href="#g-quizzes"/></svg><span class="hbn"><span class="be">Quizzes</span><span class="bs"> · </span><span class="ba">الاختبارات</span></span></span></a></nav>
+ <nav class="hb6" aria-label="Subjects"><a class="hb cY" href="#ee"><i class="tape p2 t0" style="--r:-3deg"></i><span class="hbi"><svg class="am" aria-hidden="true"><use href="#m-ee"/></svg><svg class="ag" aria-hidden="true"><use href="#g-ee"/></svg><span class="hbn"><span class="be">Electrical Engineering</span><span class="bs"> · </span><span class="ba">أسس الهندسة الكهربائية</span></span></span></a><a class="hb cR" href="#cpp"><i class="tape p1 t1" style="--r:5deg"></i><span class="hbi"><svg class="am" aria-hidden="true"><use href="#m-cpp"/></svg><svg class="ag" aria-hidden="true"><use href="#g-cpp"/></svg><span class="hbn"><span class="be">Programming</span><span class="bs"> · </span><span class="ba">أساسيات البرمجة</span></span></span></a><a class="hb cG" href="#math"><i class="tape p2 t2" style="--r:-4deg"></i><span class="hbi"><svg class="am" aria-hidden="true"><use href="#m-math"/></svg><svg class="ag" aria-hidden="true"><use href="#g-math"/></svg><span class="hbn"><span class="be">Math</span><span class="bs"> · </span><span class="ba">الرياضيات</span></span></span></a><a class="hb cY" href="#draw"><i class="tape p0 t0" style="--r:3deg"></i><span class="hbi"><svg class="am" aria-hidden="true"><use href="#m-draw"/></svg><svg class="ag" aria-hidden="true"><use href="#g-draw"/></svg><span class="hbn"><span class="be">Engineering Drawing</span><span class="bs"> · </span><span class="ba">الرسم الهندسي</span></span></span></a><a class="hb cR" href="#is"><i class="tape p2 t1" style="--r:-5deg"></i><span class="hbi"><svg class="am" aria-hidden="true"><use href="#m-is"/></svg><svg class="ag" aria-hidden="true"><use href="#g-is"/></svg><span class="hbn"><span class="be">Information Systems</span><span class="bs"> · </span><span class="ba">نظم المعلومات</span></span></span></a><a class="hb cG" href="#hr"><i class="tape p0 t2" style="--r:4deg"></i><span class="hbi"><svg class="am" aria-hidden="true"><use href="#m-hr"/></svg><svg class="ag" aria-hidden="true"><use href="#g-hr"/></svg><span class="hbn"><span class="be">Democracy &amp; Human Rights</span><span class="bs"> · </span><span class="ba">الديمقراطية وحقوق الإنسان</span></span></span></a></nav>
+ <div id="cont"></div>
+ <h3>Practice · تدرّب</h3>
+ <div class="hm-quick">
+  <a href="#daily"><svg class="am" aria-hidden="true"><use href="#m-daily"/></svg><span>Daily challenge · تحدي اليوم<small class="en">One new question every day</small><small class="ar">سؤال جديد كل يوم</small></span></a>
+  <a href="#mistakes"><svg class="am" aria-hidden="true"><use href="#m-mistakes"/></svg><span>Mistake notebook · دفتر الأخطاء<small class="en">Retry what you got wrong</small><small class="ar">أعد ما أخطأت فيه</small></span></a>
+  <a href="#home" data-gl-open><svg class="am" aria-hidden="true"><use href="#m-dict"/></svg><span>Dictionary · القاموس<small class="en">Every hard word, in simple English and Arabic</small><small class="ar">كل كلمة صعبة بإنكليزية مبسطة وعربي</small></span></a>
+  <a href="#friends"><svg class="am" aria-hidden="true"><use href="#m-friends"/></svg><span>Friends · الأصدقاء<small class="en">Streaks and leaderboard</small><small class="ar">السلاسل والترتيب</small></span></a>
+ </div>
+</section>
+
+<section class="page" id="p-hwall">
+ <div class="sjh"><div><h1 class="en">Homework</h1><h1 class="ar">الواجبات</h1></div><svg class="am" aria-hidden="true"><use href="#m-homework"/></svg><svg class="ag" aria-hidden="true"><use href="#g-homework"/></svg></div>
+ <p class="muted" style="margin:8px 0 22px"><span class="be">The latest homework in each subject, with step-by-step help.</span><span class="bs"> · </span><span class="ba">آخر واجب في كل مادة مع شرح خطوة بخطوة.</span></p>
  <div class="hm-hw">
   <a href="#ehw"><span class="em">Ω</span><span class="t"><b><span class="be">Electrical Eng.: Home work 2</span><span class="bs"> · </span><span class="ba">الهندسة الكهربائية: الواجب 2</span></b><small><span class="be">Q1: Find I<sub>0</sub> · Q2: R<sub>ab</sub> and total current, solved</span><span class="bs"> · </span><span class="ba">س1: التيار I<sub>0</sub> · س2: المقاومة المكافئة والتيار الكلي</span></small></span><span class="go">→</span></a>
   <a href="#chw"><span class="em">C++</span><span class="t"><b><span class="be">Programming: Control structures</span><span class="bs"> · </span><span class="ba">البرمجة: البُنى الشرطية</span></b><small><span class="be">Example (3): calculate Z with if / else</span><span class="bs"> · </span><span class="ba">مثال 3: حساب Z باستخدام if / else</span></small></span><span class="go">→</span></a>
-  <a href="#isquiz"><span class="em">IS</span><span class="t"><b><span class="be">Info Systems: Network basics quiz</span><span class="bs"> · </span><span class="ba">نظم المعلومات: كويز أساسيات الشبكات</span></b><small><span class="be">Explanations, model answers and a practice quiz</span><span class="bs"> · </span><span class="ba">شرح وإجابات نموذجية وكويز تدريبي</span></small></span><span class="go">→</span></a>
-  <a href="#dhw"><span class="em">CAD</span><span class="t"><b><span class="be">Eng. Drawing: Draw your house</span><span class="bs"> · </span><span class="ba">الرسم الهندسي: ارسم بيتك</span></b><small><span class="be">Lecture 3 homework: walls, doors, windows and dimensions, step by step</span><span class="bs"> · </span><span class="ba">واجب المحاضرة 3: الجدران والأبواب والنوافذ والأبعاد خطوة بخطوة</span></small></span><span class="go">→</span></a>
   <a href="#mhw"><span class="em">lim</span><span class="t"><b><span class="be">Math 1: Limits and continuity</span><span class="bs"> · </span><span class="ba">الرياضيات 1: الغايات والاستمرارية</span></b><small><span class="be">Answer to the H.W: is f continuous at x = 1?</span><span class="bs"> · </span><span class="ba">جواب الواجب: هل f مستمرة عند x = 1؟</span></small></span><span class="go">→</span></a>
+  <a href="#dhw"><span class="em">CAD</span><span class="t"><b><span class="be">Eng. Drawing: Draw your house</span><span class="bs"> · </span><span class="ba">الرسم الهندسي: ارسم بيتك</span></b><small><span class="be">Lecture 3 homework: walls, doors, windows and dimensions, step by step</span><span class="bs"> · </span><span class="ba">واجب المحاضرة 3: الجدران والأبواب والنوافذ والأبعاد خطوة بخطوة</span></small></span><span class="go">→</span></a>
  </div>
- <div id="cont"></div>
- <h3>Your courses · كورساتك</h3>
- <a class="hm-course" href="#course1" id="hmC1"></a>
- <h3>Practice · تدرّب</h3>
- <div class="hm-quick">
-  <a href="#daily"><span class="em">☀️</span><span>Daily challenge · تحدي اليوم<small class="en">One new question every day</small><small class="ar">سؤال جديد كل يوم</small></span></a>
-  <a href="#mistakes"><span class="em">📒</span><span>Mistake notebook · دفتر الأخطاء<small class="en">Retry what you got wrong</small><small class="ar">أعد ما أخطأت فيه</small></span></a>
-  <a href="#home" data-gl-open><span class="em">📖</span><span>Dictionary · القاموس<small class="en">Every hard word, in simple English and Arabic</small><small class="ar">كل كلمة صعبة بإنكليزية مبسطة وعربي</small></span></a>
-  <a href="#friends"><span class="em">👥</span><span>Friends · الأصدقاء<small class="en">Streaks and leaderboard</small><small class="ar">السلاسل والترتيب</small></span></a>
+ <a class="btn g" href="#home" style="margin-top:22px;display:inline-flex;align-items:center;text-decoration:none">← Home · الرئيسية</a>
+</section>
+<section class="page" id="p-quizzes">
+ <div class="sjh"><div><h1 class="en">Quizzes</h1><h1 class="ar">الاختبارات</h1></div><svg class="am" aria-hidden="true"><use href="#m-quizzes"/></svg><svg class="ag" aria-hidden="true"><use href="#g-quizzes"/></svg></div>
+ <h3>Coming up · القادم</h3>
+ <div class="hm-hw">
+  <a href="#isquiz"><span class="em">IS</span><span class="t"><b><span class="be">Info Systems: Network basics quiz</span><span class="bs"> · </span><span class="ba">نظم المعلومات: كويز أساسيات الشبكات</span></b><small><span class="be">Explanations, model answers and a practice quiz</span><span class="bs"> · </span><span class="ba">شرح وإجابات نموذجية وكويز تدريبي</span></small></span><span class="go">→</span></a>
  </div>
+ <h3>Mock exams · امتحانات تجريبية</h3>
+ <div class="hm-hw">
+  <a href="#exam"><span class="em">Ω</span><span class="t"><b><span class="be">Electrical Engineering</span><span class="bs"> · </span><span class="ba">أسس الهندسة الكهربائية</span></b><small><span class="be">Random questions from the whole subject</span><span class="bs"> · </span><span class="ba">أسئلة عشوائية من كل المادة</span></small></span><span class="go">→</span></a>
+  <a href="#cexam"><span class="em">C++</span><span class="t"><b><span class="be">Programming</span><span class="bs"> · </span><span class="ba">البرمجة</span></b><small><span class="be">Random questions from the whole subject</span><span class="bs"> · </span><span class="ba">أسئلة عشوائية من كل المادة</span></small></span><span class="go">→</span></a>
+  <a href="#mexam"><span class="em">lim</span><span class="t"><b><span class="be">Math 1</span><span class="bs"> · </span><span class="ba">الرياضيات 1</span></b><small><span class="be">Random questions from the whole subject</span><span class="bs"> · </span><span class="ba">أسئلة عشوائية من كل المادة</span></small></span><span class="go">→</span></a>
+  <a href="#eexam"><span class="em">CAD</span><span class="t"><b><span class="be">Engineering Drawing</span><span class="bs"> · </span><span class="ba">الرسم الهندسي</span></b><small><span class="be">Random questions from the whole subject</span><span class="bs"> · </span><span class="ba">أسئلة عشوائية من كل المادة</span></small></span><span class="go">→</span></a>
+  <a href="#isexam"><span class="em">IS</span><span class="t"><b><span class="be">Information Systems</span><span class="bs"> · </span><span class="ba">نظم المعلومات</span></b><small><span class="be">Random questions from the whole subject</span><span class="bs"> · </span><span class="ba">أسئلة عشوائية من كل المادة</span></small></span><span class="go">→</span></a>
+  <a href="#hexam"><span class="em">HR</span><span class="t"><b><span class="be">Democracy &amp; Human Rights</span><span class="bs"> · </span><span class="ba">الديمقراطية وحقوق الإنسان</span></b><small><span class="be">Random questions from the whole subject</span><span class="bs"> · </span><span class="ba">أسئلة عشوائية من كل المادة</span></small></span><span class="go">→</span></a>
+ </div>
+ <a class="btn g" href="#home" style="margin-top:22px;display:inline-flex;align-items:center;text-decoration:none">← Home · الرئيسية</a>
 </section>
 
 <!-- SUBJECT EE -->
 <section class="page" id="p-ee">
  <p class="kick">Subject · المادة</p>
- <h1 class="en">Electrical Engineering</h1><h1 class="ar">أسس الهندسة الكهربائية</h1>
+ <div class="sjh"><div><h1 class="en">Electrical Engineering</h1><h1 class="ar">أسس الهندسة الكهربائية</h1></div><svg class="am" aria-hidden="true"><use href="#m-ee"/></svg><svg class="ag" aria-hidden="true"><use href="#g-ee"/></svg></div>
  <div class="pbar" style="margin-top:14px"><i id="eeBar" style="width:0"></i></div>
  <p class="muted" id="eeProg" style="font-size:14px;margin:6px 0 0"></p>
  <div class="stabs"><a href="#ee" aria-current="page"><span><span class="be">Topics</span><span class="bs"> · </span><span class="ba">المواضيع</span></span></a><a href="#videos"><span><span class="be">▶ Videos</span><span class="bs"> · </span><span class="ba">الفيديوهات</span></span></a></div>
@@ -789,7 +822,7 @@ body.th-cpp{--e:#7ee787;--soft:#13201a;--spark:#ffa657;background-image:url("dat
 <!-- SUBJECT PAGE -->
 <section class="page" id="p-cpp">
  <p class="kick mono">~/subjects/cpp</p>
- <h1 class="en">Programming (C++)</h1><h1 class="ar">أساسيات البرمجة (C++)</h1>
+ <div class="sjh"><div><h1 class="en">Programming (C++)</h1><h1 class="ar">أساسيات البرمجة (C++)</h1></div><svg class="am" aria-hidden="true"><use href="#m-cpp"/></svg><svg class="ag" aria-hidden="true"><use href="#g-cpp"/></svg></div>
  <div class="pbar" style="margin-top:14px"><i id="cpBar" style="width:0"></i></div>
  <p class="muted" id="cpProg" style="font-size:14px;margin:6px 0 0"></p>
  <div class="code" style="margin-top:18px"><div class="ln"><span class="no">1</span><span><i class="hc">// Lectures 1–5 and Labs 1–5. Step through code, flip bits,</i></span></div><div class="ln"><span class="no">2</span><span><i class="hc">// cast, compare and predict every output.</i></span></div><div class="ln"><span class="no">3</span><span><i class="hf">cout</i> &lt;&lt; <i class="hs">"Let's learn C++!"</i> &lt;&lt; <i class="hf">endl</i>;</span></div></div>
@@ -1568,7 +1601,7 @@ Z is not defined when X = 0</pre><p class="en">The question doesn't give a rule 
 body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--e:#b04a26;--spark:#7d5f0e;--ok:#3d7436;--bad:#a5341f;--teal:#24706b;
  background-color:#f5f5f7;background-image:linear-gradient(rgba(106,88,71,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(106,88,71,.07) 1px,transparent 1px);background-size:26px 26px}
 .th-math .top{background:rgba(217,202,179,.93);border-color:#d2d2d7}
-.th-math h1,.th-math .ph h2,.th-math h3{font-family:Lexend,Inter,sans-serif;font-weight:600;letter-spacing:-.015em}
+.th-math h1,.th-math .ph h2,.th-math h3{font-family:var(--fh);font-weight:600;letter-spacing:-.015em}
 .th-math .ph .n{color:var(--e);font-weight:600}
 .th-math .stage{color:#1d1d1f;background:#ffffff;border-color:#d2d2d7;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--e:#b04a26;--card:#ffffff;--spark:#7d5f0e}
 .th-math .btn:not(.g){background:var(--e);color:#fff8ef}.th-math .btn.g{color:var(--ink)}
@@ -1576,7 +1609,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
 .th-math .chips button[aria-pressed=true]{background:#f3e7d6;border-color:var(--e);color:var(--e)}
 .th-math .opts button.ok{background:#d7e6cd}.th-math .opts button.no{background:#f0d2c8}
 .th-math input[type=range]{accent-color:#b04a26}
-.eq{font-family:Lexend,Inter,sans-serif;font-size:21px;text-align:center;background:#ffffff;border:1px solid #d2d2d7;border-radius:12px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:nowrap}
+.eq{font-family:var(--fh);font-size:21px;text-align:center;background:#ffffff;border:1px solid #d2d2d7;border-radius:12px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:nowrap}
 .eq small{display:block;font-size:13px;color:var(--mute);white-space:normal}
 .gsv{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;user-select:none;-webkit-user-select:none}
 .gg{stroke:#d3c2a5;stroke-width:1}.ga{stroke:#5d4b3a;stroke-width:1.6}.gl{fill:#7a6650;font-size:11px;font-family:Inter,sans-serif}
@@ -1585,12 +1618,12 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
 .glb{fill:#1d1d1f;font-size:13px;font-weight:600;font-family:Inter,sans-serif;paint-order:stroke;stroke:#ffffff;stroke-width:4px}
 .hole{fill:#ffffff;stroke:#b04a26;stroke-width:2.5}.ck{padding:7px 12px;border-radius:10px;margin:5px 0;color:#1d1d1f;font-size:16px}.ck.y{background:#d7e6cd}.ck.n{background:#f0d2c8}
 .sh1{fill:#b04a26;opacity:.12}.sh2{fill:#24706b;opacity:.14}
-.mval{font-family:Lexend,Inter,sans-serif;font-size:20px;text-align:center;margin:8px 0 0}.mval b{color:var(--e)}
+.mval{font-family:var(--fh);font-size:20px;text-align:center;margin:8px 0 0}.mval b{color:var(--e)}
 .hint{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 0}
-.fm{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:Lexend,Inter,sans-serif}
+.fm{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--fh)}
 .fm .bx{border:2px solid var(--e);border-radius:14px;padding:10px 16px;background:#f3e7d6;min-width:70px;text-align:center;font-size:20px}
 .fm .mc{border-radius:16px;padding:14px 18px;background:#b04a26;color:#fff8ef;font-size:20px;font-weight:600;transition:transform .3s}.fm .mc.go{transform:scale(1.08) rotate(-2deg)}
-.pw{display:grid;gap:4px;font-family:Lexend,Inter,sans-serif}.pw div{padding:6px 10px;border-radius:8px;border:1px solid transparent;transition:.2s}.pw div.on{border-color:var(--e);background:#f3e7d6}
+.pw{display:grid;gap:4px;font-family:var(--fh)}.pw div{padding:6px 10px;border-radius:8px;border:1px solid transparent;transition:.2s}.pw div.on{border-color:var(--e);background:#f3e7d6}
 .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mini button{background:#ffffff;border:2px solid #d2d2d7;border-radius:12px;padding:4px;min-height:44px}.mini button.ok{border-color:var(--ok);background:#d7e6cd}.mini button.no{border-color:var(--bad);background:#f0d2c8}
 .th-math .tr-ctl button{background:#ffffff;border-color:#d2d2d7;color:#1d1d1f}.th-math .tr-ctl .btn{background:#b04a26;color:#fff8ef;border:0}.th-math .tr-h{color:#6e6e73}.th-math .fcs button.on{background:#b04a26;color:#fff8ef;border-color:#b04a26;box-shadow:none}.th-math .fcs button.on span{color:#fff8ef}.th-math .fcs button.on b{color:#f3e7d6}.th-math .seg button[aria-pressed=true]{background:#ffffff}
 </style>
@@ -1598,7 +1631,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
 <!-- SUBJECT PAGE -->
 <section class="page" id="p-math">
  <p class="kick">Subject · المادة</p>
- <h1 class="en">Math 1</h1><h1 class="ar">الرياضيات 1</h1>
+ <div class="sjh"><div><h1 class="en">Math 1</h1><h1 class="ar">الرياضيات 1</h1></div><svg class="am" aria-hidden="true"><use href="#m-math"/></svg><svg class="ag" aria-hidden="true"><use href="#g-math"/></svg></div>
  <div class="pbar" style="margin-top:14px"><i id="mtBar" style="width:0"></i></div>
  <p class="muted" id="mtProg" style="font-size:14px;margin:6px 0 0"></p>
  <div class="eq" style="margin-top:18px">y = mx + b &nbsp;·&nbsp; (x − h)² + (y − k)² = a² &nbsp;·&nbsp; y = f(x) &nbsp;·&nbsp; lim f(x)<small>Lines, circles, functions, limits and continuity. Drag, slide and play with every graph. · الخطوط والدوائر والدوال والغايات والاستمرارية، اسحب وحرّك وجرّب كل رسم بياني.</small></div>
@@ -1669,7 +1702,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
   <div class="chips" id="ppeC" style="justify-content:center"></div><p class="mval" id="ppeV"></p><p class="hint">Pick a slope, drag point P · اختر ميلاً واسحب النقطة P</p></div>
  <div class="ex"><p class="en">Example: the line through (0, 3) perpendicular to 2x − 4y = 8. Rewrite: y = ½x − 2, so m = ½. Perpendicular slope = −2. Equation: y = 3 − 2(x − 0) → <b>y = −2x + 3</b>.</p><p class="ar">مثال: المستقيم المار بـ(0, 3) والعمودي على 2x − 4y = 8 معادلته y = −2x + 3.</p></div>
  <div class="game"><h3>Flip and negate · اقلب وغيّر الإشارة <span class="score" id="mPpS"></span></h3>
-  <p id="pfQ" style="font-size:20px;font-family:Lexend,Inter,sans-serif;margin:6px 0"></p><div class="opts" id="pfO"></div><div class="msg" id="pfM"></div></div>
+  <p id="pfQ" style="font-size:20px;font-family:var(--fh);margin:6px 0"></p><div class="opts" id="pfO"></div><div class="msg" id="pfM"></div></div>
 </section>
 
 <!-- M5 DISTANCE -->
@@ -1681,7 +1714,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <div class="stage"><svg class="gsv" id="dsS"></svg><p class="mval" id="dsV"></p><p class="hint">Drag P and Q · اسحب P و Q</p></div>
  <div class="ex"><p class="en">Example: P(−2, 1) and Q(4, −3): d = √[6² + (−4)²] = √52 = √(4·13) = <b>2√13 ≈ 7.21</b>. Simplify roots by pulling out square factors.</p><p class="ar">مثال: المسافة بين P(−2, 1) و Q(4, −3) تساوي 2√13 ≈ 7.21.</p></div>
  <div class="game"><h3>How far? · كم المسافة؟ <span class="score" id="mDsS"></span></h3>
-  <p id="dqQ" style="font-size:20px;font-family:Lexend,Inter,sans-serif;margin:6px 0"></p><div class="opts" id="dqO"></div><div class="msg" id="dqM"></div></div>
+  <p id="dqQ" style="font-size:20px;font-family:var(--fh);margin:6px 0"></p><div class="opts" id="dqO"></div><div class="msg" id="dqM"></div></div>
 </section>
 
 <!-- M6 CIRCLE -->
@@ -1696,7 +1729,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <p class="en">An equation like x² + y² + Dx + Ey + F = 0 hides a circle. Group the x's and y's, add (half the coefficient)² to both sides, and factor.</p><p class="ar">لإيجاد المركز ونصف القطر من الصيغة العامة: اجمع حدود x وحدود y، أضف (نصف المعامل)² للطرفين، ثم حلّل.</p>
  <div class="card" id="csq"></div>
  <div class="game"><h3>Find the centre &amp; radius · جد المركز ونصف القطر <span class="score" id="mCiS"></span></h3>
-  <p id="cqQ" style="font-size:19px;font-family:Lexend,Inter,sans-serif;margin:6px 0;overflow-x:auto;white-space:nowrap"></p><div class="opts" id="cqO"></div><div class="msg" id="cqM"></div></div>
+  <p id="cqQ" style="font-size:19px;font-family:var(--fh);margin:6px 0;overflow-x:auto;white-space:nowrap"></p><div class="opts" id="cqO"></div><div class="msg" id="cqM"></div></div>
 </section>
 
 <!-- M7 FUNCTIONS -->
@@ -1715,7 +1748,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <p class="en" style="font-size:15px">Interval notation: <b>[ ]</b> includes the endpoint, <b>( )</b> excludes it, ∞ always gets ( ), and ∪ joins pieces.</p><p class="ar" style="font-size:15px">القوس [ ] يشمل الطرف، والقوس ( ) لا يشمله، واللانهاية دائماً بقوس ( ).</p>
  <div class="ex"><p class="en"><b>With a quadratic inside the root:</b> y = √(x² − x − 6) needs x² − x − 6 ≥ 0 → (x − 3)(x + 2) ≥ 0. Test each interval: domain is <b>(−∞, −2] ∪ [3, ∞)</b>, range <b>[0, ∞)</b>.</p><p class="ar">عندما يكون تحت الجذر تعبير تربيعي: حلّل واختبر كل فترة.</p></div>
  <div class="game"><h3>Domain detective · محقق المجال <span class="score" id="mDoS"></span></h3>
-  <p id="ddQ" style="font-size:21px;font-family:Lexend,Inter,sans-serif;margin:6px 0"></p><div class="opts" id="ddO"></div><div class="msg" id="ddM"></div></div>
+  <p id="ddQ" style="font-size:21px;font-family:var(--fh);margin:6px 0"></p><div class="opts" id="ddO"></div><div class="msg" id="ddM"></div></div>
 </section>
 
 <!-- M8 GRAPHS / VLT -->
@@ -1723,7 +1756,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <div class="ph"><div class="n"></div><div><h2>Graphs &amp; the vertical line test</h2><p class="ar"><b>رسم الدوال واختبار الخط العمودي</b></p></div></div>
  <p class="en">To graph a function: make a table of (x, y) pairs, plot the points, then draw a smooth curve through them. Each point's height is f(x).</p>
  <p class="ar">لرسم الدالة: اعمل جدولاً لأزواج (x, y)، ارسم النقاط، ثم صل بينها بمنحنى ناعم.</p>
- <div class="stage"><div class="trc"><svg class="gsv" id="tbS"></svg><div><div class="tr-h">y = x² · table</div><table style="font-family:Lexend,Inter,sans-serif;text-align:center"><thead><tr><th>x</th><th>y</th></tr></thead><tbody id="tbT"></tbody></table></div></div>
+ <div class="stage"><div class="trc"><svg class="gsv" id="tbS"></svg><div><div class="tr-h">y = x² · table</div><table style="font-family:var(--fh);text-align:center"><thead><tr><th>x</th><th>y</th></tr></thead><tbody id="tbT"></tbody></table></div></div>
   <div class="tr-ctl"><button data-a="r">⏮</button><button class="btn" data-a="s">Plot next point ▶</button></div></div>
  <h3>Vertical line test · اختبار الخط العمودي</h3>
  <p class="en">A function gives only one y for each x, so <b>no vertical line may cross its graph more than once</b>. A circle fails, but its upper half y = √(1 − x²) and lower half y = −√(1 − x²) are each functions.</p>
@@ -1746,7 +1779,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <p class="en">Read the graph <b>left to right</b>. If it rises, the function is <b>increasing</b>; if it falls, <b>decreasing</b>; if flat, <b>constant</b>. The function above is decreasing on (−∞, 0), increasing on (0, 1), and constant on (1, ∞).</p>
  <p class="ar">اقرأ المنحنى <b>من اليسار لليمين</b>: إذا صعد فالدالة <b>متزايدة</b>، وإذا نزل فهي <b>متناقصة</b>، وإذا كان أفقياً فهي <b>ثابتة</b>.</p>
  <div class="game"><h3>Which piece? · أي قاعدة؟ <span class="score" id="mPwS"></span></h3>
-  <div class="eq" id="pqF" style="text-align:start;white-space:normal"></div><p id="pqQ" style="font-size:20px;font-family:Lexend,Inter,sans-serif;margin:6px 0"></p><div class="opts" id="pqO"></div><div class="msg" id="pqM"></div></div>
+  <div class="eq" id="pqF" style="text-align:start;white-space:normal"></div><p id="pqQ" style="font-size:20px;font-family:var(--fh);margin:6px 0"></p><div class="opts" id="pqO"></div><div class="msg" id="pqM"></div></div>
 </section>
 
 <!-- M10 SYMMETRY -->
@@ -1759,7 +1792,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <p class="ar"><b>طريقة الاختبار:</b> عوّض −x بدل x وبسّط. إذا ساوى f(x) فهي زوجية، وإذا ساوى −f(x) فهي فردية، وإلا فليست زوجية ولا فردية.</p>
  <div class="ex"><p class="en">f(x) = x⁴ − 3x²: f(−x) = x⁴ − 3x² = f(x) → <b>even</b>. g(x) = x³ − 2x: g(−x) = −x³ + 2x = −g(x) → <b>odd</b>. h(x) = x² + x: h(−x) = x² − x → <b>neither</b>.</p><p class="ar">تلميح: القوى الزوجية فقط ← زوجية، القوى الفردية فقط ← فردية.</p></div>
  <div class="game"><h3>Even, odd or neither? · زوجية أم فردية؟ <span class="score" id="mSyS"></span></h3>
-  <p id="eoQ" style="font-size:24px;font-family:Lexend,Inter,sans-serif;margin:6px 0;text-align:center"></p>
+  <p id="eoQ" style="font-size:24px;font-family:var(--fh);margin:6px 0;text-align:center"></p>
   <div class="chips" style="justify-content:center"><button data-v="e">Even · زوجية</button><button data-v="o">Odd · فردية</button><button data-v="n">Neither · لا هذه ولا تلك</button></div><div class="msg" id="eoM" style="text-align:center"></div></div>
 </section>
 
@@ -1789,7 +1822,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <div class="eq">lim<sub>x→a</sub> f(x) = L<small>"the limit of f(x) as x approaches a is L" · تُقرأ: غاية f(x) عندما x تؤول إلى a تساوي L</small></div>
  <div class="stage"><div class="chips" id="liC" style="justify-content:center"></div><p class="mval" id="liF" style="margin-top:6px;font-size:17px"></p><svg class="gsv" id="lmS"></svg>
   <label style="display:block;max-width:420px;margin:8px auto 0">x is <b id="liHL">1</b> away from a · بُعد x عن a<input type="range" id="liH" min="0" max="30" step="1" value="0" style="width:100%;min-height:36px"></label>
-  <div id="liT" style="max-width:420px;margin:8px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-family:Lexend,Inter,sans-serif;font-size:16px"></div><p class="mval" id="liV"></p>
+  <div id="liT" style="max-width:420px;margin:8px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-family:var(--fh);font-size:16px"></div><p class="mval" id="liV"></p>
   <p class="hint">Slide right: x creeps towards a from the left (teal) and from the right (red) · حرّك المؤشر لليمين: تقترب x من a من اليسار (الأخضر) ومن اليمين (الأحمر)</p></div>
  <h3>How to find a limit · طريقة إيجاد الغاية</h3>
  <ol class="en"><li><b>Plug in</b> x = a. If you get a normal number, that's the limit.</li><li>If you get <b>0/0</b>, don't stop: it means "simplify first".</li><li><b>Factor and cancel</b> the part that gives 0. If there is a square root, multiply top and bottom by the <b>conjugate</b>.</li><li><b>Plug in again.</b></li></ol>
@@ -1798,7 +1831,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
   <p class="ar"><b>التحليل (مثال 2):</b> نحلل البسط إلى (x − 2)(x − 1) ونختصر (x − 2) فتبقى x − 1 = <b>1</b>.<br><b>المرافق (مثال 3):</b> نضرب في (√(2 + x) + 1) فيصبح البسط x + 1 ويُختصر، فتبقى 1/(√(2 + x) + 1) = <b>1/2</b>.<br><b>المرافق (مثال 4):</b> نضرب في 2 + √(2x) فيصبح المقام 4 − 2x = 2(2 − x)، فتبقى (2 + √(2x))/2 = <b>2</b>.</p></div>
  <p class="en" style="font-size:15px">Why the conjugate works: (√a − b)(√a + b) = a − b², so the square root disappears.</p><p class="ar" style="font-size:15px">لماذا ينجح المرافق؟ لأن (√a − b)(√a + b) = a − b² فيختفي الجذر.</p>
  <div class="game"><h3>Find the limit · أوجد الغاية <span class="score" id="mLiS"></span></h3>
-  <p id="lqQ" style="font-size:21px;font-family:Lexend,Inter,sans-serif;margin:6px 0;text-align:center"></p><div class="opts" id="lqO"></div><div class="msg" id="lqM"></div></div>
+  <p id="lqQ" style="font-size:21px;font-family:var(--fh);margin:6px 0;text-align:center"></p><div class="opts" id="lqO"></div><div class="msg" id="lqM"></div></div>
 </section>
 
 <!-- M13 LIMIT LAWS -->
@@ -1822,7 +1855,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
   <label style="display:block;max-width:420px;margin:8px auto 0">x is <b id="osHL">1</b> away from a · بُعد x عن a<input type="range" id="osH" min="0" max="30" step="1" value="0" style="width:100%;min-height:36px"></label><p class="mval" id="osV" style="font-size:17px"></p></div>
  <div class="ex"><p class="en">Ex 6: f(x) = |x − 1| is x − 1 for x ≥ 1 and 1 − x for x &lt; 1. From the right: lim (x − 1) = 0. From the left: lim (1 − x) = 0. Both are 0, so lim<sub>x→1</sub> |x − 1| = <b>0</b>.</p><p class="ar">مثال 6: الغاية من اليمين 0 والغاية من اليسار 0، إذن غاية |x − 1| عندما x → 1 تساوي <b>0</b>.</p></div>
  <div class="game"><h3>Left, right or both? · يسار أم يمين أم الجهتين؟ <span class="score" id="mOsS"></span></h3>
-  <div class="eq" id="oqF" style="text-align:start;white-space:normal;font-size:18px"></div><p id="oqQ" style="font-size:20px;font-family:Lexend,Inter,sans-serif;margin:6px 0"></p><div class="opts" id="oqO"></div><div class="msg" id="oqM"></div></div>
+  <div class="eq" id="oqF" style="text-align:start;white-space:normal;font-size:18px"></div><p id="oqQ" style="font-size:20px;font-family:var(--fh);margin:6px 0"></p><div class="opts" id="oqO"></div><div class="msg" id="oqM"></div></div>
 </section>
 
 <!-- M14 LIMITS AT INFINITY -->
@@ -1839,7 +1872,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <p class="ar">في كسر من كثيرات الحدود نقسم كل حد في البسط والمقام على <b>أعلى قوة لـ x في المقام</b>، فتؤول الحدود مثل 3/x و5/x² إلى الصفر ويبقى الجواب.</p>
  <div class="stage"><div class="chips" id="lfC" style="justify-content:center"></div><p class="mval" id="lfF" style="margin-top:6px;font-size:17px"></p><svg class="gsv" id="lfS"></svg>
   <label style="display:block;max-width:420px;margin:8px auto 0">x = <b id="lfXL">10</b><input type="range" id="lfX" min="10" max="40" step="1" value="10" style="width:100%;min-height:36px"></label>
-  <div id="lfT" style="max-width:420px;margin:8px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-family:Lexend,Inter,sans-serif;font-size:16px"></div><p class="mval" id="lfV" style="font-size:17px"></p></div>
+  <div id="lfT" style="max-width:420px;margin:8px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-family:var(--fh);font-size:16px"></div><p class="mval" id="lfV" style="font-size:17px"></p></div>
  <h3>The degree shortcut · اختصار الدرجات</h3>
  <table class="stack"><tbody>
   <tr><td><b>top degree &lt; bottom</b> · درجة البسط أقل</td><td>limit = <b>0</b></td></tr>
@@ -1847,7 +1880,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
   <tr><td><b>top degree &gt; bottom</b> · درجة البسط أكبر</td><td>grows to ∞: no limit (not a number) · تكبر إلى ∞ فلا توجد غاية</td></tr></tbody></table>
  <div class="ex"><p class="en">Ex 7.1: x/(2x + 3) → divide by x → 1/(2 + 3/x) → <b>1/2</b>.<br>Ex 7.2: (2x² + 3x + 5)/(5x² − 4x + 1) → divide by x² → (2 + 0 + 0)/(5 − 0 + 0) = <b>2/5</b>.<br>Ex 7.3: (2x³ + 2x − 1)/(x² − 5x + 1) → top degree 3 &gt; 2 → 2/0 = ∞, so <b>the limit does not exist</b>.</p><p class="ar">مثال 7.3: درجة البسط 3 أكبر من درجة المقام 2، فالدالة تكبر بلا حدود و<b>الغاية غير موجودة</b>.</p></div>
  <div class="game"><h3>Degree race · سباق الدرجات <span class="score" id="mLfS"></span></h3>
-  <p id="fqQ" style="font-size:19px;font-family:Lexend,Inter,sans-serif;margin:6px 0;text-align:center"></p><div class="opts" id="fqO"></div><div class="msg" id="fqM"></div></div>
+  <p id="fqQ" style="font-size:19px;font-family:var(--fh);margin:6px 0;text-align:center"></p><div class="opts" id="fqO"></div><div class="msg" id="fqM"></div></div>
 </section>
 
 <!-- M15 CONTINUITY -->
@@ -1867,7 +1900,7 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <div class="ex"><p class="en"><b>Is f continuous on R? (Ex 4)</b> f(x) = x² + 2 for x ≥ 2, 8 − x for x &lt; 2. Each piece is a polynomial, so the only point to check is the join, x = 2: f(2) = 6, right limit 6, left limit 6. ✓ So f is continuous on all of R.</p><p class="ar">كل جزء كثيرة حدود فهو مستمر، فنفحص نقطة الالتقاء x = 2 فقط: f(2) = 6 والغايتان 6، إذن f مستمرة على R كلها.</p></div>
  <div class="ex"><p class="en">📝 Watch out in the lecture slides: in Ex 3 the limit should read x → √2 (not x → 2), and in Ex 4 the case using 8 − a is for a &lt; 2. For a &gt; 2, f(a) = a² + 2, which is also continuous.</p><p class="ar">📝 انتبه في ملزمة المحاضرة: في مثال 3 الصحيح x → √2 وليس x → 2، وفي مثال 4 الحالة 8 − a تخص a &lt; 2، أما عندما a &gt; 2 فإن f(a) = a² + 2 وهي مستمرة أيضاً.</p></div>
  <div class="game"><h3>Continuous or not? · مستمرة أم لا؟ <span class="score" id="mCtS"></span></h3>
-  <div class="pw" id="cnF" style="max-width:360px;margin:0 auto"></div><p id="cnQ" style="font-size:20px;font-family:Lexend,Inter,sans-serif;margin:8px 0;text-align:center"></p><div class="opts" id="cnO"></div><div class="msg" id="cnM"></div></div>
+  <div class="pw" id="cnF" style="max-width:360px;margin:0 auto"></div><p id="cnQ" style="font-size:20px;font-family:var(--fh);margin:8px 0;text-align:center"></p><div class="opts" id="cnO"></div><div class="msg" id="cnM"></div></div>
 </section>
 
 <!-- M PRACTICE -->
@@ -1915,8 +1948,8 @@ body.th-math{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
 body.th-ed{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--e:#8a2541;--spark:#875a0c;--ok:#3b6b3a;--bad:#a22a1c;
  background-color:#f5f5f7;background-image:linear-gradient(30deg,rgba(90,40,55,.06) 1px,transparent 1px),linear-gradient(150deg,rgba(90,40,55,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(90,40,55,.05) 1px,transparent 1px);background-size:36px 21px,36px 21px,36px 21px}
 .th-ed .top{background:rgba(216,187,176,.93);border-color:#d2d2d7}
-.th-ed h1,.th-ed .ph h2,.th-ed h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:600;letter-spacing:.01em}.th-ed h1{font-size:36px}.th-ed .ph h2{font-size:36px}.th-ed h3{font-size:21px}
-.th-ed .ph .n{color:var(--e);font-family:"Barlow Condensed",Inter,sans-serif;font-size:16px;letter-spacing:.06em;font-weight:600}
+.th-ed h1,.th-ed .ph h2,.th-ed h3{font-family:var(--fh);font-weight:600;letter-spacing:.01em}.th-ed h1{font-size:36px}.th-ed .ph h2{font-size:36px}.th-ed h3{font-size:21px}
+.th-ed .ph .n{color:var(--e);font-family:var(--fh);font-size:16px;letter-spacing:.06em;font-weight:600}
 .th-ed .stage{color:#1d1d1f;background:#ffffff;border-color:#d2d2d7;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--e:#8a2541;--card:#ffffff;--spark:#875a0c}
 .th-ed .btn:not(.g){background:var(--e);color:#fff6f2}.th-ed .btn.g{color:var(--ink)}.th-ed .out{background:#e6cbc1}
 .th-ed .chips button[aria-pressed=true]{background:#f6e7e1;border-color:var(--e);color:var(--e)}
@@ -1945,7 +1978,7 @@ body.th-ed{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#
 <!-- SUBJECT PAGE -->
 <section class="page" id="p-draw">
  <p class="kick">Subject · المادة</p>
- <h1 class="en">Engineering Drawing</h1><h1 class="ar">الرسم الهندسي</h1>
+ <div class="sjh"><div><h1 class="en">Engineering Drawing</h1><h1 class="ar">الرسم الهندسي</h1></div><svg class="am" aria-hidden="true"><use href="#m-draw"/></svg><svg class="ag" aria-hidden="true"><use href="#g-draw"/></svg></div>
  <div class="pbar" style="margin-top:14px"><i id="egBar" style="width:0"></i></div>
  <p class="muted" id="egProg" style="font-size:14px;margin:6px 0 0"></p>
  <div class="stage" style="margin-top:18px"><svg class="dsv" viewBox="0 0 400 150" id="egHero"></svg></div>
@@ -1969,7 +2002,7 @@ body.th-ed{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#
   <tr><td><b>4. Electrical &amp; electronics</b> · كهربائي</td><td>Transformers, wiring diagrams</td></tr></tbody></table>
  <p class="en">You'll find engineering drawings behind <b>ships</b>, <b>cars</b> and every <b>building</b> under construction.</p><p class="ar">تجد الرسم الهندسي خلف صناعة <b>السفن</b> و<b>السيارات</b> وكل <b>مبنى</b>.</p>
  <div class="game"><h3>Which type of drawing? · أي نوع رسم؟ <span class="score" id="eTyS"></span></h3>
-  <p id="tyQ" style="font-size:22px;font-weight:600;margin:6px 0;font-family:'Barlow Condensed',Inter,sans-serif"></p>
+  <p id="tyQ" style="font-size:22px;font-weight:600;margin:6px 0;font-family:var(--fh)"></p>
   <div class="chips"><button data-v="g">Geometrical</button><button data-v="m">Mechanical</button><button data-v="c">Civil</button><button data-v="e">Electrical</button></div><div class="msg" id="tyM"></div></div>
 </section>
 
@@ -1995,7 +2028,7 @@ body.th-ed{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#
  <div class="ph"><div class="n"></div><div><h2>Sheet sizes &amp; layout</h2><p class="ar"><b>مقاسات اللوحة وتخطيطها</b></p></div></div>
  <p class="en">Drawing sheets follow the <b>A-series</b>. Each size is exactly <b>half</b> of the one before: fold A0 in half and you get A1, and so on. Tap <b>Fold</b>.</p>
  <p class="ar">لوحات الرسم تتبع سلسلة <b>A</b>، وكل مقاس هو <b>نصف</b> المقاس الذي قبله. اضغط <b>Fold</b>.</p>
- <div class="stage"><svg class="dsv" viewBox="0 0 400 290" id="asS"></svg><div class="tr-ctl" style="justify-content:center"><button data-a="r">↺ A0</button><button class="btn" data-a="f">Fold ✂</button></div><p class="mval" id="asV" style="font-family:'Barlow Condensed',Inter,sans-serif"></p></div>
+ <div class="stage"><svg class="dsv" viewBox="0 0 400 290" id="asS"></svg><div class="tr-ctl" style="justify-content:center"><button data-a="r">↺ A0</button><button class="btn" data-a="f">Fold ✂</button></div><p class="mval" id="asV" style="font-family:var(--fh)"></p></div>
  <table class="stack"><thead><tr><th>Sheet</th><th>Trimmed (mm)</th><th>Untrimmed (mm)</th></tr></thead><tbody><tr><td>A0</td><td>841 × 1189</td><td>880 × 1230</td></tr><tr><td>A1</td><td>594 × 841</td><td>625 × 880</td></tr><tr><td>A2</td><td>420 × 594</td><td>450 × 625</td></tr><tr><td>A3</td><td>297 × 420</td><td>330 × 450</td></tr><tr><td>A4</td><td>210 × 297</td><td>240 × 330</td></tr><tr><td>A5</td><td>148 × 210</td><td>165 × 240</td></tr></tbody></table>
  <h3>Parts of the sheet · أجزاء اللوحة</h3>
  <div class="stage"><svg class="dsv" viewBox="0 0 400 270" id="slS2"></svg><p class="tr-note" id="slN2" style="color:#1d1d1f">👆 Tap a part of the sheet · اضغط على جزء من اللوحة</p></div>
@@ -2004,7 +2037,7 @@ body.th-ed{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#
  <h3>Marks on the sheet · علامات اللوحة</h3>
  <table class="stack"><tbody><tr><td><b>Filing margin</b> · هامش الحفظ</td><td><span class="be">About 40 mm on the left side, for punching and filing</span><span class="bs"> · </span><span class="ba">حوالي 40 مم في الجهة اليسرى للتثقيب والحفظ</span></td></tr><tr><td><b>Folding marks</b> · علامات الطي</td><td><span class="be">Show where to fold a big sheet down to A4</span><span class="bs"> · </span><span class="ba">تبيّن مواضع طي اللوحة الكبيرة إلى A4</span></td></tr><tr><td><b>Centring marks</b> · علامات التمركز</td><td><span class="be">Middle of each side, to line the sheet up when copying</span><span class="bs"> · </span><span class="ba">في منتصف كل ضلع لضبط اللوحة عند النسخ</span></td></tr><tr><td><b>Unit reference mark</b> · علامة القياس المرجعية</td><td><span class="be">A small ruler that shows if a copy was enlarged or reduced</span><span class="bs"> · </span><span class="ba">مسطرة صغيرة تبيّن إن كبُرت النسخة أو صغُرت</span></td></tr></tbody></table>
  <div class="game"><h3>Which size? · أي مقاس؟ <span class="score" id="eShS"></span></h3>
-  <p id="szQ" style="font-size:20px;margin:6px 0;font-family:'Barlow Condensed',Inter,sans-serif"></p><div class="opts" id="szO"></div><div class="msg" id="szM"></div></div>
+  <p id="szQ" style="font-size:20px;margin:6px 0;font-family:var(--fh)"></p><div class="opts" id="szO"></div><div class="msg" id="szM"></div></div>
 <div class="trybox"><h3>Draw it in CAD · ارسمها بالأوتوكاد</h3><p class="en">Draw an A4 sheet (landscape): <code>REC</code> ↵ <code>0,0</code> ↵ <code>@297,210</code> ↵. Then draw the inner border 10 mm in: <code>REC</code> ↵ <code>10,10</code> ↵ <code>@277,190</code> ↵. Press <b>Fit all</b> to see it all.</p><p class="ar">ارسم ورقة A4 بالعرض: REC ثم 0,0 ثم ‎@297,210‎. ثم ارسم الإطار الداخلي على بُعد 10 مم: REC ثم 10,10 ثم ‎@277,190‎. اضغط «عرض الكل» لترى الرسم كاملاً.</p><div class="cadslot" data-slot="sheet"></div><p class="trymore"><a href="#ecad"><span class="be">Full CAD lab: tasks &amp; all commands →</span><span class="ba">مختبر الأوتوكاد الكامل: المهام وكل الأوامر ←</span></a></p></div>
 </section>
 
@@ -2118,7 +2151,7 @@ body.th-ed{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#
  <div class="stage"><svg class="dsv cadv" viewBox="0 0 400 258" id="uiS"></svg><p class="tr-note" id="uiN" style="color:#2b1a21">👆 Tap any part of the screen · اضغط على أي جزء من الشاشة</p></div>
  <div class="game"><h3>Find it on the screen · جدها على الشاشة <span class="score" id="eUiS"></span></h3>
   <p class="en" style="margin:0">Tap the part of the screen above that matches:</p><p class="ar" style="margin:0">اضغط على الجزء المطلوب في الشاشة أعلاه:</p>
-  <p id="uiQ" style="font-size:20px;font-weight:600;margin:6px 0;font-family:'Barlow Condensed',Inter,sans-serif"></p><div class="msg" id="uiM"></div><button class="btn g" id="uiGo" style="margin-top:8px">Start · ابدأ</button></div>
+  <p id="uiQ" style="font-size:20px;font-weight:600;margin:6px 0;font-family:var(--fh)"></p><div class="msg" id="uiM"></div><button class="btn g" id="uiGo" style="margin-top:8px">Start · ابدأ</button></div>
  <h3>2. Units · الوحدات</h3>
  <p class="en">Before drawing, tell AutoCAD what one unit means. Type <b>UNITS</b> (or <b>UN</b>) and press Enter to open <b>Drawing Units</b>. Change the settings below and watch the <b>Sample output</b> update, just like in the real dialog.</p>
  <p class="ar">قبل الرسم، حدّد معنى الوحدة. اكتب <b>UNITS</b> (أو <b>UN</b>) واضغط Enter لفتح نافذة <b>Drawing Units</b>. غيّر الإعدادات وراقب <b>Sample output</b>.</p>
@@ -2365,8 +2398,8 @@ body.th-ed{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#
 body.th-hr{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--e:#c2410c;--spark:#8a5500;--ok:#3f6e2a;--bad:#b3261e;
  background-color:#f5f5f7;background-image:radial-gradient(ellipse at 50% -8%,rgba(255,240,205,.95),rgba(255,240,205,0) 62%),radial-gradient(rgba(194,65,12,.10) 1.2px,transparent 1.5px);background-size:100% 760px,22px 22px;background-repeat:no-repeat,repeat}
 .th-hr .top{background:rgba(246,207,148,.93);border-color:#d2d2d7}
-.th-hr h1,.th-hr .ph h2,.th-hr h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}.th-hr h1{font-size:34px}.th-hr .ph h2{font-size:34px}.th-hr h3{font-size:20px}
-.th-hr .ph .n{color:var(--e);-webkit-text-stroke:0;text-shadow:none;font-family:Fraunces,Georgia,serif;font-size:15px;font-style:italic;font-weight:600;letter-spacing:.02em;line-height:1.3}
+.th-hr h1,.th-hr .ph h2,.th-hr h3{font-family:var(--fh);font-weight:600;letter-spacing:-.01em}.th-hr h1{font-size:34px}.th-hr .ph h2{font-size:34px}.th-hr h3{font-size:20px}
+.th-hr .ph .n{color:var(--e);-webkit-text-stroke:0;text-shadow:none;font-family:var(--fh);font-size:15px;font-style:italic;font-weight:600;letter-spacing:.02em;line-height:1.3}
 .th-hr .stage{color:#1d1d1f;background:#ffffff;border-color:#d2d2d7;box-shadow:inset 0 0 50px #ffffff;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--e:#c2410c;--card:#ffffff;--spark:#8a5500}
 .th-hr .btn:not(.g){background:var(--e);color:#fff7ec}.th-hr .btn.g{color:var(--ink)}.th-hr .out{background:#f8dcae}
 .th-hr .chips button{background:#ffffff}.th-hr .chips button[aria-pressed=true]{background:#fff7ec;border-color:var(--e);color:var(--e)}
@@ -2375,25 +2408,25 @@ body.th-hr{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#
 .th-hr .fcs button{background:#ffffff}.th-hr .fcs button.on{background:#c2410c;color:#fff7ec;border-color:#c2410c;box-shadow:0 6px 18px rgba(194,65,12,.25)}.th-hr .fcs button.on span{color:#fff7ec}.th-hr .fcs button.on b{color:#fde2c4}
 .th-hr .seg button[aria-pressed=true]{background:#ffffff}.th-hr .menu>div{box-shadow:0 12px 40px rgba(120,60,10,.25)}
 .th-hr .game{background:#ffffff;border-color:#e6a45a}.th-hr .game h3::before{content:"✦ ";color:var(--e)}
-.th-hr .big{text-shadow:none;font-family:Fraunces,Georgia,serif}
-.dhq{border-inline-start:4px solid var(--e);background:#ffffff;border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0;font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.55}
+.th-hr .big{text-shadow:none;font-family:var(--fh)}
+.dhq{border-inline-start:4px solid var(--e);background:#ffffff;border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0;font-family:var(--fh);font-size:18px;line-height:1.55}
 [dir=rtl] .dhq,.dhq.ar{border-radius:14px 0 0 14px;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 .dhg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0}
 .dhg button{background:#ffffff;border:1px solid #d2d2d7;border-radius:16px;padding:12px;text-align:start;color:var(--ink);min-height:96px;display:flex;flex-direction:column;gap:4px;transition:background .2s,transform .15s}
-.dhg button:active{transform:scale(.98)}.dhg button .ic{font-size:24px;line-height:1}.dhg button b{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600}
+.dhg button:active{transform:scale(.98)}.dhg button .ic{font-size:24px;line-height:1}.dhg button b{font-family:var(--fh);font-size:17px;font-weight:600}
 .dhg button small{display:block;color:var(--mute);font-size:13px;line-height:1.35}.dhg button .bd{display:none;font-size:14px;line-height:1.45}
 .dhg button.on{background:#c2410c;color:#fff7ec;border-color:#c2410c;grid-column:span 2}.dhg button.on small{color:#fde2c4}.dhg button.on .bd{display:block}
 @media(max-width:420px){.dhg button.on{grid-column:1/-1}}
 .dhcol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .dhcol>div{border-radius:16px;padding:14px;color:#1d1d1f}.dhcol>div:nth-child(1){background:#f5f5f7}.dhcol>div:nth-child(2){background:#f9c98e}.dhcol>div:nth-child(3){background:#f3a874}
-.dhcol>div>b{display:block;font-family:Fraunces,Georgia,serif;font-size:18px}.dhcol .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a3a0a;font-weight:700}.dhcol ul{margin:8px 0 0;padding-inline-start:18px;font-size:14px;line-height:1.5}
+.dhcol>div>b{display:block;font-family:var(--fh);font-size:18px}.dhcol .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a3a0a;font-weight:700}.dhcol ul{margin:8px 0 0;padding-inline-start:18px;font-size:14px;line-height:1.5}
 @media(max-width:700px){.dhcol{grid-template-columns:minmax(0,1fr)}}
 .dhtip{background:#f5f5f7;border:1px dashed #d2d2d7;border-radius:14px;padding:12px 16px;margin:14px 0}.dhtip::before{content:"💡 ";}
 .dhd{background:#ffffff;border:1px solid #d2d2d7;border-radius:14px;padding:14px 16px;margin-top:10px;min-height:120px}
-.dhd h4{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--e)}.dhd ul{margin:6px 0 0;padding-inline-start:20px}
+.dhd h4{margin:0 0 6px;font-family:var(--fh);font-size:19px;color:var(--e)}.dhd ul{margin:6px 0 0;padding-inline-start:20px}
 .dhtl{cursor:pointer}.dhtl circle{transition:r .2s}.dhtl.on circle{fill:#c2410c}.dhtl.on text{fill:#c2410c;font-weight:700}
 .dhw{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
-.dhw button{border:0;border-radius:16px;padding:14px 18px;background:#f5f5f7;color:#1d1d1f;min-width:130px;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;box-shadow:0 3px 0 #d2d2d7}
+.dhw button{border:0;border-radius:16px;padding:14px 18px;background:#f5f5f7;color:#1d1d1f;min-width:130px;font-family:var(--fh);font-size:22px;font-weight:600;box-shadow:0 3px 0 #d2d2d7}
 .dhw button small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--mute)}.dhw button.on{background:#c2410c;color:#fff7ec;box-shadow:0 3px 0 #8a2a05}.dhw button.on small{color:#fde2c4}
 .dhw .op{font-size:26px;color:var(--e);font-weight:700}
 .dhem{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}.dhem div{border-radius:14px;padding:12px 14px;background:#ffffff;border:1px solid #d2d2d7;transition:background .3s}
@@ -2409,7 +2442,7 @@ body.th-hr{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#
 <!-- SUBJECT PAGE -->
 <section class="page" id="p-hr">
  <p class="kick">Subject · المادة</p>
- <h1 class="en">Democracy &amp; Human Rights</h1><h1 class="ar">الديمقراطية وحقوق الإنسان</h1>
+ <div class="sjh"><div><h1 class="en">Democracy &amp; Human Rights</h1><h1 class="ar">الديمقراطية وحقوق الإنسان</h1></div><svg class="am" aria-hidden="true"><use href="#m-hr"/></svg><svg class="ag" aria-hidden="true"><use href="#g-hr"/></svg></div>
  <div class="pbar" style="margin-top:14px"><i id="hrBar" style="width:0"></i></div>
  <p class="muted" id="hrProg" style="font-size:14px;margin:6px 0 0"></p>
  <div class="stage" style="margin-top:18px"><svg class="dhsvg" viewBox="0 0 400 170" id="dhHero" role="img" aria-label="Balance scale: rights and democracy"></svg></div>
@@ -2629,7 +2662,7 @@ body.th-hr{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink:#
 body.th-is{color-scheme:dark;--bg:#1d1d1f;--card:#2c2c2e;--soft:#3a3a3c;--ink:#f5f5f7;--mute:#a1a1a6;--line:#48484a;--e:#f5a524;--spark:#ff8a5c;--ok:#9bd88f;--bad:#ff8f7f;
  background:#1d1d1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23f5a524' stroke-opacity='.07' stroke-width='1.6'%3E%3Cpath d='M0 60h70l20 20h60l20-20h70M60 240v-60l20-20v-50M180 0v50l-20 20M0 180h50l20 20h90l20 20h60'/%3E%3Ccircle cx='90' cy='80' r='3'/%3E%3Ccircle cx='150' cy='80' r='3'/%3E%3Ccircle cx='80' cy='160' r='3'/%3E%3Ccircle cx='160' cy='70' r='3'/%3E%3C/svg%3E")}
 .th-is .top{background:rgba(34,22,15,.9);border-color:#48484a}.th-is .menu>div{box-shadow:0 12px 40px rgba(0,0,0,.55)}
-.th-is h1,.th-is .ph h2,.th-is h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em}
+.th-is h1,.th-is .ph h2,.th-is h3{font-family:var(--fh);font-weight:700;letter-spacing:-.02em}
 .th-is .ph .n{color:var(--e);-webkit-text-stroke:0;text-shadow:0 0 14px rgba(245,165,36,.45);font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;line-height:1.3}
 .th-is .stage{background:#1c1c1e;border-color:#48484a;box-shadow:inset 0 0 60px #2c2c2e;--ink:#f5f5f7;--mute:#a1a1a6;--line:#48484a;--e:#f5a524;--card:#2c2c2e;--spark:#ff8a5c;color:#f5f5f7}
 .th-is .btn:not(.g){background:var(--e);color:#1d1d1f}.th-is .game{background:#1d1d1f;border-color:#48484a}.th-is .game h3::before{content:"⚡ ";color:var(--e)}
@@ -2637,11 +2670,11 @@ body.th-is{color-scheme:dark;--bg:#1d1d1f;--card:#2c2c2e;--soft:#3a3a3c;--ink:#f
 .th-is .seg button[aria-pressed=true]{background:#3a3a3c}.th-is .big{color:#f5a524;text-shadow:0 0 18px rgba(245,165,36,.45)}
 .isg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
 .isg button{background:#2c2c2e;border:1px solid #48484a;border-radius:16px;padding:12px;text-align:start;color:var(--ink);min-height:92px;display:flex;flex-direction:column;gap:4px;transition:background .2s,border-color .2s,transform .15s}
-.isg button:active{transform:scale(.98)}.isg button .ic{font-size:24px;line-height:1}.isg button b{font-family:"Space Grotesk",Inter,sans-serif;font-size:16px}
+.isg button:active{transform:scale(.98)}.isg button .ic{font-size:24px;line-height:1}.isg button b{font-family:var(--fh);font-size:16px}
 .isg button small{color:var(--mute);font-size:13px;line-height:1.35}.isg button .bd{display:none;font-size:14px;line-height:1.5}
 .isg button.on{background:linear-gradient(160deg,#4a2c12,#2c2c2e);border-color:#f5a524;grid-column:span 2;box-shadow:0 0 22px -6px rgba(245,165,36,.5)}.isg button.on .bd{display:block}
 @media(max-width:420px){.isg button.on{grid-column:1/-1}}
-.isd{background:#1d1d1f;border:1px solid #48484a;border-radius:14px;padding:14px 16px;margin-top:10px;min-height:96px}.isd h4{margin:0 0 6px;color:#f5a524;font-family:"Space Grotesk",Inter,sans-serif;font-size:18px}
+.isd{background:#1d1d1f;border:1px solid #48484a;border-radius:14px;padding:14px 16px;margin-top:10px;min-height:96px}.isd h4{margin:0 0 6px;color:#f5a524;font-family:var(--fh);font-size:18px}
 .istip{background:#2c2c2e;border:1px dashed #48484a;border-radius:14px;padding:12px 16px;margin:14px 0}.istip::before{content:"💡 "}
 .isfind{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
 .isfind p{margin:0;font-weight:600}.isfind p b{color:#f5a524}
@@ -2651,7 +2684,7 @@ body.th-is{color-scheme:dark;--bg:#1d1d1f;--card:#2c2c2e;--soft:#3a3a3c;--ink:#f
 .isord button.done{border-color:#9bd88f;background:#26301d;color:#9bd88f;pointer-events:none}.isord button.no{border-color:#ff8f7f;animation:sh .3s}
 .isseq{display:grid;gap:6px;margin:8px 0;counter-reset:s}.isseq div{background:#2c2c2e;border-inline-start:3px solid #f5a524;border-radius:8px;padding:8px 12px;font-size:15px}.isseq div::before{counter-increment:s;content:counter(s)". ";color:#f5a524;font-weight:700}
 .ismem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.ismem div{background:#2c2c2e;border:1px solid #48484a;border-radius:14px;padding:12px;text-align:center;transition:opacity .5s,filter .5s}
-.ismem b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:16px}.ismem code{display:block;margin-top:8px;font:600 14px "JetBrains Mono",monospace;color:#f5a524;letter-spacing:.08em;transition:all .6s}
+.ismem b{display:block;font-family:var(--fh);font-size:16px}.ismem code{display:block;margin-top:8px;font:600 14px "JetBrains Mono",monospace;color:#f5a524;letter-spacing:.08em;transition:all .6s}
 .ismem.off div.vol{opacity:.55;filter:grayscale(1)}.ismem.off div.vol code{color:transparent;text-shadow:0 0 8px rgba(245,165,36,.0)}
 .iswin{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:radial-gradient(ellipse at 30% 30%,#ffb35c,#d9572b 45%,#5a1f2c 100%);user-select:none}
 .iswin button{position:absolute;border:2px solid transparent;background:none;color:#fff;cursor:pointer;padding:0;display:grid;place-items:center;border-radius:6px;font-size:12px;text-shadow:0 1px 2px #000}
@@ -2667,7 +2700,7 @@ body.th-is{color-scheme:dark;--bg:#1d1d1f;--card:#2c2c2e;--soft:#3a3a3c;--ink:#f
 
 <section class="page" id="p-is">
  <p class="kick">Subject · المادة</p>
- <h1 class="en">Information Systems</h1><h1 class="ar">نظم المعلومات</h1>
+ <div class="sjh"><div><h1 class="en">Information Systems</h1><h1 class="ar">نظم المعلومات</h1></div><svg class="am" aria-hidden="true"><use href="#m-is"/></svg><svg class="ag" aria-hidden="true"><use href="#g-is"/></svg></div>
  <div class="pbar" style="margin-top:14px"><i id="isBar" style="width:0"></i></div>
  <p class="muted" id="isProg" style="font-size:14px;margin:6px 0 0"></p>
  <div class="stage" style="margin-top:18px"><svg viewBox="0 0 400 150" id="isHero" style="width:100%;height:auto;display:block" role="img" aria-label="Glowing chip"></svg></div>
@@ -3088,7 +3121,7 @@ const LANGF=[];const setL=l=>{document.documentElement.dataset.lang=l;document.q
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));setL(S.lang||'en');
 
 /* pages & routing */
-const P=[['home','Home','الرئيسية'],['ehw','Homework & quizzes','الواجبات والاختبارات'],['elec','Lecture circuits, live','دوائر المحاضرات التفاعلية'],['guided','Guided solving','حل موجّه'],['videos','Videos','الفيديوهات'],['prep','Problems & sample exam','المسائل ونموذج الامتحان'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['course1','Course One','الكورس الأول'],['profile','Profile','الملف الشخصي'],['scores','Lesson scores','نتائج الدروس'],
+const P=[['home','Home','الرئيسية'],['hwall','Homework','الواجبات'],['quizzes','Quizzes','الاختبارات'],['ehw','Homework & quizzes','الواجبات والاختبارات'],['elec','Lecture circuits, live','دوائر المحاضرات التفاعلية'],['guided','Guided solving','حل موجّه'],['videos','Videos','الفيديوهات'],['prep','Problems & sample exam','المسائل ونموذج الامتحان'],['basics','Charge, current, voltage','الشحنة والتيار والجهد'],['ohm',"Ohm's law & power",'قانون أوم والقدرة'],['series','Series & parallel','التوالي والتوازي'],['divider','Voltage & current dividers','المقسّمات'],['kirchhoff',"Kirchhoff's laws",'قانونا كيرشوف'],['transform','Source transformation & Δ–Y','تحويل المصادر'],['super','Superposition','التراكب'],['thevenin','Thevenin & Norton','ثفنن ونورتن'],['ac','AC: the sine wave','التيار المتناوب'],['rlc','R, L, C in AC','RLC في المتناوب'],['cheat','Formula flashcards','بطاقات القوانين'],['quiz','Quiz','الاختبار'],['friends','Friends & leaderboard','الأصدقاء والترتيب'],['daily','Daily challenge','تحدي اليوم'],['exam','Mock exam','امتحان تجريبي'],['sandbox','Circuit sandbox','مختبر الدوائر'],['mistakes','Mistake notebook','دفتر الأخطاء'],['ee','Electrical Engineering','أسس الهندسة الكهربائية'],['course1','Course One','الكورس الأول'],['profile','Profile','الملف الشخصي'],['scores','Lesson scores','نتائج الدروس'],
  ['cpp','Programming (C++)','أساسيات البرمجة'],['chw','Homework & quizzes','الواجبات والاختبارات'],['comp','Computers & programs','الحاسوب والبرامج'],['binary','Bits, bytes & binary','البت والبايت والنظام الثنائي'],['langs','Languages & translators','لغات البرمجة والمترجمات'],['errors','Errors & the dev cycle','الأخطاء ودورة التطوير'],['algo','Algorithms & flowcharts','الخوارزميات والمخططات'],['hello','Your first program','برنامجك الأول'],['io','Input, output & comments','الإدخال والإخراج والتعليقات'],['vars','Variables & arithmetic','المتغيرات والعمليات الحسابية'],['incdec','Increment & decrement','الزيادة والنقصان'],['logic','Relational & logical operators','العوامل العلائقية والمنطقية'],['bits','Bitwise operators','عوامل البتات'],['types','Data types, size & range','أنواع البيانات'],['consts','Literals & constants','القيم الصريحة والثوابت'],['cast','Type conversion & casting','تحويل الأنواع'],['tern','The conditional operator ?:','العامل الشرطي'],['prec','Operator precedence','أولوية العوامل'],['strs','Strings','النصوص'],['cmath','Math functions','الدوال الرياضية'],['ifs','The if statement','جملة if'],['ifelse','if-else statement','جملة if-else'],['elseif','The else-if ladder','سلّم else-if'],['nested','Nested if & validation','الشروط المتداخلة'],['ifbugs','Common if mistakes','أخطاء if الشائعة'],['lab5','Lab 5 tasks','مهام المختبر 5'],['csolved','16 solved problems','16 مسألة محلولة'],['cplay','C++ playground','ملعب C++'],['cmem','C++ memory view','عرض الذاكرة'],['cflash','C++ flashcards','بطاقات C++'],['cpredict','Output arcade','تحدي المخرجات'],['cexam','C++ mock exam','امتحان C++ تجريبي'],
  ['math','Math 1','الرياضيات 1'],['plane','Coordinate plane & increments','المستوى الإحداثي'],['slope','Slope','الميل'],['lineq','Equations of a line','معادلة المستقيم'],['perp','Parallel & perpendicular','التوازي والتعامد'],['dist','Distance formula','قانون المسافة'],['circle','The circle','الدائرة'],['func','Functions, domain & range','الدوال والمجال والمدى'],['graphs','Graphs & vertical line test','الرسم واختبار الخط العمودي'],['piece','Piecewise & increasing','الدوال متعددة القواعد'],['sym','Even & odd functions','الدوال الزوجية والفردية'],['common','Common functions','الدوال الشائعة'],['lim','Limits: the idea','الغايات: الفكرة'],['limlaw','Limit laws & one-sided limits','قوانين الغايات والغايات من جهة واحدة'],['liminf','Limits at infinity','الغايات عند اللانهاية'],['contin','Continuity','الاستمرارية'],['mhw','Homework & quizzes','الواجبات والاختبارات'],['mflash','Math flashcards','بطاقات الرياضيات'],['marc','Graph match','طابق المنحنى'],['mexam','Math mock exam','امتحان رياضيات تجريبي'],
  ['draw','Engineering Drawing','الرسم الهندسي'],['edintro','What is engineering drawing?','ما هو الرسم الهندسي؟'],['tools','Drawing instruments','أدوات الرسم'],['sheet','Sheet sizes & layout','مقاسات اللوحة وتخطيطها'],['title','Title block & parts list','جدول البيانات وقائمة الأجزاء'],['lines','Line types A–K','أنواع الخطوط'],['drawlines','How to draw each line','كيف ترسم كل خط'],['materials','Materials (hatching)','تمثيل المواد'],['dims','Dimensioning','وضع الأبعاد'],['shapes2d','How to draw plane shapes','رسم الأشكال المستوية'],['shapes3d','How to draw 3D (isometric)','الرسم الأيزومتري'],['cadui','AutoCAD: interface & units','أوتوكاد: الواجهة والوحدات'],['cadline','AutoCAD: lines & polylines','أوتوكاد: الخطوط والخطوط المتعددة'],['cadcircle','AutoCAD: 6 ways to draw a circle','أوتوكاد: 6 طرق لرسم الدائرة'],['cadmove','AutoCAD: move, rotate, copy & mirror','أوتوكاد: النقل والتدوير والنسخ والعكس'],['cadtrim','AutoCAD: trim, fillet & offset','أوتوكاد: القص وتدوير الزوايا والإزاحة'],['dhw','Homework & quizzes','الواجبات والاختبارات'],['eflash','Drawing flashcards','بطاقات الرسم'],['ecad','CAD lab (AutoCAD)','مختبر الأوتوكاد'],['eviews','3D to 2D views','من المجسم إلى المساقط'],['earc','Line & hatch rush','تحدي الخطوط'],['eexam','Drawing mock exam','امتحان رسم تجريبي'],
@@ -3142,7 +3175,7 @@ const menu=$('menu');let mOpen='';
 const setM=$('setM'),mnB=$('mnB'),setOpen=o=>{setM.hidden=!o;mnB.setAttribute('aria-expanded',o)};
 mnB.onclick=e=>{e.stopPropagation();const o=setM.hidden;closeMenu();setOpen(o)};
 document.addEventListener('click',e=>{if(!setM.hidden&&!e.target.closest('#setM'))setOpen(false)});
-setM.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.dataset.md)window.sgMode(b.dataset.md);else{setOpen(false);if(b.dataset.go)$('srB').click()}});
+setM.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.dataset.md){if((b.dataset.md==='dark')!==document.body.classList.contains('dark'))window.sgMode(b.dataset.md,b)}else if(b.dataset.sty){if((b.dataset.sty==='g')!==document.body.classList.contains('skg'))window.sgSty(b.dataset.sty,b)}else{setOpen(false);if(b.dataset.go)$('srB').click()}});
 const closeMenu=()=>{setOpen(false);menu.hidden=true;mOpen='';$('subjB').setAttribute('aria-expanded','false');$('topB').setAttribute('aria-expanded','false')};
 const openMenu=k=>{if(mOpen===k){closeMenu();return}closeMenu();mOpen=k;let h='';const sid=subjOf(cur)||curS,sj=SJ[sid];
  if(k==='s')h=`<div class="mh">${bi('Subjects','المواد')}</div>`+SUBJ.map(x=>x[3]?`<a class="mi ${subjOf(cur)===x[0]?'cur':''}" href="#${x[0]}">${bi(x[1],x[2])}</a>`:`<span class="mi off">${bi(x[1],x[2])}<small>${bi('Soon','قريباً')}</small></span>`).join('');
@@ -3151,10 +3184,11 @@ const openMenu=k=>{if(mOpen===k){closeMenu();return}closeMenu();mOpen=k;let h=''
 $('subjB').onclick=e=>{e.stopPropagation();openMenu('s')};$('topB').onclick=e=>{e.stopPropagation();openMenu('t')};
 document.addEventListener('click',e=>{if(!menu.hidden&&(!e.target.closest('#menu')||e.target.closest('a')))closeMenu()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-const CHIP='<rect x="4" y="6" width="14" height="14" rx="2" fill="none" stroke="#f5a524" stroke-width="2.2"/><rect x="8" y="10" width="6" height="6" fill="#f5a524"/><path d="M8 2v4M14 2v4M8 20v4M14 20v4M0 10h4M0 16h4M18 10h4M18 16h4" stroke="#f5a524" stroke-width="2"/>',SUN='<circle cx="11" cy="13" r="5.5" fill="#e2572b"/><g stroke="#f59e4c" stroke-width="2.2" stroke-linecap="round"><path d="M11 2.5v3M11 20.5v3M.5 13h3M18.5 13h3M3.6 5.6l2.1 2.1M16.3 18.3l2.1 2.1M3.6 20.4l2.1-2.1M16.3 7.7l2.1-2.1"/></g>',SCALE='<path d="M11 4v19M5 24h12M2 8h18" stroke="#c2410c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M2 8-1 16h6zM20 8l-3 8h6z" fill="#c2410c"/><circle cx="11" cy="4" r="2.4" fill="#c2410c"/>',SQR='<path d="M3 23 L3 3 L21 23 Z M7 19 L7 13 L13 19 Z" fill="none" stroke="#8a2541" stroke-width="2.2" stroke-linejoin="round"/>',PI='<text x="11" y="21" text-anchor="middle" font-size="22" font-weight="700" fill="#b04a26" font-family="Lexend,serif">π</text>',BOLT='<path d="M13 0 2 15h7l-2 11 13-16h-8z" fill="#ff9a3c"/>',CODE='<path d="M7 6 1 13l6 7M15 6l6 7-6 7" fill="none" stroke="#7ee787" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+const ARTU=s=>`<use class="am" href="#m-${s}" width="22" height="26"/><use class="ag" href="#g-${s}" width="22" height="26"/>`,CHIP=ARTU('is'),SCALE=ARTU('hr'),SQR=ARTU('draw'),PI=ARTU('math'),BOLT=ARTU('ee'),CODE=ARTU('cpp');
+P.forEach(p=>{const s=subjOf(p[0]);if(!s||GL.includes(p[0]))return;const h=document.querySelector('#p-'+p[0]+' .ph');if(h)h.insertAdjacentHTML('beforeend',`<span class="pha"><svg class="am" aria-hidden="true"><use href="#m-${s}"/></svg><svg class="ag" aria-hidden="true"><use href="#g-${s}"/></svg></span>`)});
 const hdr=h=>{const sid=subjOf(h),ee=!!sid;$('subjB').innerHTML='<span class="lb">'+(ee?bi(SJ[sid].s,SJ[sid].sa):bi('Subjects','المواد'))+'</span><span class="cv">▾</span>';document.querySelector('.top').classList.toggle('inee',ee);
  $('topB').hidden=$('tSl').hidden=!ee;if(ee)$('topB').innerHTML='<span class="lb">'+(h===sid?bi(SJ[sid].n,SJ[sid].a):bi(PN(h)[1],PN(h)[2]))+'</span><span class="cv">▾</span>';
- document.body.classList.toggle('th-ee',sid==='ee');document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.body.classList.toggle('th-ed',sid==='draw');document.body.classList.toggle('th-hr',sid==='hr');document.body.classList.toggle('th-home',!sid);document.body.classList.toggle('th-is',sid==='is');{const c=document.body.classList;document.querySelector('meta[name=theme-color]').content=c.contains('dim')?'#2f333a':c.contains('dark')?'#1e2126':'#ffffff'}document.querySelector('.brand svg').innerHTML=sid==='cpp'?CODE:sid==='math'?PI:sid==='draw'?SQR:sid==='hr'?SCALE:sid==='is'?CHIP:!sid?SUN:BOLT;
+ document.body.classList.toggle('th-ee',sid==='ee');document.body.classList.toggle('th-cpp',sid==='cpp');document.body.classList.toggle('th-math',sid==='math');document.body.classList.toggle('th-ed',sid==='draw');document.body.classList.toggle('th-hr',sid==='hr');document.body.classList.toggle('th-home',!sid);document.body.classList.toggle('th-is',sid==='is');window.skTC&&skTC();$('brM').setAttribute('href','#m-'+(sid||'home'));
  document.querySelectorAll('.backS').forEach(a=>{a.href='#'+curS;a.innerHTML='← '+bi('Back to '+SJ[curS].s,'العودة للمادة')})};
 const go=()=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';closeMenu();if(h===cur)return;cur=h;
  const sid=subjOf(h);if(sid&&!GL.includes(h)){curS=sid;S.lastS=sid}
@@ -4398,7 +4432,7 @@ const homeStats=()=>{const done=LIDS.filter(l=>S.best[l]!=null),tot=done.reduce(
  const MAXP=LIDS.length*100,st=[[bi(LV[lvl()][0],LV[lvl()][1]),bi(`Level ${lvl()+1}`,`المستوى ${lvl()+1}`)],[S.xp,'XP'],['🔥 '+streakNow(),bi('Day streak','أيام متتالية')],[tot,bi(`Lesson points /${MAXP}`,`نقاط الدروس من ${MAXP}`)]];
 
  {const LV1=SUBJ.filter(x=>x[3]&&SJ[x[0]]),C={ee:['#e0a800',BOLT],math:['#b04a26',PI],cpp:['#d9343f',CODE],draw:['#8a2541',SQR],hr:['#c2410c',SCALE],is:['#d98a0b',CHIP]};let a=0,b=0;LV1.forEach(x=>{const sq=SJ[x[0]].seq;b+=sq.length;a+=sq.filter(t=>S.done[t]).length});const pc=b?Math.round(a/b*100):0;
-  $('hmC1').innerHTML=`<span class="k">${bi('First stage','المرحلة الأولى')}</span><h2>${bi('Course One','الكورس الأول')}</h2><p class="sub">${bi(`${LV1.length} subjects · ${b} topics`,`${LV1.length} مواد · ${b} موضوعاً`)}</p><div class="ics">${LV1.map(x=>`<span style="--c:${C[x[0]][0]}" title="${x[1]}"><svg viewBox="0 0 22 26">${C[x[0]][1]}</svg></span>`).join('')}</div><div class="pb"><i style="width:${Math.max(2,pc)}%"></i></div><div class="ft"><span>${bi(`${a} of ${b} topics done · ${pc}%`,`أنجزت ${a} من ${b} · ${pc}%`)}</span><b>${bi('Open','افتح')} →</b></div>`;
+  if($('hmC1'))$('hmC1').innerHTML=`<span class="k">${bi('First stage','المرحلة الأولى')}</span><h2>${bi('Course One','الكورس الأول')}</h2><p class="sub">${bi(`${LV1.length} subjects · ${b} topics`,`${LV1.length} مواد · ${b} موضوعاً`)}</p><div class="ics">${LV1.map(x=>`<span style="--c:${C[x[0]][0]}" title="${x[1]}"><svg viewBox="0 0 22 26">${C[x[0]][1]}</svg></span>`).join('')}</div><div class="pb"><i style="width:${Math.max(2,pc)}%"></i></div><div class="ft"><span>${bi(`${a} of ${b} topics done · ${pc}%`,`أنجزت ${a} من ${b} · ${pc}%`)}</span><b>${bi('Open','افتح')} →</b></div>`;
   $('c1Sub').innerHTML=bi(`All ${LV1.length} subjects of your first course. ${a} of ${b} topics done.`,`كل مواد الكورس الأول (${LV1.length}). أنجزت ${a} من ${b} موضوعاً.`)}
  const EXK=['exam','cexam','mexam','eexam','hexam','isexam'],exB=Math.max(-1,...EXK.map(k=>S.best[k]!=null?S.best[k]:-1));
  $('pfStats').innerHTML=st.concat([[exB>=0?exB+'%':'—',bi('Best mock exam','أفضل امتحان')],[Object.values(S.daily||{}).filter(d=>d.ok).length,bi('Daily challenges solved','تحديات محلولة')]]).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
@@ -5044,11 +5078,11 @@ const clampY=(v,y)=>Math.max(v.y0,Math.min(v.y1,y));
   ()=>{const c=shuf([[1,2,-1],[-2,1,2],[0,-3,3],[2,-2,2],[-1,-1,1]]).slice(0,3);return{eq:circS(c[0][0],c[0][1],c[0][2]**2),o:c.map(([h,k,a])=>g=>`<circle cx="${g.X(h)}" cy="${g.Y(k)}" r="${g.X(a)-g.X(0)}" class="l1"/>`)}},
   ()=>{const c=shuf([[0,0,1],[2,-1,1],[-2,1,1],[0,2,-1],[1,0,-1]]).slice(0,3);return{eq:`y = ${c[0][2]<0?'−':''}${c[0][0]?`(x ${c[0][0]>0?'−':'+'} ${Math.abs(c[0][0])})²`:'x²'}${c[0][1]?(c[0][1]>0?' + ':' − ')+Math.abs(c[0][1]):''}`,o:c.map(([h,k,s])=>g=>g.path(x=>s*(x-h)**2+k,'l1'))}},
   ()=>{const F=shuf([['y = |x|',x=>Math.abs(x)],['y = √x',x=>Math.sqrt(x)],['y = 1/x',x=>1/x],['y = x³',x=>x**3],['y = 2ˣ',x=>2**x],['y = −x',x=>-x]]).slice(0,3);return{eq:F[0][0],o:F.map(f=>g=>g.path(f[1],'l1',-5,5,400))}}];
- const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">📈</div><p style="font-size:18px;font-weight:700;margin:6px 0;font-family:Lexend,Inter,sans-serif">Graph match</p><p class="muted" style="margin:0 0 14px">Best: <b style="color:var(--e)">${S.best.marc||0}</b></p><button class="btn" data-go>Start ▶</button></div>`};
+ const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">📈</div><p style="font-size:18px;font-weight:700;margin:6px 0;font-family:var(--fh)">Graph match</p><p class="muted" style="margin:0 0 14px">Best: <b style="color:var(--e)">${S.best.marc||0}</b></p><button class="btn" data-go>Start ▶</button></div>`};
  const q=()=>{const r=pick(GEN)(),ord=shuf([0,1,2]);st.q={eq:r.eq,o:ord.map(i=>r.o[i]),a:ord.indexOf(0)};draw()};
- const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between;font-family:Lexend,Inter,sans-serif"><span>⏱ <b id="gmT" style="color:var(--e)">${l}</b>s</span><span>score <b>${st.pts}</b></span><span>combo <b style="color:var(--spark)">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><div class="eq">${st.q.eq}</div><div class="mini">${st.q.o.map((d,i)=>`<button data-i="${i}" aria-label="Graph ${i+1}">${mini(d)}</button>`).join('')}</div><p class="hint">${st.fb||'Tap the matching graph · اضغط المنحنى المطابق'}</p>`};
+ const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between;font-family:var(--fh)"><span>⏱ <b id="gmT" style="color:var(--e)">${l}</b>s</span><span>score <b>${st.pts}</b></span><span>combo <b style="color:var(--spark)">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><div class="eq">${st.q.eq}</div><div class="mini">${st.q.o.map((d,i)=>`<button data-i="${i}" aria-label="Graph ${i+1}">${mini(d)}</button>`).join('')}</div><p class="hint">${st.fb||'Tap the matching graph · اضغط المنحنى المطابق'}</p>`};
  const over=()=>{clearInterval(tm);const best=S.best.marc||0,nb=st.pts>best;if(nb){S.best.marc=st.pts;save()}addXP(Math.round(st.pts/5),'graph match');st.done=true;
-  box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="muted" style="margin:0">Time's up!</p><div class="big" style="font-size:56px;color:var(--e);font-family:Lexend,Inter,sans-serif">${st.pts}</div><p style="margin:0">${st.right} right · ${st.wrong} wrong${nb?' · <b style="color:var(--spark)">new best!</b>':''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share>Share score</button><button class="btn g" data-go>Play again</button></div></div>`};
+  box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="muted" style="margin:0">Time's up!</p><div class="big" style="font-size:56px;color:var(--e);font-family:var(--fh)">${st.pts}</div><p style="margin:0">${st.right} right · ${st.wrong} wrong${nb?' · <b style="color:var(--spark)">new best!</b>':''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share>Share score</button><button class="btn g" data-go>Play again</button></div></div>`};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-go')){st={pts:0,combo:0,right:0,wrong:0,end:Date.now()+60000};q();clearInterval(tm);tm=setInterval(()=>{if(!st||st.done)return clearInterval(tm);if(Date.now()>=st.end)return over();const t=$('gmT');if(t)t.textContent=Math.ceil((st.end-Date.now())/1000)},250);return}
   if(b.hasAttribute('data-share')){copy(`📈 Math Graph Match: ${st.pts} points (${st.right} right)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#marc`,b);return}
@@ -5217,11 +5251,11 @@ const stepper=(svgId,txtId,ctlRoot,guides,chipsId)=>{let gi=0,k=0;const svg=$(sv
 
 /* ED rush arcade */
 {const box=$('er');let st=null,tm=0;
- const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">📐</div><p style="font-size:22px;font-weight:600;margin:6px 0;font-family:'Barlow Condensed',Inter,sans-serif">Line &amp; hatch rush</p><p class="muted" style="margin:0 0 14px">Best: <b style="color:var(--e)">${S.best.earc||0}</b></p><button class="btn" data-go>Start ▶</button></div>`};
+ const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">📐</div><p style="font-size:22px;font-weight:600;margin:6px 0;font-family:var(--fh)">Line &amp; hatch rush</p><p class="muted" style="margin:0 0 14px">Best: <b style="color:var(--e)">${S.best.earc||0}</b></p><button class="btn" data-go>Start ▶</button></div>`};
  const q=()=>{if(Math.random()<.55){const l=pick(LT);st.q={pic:`<svg viewBox="0 0 400 50" class="dsv" style="max-width:420px"><rect x="0" y="0" width="400" height="50" rx="6" class="paper"/>${LD(l[0],30,370,25)}</svg>`,a:l[1],o:shuf([l[1],...shuf(LT.filter(x=>x!==l).map(x=>x[1])).slice(0,3)])}}else{const m=pick(MATS),nm=x=>x[1].split(':').pop().trim().split(',')[0];st.q={pic:`<svg viewBox="0 0 220 110" class="pat" style="display:block;margin:0 auto;max-width:180px">${MAT(m[0])}</svg>`,a:nm(m),o:shuf([nm(m),...shuf(MATS.filter(x=>x!==m).map(nm)).slice(0,3)])}}draw()};
- const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between;font-family:'Barlow Condensed',Inter,sans-serif;font-size:19px"><span>⏱ <b id="erT" style="color:var(--e)">${l}</b>s</span><span>score <b>${st.pts}</b></span><span>combo <b style="color:var(--spark)">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><div style="margin:10px 0">${st.q.pic}</div><div class="opts">${st.q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><p class="hint">${st.fb||'What is it? · ما هو؟'}</p>`};
+ const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between;font-family:var(--fh);font-size:19px"><span>⏱ <b id="erT" style="color:var(--e)">${l}</b>s</span><span>score <b>${st.pts}</b></span><span>combo <b style="color:var(--spark)">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><div style="margin:10px 0">${st.q.pic}</div><div class="opts">${st.q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><p class="hint">${st.fb||'What is it? · ما هو؟'}</p>`};
  const over=()=>{clearInterval(tm);const best=S.best.earc||0,nb=st.pts>best;if(nb){S.best.earc=st.pts;save()}addXP(Math.round(st.pts/5),'rush');st.done=true;
-  box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="muted" style="margin:0">Pencils down!</p><div class="big" style="font-size:56px;color:var(--e);font-family:'Barlow Condensed',Inter,sans-serif">${st.pts}</div><p style="margin:0">${st.right} right · ${st.wrong} wrong${nb?' · <b style="color:var(--spark)">new best!</b>':''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share>Share score</button><button class="btn g" data-go>Play again</button></div></div>`};
+  box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="muted" style="margin:0">Pencils down!</p><div class="big" style="font-size:56px;color:var(--e);font-family:var(--fh)">${st.pts}</div><p style="margin:0">${st.right} right · ${st.wrong} wrong${nb?' · <b style="color:var(--spark)">new best!</b>':''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share>Share score</button><button class="btn g" data-go>Play again</button></div></div>`};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-go')){st={pts:0,combo:0,right:0,wrong:0,end:Date.now()+60000};q();clearInterval(tm);tm=setInterval(()=>{if(!st||st.done)return clearInterval(tm);if(Date.now()>=st.end)return over();const t=$('erT');if(t)t.textContent=Math.ceil((st.end-Date.now())/1000)},250);return}
   if(b.hasAttribute('data-share')){copy(`📐 Line & Hatch Rush: ${st.pts} points (${st.right} right)\n🔥 ${streakNow()}-day streak · Lv ${lvl()+1} ${LV[lvl()][0]}\nBeat me 👉 ${URL0}#earc`,b);return}
@@ -7463,7 +7497,7 @@ const dhCards=(id,arr)=>{const el=$(id);el.innerHTML=arr.map((c,i)=>`<button dat
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)}};
 const DHSETS={};
 const dhGame=(id,te,ta,keys,items,sk)=>{DHSETS[sk]={keys,items,te,ta};const el=$(id);
- el.innerHTML=`<h3>${bi(te,ta)} <span class="score" id="${sk}S"></span></h3><p class="dhgq" style="font-size:19px;font-weight:600;margin:6px 0;font-family:Fraunces,Georgia,serif;line-height:1.4"></p><div class="chips">${keys.map(k=>`<button data-v="${k[0]}">${bi(k[1],k[2])}</button>`).join('')}</div><div class="msg" id="${sk}M"></div>`;
+ el.innerHTML=`<h3>${bi(te,ta)} <span class="score" id="${sk}S"></span></h3><p class="dhgq" style="font-size:19px;font-weight:600;margin:6px 0;font-family:var(--fh);line-height:1.4"></p><div class="chips">${keys.map(k=>`<button data-v="${k[0]}">${bi(k[1],k[2])}</button>`).join('')}</div><div class="msg" id="${sk}M"></div>`;
  let q,last=-1,busy=0;const qe=el.querySelector('.dhgq');
  const n=()=>{let i;do{i=Math.floor(Math.random()*items.length)}while(i===last&&items.length>1);last=i;q=items[i];busy=0;qe.innerHTML=bi(q[0],q[1]);el.querySelectorAll('.chips button').forEach(b=>b.className='');$(sk+'M').className='msg';$(sk+'M').innerHTML=''};
  el.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(!b||!q||busy)return;const ok=b.dataset.v===q[2];b.className=ok?'ok':'no';const k=keys.find(x=>x[0]===q[2]);
@@ -7651,9 +7685,9 @@ dhGame('dhPG','Is the publisher allowed to do this?','هل يجوز للناشر
 
 /* sort-it rush */
 {const box=$('hr2');let st=null,tm=0;const sets=Object.values(DHSETS);
- const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">⚖️</div><p style="font-size:22px;font-weight:600;margin:6px 0;font-family:Fraunces,Georgia,serif">${bi('Sort-it rush','تحدي التصنيف')}</p><p class="muted" style="margin:0 0 14px">${bi('Best','الأفضل')}: <b style="color:var(--e)">${S.best.harc||0}</b></p><button class="btn" data-go>${bi('Start','ابدأ')} ▶</button></div>`};
+ const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">⚖️</div><p style="font-size:22px;font-weight:600;margin:6px 0;font-family:var(--fh)">${bi('Sort-it rush','تحدي التصنيف')}</p><p class="muted" style="margin:0 0 14px">${bi('Best','الأفضل')}: <b style="color:var(--e)">${S.best.harc||0}</b></p><button class="btn" data-go>${bi('Start','ابدأ')} ▶</button></div>`};
  const q=()=>{const s=pick(sets),it=pick(s.items),c=s.keys.find(k=>k[0]===it[2]),o=shuf([c,...shuf(s.keys.filter(k=>k!==c)).slice(0,3)]);st.q={t:bi(s.te,s.ta),p:bi(it[0],it[1]),o,a:o.indexOf(c)};draw()};
- const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between;font-family:Fraunces,Georgia,serif;font-size:18px"><span>⏱ <b id="hr2T" style="color:var(--e)">${l}</b>s</span><span>${bi('score','النقاط')} <b>${st.pts}</b></span><span>combo <b style="color:var(--spark)">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><p class="hint" style="margin-top:12px">${st.q.t}</p><p style="font-size:19px;font-weight:600;text-align:center;margin:6px 0 14px;font-family:Fraunces,Georgia,serif">${st.q.p}</p><div class="opts">${st.q.o.map((x,i)=>`<button data-i="${i}">${bi(x[1],x[2])}</button>`).join('')}</div><p class="hint">${st.fb||''}</p>`};
+ const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000));box.innerHTML=`<div style="display:flex;justify-content:space-between;font-family:var(--fh);font-size:18px"><span>⏱ <b id="hr2T" style="color:var(--e)">${l}</b>s</span><span>${bi('score','النقاط')} <b>${st.pts}</b></span><span>combo <b style="color:var(--spark)">×${Math.min(5,Math.max(1,st.combo))}</b></span></div><p class="hint" style="margin-top:12px">${st.q.t}</p><p style="font-size:19px;font-weight:600;text-align:center;margin:6px 0 14px;font-family:var(--fh)">${st.q.p}</p><div class="opts">${st.q.o.map((x,i)=>`<button data-i="${i}">${bi(x[1],x[2])}</button>`).join('')}</div><p class="hint">${st.fb||''}</p>`};
  const over=()=>{clearInterval(tm);const best=S.best.harc||0,nb=st.pts>best;if(nb){S.best.harc=st.pts;save()}addXP(Math.round(st.pts/5),'rush');st.done=true;
   box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="muted" style="margin:0">${bi('Time’s up!','انتهى الوقت!')}</p><div class="big" style="font-size:56px">${st.pts}</div><p style="margin:0">${st.right} ✓ · ${st.wrong} ✗${nb?` · <b style="color:var(--spark)">${bi('new best!','رقم قياسي!')}</b>`:''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share>${bi('Share score','شارك')}</button><button class="btn g" data-go>${bi('Play again','العب مجدداً')}</button></div></div>`};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -7669,7 +7703,7 @@ const isCards=(id,arr)=>{const el=$(id);el.innerHTML=arr.map((c,i)=>`<button dat
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)}};
 const ISETS={};
 const isGame=(id,te,ta,keys,items,sk)=>{ISETS[sk]={keys,items,te,ta};const el=$(id);
- el.innerHTML=`<h3>${bi(te,ta)} <span class="score" id="${sk}S"></span></h3><p class="isgq" style="font-size:19px;font-weight:600;margin:6px 0;font-family:'Space Grotesk',Inter,sans-serif;line-height:1.4"></p><div class="chips">${keys.map(k=>`<button data-v="${k[0]}">${bi(k[1],k[2])}</button>`).join('')}</div><div class="msg" id="${sk}M"></div>`;
+ el.innerHTML=`<h3>${bi(te,ta)} <span class="score" id="${sk}S"></span></h3><p class="isgq" style="font-size:19px;font-weight:600;margin:6px 0;font-family:var(--fh);line-height:1.4"></p><div class="chips">${keys.map(k=>`<button data-v="${k[0]}">${bi(k[1],k[2])}</button>`).join('')}</div><div class="msg" id="${sk}M"></div>`;
  let q,last=-1,busy=0;const qe=el.querySelector('.isgq');
  const n=()=>{let i;do{i=Math.floor(Math.random()*items.length)}while(i===last&&items.length>1);last=i;q=items[i];busy=0;qe.innerHTML=bi(q[0],q[1]);el.querySelectorAll('.chips button').forEach(b=>b.className='');$(sk+'M').className='msg';$(sk+'M').innerHTML=''};
  el.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(!b||!q||busy)return;const ok=b.dataset.v===q[2];b.className=ok?'ok':'no';const k=keys.find(x=>x[0]===q[2]);
@@ -8077,9 +8111,9 @@ isGame('isSC','Where do you find it?','أين تجده؟',[['e','Windows + E','W
 
 /* overclock rush */
 {const box=$('isr');let st=null,tm=0;const sets=Object.values(ISETS);
- const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">🔥</div><p style="font-size:22px;font-weight:700;margin:6px 0;font-family:'Space Grotesk',Inter,sans-serif">${bi('Overclock rush','تحدي السرعة')}</p><p class="muted" style="margin:0 0 14px">${bi('Best','الأفضل')}: <b style="color:var(--e)">${S.best.isrush||0}</b></p><button class="btn" data-go>${bi('Start','ابدأ')} ▶</button></div>`};
+ const idle=()=>{box.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">🔥</div><p style="font-size:22px;font-weight:700;margin:6px 0;font-family:var(--fh)">${bi('Overclock rush','تحدي السرعة')}</p><p class="muted" style="margin:0 0 14px">${bi('Best','الأفضل')}: <b style="color:var(--e)">${S.best.isrush||0}</b></p><button class="btn" data-go>${bi('Start','ابدأ')} ▶</button></div>`};
  const q=()=>{const s=pick(sets),it=pick(s.items),c=s.keys.find(k=>k[0]===it[2]),o=shuf([c,...shuf(s.keys.filter(k=>k!==c)).slice(0,3)]);st.q={t:bi(s.te,s.ta),p:bi(it[0],it[1]),o,a:o.indexOf(c)};draw()};
- const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000)),cb=Math.min(5,Math.max(1,st.combo));box.innerHTML=`<div style="display:flex;justify-content:space-between;font:600 16px 'JetBrains Mono',monospace"><span>⏱ <b id="isrT" style="color:var(--e)">${l}</b>s</span><span>${st.pts} pts</span><span style="color:var(--spark)">${(3.0+cb*.4).toFixed(1)} GHz ×${cb}</span></div><p class="hint" style="margin-top:12px">${st.q.t}</p><p style="font-size:19px;font-weight:600;text-align:center;margin:6px 0 14px;font-family:'Space Grotesk',Inter,sans-serif">${st.q.p}</p><div class="opts">${st.q.o.map((x,i)=>`<button data-i="${i}">${bi(x[1],x[2])}</button>`).join('')}</div><p class="hint">${st.fb||''}</p>`};
+ const draw=()=>{const l=Math.max(0,Math.ceil((st.end-Date.now())/1000)),cb=Math.min(5,Math.max(1,st.combo));box.innerHTML=`<div style="display:flex;justify-content:space-between;font:600 16px 'JetBrains Mono',monospace"><span>⏱ <b id="isrT" style="color:var(--e)">${l}</b>s</span><span>${st.pts} pts</span><span style="color:var(--spark)">${(3.0+cb*.4).toFixed(1)} GHz ×${cb}</span></div><p class="hint" style="margin-top:12px">${st.q.t}</p><p style="font-size:19px;font-weight:600;text-align:center;margin:6px 0 14px;font-family:var(--fh)">${st.q.p}</p><div class="opts">${st.q.o.map((x,i)=>`<button data-i="${i}">${bi(x[1],x[2])}</button>`).join('')}</div><p class="hint">${st.fb||''}</p>`};
  const over=()=>{clearInterval(tm);const best=S.best.isrush||0,nb=st.pts>best;if(nb){S.best.isrush=st.pts;save()}addXP(Math.round(st.pts/5),'rush');st.done=true;
   box.innerHTML=`<div style="text-align:center;padding:14px 0"><p class="muted" style="margin:0">${bi('Thermal limit reached!','وصلت حد الحرارة!')}</p><div class="big" style="font-size:56px">${st.pts}</div><p style="margin:0">${st.right} ✓ · ${st.wrong} ✗${nb?` · <b style="color:var(--spark)">${bi('new best!','رقم قياسي!')}</b>`:''}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn" data-share>${bi('Share score','شارك')}</button><button class="btn g" data-go>${bi('Play again','العب مجدداً')}</button></div></div>`};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -8160,7 +8194,7 @@ isGame('isSC','Where do you find it?','أين تجده؟',[['e','Windows + E','W
 /* search */
 {const P_=$('srP'),I=$('srI'),R=$('srR');let IX=null,sel=0,res=[];
  const COL={ee:'#e0a800',math:'#b04a26',cpp:'#d9343f',draw:'#8a2541',hr:'#c2410c',is:'#d98a0b'};
- const SKIP=new Set(['home','profile','scores','friends','course1','daily','mistakes','sandbox']);
+ const SKIP=new Set(['home','hwall','quizzes','profile','scores','friends','course1','daily','mistakes','sandbox']);
  const norm=s=>s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
  const nmap=s=>{let n='',m=[];for(let i=0;i<s.length;i++){const c=norm(s[i]);for(const ch of c){n+=ch;m.push(i)}}return{n,m}};
  const build=()=>{IX=[];document.querySelectorAll('section.page').forEach(s=>{const id=s.id.slice(2);if(SKIP.has(id)||!ids.includes(id))return;const c=s.cloneNode(true);c.querySelectorAll('script,style,svg,.got,[id^=lc-]').forEach(x=>x.remove());
@@ -8186,28 +8220,55 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
  B.onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;if(r.outcome==='accepted')toast('📲 Installed ✓');dp=null;return}
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);toast(ios?(document.documentElement.dataset.lang==='ar'?'في Safari: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»':'In Safari: tap Share, then “Add to Home Screen”'):(document.documentElement.dataset.lang==='ar'?'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»':'Open the browser menu ⋮ and choose “Install app” or “Add to Home screen”'))}}
-/* dark mode */
-{const b=$('dkB'),MODES=['light','dim','dark'],
-  LBL={light:['Light','فاتح'],dim:['Dim','متوسط'],dark:['Dark','داكن']},
-  TC={light:'#ffffff',dim:'#2f333a',dark:'#1e2126'};
- const read=()=>{try{const m=localStorage.getItem('sgMode');if(MODES.indexOf(m)>=0)return m;
-   return localStorage.getItem('sgDark')==='1'?'dark':'light'}catch(e){return 'light'}};
- const apply=m=>{document.body.classList.toggle('dark',m!=='light');
-  document.body.classList.toggle('dim',m==='dim');
-  document.querySelectorAll('[data-md]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.md===m));
-  b.dataset.m=m;b.classList.toggle('on',m==='dark');b.classList.toggle('dm',m==='dim');
-  b.setAttribute('aria-label','Appearance: '+LBL[m][0]+' \u00b7 \u0627\u0644\u0645\u0638\u0647\u0631: '+LBL[m][1]);
-  try{localStorage.setItem('sgMode',m);localStorage.setItem('sgDark',m==='dark'?'1':'0')}catch(e){}
-  const t=document.querySelector('meta[name=theme-color]');
-  if(TC[m])t.content=TC[m];else hdr(location.hash.slice(1)||'home')};
- window.sgMode=apply;apply(read());let busy=0;
- b.onclick=()=>{if(busy)return;busy=1;const next=MODES[(MODES.indexOf(b.dataset.m)+1)%MODES.length];
-  b.classList.remove('go');void b.offsetWidth;b.classList.add('go','mid');
-  b.dataset.m=next;b.classList.toggle('on',next==='dark');b.classList.toggle('dm',next==='dim');
-  setTimeout(()=>{b.classList.remove('mid')},300);setTimeout(()=>{b.classList.remove('go');busy=0},650);
-  const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-  if(document.startViewTransition&&!RM){setTimeout(()=>{const vt=document.startViewTransition(()=>apply(next));vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.45,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})},160)}
-  else setTimeout(()=>apply(next),160)}}
+/* style (manly, girly) and appearance (warm, dark): the new look spreads like ink from the button */
+function inkFrames(x,y,W,H,ring){
+  const D=Math.max(Math.hypot(x,y),Math.hypot(W-x,y),Math.hypot(x,H-y),Math.hypot(W-x,H-y)),N=240,F=28,T=6.28319,s=inkFrames.s,f1=v=>v.toFixed(1),
+    /* rounded lobes of uneven size, the way ink bleeds into paper */
+    edge=(th,R,t)=>{const w=th+.22*Math.sin(2*th+s[0]*T)+.12*Math.sin(3*th+s[1]*T),b=Math.abs(Math.sin(w*7+s[2]*T)),c=Math.abs(Math.sin(w*13+s[3]*T));
+      return Math.max(0,R*(1+.11*Math.sin(2*th+s[4]*T+t)+.07*Math.sin(3*th+s[5]*T-t))+Math.min(R*.5,74)*Math.pow(b,.7)*(.55+.45*Math.sin(3*w+s[6]*T))+Math.min(R*.2,24)*Math.pow(c,.7))},
+    smooth=p=>{let q='',n=p.length,m=k=>[(p[k%n][0]+p[(k+1)%n][0])/2,(p[k%n][1]+p[(k+1)%n][1])/2],a=m(n-1);q='M'+f1(a[0])+' '+f1(a[1]);for(let k=0;k<n;k++){const b=m(k);q+='Q'+f1(p[k][0])+' '+f1(p[k][1])+' '+f1(b[0])+' '+f1(b[1])}return q+'Z'},
+    blob=(R,t,rev,add)=>smooth(Array.from({length:N},(_,i)=>{const th=(rev?N-i:i)/N*T,r=R<1?0:edge(th,R,t)+add;return[x+r*Math.cos(th),y+r*Math.sin(th)]})),
+    dots=Array.from({length:26},(_,i)=>({a:s[7+i]*T,d:D*(.12+.86*((i*.618+s[33])%1)),z:4+Math.pow(s[34+i],2)*20})),out=[];
+  for(let f=0;f<=F;f++){const t=f/F,R=(.42*t+.58*t*t)*D*1.3;let d;
+    if(ring){d=blob(R,t,false,Math.min(20,R*.15))+blob(R,t,true,0);
+      for(const o of dots){const u=(o.d-R)/D,g=Math.max(0,Math.min(1,(.24-u)/.06,(u-.085)/.05)),r=o.z*g,cx=x+o.d*Math.cos(o.a),cy=y+o.d*Math.sin(o.a);
+        d+=smooth(Array.from({length:10},(_,i)=>{const th=i/10*T,q=r*(1+.13*Math.sin(3*th+o.a*5));return[cx+q*Math.cos(th),cy+q*Math.sin(th)]}))}}
+    else d=blob(R,t,false,1);
+    out.push({clipPath:`path(${ring?'evenodd':'nonzero'}, "${d}")`})}
+  return out}
+{const B=document.body,H=document.documentElement,st=$('stB'),mo=$('moB'),put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ar=()=>H.dataset.lang==='ar';
+ window.skTC=()=>{const c=B.classList;document.querySelector('meta[name=theme-color]').content=c.contains('skg')?(c.contains('dark')?'#2b2027':'#fdf6ee'):c.contains('dark')?'#181818':'#eadfce'};
+ const mark=()=>{const d=B.classList.contains('dark'),g=B.classList.contains('skg');document.querySelectorAll('[data-md]').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.md==='dark')===d));document.querySelectorAll('[data-sty]').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.sty==='g')===g));
+  st.setAttribute('aria-label',st.title=ar()?(g?'الستايل الرجالي':'الستايل البناتي'):g?'Switch to the manly style':'Switch to the girly style');mo.setAttribute('aria-label',mo.title=ar()?(d?'الوضع الدافئ':'الوضع الداكن'):d?'Switch to warm':'Switch to dark');skTC()};
+ const setMode=m=>{B.classList.toggle('dark',m!=='light');B.classList.remove('dim');put('sgMode',m==='light'?'light':'dark');put('sgDark',m==='light'?'0':'1');mark()},
+  setSty=s=>{B.classList.toggle('skg',s==='g');B.classList.toggle('skm',s!=='g');put('sgSty',s);mark()};
+ let busy=false;
+ const flip=async(btn,change)=>{if(busy)return;const b=btn.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+  if(!document.startViewTransition||RM){change();return}
+  busy=true;let wet;inkFrames.s=Array.from({length:60},Math.random);H.classList.add('inking');
+  try{const vt=document.startViewTransition(()=>{change();wet=document.createElement('div');wet.id='wet';B.append(wet)});await vt.ready;
+   const o={duration:1100,easing:'linear',fill:'both'};
+   H.animate(inkFrames(x,y,innerWidth,innerHeight,false),{...o,pseudoElement:'::view-transition-new(root)'});
+   H.animate(inkFrames(x,y,innerWidth,innerHeight,true),{...o,pseudoElement:'::view-transition-new(wet)'});await vt.finished}catch(e){}
+  if(wet)wet.remove();H.classList.remove('inking');busy=false};
+ window.sgMode=(m,b)=>flip(b||mo,()=>setMode(m));window.sgSty=(s,b)=>flip(b||st,()=>setSty(s));
+ mo.onclick=()=>sgMode(B.classList.contains('dark')?'light':'dark',mo);st.onclick=()=>sgSty(B.classList.contains('skg')?'m':'g',st);mark();
+ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setTimeout(mark)))}
+{/* the pet */
+const pet=document.getElementById('pet'),say=document.getElementById('say'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let hT,sT,far=0,last=null,n=0;const tell=(e,a)=>{say.innerHTML=bi(e,a)};
+const rest=()=>{clearTimeout(sT);sT=setTimeout(()=>{pet.classList.add('sleep');tell('zzz...','ززز...')},25000)};rest();
+function love(cx,cy){const b=pet.getBoundingClientRect();pet.classList.remove('sleep');pet.classList.add('happy');n++;
+  tell(...[['purrr','خرخرة...'],['meow!','مياو!'],['purr purr','مبسوطة!'],['mrrp?','بعد!']][(n>>2)%4]);
+  if(!calm.matches&&pet.querySelectorAll('.ht').length<9){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),d=Math.random()*44-22;s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ht');s.innerHTML='<path d="M12 21C-3 11 3 2 9 4c2 .6 3 3 3 3s1-2.400 3-3c6-2 12 7-3 17z"/>';s.style.cssText=`left:${cx-b.left+d/3}px;top:${cy-b.top-6}px;--dx:${d}px;--dx2:${d}deg`;pet.append(s);setTimeout(()=>s.remove(),1200)}
+  if(navigator.vibrate)try{navigator.vibrate([12,25,12])}catch(e){}
+  clearTimeout(hT);hT=setTimeout(()=>{pet.classList.remove('happy');tell('pet me','دلّلني')},1700);rest()}
+pet.onclick=e=>{const b=pet.getBoundingClientRect();e.detail?love(e.clientX,e.clientY):love(b.left+57,b.top+20)};
+pet.onpointermove=e=>{if(last){far+=Math.hypot(e.clientX-last[0],e.clientY-last[1]);if(far>34){far=0;love(e.clientX,e.clientY)}}last=[e.clientX,e.clientY]};
+pet.onpointerleave=pet.onpointerup=()=>{last=null;far=0};
+addEventListener('pointermove',e=>{const b=pet.getBoundingClientRect(),dx=e.clientX-b.left-57,dy=e.clientY-b.top-40,q=Math.hypot(dx,dy)||1,k=Math.min(1,q/90);
+  pet.querySelectorAll('.look').forEach(g=>g.style.transform=`translate(${dx/q*2.6*k}px,${dy/q*2.6*k}px)`);pet.querySelectorAll('.head').forEach(g=>g.style.transform=`rotate(${Math.max(-7,Math.min(7,dx/28))}deg)`)},{passive:true});
+}
 const AR=/[؀-ۿ]/;
 const splitBi=root=>{if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,option,.bi,.ba,.be'))return 2;const t=n.nodeValue;return t.indexOf(' · ')>=0&&AR.test(t)?1:2}});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const t=n.nodeValue,i=t.lastIndexOf(' · ');const a=t.slice(0,i),b=t.slice(i+3);if(!AR.test(b)||AR.test(a))return;
@@ -9623,5 +9684,117 @@ html[data-lang=both] .part .bs{display:none}html[data-lang=both] .part .ba{displ
 </style>
 
 
+<style>
+/* ===== two styles (skm manly, skg girly), each warm or dark: final word on colours, type and shapes ===== */
+html body.skm[class][class][class][class]{--bg:#eadfce;--card:#f8f0e2;--soft:#e8dcc6;--ink:#3a291a;--mute:#665240;--line:#d8c8ae;--e:#8a4a1c;--el:#8a4a1c;--ed:#f0c98a;--spark:#8a4a1c;--act:#fff8ec;--acs:#efe0c6;--ok:#1d6338;--bad:#a5281d;--okb:#dce9d0;--badb:#f4d8cb;--hi:#fffaf1;--sh:rgba(92,62,32,.16);--wet:#6b4a2e;--stg:#2e251c;--ptr:none}
+html body.skm[class][class][class][class].dark{--bg:#181818;--card:#212121;--soft:#2c2b29;--ink:#f8e8cf;--mute:#b9ab96;--line:#393633;--e:#f0c98a;--spark:#f0c98a;--act:#1d1812;--acs:#2d271e;--ok:#7fd0a0;--bad:#ff9a8a;--okb:#1f3327;--badb:#42231f;--hi:#2f2f2f;--sh:rgba(0,0,0,.4);--wet:#0b0a09;--stg:#212121}
+html body.skg[class][class][class][class]{--bg:#fdf6ee;--card:#fffaf4;--soft:#f9e6e2;--ink:#4a2c22;--mute:#77564a;--line:#ecd6c9;--e:#ad4156;--el:#ad4156;--ed:#f4aeb8;--spark:#ad4156;--act:#fff;--acs:#fbe9bf;--ok:#3f6b34;--bad:#b3261e;--okb:#deead4;--badb:#f9d8d6;--hi:#fff;--sh:rgba(110,75,50,.2);--wet:#d98791;--Y:#fbe9bf;--R:#f8d5d6;--G:#d8e2cf;--st:#a58570;--ol:#5b3b2a;--t0:#e2b65a;--t1:#dd9ba0;--t2:#a3b08a;--tl:#fff8ec;--gl:#f3e9de;--stg:#432e36}
+html body.skg[class][class][class][class].dark{--bg:#2b2027;--card:#3a2c35;--soft:#4a3943;--ink:#f7e6d8;--mute:#cdb6aa;--line:#58454f;--e:#f4aeb8;--spark:#f4aeb8;--act:#331b22;--acs:#54432f;--ok:#a9d19a;--bad:#ff9f98;--okb:#34442f;--badb:#5e3035;--hi:#46363f;--sh:rgba(0,0,0,.35);--wet:#170d14;--Y:#54432f;--R:#5a3742;--G:#3f4a3d;--st:#a08a7c;--ol:#24160f;--t0:#c9a24a;--t1:#c9838c;--t2:#8c9d74;--tl:#f4e6d6;--gl:#33272e;--stg:#231a20}
+html body.skm[class][class][class][class]{--fb:Figtree,"IBM Plex Sans Arabic",system-ui,sans-serif;--fh:Figtree,"IBM Plex Sans Arabic",system-ui,sans-serif;--rd:22px;--rb:14px}
+html body.skg[class][class][class][class]{--fb:Figtree,"IBM Plex Sans Arabic",system-ui,sans-serif;--fh:"Courier Prime","Baloo Bhaijaan 2","Courier New",monospace;--rd:18px;--rb:14px}
+html body[class][class][class][class][class]{background:var(--bg)!important;color:var(--ink);font-family:var(--fb);letter-spacing:0;-webkit-font-smoothing:antialiased}
+html body.skg[class][class][class][class]{background:linear-gradient(var(--gl) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--gl) 1px,transparent 1px) 0 0/20px 20px,var(--bg)!important}
+html body[class][class][class][class][class] :is(h1,h2,h3,h4,h5,.brand span,.dd .lb,.ph .n){font-family:var(--fh)!important;letter-spacing:0}
+html body.skm[class][class][class][class] :is(h1,h2,h3,h4){font-weight:600}html body.skg[class][class][class][class] :is(h1,h2,h3,h4){font-weight:700;line-height:1.2}
+html body[class][class][class][class][class] :is(.btn,.ltabs button,.stabs a,.li .tt,.lmore summary,.tmore summary,.hm-hw .t b,.opts button,.chips button,.lead p,.cont b,.pf-go,.iqa summary){font-family:var(--fh)}
+html body.skg[class][class][class][class] :is(.lead p){font-family:var(--fb)}html body.skg[class][class][class][class] :is(h1,h2,h3,h4,.btn,.tt,.t,.dd,summary,.hbn,.say,.stabs,.ltabs) :is(.ba,.ar),html body.skg[class][class][class][class] :is(h1,h2,h3,h4).ar{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif!important}
+html body[class][class][class][class][class] .mono,html body[class][class][class][class][class] code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+/* surfaces */
+html body[class][class][class][class][class] :is(.card,.cont,.list,.game,.pf-go,.pf-sj a,.sc-sub,.dhq,.dhd,.dhtip,table.stack,.hm-hw,.hm-quick a,.trybox,.vid,.pf-bd div,.hs div,.ctk,.cadc>div,.istip,.bpl button,.smap,.pf-hero,.pf-cal,.iqa){border-radius:var(--rd)!important}
+html body.skm[class][class][class][class] :is(.card,.cont,.list,.game,.pf-go,.pf-sj a,.sc-sub,.hm-hw,.hm-quick a,.trybox,.vid,.ctk,.istip,.pf-hero,.smap){border-color:transparent!important;box-shadow:inset 0 1px 0 var(--hi),0 6px 14px var(--sh)!important}
+html body.skg[class][class][class][class] :is(.card,.cont,.list,.game,.pf-go,.pf-sj a,.sc-sub,.hm-hw,.hm-quick a,.trybox,.vid,.ctk,.istip,.pf-hero,.smap){border-color:var(--line)!important;box-shadow:0 3px 7px var(--sh)!important}
+html body.skg[class][class][class][class] :is(.card,.game,.trybox,.cont,.lex,.pf-hero,.vid,.hm-quick a):not(:focus-visible){outline:1.3px dashed var(--st);outline-offset:-6px}
+html body.skg[class][class][class][class] .game{background:color-mix(in srgb,var(--G) 55%,var(--card))!important}html body.skg[class][class][class][class] .cont{background:var(--Y)!important}
+html body[class][class][class][class][class] .lmore{border-color:var(--line)}html body[class][class][class][class][class] .lex{border-radius:var(--rd)}html body.skg[class][class][class][class] .lex,html body.skg[class][class][class][class] .trybox,html body.skg[class][class][class][class] .hm-hw{position:relative}html body.skg[class][class][class][class] .lex{padding:18px}
+html body.skg[class][class][class][class] :is(.lex,.trybox,.hm-hw)::before{content:"";display:block!important;position:absolute;z-index:1;top:-10px;left:50%;width:62px;height:19px;margin-left:-31px;transform:rotate(-4deg);opacity:.93;clip-path:polygon(0 0,3% 12%,0 26%,3% 40%,0 55%,3% 70%,0 85%,3% 100%,97% 100%,100% 86%,97% 72%,100% 56%,97% 42%,100% 28%,97% 14%,100% 0);background:repeating-linear-gradient(115deg,color-mix(in srgb,var(--tl) 80%,transparent) 0 5px,transparent 5px 11px),var(--t1)}
+html body.skg[class][class][class][class] .trybox::before{background:radial-gradient(var(--tl) 1.6px,transparent 2px) 0 0/9px 9px,var(--t2)}html body.skg[class][class][class][class] .hm-hw::before{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--tl) 60%,transparent) 0 5px,transparent 5px 10px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--tl) 60%,transparent) 0 5px,transparent 5px 10px),var(--t0)}
+html body[class][class][class][class][class] .hm-hw{overflow:visible}
+/* tabs, buttons, inputs */
+html body[class][class][class][class][class] .ltabs{border-radius:18px;background:var(--soft)}html body[class][class][class][class][class] .ltabs button{border-radius:var(--rb)}html body[class][class][class][class][class] .ltabs button[aria-selected=true]{background:var(--card);box-shadow:0 2px 5px var(--sh)}
+html body[class][class][class][class][class] .btn,html body[class][class][class][class][class] .cont .go{border-radius:var(--rb)!important}html body[class][class][class][class][class] :is(.opts button,.chips button,.fcs button,.tr-ctl button,.dhg button,.isg button){border-radius:var(--rb)!important}
+html body[class][class][class][class][class] :is(.dkb,.seg,.mseg,.sma>*,.glact button){border-radius:var(--rb)}html body[class][class][class][class][class] .menu>div,html body[class][class][class][class][class] .setm>div{border-radius:20px}
+html body[class][class][class][class][class] .calc :is(input,select),html body[class][class][class][class][class] .game input{border-radius:12px}
+html body[class][class][class][class][class] .top{background:color-mix(in srgb,var(--bg) 94%,var(--card))!important}html body[class][class][class][class][class] .av{background:var(--soft);color:var(--e)}
+html body[class][class][class][class][class] .menu>div{background:var(--card)}
+/* drawing screens */
+html body[class][class][class][class][class]:is(.th-ee,.th-cpp,.th-is) .stage{background:var(--stg)!important;border:0!important;border-radius:var(--rd)!important;--card:color-mix(in srgb,var(--stg) 88%,#fff);--soft:color-mix(in srgb,var(--stg) 82%,#fff);--line:color-mix(in srgb,var(--stg) 72%,#fff);--ink:#f7ebda;--mute:#c6b7a6}
+html body.skm[class][class][class][class].dark:is(.th-ee,.th-cpp,.th-is) .stage{box-shadow:inset 0 1px 0 var(--hi),0 6px 14px var(--sh)!important}
+html body[class][class][class][class][class]:is(.th-math,.th-ed,.th-hr) .stage{background:#fffdf8!important;border:1px solid #e2d5c2!important;border-radius:var(--rd)!important;--line:#ddd0be;--card:#fffdf8;--soft:#f3eadc;--acs:#f3eadc;--ink:#2e2118;--mute:#665240}
+html body.skg[class][class][class][class]:is(.th-math,.th-ed,.th-hr) .stage{border-color:#ecd6c9!important}
+html body[class][class][class][class][class].dark:is(.th-math,.th-ed,.th-hr) .stage{background:#f3f0ea!important;border-color:#d8d4cc!important}html body.skg[class][class][class][class].dark:is(.th-math,.th-ed,.th-hr) .stage{background:#e8dfe4!important;--card:#e8dfe4;border-color:#cbbfc6!important}
+/* one accent for every subject */
+html body[class][class][class][class][class] :is(.pf-sj a,.sc-sub){--c:var(--e)!important}html body[class][class][class][class][class] .pf-sj .ic{background:var(--soft)}
+/* art: line icons for manly, small paintings for girly */
+.am{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ag{fill:none;stroke:var(--ol);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.skm .ag,.skg .am{display:none!important}.pf-sj .ic svg{overflow:visible}.pf-sj .ic svg:has(use){width:26px!important;height:26px!important}.pf-sj .ic .am{stroke-width:4.4}
+.brand>svg{display:block;width:28px;height:28px}.brand .am{stroke-width:4}
+.sjh{display:flex;align-items:center;gap:14px}.sjh>div{flex:1}.sjh h1{margin:0}.sjh .am{width:54px;height:54px;color:var(--e);flex:none}.sjh .ag{width:104px;height:82px;flex:none;overflow:visible}
+.ph:has(>.pha){position:relative;padding-inline-end:76px;min-height:58px}.pha{position:absolute;inset-inline-end:0;top:2px}.pha .am{width:42px;height:42px;color:var(--mute)}.pha .ag{width:70px;height:55px;overflow:visible}
+/* home tiles */
+.hb2,.hb6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hb2{margin-bottom:14px}.th-home .app{padding-top:18px}
+.hb{position:relative;display:block;height:176px;border-radius:26px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:inset 0 1px 0 var(--hi),0 6px 14px var(--sh);font:500 18px/1.2 var(--fh);text-align:center;transition:transform .15s;-webkit-tap-highlight-color:transparent}.hb:active{transform:scale(.97)}@media(hover:hover){.hb:hover{background:color-mix(in srgb,var(--card) 92%,var(--e))}}
+.hbi{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.hb .am{width:60px;height:60px}.hb .ag{width:126px;height:99px;overflow:visible}
+.hb.tp{height:84px}.tp .hbi{flex-direction:row;gap:12px}.tp .am{width:32px;height:32px;stroke-width:3.6}.tp .ag{width:62px;height:50px;flex:none}
+.skm .tape{display:none}.tape{position:absolute;z-index:1;top:-10px;left:50%;width:66px;height:21px;margin-left:-33px;transform:rotate(var(--r));opacity:.93;clip-path:polygon(0 0,3% 12%,0 26%,3% 40%,0 55%,3% 70%,0 85%,3% 100%,97% 100%,100% 86%,97% 72%,100% 56%,97% 42%,100% 28%,97% 14%,100% 0)}.tp .tape{width:54px;height:17px;margin-left:-27px;top:-9px}
+.t0{background-color:var(--t0)}.t1{background-color:var(--t1)}.t2{background-color:var(--t2)}
+.p0{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--tl) 60%,transparent) 0 5px,transparent 5px 10px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--tl) 60%,transparent) 0 5px,transparent 5px 10px)}.p1{background-image:radial-gradient(var(--tl) 1.6px,transparent 2px);background-size:9px 9px}.p2{background-image:repeating-linear-gradient(115deg,color-mix(in srgb,var(--tl) 80%,transparent) 0 5px,transparent 5px 11px)}
+.skg .hb{height:184px;padding:6px;border-radius:20px;box-shadow:0 3px 7px var(--sh);font-size:16px;font-weight:700;line-height:1.12;background:var(--k)}.skg .hb.tp{height:84px}.skg .hbi{border:1.3px dashed var(--st);border-radius:15px;gap:6px}.skg .hb6 .hbi{padding-top:8px}.skg .tp .hbi{gap:4px;padding-inline-end:6px}.skg :is(.hb2,.hb6){gap:18px 14px}.skg .hb2{margin-bottom:20px}
+.cY{--k:var(--Y)}.cR{--k:var(--R)}.cG{--k:var(--G)}
+.hb .hbn .ba{color:inherit}.skg .hb .ba{font-size:17px}html[data-lang=both] .hbn .bs{display:none}html[data-lang=both] .hbn .ba{display:block;font-size:.86em;margin-top:3px;opacity:.85}html[data-lang=both] .hb6 .hb{height:200px}html[data-lang=both] .skg .hb .ag{height:84px}html[data-lang=both] .skg .tp .ag{height:46px}
+[data-lang=ar] :is(.hb2,.hb6){direction:rtl}
+@media(min-width:680px){.hb6{grid-template-columns:repeat(3,minmax(0,1fr))}.hb6 .hb,.skg .hb6 .hb{height:216px}}
+html body[class][class][class][class][class] .cont{margin-top:22px}#p-home h3{margin-top:28px}
+html body[class][class][class][class][class] .hm-quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}html body[class][class][class][class][class] .hm-quick a{flex-direction:row;align-items:center;gap:10px;padding:14px;font-size:15px;line-height:1.25;font-family:var(--fh)}html body[class][class][class][class][class] .hm-quick small{display:none}html body[class][class][class][class][class] .hm-quick .am{width:30px;height:30px;stroke-width:3.8;flex:none;display:block!important}html body.skg[class][class][class][class] .hm-quick a:nth-child(3n+1){background:var(--R)!important}html body.skg[class][class][class][class] .hm-quick a:nth-child(3n+2){background:var(--G)!important}html body.skg[class][class][class][class] .hm-quick a:nth-child(3n){background:var(--Y)!important}
+html body[class][class][class][class][class] .hm-hw .em{background:var(--soft)!important;color:var(--ink)!important}html body[class][class][class][class][class] .hm-hw .go{color:var(--e)}html body[class][class][class][class][class] .hm-hw a{border-color:var(--line)}
+/* header switches */
+.skb svg{width:22px;height:22px;stroke-width:3.2}.skm .toM,.skg .toG,body.dark .toD,body:not(.dark) .toW{display:none}
+@media(max-width:720px){body:not(.th-home) .skb{display:none}}
+/* ink */
+#wet{position:fixed;inset:0;pointer-events:none;view-transition-name:wet;background:var(--wet)}
+html.inking::view-transition-new(wet){animation:none;mix-blend-mode:normal;clip-path:circle(0)}html.inking::view-transition-new(root){clip-path:circle(0)}
+.pet{border:0}.pet svg{overflow:visible}.hbn{padding:0 12px;text-wrap:balance}.tp .hbn{padding:0}#cont{margin-top:20px}
+html body[class][class][class][class][class] :is(.tt small,.t small,summary small){font-family:var(--fb)}html body[class][class][class][class][class] :is(.pbar,.pb){background:var(--line)!important}
+html body[class][class][class][class][class]:is(.th-ee,.th-cpp,.th-is) .stage :is(rect,circle,path,polygon,ellipse)[fill="#1d1d1f"]{fill:var(--stg)}html body[class][class][class][class][class]:is(.th-ee,.th-cpp,.th-is) .stage [stroke="#1d1d1f"]{stroke:var(--stg)}html body[class][class][class][class][class] #lecW .lt{stroke:var(--stg)}
+html body.skg[class][class][class][class][class][class] .lead p{font-family:var(--fb)}html body.skm[class][class][class][class].dark:is(.th-math,.th-ed,.th-hr) .stage{background:#f4f4f5!important}
+html body[class][class][class][class][class] .eq{background:var(--soft)!important;border-color:var(--line);border-radius:var(--rb);color:var(--ink)}html body[class][class][class][class][class] .pw div.on{background:var(--acs);color:var(--ink)}
+html body[class][class][class][class][class] .dhcol>div{color:var(--ink);background:var(--card)!important;border-radius:var(--rd)}html body[class][class][class][class][class] .dhcol .k,html body[class][class][class][class][class] .dhcol .k *{color:var(--mute)!important}html body.skm[class][class][class][class] .dhcol>div:nth-child(2){background:var(--soft)!important}html body.skm[class][class][class][class] .dhcol>div:nth-child(3){background:var(--acs)!important}
+html body.skg[class][class][class][class] .dhcol>div{background:var(--Y)!important}html body.skg[class][class][class][class] .dhcol>div:nth-child(2){background:var(--R)!important}html body.skg[class][class][class][class] .dhcol>div:nth-child(3){background:var(--G)!important}html body.skg[class][class][class][class] .dhcol .k,html body.skg[class][class][class][class] .dhcol .k *{color:var(--ink)!important}
+html body[class][class][class][class][class] .isord button{background:var(--card);border-color:var(--line);color:var(--ink)}html body[class][class][class][class][class] .isord button.done{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+html body[class][class][class][class][class] .tf.t{background:var(--okb);color:var(--ok)}html body[class][class][class][class][class] .tf.f{background:var(--badb);color:var(--bad)}html body[class][class][class][class][class] .stage .tf.t{background:#13201a;color:#7ee787}html body[class][class][class][class][class] .stage .tf.f{background:#2a1515;color:#ff8f86}
+html body[class][class][class][class][class] .ins button{background:#fffaf1;border-color:#d8c8ae;color:#3a291a;--ink:#3a291a;--mute:#665240;border-radius:var(--rd)}html body[class][class][class][class][class] .ins button.on{background:var(--e);border-color:var(--e);color:var(--act)}html body[class][class][class][class][class] .ins button.on :is(span,b){color:var(--act)}
+html body[class][class][class][class][class] #kv{background:var(--bg);border-color:var(--line);color:var(--ink)}
+html body[class][class][class][class][class]:is(.th-ee,.th-cpp,.th-is) .stage :is(.tr-h,.tr-h *,.steps span:not(.on),.mono,.muted,.mem>span,small){color:var(--mute)}html body[class][class][class][class][class]:is(.th-ee,.th-cpp,.th-is) .stage .steps b{color:var(--ink)}html body[class][class][class][class][class].dark:is(.th-math,.th-ed,.th-hr) .stage :is(.tr-h,.tr-h *){color:#5a4a3e}
+html body[class][class][class][class][class] .hw-ans .muted,html body[class][class][class][class][class] .hw-ans>p,html body[class][class][class][class][class] .hw-ans .cmt{color:var(--mute)}html body.skg[class][class][class][class].dark .pf-lv .muted,html body.skg[class][class][class][class].dark .pf-lv .muted *{color:var(--ink)!important}html body[class][class][class][class][class] .pf-lv{background:var(--soft);border-color:var(--line)}
+html body[class][class][class][class][class] .pf-cal span.td{outline-color:var(--ink)}
+html body[class][class][class][class][class] .stage [style*="#8b949e"],html body[class][class][class][class][class] .stage [style*="#6e7681"],html body[class][class][class][class][class] .hw-ans>[style*="#8b949e"],html body[class][class][class][class][class] .hw-ans>:not(.code,.con) [style*="#8b949e"]{color:var(--mute)!important}
+html body[class][class][class][class][class]:is(.th-ee,.th-cpp,.th-is) .stage .steps .on,html body[class][class][class][class][class]:is(.th-ee,.th-cpp,.th-is) .stage .steps .on *{color:#7ee787}
+html body.skg[class][class][class][class] .stage .game{background:var(--card)!important;outline-color:color-mix(in srgb,var(--mute) 50%,transparent)}
+html body[class][class][class][class][class] .pf-hero .avx,html body[class][class][class][class][class] .pf-hero .avx .av{border-radius:50%!important}html body[class][class][class][class][class] .pf-hero .avx{border:0!important;box-shadow:0 0 0 4px var(--soft)!important}
+html body[class][class][class][class][class] .ltabs button{padding-inline:4px}html body.skg[class][class][class][class] .ltabs button{font-size:15px}@media(max-width:420px){html body.skg[class][class][class][class] #p-isquiz .ltabs button{font-size:14px}}
+.kit{fill:none;stroke-linecap:round;stroke-linejoin:round}
+[data-lang=ar] .ph:has(>.pha){direction:rtl;text-align:right}
+.skg[class] .hb2 .hb:last-child .tape{display:none}[data-lang=ar] .skg[class][class] .hb2 .hb:last-child .tape{display:block}[data-lang=ar] .skg[class][class] .hb2 .hb:first-child .tape{display:none}
+html body[class][class][class][class][class].th-home .stage{background:var(--stg)!important;box-shadow:none!important;border:0!important;border-radius:var(--rd)!important;color:#f7ebda}html body[class][class][class][class][class].th-home .stage p{color:#f7ebda!important}
+html body[class][class][class][class][class] .tr-h{color:var(--mute)}
+
+.perch{height:74px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end;margin-top:-10px}
+.say{justify-self:end;align-self:center;position:relative;font-size:14px;padding:8px 13px;border-radius:14px;background:var(--R);margin-right:-2px;transition:scale .2s}.say::after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:var(--R)}
+.pet{position:relative;z-index:2;justify-self:center;width:158px;height:103px;margin-bottom:-24px;padding:0;background:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pet svg{width:158px;height:103px;pointer-events:none;-webkit-user-drag:none}
+.pet .n{stroke:none}.pet .shut{opacity:0}.pet.happy .shut,.pet.sleep .shut{opacity:1}.pet.happy .open,.pet.sleep .open{opacity:0}.pet.sleep .shut{transform:scaleY(-1);transform-origin:72px 51.500px}
+.kit{stroke:#5b3b2a;stroke-width:2}.kit .a{fill:#eba868}.kit .b{fill:#fff3e0}.kit .p{fill:#ecaaa9;stroke:none}.kit .ey{fill:#3d271c;stroke:none}.pet .gl{fill:#fff;stroke:none}
+body.dark .kit{stroke:#2a1912}
+.kit .look{transition:transform .12s}.kit .head{transform-origin:72px 84px;transition:transform .25s}.kit .bod{transform-origin:115px 100px}
+.kit .tail{transform-origin:160px 88px}.kit .earL{transform-origin:46px 28px}.kit .earR{transform-origin:98px 28px}
+@media(prefers-reduced-motion:no-preference){
+.kit .bod{animation:ktbr 3.4s ease-in-out infinite}.kit .tail{animation:ktsw 3.6s ease-in-out infinite}.kit .earR{animation:kttw 6s infinite}.kit .open{animation:ktbk 5s infinite;transform-origin:72px 51px}
+.happy .kit .tail{animation-duration:1.4s}.happy .bod{animation-duration:.5s}.sleep .tail{animation-play-state:paused!important}
+.ht{animation:ktup 1.2s ease-out forwards}}
+@keyframes ktbr{50%{transform:scaleY(1.03)}}@keyframes ktsw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}@keyframes kttw{0%,92%,100%{transform:none}95%{transform:rotate(9deg)}97%{transform:rotate(-3deg)}}@keyframes ktbk{0%,95%,100%{transform:none}97%{transform:scaleY(.08)}}
+.pet .ht{position:absolute;pointer-events:none;width:17px;height:17px;fill:#d9606b;stroke:none;margin:-9px}
+@keyframes ktup{0%{opacity:0;transform:scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-62px) scale(1.15) rotate(var(--dx2))}}
+
+.skm .perch{display:none}.skg .perch{margin-top:-14px}.say{font-family:var(--fh);font-weight:700;color:var(--ink)}.say .ba{color:inherit}html[data-lang=both] .say :is(.bs,.ba){display:none}html,body{overflow-x:clip}
+</style>
 </body>
 </html>
