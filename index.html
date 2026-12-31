@@ -700,6 +700,7 @@ body.th-home{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--soft:#f0f0f3;--ink
  <p class="en">Everything drawn on a chalkboard, first in English, then in Arabic.</p><p class="ar">كل شيء مرسوم على السبورة، بالإنكليزية أولاً ثم بالعربية.</p>
  <h3>Lessons · الدروس</h3><div class="vgrid" id="vidL"></div>
  <h3>Solved examples · أمثلة محلولة</h3><div class="vgrid" id="vidE"></div>
+ <h3>Information Systems · نظم المعلومات</h3><div class="vgrid" id="vidN"></div>
 </section>
 <section class="page" id="p-prep">
  <div class="ph"><div class="n">📄</div><div><h2>Problems & sample exam</h2><p class="ar"><b>المسائل ونموذج الامتحان</b></p></div></div>
@@ -3020,9 +3021,11 @@ lesson:{f:'chalk-1-basics',t:'3:16',e:'What is electricity?',a:'ما هي الك
 simple:{f:'chalk-1-examples',t:'5:25',e:'Simple examples + all the rules',a:'أمثلة بسيطة + كل القوانين',de:'Seven short examples, then every rule and its unit on one board.',da:'سبعة أمثلة قصيرة، ثم كل القوانين ووحداتها على سبورة واحدة.',to:['basics','ohm','series','kirchhoff']},
 hard:{f:'chalk-1-hard',t:'7:13',e:'Harder examples',a:'أمثلة أصعب',de:'Seven bigger circuits solved step by step, like the exam questions.',da:'سبع دوائر أكبر محلولة خطوة بخطوة، مثل أسئلة الامتحان.',to:['ohm','series','kirchhoff']},
 divider:{f:'chalk-2-dividers',t:'3:30',e:'Dividers and delta to star',a:'المقسّمات وتحويل دلتا إلى ستار',de:'Voltage divider, current divider, and turning a delta into a star.',da:'مقسّم الجهد ومقسّم التيار وتحويل الدلتا إلى ستار.',to:['divider','transform']},
-super:{f:'chalk-3-super',t:'3:27',e:'Superposition theorem',a:'نظرية التراكب',de:'Two sources? Solve with one at a time, then add the answers.',da:'مصدران؟ حلّ بمصدر واحد في كل مرة ثم اجمع النتائج.',to:['super']}};
+super:{f:'chalk-3-super',t:'3:27',e:'Superposition theorem',a:'نظرية التراكب',de:'Two sources? Solve with one at a time, then add the answers.',da:'مصدران؟ حلّ بمصدر واحد في كل مرة ثم اجمع النتائج.',to:['super']},
+net1:{f:'chalk-net-1',t:'5:47',e:'Network basics, part 1',a:'أساسيات الشبكات، الجزء 1',de:'What a network is, LAN, MAN and WAN, and the five shapes: bus, ring, star, tree and mesh.',da:'ما هي الشبكة، وLAN وMAN وWAN، والأشكال الخمسة: الخطية والحلقية والنجمية والشجرية والمتداخلة.',to:['isnet','isquiz']},
+net2:{f:'chalk-net-2',t:'4:56',e:'Network basics, part 2',a:'أساسيات الشبكات، الجزء 2',de:'Hub, switch, router, firewall, gateway, the 7 OSI layers and cables, then a quick quiz. Most of this goes beyond the slides.',da:'الموزّع والمبدّل والموجّه وجدار الحماية والبوّابة وطبقات OSI السبع والوسائط، ثم اختبار سريع. معظم هذا الجزء إضافي وغير مشروح في السلايدات.',to:['isnet','isquiz']}};
 const OLD={};
-const TP={basics:['Charge, current, voltage','الشحنة والتيار والجهد'],ohm:["Ohm's law",'قانون أوم'],series:['Series & parallel','التوالي والتوازي'],kirchhoff:['Kirchhoff','كيرشوف'],divider:['Dividers','المقسّمات'],transform:['Δ–Y','Δ–Y'],super:['Superposition','التراكب'],thevenin:['Thevenin','ثفنن'],ac:['AC','التيار المتناوب'],rlc:['RLC','RLC'],cheat:['Formulas','القوانين']};
+const TP={basics:['Charge, current, voltage','الشحنة والتيار والجهد'],ohm:["Ohm's law",'قانون أوم'],series:['Series & parallel','التوالي والتوازي'],kirchhoff:['Kirchhoff','كيرشوف'],divider:['Dividers','المقسّمات'],transform:['Δ–Y','Δ–Y'],super:['Superposition','التراكب'],thevenin:['Thevenin','ثفنن'],ac:['AC','التيار المتناوب'],rlc:['RLC','RLC'],cheat:['Formulas','القوانين'],isnet:['Network basics','أساسيات الشبكات'],isquiz:['Quiz prep','التحضير للكويز']};
 const b2=(e,a)=>'<span class="be">'+e+'</span><span class="bs"> · </span><span class="ba">'+a+'</span>';
 const card=(src,poster,e,a,lang,extra)=>{const x=document.createElement('div');x.className='vid';
  x.innerHTML='<div class="vh"><span class="vn">'+b2(e,a)+'</span><span class="vl">'+lang+'</span></div><video controls playsinline preload="none" src="videos/'+src+'" poster="videos/'+poster+'"></video>'+(extra||'');
@@ -3032,7 +3035,12 @@ const arab=(id,extra)=>card('ee-'+id+'-ar.mp4','ee-'+id+'.jpg',OLD[id][0],OLD[id
 /* inside each topic */
 const put=(id,cards)=>{const pg=document.getElementById('p-'+id),ph=pg&&pg.querySelector('.ph');if(!pg)return;ph?ph.after(...cards):pg.prepend(...cards)};
 const by={};Object.entries(CH).forEach(([k,c])=>c.to.forEach(t=>(by[t]=by[t]||[]).push(k)));
-Object.entries(by).forEach(([t,ks])=>put(t,ks.map(k=>chalk(k))));
+Object.entries(by).forEach(([t,ks])=>{const v=ks.map(k=>chalk(k));if(!t.startsWith('is'))return put(t,v);
+ const g=document.createElement('div'),f=document.createElement('details');g.className='vgrid';g.append(...v);f.className='lmore';
+ f.innerHTML='<summary>▶ '+b2('Watch the lesson videos ('+v.length+')','شاهد فيديوهات الدرس ('+v.length+')')+'</summary>';f.append(g);f.style.margin='0 0 16px';
+ f.ontoggle=()=>{if(!f.open)f.querySelectorAll('video').forEach(x=>x.pause())};
+ const tb=document.querySelector('#p-'+t+' .iqtb');if(tb)return tb.before(f);
+ put(t,[f]);const up=()=>{const w=document.getElementById('lp-'+t+'-learn');if(w){const h=w.querySelector('.lead');h&&h.parentElement===w?h.after(f):w.prepend(f)}};document.readyState==='loading'?addEventListener('DOMContentLoaded',up):up()});
 Object.keys(OLD).forEach(t=>put(t,[arab(t)]));
 /* the Videos tab */
 const go2=ts=>'<div class="vgo">'+ts.map(t=>'<a href="#'+t+'">'+b2(TP[t][0],TP[t][1])+' →</a>').join('')+'</div>';
@@ -3040,6 +3048,7 @@ const ex=c=>'<p class="en">'+c.de+'</p><p class="ar">'+c.da+'</p>'+go2(c.to);
 const L=document.getElementById('vidL'),E=document.getElementById('vidE');
 ['lesson','divider','super'].forEach(k=>L.append(chalk(k,ex(CH[k]))));
 ['simple','hard'].forEach(k=>E.append(chalk(k,ex(CH[k]))));
+['net1','net2'].forEach(k=>document.getElementById('vidN').append(chalk(k,ex(CH[k]))));
 /* one video at a time, and pause when leaving a page */
 const all=[...document.querySelectorAll('.vid video')];
 all.forEach(v=>v.addEventListener('play',()=>all.forEach(o=>{if(o!==v)o.pause()})));
