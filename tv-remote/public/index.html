@@ -70,14 +70,13 @@
     <section data-panel="type" hidden>
       <h2>Type on the TV</h2>
       <p id="type-hint"></p>
+      <div id="keyboard" role="group" aria-label="Keyboard"></div>
+      <button data-do="erase" data-count="500" class="wide">Clear all text on the TV</button>
       <form id="type">
-        <label for="text" class="sr">Text to type on the TV</label>
-        <textarea id="text" rows="3" maxlength="2000" placeholder="Type here"></textarea>
+        <label for="text">Or paste or dictate here, then send it all at once</label>
+        <textarea id="text" rows="2" maxlength="2000"></textarea>
         <button class="primary">Send to TV</button>
       </form>
-      <div class="three">
-        <button data-do="erase" data-count="1" data-repeat>Delete</button><button data-do="erase" data-count="500">Clear all</button><button data-do="submit">Enter</button>
-      </div>
       <p class="small">Some apps, such as Netflix and YouTube, use their own on-screen keyboard and may ignore this. Use the arrows there.</p>
     </section>
 

@@ -27,7 +27,7 @@ A small program runs on a computer at home. Your phone opens it as a web page, a
 ## Good to know
 
 - **Turning the TV on** needs a TV setting, usually under Settings > General (or Support > IP control settings on 2025 and later): "Turn on via Wi-Fi", "Mobile TV On" or "Wake on LAN". Connect once with the TV on first.
-- **Typing** works in text boxes that open LG's own keyboard. Apps with their own keyboard, such as Netflix and YouTube, may ignore it.
+- **Typing:** the Type tab has an English and Arabic keyboard that types on the TV as you tap. It works in text boxes that open LG's own keyboard. Apps with their own keyboard, such as Netflix and YouTube, may ignore it.
 - **Cable or satellite boxes** change their own channels, so the channel buttons only work for channels tuned by the TV itself.
 - **TV not found?** Type its IP address, shown in the TV's network settings.
 - **Privacy:** anyone on your home network can open the remote. Don't make it reachable from the internet. The TV's pairing key stays in the `.data` folder on your computer.

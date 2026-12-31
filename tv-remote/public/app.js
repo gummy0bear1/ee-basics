@@ -88,6 +88,66 @@ async function wake() {
 $('power').onclick = () => (state.status === 'connected' ? send('off') : wake());
 
 // ---- Typing ----
+const LAYOUTS = {
+  en: ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'],
+  ar: ['1234567890', 'ضصثقفغعهخحج', 'شسيبلاتنمكط', 'ذئءؤرىةوزظد'],
+  symbols: ['1234567890', '@#$%&*-+=/', '()[]:;"\'_~', '!?.,<>|\\^'],
+};
+const MORE_ARABIC = 'أإآ';
+let language = localStorage.getItem('language') === 'ar' ? 'ar' : 'en';
+let symbols = false;
+let shift = false;
+const key = (label, props, data) => {
+  const b = el('button', { type: 'button', ...props }, label);
+  Object.assign(b.dataset, data);
+  return b;
+};
+function drawKeyboard() {
+  const focused = document.activeElement?.dataset?.id;
+  const letters = (row) => [...row].map((c) => (shift ? c.toUpperCase() : c)).map((c) => key(c, {}, { key: c }));
+  const rows = LAYOUTS[symbols ? 'symbols' : language].map(letters);
+  const erase = key('⌫', { className: 'mod', ariaLabel: 'Delete' }, { do: 'erase', count: 1, repeat: '' });
+  if (!symbols && language === 'en') {
+    rows[3].unshift(key('⇧', { className: 'mod', ariaLabel: 'Shift', ariaPressed: String(shift) }, { mode: 'shift', id: 'shift' }));
+  }
+  if (!symbols && language === 'ar') rows.push([...letters(MORE_ARABIC), erase]);
+  else rows[3].push(erase);
+  rows.push([
+    key(symbols ? (language === 'ar' ? 'أ ب' : 'abc') : '#+=', { className: 'mod' }, { mode: 'symbols', id: 'symbols' }),
+    key(language === 'ar' ? 'EN' : 'ع', { className: 'mod', ariaLabel: language === 'ar' ? 'English keyboard' : 'Arabic keyboard' }, { mode: 'language', id: 'language' }),
+    key('Space', { className: 'space' }, { key: ' ' }),
+    key('.', {}, { key: '.' }),
+    key('Enter', { className: 'mod primary' }, { do: 'submit' }),
+  ]);
+  $('keyboard').replaceChildren(...rows.map((r) => el('div', { className: 'keys' }, ...r)));
+  if (focused) $('keyboard').querySelector(`[data-id=${focused}]`)?.focus();
+}
+function pressKey(b) {
+  const { key: char, mode } = b.dataset;
+  if (char) {
+    navigator.vibrate?.(10);
+    send('type', { text: char });
+    if (!shift) return;
+    shift = false;
+  } else if (mode === 'shift') shift = !shift;
+  else if (mode === 'symbols') { symbols = !symbols; shift = false; } else {
+    language = language === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('language', language);
+    symbols = shift = false;
+  }
+  drawKeyboard();
+}
+// Letters fire on touch, not release, so typing with two thumbs never drops one.
+$('keyboard').addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('[data-key]');
+  if (b && e.button === 0) pressKey(b);
+});
+$('keyboard').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-key],[data-mode]');
+  // detail is 0 when a screen reader or a real keyboard activated the button.
+  if (b && (b.dataset.mode || e.detail === 0)) pressKey(b);
+});
+drawKeyboard();
 $('type').onsubmit = async (e) => {
   e.preventDefault();
   const text = $('text').value;
